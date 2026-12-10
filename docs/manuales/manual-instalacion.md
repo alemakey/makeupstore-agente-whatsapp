@@ -1,0 +1,281 @@
+# Manual de Instalación — Agente de WhatsApp de MakeUpStore
+
+**Para:** quien despliega o reinstala el agente · **Versión del sistema:** Vocero 2.12.1 ·
+**Última actualización:** 2 de diciembre de 2026
+
+Este manual describe cómo dejar funcionando el agente de WhatsApp de MakeUpStore en la PC
+de la sucursal, desde cero. Si la instalación ya está hecha, usa este manual solo para
+reinstalar o para verificar cada parte.
+
+---
+
+## 1. Qué se instala
+
+| Parte | Qué es | Dónde vive |
+|---|---|---|
+| Docker Desktop | Corre los contenedores | PC de la sucursal |
+| Ollama + Gemma 4B | El modelo de IA, en local | PC de la sucursal |
+| Vocero 2.12.1 | El CRM de WhatsApp con el agente | 4 contenedores Docker |
+| Nea 2.0.2 | El agente de IA dentro de Vocero | Contenedor `vocero-nea-1` |
+| ecwid-bridge | Puente de solo lectura a Ecwid (precios, stock, pedidos) | Contenedor aparte (pendiente de token) |
+| cloudflared | El túnel para que Meta entregue los mensajes | Servicio de Windows |
+
+**PC de la sucursal:** DESKTOP-6PKPM9L, AMD A10-7860K, 16 GB RAM DDR3, SSD 112 GB.
+El agente atiende lunes a sábado de 10:00 a 20:00. De noche la PC se apaga.
+
+---
+
+## 2. Requisitos previos
+
+1. Cuenta de administrador de Windows en la PC.
+2. Internet.
+3. Disco con al menos 30 GB libres (verificado: 33.3 GB libres el 28 nov 2026).
+4. Git, Node.js y pnpm instalados (versiones usadas en la instalación del 2 dic 2026:
+   git 2.56.0, node v24.23.0, pnpm 10.33.0). Verificar con:
+   `git --version`, `node --version`, `pnpm --version`.
+5. Acceso al panel de Ecwid de la tienda (para el token del puente, paso 9) y a la
+   cuenta de Meta del negocio (para el token de WhatsApp, paso 7).
+
+---
+
+## 3. Docker Desktop
+
+1. Descargar Docker Desktop para Windows desde la página oficial de Docker.
+2. Instalar con las opciones por defecto. Reiniciar la PC si lo pide.
+3. Abrir Docker Desktop y esperar a que el motor esté corriendo.
+4. Verificar en PowerShell: `docker --version` (versión instalada: Docker 29.7.2).
+5. Activar «Start Docker Desktop when you sign in» (Docker Desktop → Settings →
+   General) para que arranque solo al iniciar sesión.
+
+---
+
+## 4. Ollama y el modelo Gemma 4B
+
+1. Descargar Ollama para Windows desde su página oficial e instalar.
+2. Verificar en PowerShell: `ollama --version` (versión instalada: 0.40.19).
+3. Bajar el modelo: `ollama pull gemma3:4b` (unos 3.4 GB).
+4. Probar el modelo: `ollama run gemma3:4b "Hola, ¿qué eres?"`. Debe responder en español.
+5. Ollama queda corriendo como servicio en la PC (icono en la bandeja del sistema).
+
+> La primera respuesta del modelo en este CPU es lenta. Eso es normal: antes de probar la
+> conexión de IA en Vocero (paso 6), calienta el modelo con el comando del punto 4.
+
+---
+
+## 5. Vocero: clonar, configurar y levantar
+
+Vocero es de código abierto (MIT), repo: https://github.com/kevinrivm/vocero-crm,
+autor Kevin Belier. **Versión a instalar: 2.12.1** (la que traen los docs oficiales).
+
+1. En PowerShell, clonar el repo en la PC (en la instalación quedó en
+   `C:\Windows\System32\vocero`):
+   `git clone https://github.com/kevinrivm/vocero-crm.git`
+2. Entrar a la carpeta del proyecto:
+   `cd C:\Windows\System32\vocero`
+3. Instalar las dependencias del proyecto:
+   `pnpm install`
+4. Crear el archivo de entorno (genera los secretos del proyecto, que nunca se muestran
+   ni se comparten):
+   `pnpm init-env`
+   En el `.env` creado debe quedar `DOMAIN=localhost` y
+   `APP_BASE_URL=https://localhost`. La variante local es la misma ruta Docker SIN
+   dominio: el panel queda en **https://localhost**.
+5. Verificar el entorno:
+   `pnpm doctor`
+   Debe salir 9/9. Si algo falla, no sigas.
+6. Levantar el stack (la primera construcción tarda unos 12 minutos):
+   `docker compose up -d`
+7. Verificar los 4 contenedores:
+   `docker ps`
+   Deben estar los 4 sanos (healthy):
+   - `vocero-app-1` — Vocero 2.12.1 (puerto 3000 interno)
+   - `vocero-postgres-1` — base de datos (postgres:16-alpine, base `vocero`)
+   - `vocero-caddy-1` — publica 80/443
+   - `vocero-nea-1` — el agente Nea 2.0.2 (puerto 8000 interno)
+8. Abrir el panel en el navegador: **https://localhost**. El aviso de Chrome «La conexión
+   no es privada» es normal (certificado autofirmado): Avanzado → Continuar.
+9. Crear la cuenta inicial con el correo y la contraseña del negocio. **La contraseña es
+   del negocio: no se escribe en ningún documento ni se comparte por chat.**
+
+---
+
+## 6. Configuración de la IA (Ollama local)
+
+1. En el panel: **Ajustes → IA**.
+2. El desplegable de proveedor **NO trae opción Ollama**. Elegir **«Otro compatible con
+   OpenAI»** y llenar:
+   - **Base URL:** `http://host.docker.internal:11434/v1`
+   - **Modelo:** `gemma3:4b`
+   - **Llave:** cualquier texto de 8 o más caracteres (el campo la exige; en la
+     instalación se usó `ollama123` — es una clave tonta local, Ollama no la valida).
+3. Antes de probar, calienta el modelo (paso 4.4).
+4. Pulsa **Probar conexión**. Debe decir «Conexión correcta» (en la instalación:
+   3618 ms). Pulsa **Guardar**.
+5. Si la prueba falla con «El proveedor no contestó a tiempo»:
+   a. Poner Ollama a escuchar en todas las interfaces (PowerShell):
+      `[Environment]::SetEnvironmentVariable("OLLAMA_HOST", "0.0.0.0:11434", "User")`
+      y cerrar y volver a abrir Ollama. Verificar que escucha:
+      `netstat -ano | findstr 11434` debe mostrar `0.0.0.0:11434 LISTENING`.
+   b. Probar la red Docker → Ollama:
+      `docker exec vocero-app-1 wget -qO- -T 15 http://host.docker.internal:11434/api/tags`
+      Debe devolver `gemma3:4b`.
+   c. Calentar el modelo y volver a probar la conexión en el panel.
+
+---
+
+## 7. Configuración del agente
+
+1. En el panel: **Agente**. Nombre del agente: **Asistente de MakeUpStore**.
+2. Tono: **Amable, cercano y directo**.
+3. Pegar las instrucciones del agente (ver `docs/instrucciones-agente.md`).
+4. Pegar las reglas de escalado: «Pasa la conversación a un humano cuando el cliente lo
+   pida, cuando sea una queja o una devolución, o cuando no tengas el dato del producto».
+5. Saludo: «¡Hola! Soy el asistente de MakeUpStore. ¿En qué te puedo ayudar?»
+6. Toggles del rol Calificador: Llenar la ficha ON, Mover de etapa ON, Salida digna ON.
+   «Pasar a una persona» aparece fijo en ON por diseño: no se mueve, se deja así.
+7. «Cuándo vuelve la IA»: dejar en 24 h (valor por defecto).
+8. Base de conocimiento: pegar el bloque de texto libre (datos fijos de la tienda:
+   dirección, horarios, WhatsApps, envíos, pagos, políticas) y las 5 preguntas y
+   respuestas (envíos, horario, ubicación, pago, mayoreo). Ver
+   `docs/instrucciones-agente.md`.
+9. **Dejar el interruptor maestro del agente APAGADO** hasta tener el número conectado y
+   las pruebas del Laboratorio hechas (paso 10).
+
+---
+
+## 8. Conexión de WhatsApp
+
+**Número que se usa: el EXISTENTE de MakeUpStore, +52 1 33 4942 9617.** Ya tiene cuenta de
+WhatsApp Business (WABA 1251991209669039, Phone Number ID 739881572531384, conectado,
+calidad alta, cuenta aprobada, negocio verificado). **No se registra ningún número nuevo y
+no se migran los números 2383847792 (tienda en línea) ni 2381471590 (sucursal).**
+
+1. En Business Suite, con el usuario del sistema «Makeupstore Vocero» (permisos
+   `whatsapp_business_messaging` y `whatsapp_business_management`), generar el token de
+   acceso. La solicitud la aprueba Victor. **El token solo se muestra una vez: se pega
+   directo en Vocero, nunca por chat, correo ni captura.**
+2. En Vocero: **Ajustes → WhatsApp**. Pegar WABA ID, Phone Number ID y el token. El panel
+   debe mostrar «Token válido para +52 1 33 4942 9617». Guardar.
+3. Si el botón «Registrar en Meta» de Vocero falla con error de permisos sobre la WABA,
+   conectar primero la app en Developers: app MakeUpStore (2643576359451450) → Casos de
+   uso → WhatsApp → Configuración de la API → «Generar token de acceso», elegir SOLO la
+   cuenta «MakeUpStore» 1251991209669039 (no tocar la cuenta de 2383847792 ni la de
+   pruebas).
+4. Registrar el webhook a mano en Developers si hace falta: app MakeUpStore → WhatsApp →
+   Configuración, Callback URL = URL del túnel + `/api/webhooks/wa/<token>` (el token es
+   el que muestra Vocero en Ajustes → WhatsApp), Verify token = el mismo token de
+   verificación. «Verificar y guardar»: Meta debe aceptarlo sin error. Suscribir el campo
+   **messages** (v27.0).
+5. **Campo «ID de la Cuenta de mensajes (recomendado)» en Vocero:** si queda vacío, se
+   busca en Business Settings → Cuentas → Cuentas de mensajes y se pega.
+
+---
+
+## 9. El túnel
+
+Meta necesita llegar a la PC por internet para entregar los mensajes (webhook). La PC no
+tiene dirección pública fija, así que se usa un túnel de Cloudflare (`cloudflared`,
+versión instalada: 2026.11.2).
+
+### 9.1 Túnel rápido (actual, para la demo)
+
+```powershell
+cloudflared tunnel --url https://localhost:443 --no-tls-verify --http-host-header localhost
+```
+
+- `--http-host-header localhost` es necesario: Caddy solo responde cuando la petición dice
+  `localhost`; sin él la página llega en blanco.
+- La URL que da (`https://<nombre>.trycloudflare.com`) **cambia en cada reinicio** de
+  cloudflared. Si se reinicia, hay que actualizar la Callback URL en Developers (paso 8.4).
+- No cerrar la ventana de cloudflared mientras el agente deba recibir mensajes.
+- El login al panel **por el túnel puede fallar**; el panel se usa en https://localhost.
+  El túnel es solo para que Meta entregue los mensajes.
+
+### 9.2 Túnel con nombre (PENDIENTE)
+
+Dirección fija `https://vocero.<dominio-nuevo>`, que nunca cambia. Requiere comprar un
+dominio nuevo y barato en Cloudflare Registrar (cuenta de Valeria, ~$10.46 USD/año un
+.com). **makeupstoremx.com NO se toca** (sigue en HostGator). Procedimiento completo en
+`arranque-un-clic/tunel-con-nombre.md`. Después de hacerlo, el webhook de Meta se
+actualiza **una sola vez** a la dirección fija.
+
+---
+
+## 10. Puente Ecwid — datos en vivo (PENDIENTE del token)
+
+El agente, sin el puente, solo tiene los datos fijos de su base de conocimiento. El puente
+`ecwid-bridge` le da precios, existencias, pedidos y cupones en vivo desde Ecwid, para que
+nunca invente un dato. Es un servicio aparte, de solo lectura, en la misma red Docker.
+
+1. Victor genera el token de **solo lectura** en su panel de Ecwid (ver
+   `ecwid-bridge/como-generar-token-ecwid-solo-lectura.md`; permisos: `read_catalog`,
+   `read_customers`, `read_orders`, `read_discount_coupons`, `read_store_profile`; nada de
+   `create_`/`update_`/`delete_`). El token se pega directo en el archivo `.env` del
+   puente, nunca por chat.
+2. Copiar la carpeta `ecwid-bridge/` y `docker-compose.override.yml` dentro de
+   `C:\Windows\System32\vocero\`.
+3. Crear `ecwid-bridge/.env` desde `.env.example`, con el token y una `BRIDGE_API_KEY`
+   inventada.
+4. Probar el código sin Docker: `cd C:\Windows\System32\vocero\ecwid-bridge` y
+   `node test-local.js` (debe salir «OK — 17 pruebas pasaron»).
+5. Levantar el puente: `docker compose up -d --build ecwid-bridge` (no toca los demás
+   contenedores).
+6. Verificar desde dentro de Docker:
+   `docker exec vocero-app-1 wget -qO- http://ecwid-bridge:8787/health`
+7. Registrar las 4 herramientas en el panel (Agente → Herramientas, si la versión trae esa
+   sección): `buscar_productos`, `detalle_producto`, `estado_pedido`, `cupones_vigentes`
+   (base `http://ecwid-bridge:8787`, cabecera `X-Bridge-Key`). Si la sección no existe,
+   hace falta la Fase 2 (servicio «cerebro» aparte); el puente ya deja los endpoints
+   listos. Detalle completo en `ecwid-bridge/README.md` y `ecwid-bridge/DISENO.md`.
+8. Agregar al final de las instrucciones del agente la regla del puente (ver
+   `docs/instrucciones-agente.md`, nota de pendiente).
+
+---
+
+## 11. Pruebas antes de prenderlo con clientes (PENDIENTE)
+
+1. **Pruebas del Laboratorio de Vocero** (meta: 80+, menos de 10 segundos por respuesta),
+   pruebas C-01 a C-10. Estado al 2 dic: **no corridas**.
+2. **Pruebas de seguridad** (`docs/checklist-seguridad.md`, 14 pruebas; primero las 3
+   críticas: inyección de prompt, claves expuestas, precio/stock/pago validados en el
+   servidor). Estado al 2 dic: **no corridas**. Se hacen en una copia con datos de prueba,
+   antes de la entrega.
+3. **Prueba real de punta a punta:** con el agente prendido, mandar un WhatsApp real al
+   33 4942 9617 y verificar que responde con datos reales. Estado al 2 dic: **pendiente**.
+4. Solo cuando todo lo anterior pase, se prende el interruptor maestro del agente.
+
+---
+
+## 12. Arranque en un clic (operación diaria)
+
+Ver `arranque-un-clic/`: el script `arranque-vocero.bat` y el acceso directo
+«Abrir MakeUpStore» levantan Docker, Ollama, los contenedores y revisan el túnel.
+Instalación única en `arranque-un-clic/instalar-acceso-directo.md`.
+
+Operación diaria: prender la PC → iniciar sesión → esperar 2–3 minutos (o doble clic en
+«Abrir MakeUpStore») → leer «TODO VERDE» → abrir el panel en https://localhost.
+De noche se apaga con la PC.
+
+---
+
+## 13. Qué hacer si algo falla
+
+| Síntoma | Qué revisar |
+|---|---|
+| `docker ps` no muestra los 4 contenedores | Docker Desktop corriendo; `docker compose up -d` en `C:\Windows\System32\vocero` |
+| El panel no carga en https://localhost | Docker + contenedores arriba; aviso de certificado → Avanzado → Continuar |
+| La prueba de IA falla («no contestó a tiempo») | Paso 6.5: OLLAMA_HOST, red Docker → Ollama, calentar el modelo |
+| El túnel carga la página en blanco | Falta `--http-host-header localhost` en el comando de cloudflared |
+| El login por el túnel falla | Normal: el panel se usa en https://localhost |
+| Vocero dice «Token válido» pero el webhook falla | Conectar la app a la WABA en Developers (paso 8.3) y registrar el webhook a mano (paso 8.4) |
+| `FALTA ECWID_TOKEN` en los logs del puente | El archivo `ecwid-bridge/.env` no existe o el token está vacío |
+| El puente responde `ecwid_no_disponible` (503) | Sin internet, o token inválido/sin permisos (revisar paso 10.1) |
+
+## 14. Qué NO hacer nunca
+
+- No compartir tokens, contraseñas ni archivos `.env` por chat, correo ni captura.
+- No modificar el stock ni activar productos en Ecwid desde este proyecto (el puente es
+  de solo lectura; los cambios de catálogo se hacen en el panel de Ecwid).
+- No migrar ni registrar los números 2383847792 ni 2381471590 en la API.
+- No subir archivos `.env` con valores reales a ningún repositorio (solo plantillas
+  `.env.example`).

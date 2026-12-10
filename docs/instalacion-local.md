@@ -1,0 +1,180 @@
+# Instalación local de Vocero con Gemma 4B — PC del negocio
+
+**Objetivo:** agente de WhatsApp para la sucursal (10:00–20:00), con modelo local sin límites de API.
+**PC:** DESKTOP-6PKPM9L, AMD A10-7860K, 16 GB RAM DDR3, SSD 112 GB.
+**Repo de Vocero:** https://github.com/kevinrivm/vocero-crm (MIT, autor Kevin Belier).
+**Regla:** cada paso se verifica antes de seguir. Nada se corre sin revisarlo primero, y los valores exactos se confirman con captura en el momento.
+
+> **ESTADO AL 2 DIC 2026 (NOCHE): INSTALACIÓN COMPLETA.** Vocero 2.12.1 corre en local con 4
+> contenedores sanos, panel en https://localhost, IA conectada a Ollama/Gemma 4B (prueba OK),
+> agente configurado, WhatsApp conectado con el número existente de la tienda y webhook
+> registrado con el túnel rápido. Lo que falta: pruebas del Laboratorio, encender el agente
+> con una prueba real, el token de Ecwid para el puente y el túnel con nombre. Ver
+> `docs/ESTADO-2026-12-02.md` en este repositorio.
+
+## Paso 0 — Punto de partida
+
+- Disco: 33.3 GB libres ✓ (verificado 28 nov).
+- La PC se prende solo de 10:00 a 20:00: la instalación se hace con la PC prendida. Si se apaga a la mitad, se retoma al día siguiente desde el paso donde quedó.
+- Se necesita cuenta de administrador de Windows e internet.
+
+## Paso 1 — Docker Desktop
+
+1. Descargar Docker Desktop para Windows desde la página oficial de Docker.
+2. Instalar con las opciones por defecto. Reiniciar la PC si lo pide.
+3. Verificar: abrir PowerShell y correr `docker --version`. Debe mostrar la versión instalada.
+4. Docker Desktop debe estar corriendo cada mañana antes de arrancar el agente (se puede configurar para que inicie con Windows).
+
+**Hecho (28 nov–2 dic):** Docker Desktop v4.90.0, Engine running; Docker 29.7.2 (daemon al abrir Docker Desktop).
+
+## Paso 2 — Ollama + Gemma 4B
+
+1. Descargar Ollama para Windows desde la página oficial de Ollama e instalar.
+2. Verificar: en PowerShell, `ollama --version`.
+3. Bajar el modelo: `ollama pull gemma3:4b` (unos 3.4 GB; tarda según el internet).
+4. Probar: `ollama run gemma3:4b "Hola, ¿qué eres?"`. Debe responder en español.
+5. Ollama queda corriendo como servicio en la PC. Vocero (en Docker) lo alcanza por la dirección del equipo local.
+
+> Es el mismo método del video de NODO BETA (Ollama desde la terminal: bajar el modelo y probarlo). Lo único que cambia es el tamaño: en el video eran modelos de 9b, 12b y 20b, pero en esta PC va el de 4b, porque aquí además corre Docker + Vocero + la base de datos al mismo tiempo.
+
+**Hecho (28 nov):** Ollama 0.40.19 instalado; `gemma3:4b` descargado (ID 68ceab7e468a, 3.4 GB) y probado en español.
+
+> **Lección del 2 dic:** la primera inferencia en el CPU A10 es lenta. Antes de probar la
+> conexión de IA en Vocero, calienta el modelo con `ollama run gemma3:4b "Hola, ¿qué eres?"`.
+
+## Paso 3 — Vocero (CRM) con su base de datos
+
+**Versión elegida por Victor el 2 dic: 2.12.1** (la que traen los docs oficiales), NO la 2.7.0
+que se había descargado el 28 nov. La ruta Docker es la del compose del repo; la variante
+local es la misma ruta SIN dominio: `DOMAIN=localhost`, panel en **https://localhost**,
+salud en https://localhost/api/health, login en https://localhost/login. El puerto 3000 de
+la app es interno; Caddy publica 80/443.
+
+El stack es de 4 servicios: **app** (Vocero), **postgres** (postgres:16-alpine, base
+`vocero`), **caddy** y **nea** (el agente, ghcr.io/kevinrivm/nea-agent, versión 2.0.2).
+
+1. Clonar el repo en la PC: `git clone` (en la instalación quedó en `C:\Windows\System32\vocero`).
+2. Instalar las herramientas Node/pnpm y crear el `.env` con los secretos generados
+   (`pnpm install`, `pnpm init-env`, `pnpm doctor` — 9/9 antes de seguir). En el `.env`:
+   `DOMAIN=localhost`, `APP_BASE_URL=https://localhost`.
+3. Levantar el stack: `docker compose up -d` (la primera construcción tarda ~12 minutos).
+4. Verificar: `docker ps` — los 4 contenedores deben estar sanos (healthy).
+5. Abrir el panel en https://localhost. El aviso de Chrome "La conexión no es privada" es
+   normal (certificado autofirmado): Avanzado → Continuar. Crear la cuenta inicial.
+
+**Hecho (2 dic 11:57–12:33):** prerequisitos git 2.56.0, node v24.23.0, pnpm 10.33.0 ✓ ·
+`pnpm install` (437 paquetes) ✓ · `pnpm init-env` (.env creado, secretos generados, nunca
+mostrados) ✓ · `pnpm doctor` 9/9 ✓ · `docker compose up -d` 12:33, **4 contenedores sanos:
+vocero-app-1 (2.12.1), vocero-postgres-1, vocero-caddy-1, vocero-nea-1 (Nea 2.0.2)** ·
+panel abre en https://localhost · cuenta inicial creada por Victor.
+
+## Paso 4 — El agente y el modelo local
+
+1. En Vocero, Ajustes → IA: ahí va la conexión al modelo.
+2. **El desplegable de proveedor NO trae opción Ollama** (solo OpenRouter y "Otro compatible
+   con OpenAI"). Elegir **Otro compatible con OpenAI** con:
+   - Base URL: `http://host.docker.internal:11434/v1`
+   - Modelo: `gemma3:4b`
+   - Llave: cualquier texto de 8 o más caracteres (el campo la exige; en la instalación se
+     usó `ollama123` — es una clave tonta local, solo para que el campo acepte; Ollama no
+     la valida).
+3. Si la prueba de conexión falla con "El proveedor no contestó a tiempo":
+   - Poner Ollama a escuchar en todas las interfaces:
+     `[Environment]::SetEnvironmentVariable("OLLAMA_HOST", "0.0.0.0:11434", "User")` y
+     cerrar/reabrir Ollama (verificar con netstat: `0.0.0.0:11434 LISTENING`).
+   - Probar la red Docker → Ollama:
+     `docker exec vocero-app-1 wget -qO- -T 15 http://host.docker.internal:11434/api/tags`
+     (debe devolver gemma3:4b).
+   - Calentar el modelo: `ollama run gemma3:4b "Hola, ¿qué eres?"` y volver a probar.
+4. Guardar. La prueba debe decir "Conexión correcta".
+5. Configurar el agente en el panel (Agente): nombre, tono, instrucciones, reglas de
+   escalado, saludo y base de conocimiento (ver `docs/instrucciones-agente.md`).
+   **Dejar el interruptor maestro del agente APAGADO** hasta tener número conectado y
+   pruebas del Laboratorio.
+
+**Hecho (2 dic 13:02–13:43):** conexión de IA OK — "Conexión correcta (3618 ms)", Guardar
+confirmado 13:03 · agente configurado: nombre **Asistente de MakeUpStore**, tono amable,
+cercano y directo, instrucciones + reglas de escalado + saludo pegados, base de conocimiento
+con bloque de texto libre + 5 Q&A · interruptor maestro APAGADO.
+
+## Paso 5 — WhatsApp y el túnel
+
+1. **Se usa el número EXISTENTE de MakeUpStore, +52 1 33 4942 9617** (decisión de Victor,
+   2 dic). Ya tiene cuenta de WhatsApp Business (WABA 1251991209669039, Phone Number ID
+   739881572531384, conectado, calidad alta, cuenta aprobada, negocio verificado). NO se
+   registró ningún número nuevo y NO se migran los números 2383847792 ni 2381471590.
+2. En Vocero (Ajustes → WhatsApp) se pegan WABA ID, Phone Number ID y el token de acceso
+   (usuario del sistema «Makeupstore Vocero», permisos whatsapp_business_messaging +
+   whatsapp_business_management). El token lo aprueba Victor en Business Suite y se pega en
+   Vocero. **El token solo se muestra una vez: se pega directo en Vocero, nunca por chat.**
+3. Meta necesita llegar a la PC por internet para el webhook: se usa un túnel, porque la PC
+   no tiene dirección pública fija. **Túnel rápido (actual):** `cloudflared tunnel --url
+   https://localhost:443 --no-tls-verify --http-host-header localhost` (el
+   `--http-host-header localhost` es necesario: Caddy solo responde a `localhost`; sin él
+   la página llega en blanco). La URL cambia en cada reinicio de cloudflared; el webhook
+   registrado en Meta apunta a esa URL.
+4. El webhook se registra en Meta (Developers → app MakeUpStore → WhatsApp → Configuración)
+   con la URL del túnel + el token de verificación de Vocero, y se suscribe el campo
+   `messages`. El panel de Vocero se sigue usando en https://localhost (el login por el
+   túnel puede fallar; el túnel es solo para que Meta entregue los mensajes).
+5. **Túnel con nombre (pendiente):** dominio nuevo y barato comprado en Cloudflare Registrar,
+   dirección fija `vocero.<dominio-nuevo>`, webhook actualizado una sola vez. Ver
+   `arranque-un-clic/tunel-con-nombre.md`. **makeupstoremx.com NO se toca** (sigue en
+   HostGator).
+6. Probar: mandar un WhatsApp al número y ver que el agente contesta con datos reales del catálogo.
+
+**Hecho (2 dic):** token aprobado por Victor 15:47 y pegado en Vocero 16:35 ("Token válido
+para +52 1 33 4942 9617") · app MakeUpStore (2643576359451450) conectada a la WABA en
+Developers 17:09 (solo la cuenta 1251991209669039) · webhook registrado en Developers
+17:16–17:18 con el túnel rápido https://conditioning-alpha-town-decisions.trycloudflare.com
+(Meta lo verificó sin error, campo `messages` suscrito, v27.0) · el botón «Registrar en
+Meta» de Vocero falló dos veces antes del arreglo (falta de permisos de la app sobre la
+WABA) · **revisión pendiente a las 18:52**: nueva solicitud de token de Valeria + avisos de
+propiedad de la cuenta y de la app.
+
+## Paso 6 — Pruebas antes de prenderlo con clientes
+
+- Pruebas del Laboratorio (meta: 80+, menos de 10 segundos por respuesta).
+- Pruebas de seguridad: ver `docs/checklist-seguridad.md` (14 pruebas; primero las 3
+  críticas: inyección de prompt, claves expuestas, precio/stock/pago validados en servidor).
+- Probar: precio real, existencias reales, tomar un pedido, dar seguimiento.
+- Si inventa precios o stock, NO se conecta el número hasta corregirlo.
+- **Pendiente (2 dic noche):** pruebas C-01–C-10 del Laboratorio NO corridas; prueba real de
+  punta a punta (mensaje a 33 4942 9617 con el agente prendido) pendiente; conector Ecwid
+  construido pero sin token todavía (ver `ecwid-bridge/`).
+
+## Operación diaria
+
+- Cada mañana: prender PC → Docker Desktop → Ollama → Vocero. El agente atiende 10:00–20:00.
+- De noche la PC se apaga: los mensajes quedan sin respuesta hasta las 10:00 (la respuesta automática de la página sigue activa).
+- La tienda en línea sigue en Railway, 24 h. Esto es solo el agente de sucursal.
+- Arranque en un clic: ver `arranque-un-clic/` (script `arranque-vocero.bat` + acceso directo
+  «Abrir MakeUpStore» que levanta todo solo al iniciar sesión).
+
+## Pendientes que no dependen de la instalación
+
+- ~~Elegir el número de WhatsApp para la sucursal~~ → **Decidido 2 dic: el existente
+  33 4942 9617.**
+- Pruebas del Laboratorio C-01–C-10 y prueba real con el agente prendido.
+- Token de Ecwid de solo lectura (lo genera Victor) para desplegar `ecwid-bridge/`.
+- Túnel con nombre con dominio nuevo (comprar el dominio en Cloudflare Registrar).
+- Registro como Meta Tech Provider: APLAZADO por Victor hasta después del 3 dic.
+
+## Progreso
+
+- **28 nov:** disco 33.3 GB libres ✓ · WSL actualizado ✓ · Docker Desktop v4.90.0 ✓ ·
+  Ollama 0.40.19 + gemma3:4b descargado y probado en español ✓ · imagen Vocero 2.7.0
+  descargada ✓ (luego se actualizó a 2.12.1 por decisión de Victor).
+- **2 dic 11:57–12:33:** repo clonado en `C:\Windows\System32\vocero` · `pnpm install` ✓ ·
+  `pnpm init-env` ✓ · `pnpm doctor` 9/9 ✓ · `docker compose up -d` — **4 contenedores
+  sanos, Vocero 2.12.1** ✓ · panel en https://localhost ✓ · cuenta creada ✓.
+- **2 dic 13:02:** IA conectada (Otro compatible con OpenAI → Ollama local, gemma3:4b,
+  "Conexión correcta (3618 ms)") ✓.
+- **2 dic 13:29–13:43:** agente configurado (nombre, instrucciones, saludo, KB + 5 Q&A);
+  interruptor maestro APAGADO ✓.
+- **2 dic 15:47–17:18:** token de WhatsApp aprobado y pegado (válido) ✓ · app conectada a
+  la WABA en Developers ✓ · webhook registrado y verificado en Meta con el túnel rápido ✓.
+- **2 dic 16:57–17:10:** cloudflared instalado (2026.11.2); túnel rápido funcionando con
+  `--http-host-header localhost` ✓.
+- **Pendiente:** Laboratorio C-01–C-10 · prueba real · token Ecwid · túnel con nombre ·
+  revisión Meta 18:52.

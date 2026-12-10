@@ -1,0 +1,19 @@
+# docker-compose.override.yml — se copia a la carpeta del proyecto Vocero en la PC
+# (C:\Windows\System32\vocero\) junto con la carpeta ecwid-bridge/.
+# Al correr `docker compose up -d` en esa carpeta, Compose carga este archivo
+# automáticamente y suma el servicio ecwid-bridge a la misma red que Vocero y Nea.
+# No toca los servicios existentes: no se modifica nada de Vocero, Postgres, Caddy ni Nea.
+services:
+  ecwid-bridge:
+    build: ./ecwid-bridge
+    container_name: vocero-ecwid-bridge-1
+    restart: unless-stopped
+    env_file:
+      - ./ecwid-bridge/.env
+    environment:
+      - ECWID_STORE_ID=34042488
+    # Sin puertos publicados: solo Vocero/Nea lo alcanzan por la red interna
+    # como http://ecwid-bridge:8787. Para probarlo desde la PC, descomenta
+    # estas 2 líneas, levanta el servicio y vuelve a comentarlas al terminar:
+    # ports:
+    #   - "127.0.0.1:8787:8787"
