@@ -5,12 +5,14 @@
 **Repo de Vocero:** https://github.com/kevinrivm/vocero-crm (MIT, autor Kevin Belier).
 **Regla:** cada paso se verifica antes de seguir. Nada se corre sin revisarlo primero, y los valores exactos se confirman con captura en el momento.
 
-> **ESTADO AL 2 DIC 2026 (NOCHE): INSTALACIÓN COMPLETA.** Vocero 2.12.2 corre en local con 4
+> **ESTADO AL 10 DIC 2026: INSTALACIÓN COMPLETA Y ACTUALIZADA.** Vocero 2.12.2 corre en local con 4
 > contenedores sanos, panel en https://localhost, IA conectada a Ollama/Gemma 4B (prueba OK),
-> agente configurado, WhatsApp conectado con el número existente de la tienda y webhook
-> registrado con el túnel rápido. Lo que falta: pruebas del Laboratorio, encender el agente
-> con una prueba real, el token de Ecwid para el puente y el túnel con nombre. Ver
-> `docs/ESTADO-2026-12-02.md` en este repositorio.
+> agente corregido (Asistente de MakeUpStore) con el interruptor maestro ENCENDIDO (9 dic),
+> WhatsApp conectado con el número existente de la tienda, app conectada a la WABA en
+> Developers (10 dic 00:15) y webhook re-verificado con el túnel nuevo (9 dic 23:17). Lo que
+> falta: repetir la prueba real (falló el 9 dic), pruebas del Laboratorio, el token de Ecwid
+> para el puente y la Fase 2 (VPS con API de Gemini, después del demo). El túnel con nombre
+> quedó aplazado. Ver `docs/ESTADO-2026-12-10.md` en este repositorio.
 
 ## Paso 0 — Punto de partida
 
@@ -89,13 +91,18 @@ panel abre en https://localhost · cuenta inicial creada por Victor.
 4. Guardar. La prueba debe decir "Conexión correcta".
 5. Configurar el agente en el panel (Agente): nombre, tono, instrucciones, reglas de
    escalado, saludo y base de conocimiento (ver `docs/instrucciones-agente.md`).
-   **Dejar el interruptor maestro del agente APAGADO** hasta tener número conectado y
-   pruebas del Laboratorio.
+   **El interruptor maestro del agente quedó ENCENDIDO el 9 dic 2026** (tras corregir el
+   agente a Asistente de MakeUpStore y conectar la app a la WABA). Antes de eso estuvo
+   APAGADO hasta tener el número conectado y las pruebas del Laboratorio.
 
 **Hecho (2 dic 13:02–13:43):** conexión de IA OK — "Conexión correcta (3618 ms)", Guardar
 confirmado 13:03 · agente configurado: nombre **Asistente de MakeUpStore**, tono amable,
 cercano y directo, instrucciones + reglas de escalado + saludo pegados, base de conocimiento
-con bloque de texto libre + 5 Q&A · interruptor maestro APAGADO.
+con bloque de texto libre + 5 Q&A · interruptor maestro APAGADO entonces.
+**Hecho (9 dic 23:21–23:25):** agente corregido (era «Martillito», de Ferretería El Martillo;
+ahora Asistente de MakeUpStore con su saludo, instrucciones y base de conocimiento) ·
+bandeja limpia de 8 conversaciones de demostración (0 conversaciones) · **interruptor
+maestro ENCENDIDO**.
 
 ## Paso 5 — WhatsApp y el túnel
 
@@ -124,13 +131,20 @@ con bloque de texto libre + 5 Q&A · interruptor maestro APAGADO.
 6. Probar: mandar un WhatsApp al número y ver que el agente contesta con datos reales del catálogo.
 
 **Hecho (2 dic):** token aprobado por Victor 15:47 y pegado en Vocero 16:35 ("Token válido
-para +52 1 33 4942 9617") · app MakeUpStore (2643576359451450) conectada a la WABA en
-Developers 17:09 (solo la cuenta 1251991209669039) · webhook registrado en Developers
-17:16–17:18 con el túnel rápido https://conditioning-alpha-town-decisions.trycloudflare.com
-(Meta lo verificó sin error, campo `messages` suscrito, v27.0) · el botón «Registrar en
-Meta» de Vocero falló dos veces antes del arreglo (falta de permisos de la app sobre la
-WABA) · **revisión pendiente a las 18:52**: nueva solicitud de token de Valeria + avisos de
-propiedad de la cuenta y de la app.
+para +52 1 33 4942 9617") · webhook registrado en Developers 17:16–17:18 con el túnel rápido
+https://conditioning-alpha-town-decisions.trycloudflare.com (Meta lo verificó sin error,
+campo `messages` suscrito, v27.0) · el botón «Registrar en Meta» de Vocero falló dos veces
+(falta de permisos de la app sobre la WABA) · **revisión pendiente a las 18:52**: nueva
+solicitud de token de Valeria + avisos de propiedad de la cuenta y de la app.
+**Corrección:** la nota del 2 dic decía que la app se había conectado a la WABA el 2 dic
+17:09, pero eso no era así. **La conexión real se completó el 10 dic 00:11–00:15** en
+Developers (WhatsApp > API Setup, solo la cuenta 1251991209669039; Facebook confirmó
+«Victor Reyna se conectó a MakeUpStore»).
+**Hecho (9 dic 23:14–23:17):** webhook re-verificado en Meta con el túnel nuevo
+https://revenues-action-pipes-close.trycloudflare.com (campo `messages` suscrito, v27.0).
+**Prueba real FALLIDA (9 dic ~23:27):** el mensaje a 33 4942 9617 no llegó (bandeja en 0;
+Meta sin intentos de entrega). Se repite en la sucursal antes del demo del 10 dic 17:30.
+Ver `docs/informe-pruebas.md`.
 
 ## Paso 6 — Pruebas antes de prenderlo con clientes
 
@@ -139,9 +153,10 @@ propiedad de la cuenta y de la app.
   críticas: inyección de prompt, claves expuestas, precio/stock/pago validados en servidor).
 - Probar: precio real, existencias reales, tomar un pedido, dar seguimiento.
 - Si inventa precios o stock, NO se conecta el número hasta corregirlo.
-- **Pendiente (2 dic noche):** pruebas C-01–C-10 del Laboratorio NO corridas; prueba real de
-  punta a punta (mensaje a 33 4942 9617 con el agente prendido) pendiente; conector Ecwid
-  construido pero sin token todavía (ver `ecwid-bridge/`).
+- **Pendiente (10 dic):** pruebas C-01–C-10 del Laboratorio (evaluación iniciada el 9 dic
+  23:42, 1/8 a las 23:45; resultado final sin registrar); prueba real de punta a punta
+  (mensaje a 33 4942 9617 con el agente prendido) FALLIDA el 9 dic, pendiente de repetir;
+  conector Ecwid construido pero sin token todavía (ver `ecwid-bridge/`).
 
 ## Operación diaria
 
@@ -157,8 +172,9 @@ propiedad de la cuenta y de la app.
   33 4942 9617.**
 - Pruebas del Laboratorio C-01–C-10 y prueba real con el agente prendido.
 - Token de Ecwid de solo lectura (lo genera Victor) para desplegar `ecwid-bridge/`.
-- Túnel con nombre con dominio nuevo (comprar el dominio en Cloudflare Registrar).
-- Registro como Meta Tech Provider: APLAZADO por Victor hasta después del 3 dic.
+- Túnel con nombre con dominio nuevo (comprar el dominio en Cloudflare Registrar):
+  **APLAZADO** — lo sustituye la Fase 2 (VPS con URL fija, después del demo del 10 dic).
+- Registro como Meta Tech Provider: APLAZADO por Victor hasta después de la entrega del 13 dic.
 
 ## Progreso
 
@@ -176,5 +192,15 @@ propiedad de la cuenta y de la app.
   la WABA en Developers ✓ · webhook registrado y verificado en Meta con el túnel rápido ✓.
 - **2 dic 16:57–17:10:** cloudflared instalado (2026.11.2); túnel rápido funcionando con
   `--http-host-header localhost` ✓.
-- **Pendiente:** Laboratorio C-01–C-10 · prueba real · token Ecwid · túnel con nombre ·
-  revisión Meta 18:52.
+- **9 dic 23:14–23:25:** webhook re-verificado con el túnel nuevo ✓ · agente corregido
+  (Asistente de MakeUpStore) ✓ · bandeja limpia (0 conversaciones) ✓ · interruptor maestro
+  ENCENDIDO ✓.
+- **9 dic ~23:27:** prueba real FALLIDA (mensaje a 33 4942 9617 no llegó; Meta sin intentos
+  de entrega) — se repite antes del demo.
+- **9 dic 23:42:** evaluación del Laboratorio iniciada (8 personas, 1/8 a las 23:45);
+  resultado final sin registrar.
+- **10 dic 00:11–00:15:** app MakeUpStore conectada a la WABA en Developers (API Setup) ✓ ·
+  repo público ✓.
+- **10 dic:** decisión Fase 2 — VPS con API de Gemini (después del demo).
+- **Pendiente:** repetir la prueba real · Laboratorio C-01–C-10 · token Ecwid · revisión
+  Meta (método de pago) · capacitación · entrega 13 dic.
