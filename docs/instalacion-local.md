@@ -99,7 +99,7 @@ panel abre en https://localhost · cuenta inicial creada por Victor.
 confirmado 13:03 · agente configurado: nombre **Asistente de MakeUpStore**, tono amable,
 cercano y directo, instrucciones + reglas de escalado + saludo pegados, base de conocimiento
 con bloque de texto libre + 5 Q&A · interruptor maestro APAGADO entonces.
-**Hecho (9 dic 23:21–23:25):** agente corregido (era «Martillito», de Ferretería El Martillo;
+**Hecho (9 dic 23:21–23:25):** agente corregido (traía una configuración de demostración de otro negocio;
 ahora Asistente de MakeUpStore con su saludo, instrucciones y base de conocimiento) ·
 bandeja limpia de 8 conversaciones de demostración (0 conversaciones) · **interruptor
 maestro ENCENDIDO**.
