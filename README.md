@@ -167,7 +167,7 @@ Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (p
 
 **Variables de entorno y credenciales:** separadas del código. El `.env` de Vocero vive solo en la PC (`C:\Windows\System32\vocero\.env`, secretos generados con `pnpm init-env`, nunca mostrados). El `.env` del puente vive solo en la PC (`ecwid-bridge/.env`, con el token de Ecwid que genera Victor). En este repo solo hay plantillas `.env.example`.
 
-**Historial de cambios:** este repo lleva control de versiones con Git (ver `git log`). Cambios principales: 28 nov 2026, instalación base (Docker, Ollama, Gemma, imagen Vocero 2.7.0); 2 dic 2026, actualización a Vocero 2.12.2, IA conectada, agente configurado, WhatsApp conectado, puente Ecwid construido, arranque en un clic preparado; 9–10 dic 2026, agente corregido (de «Martillito» a Asistente de MakeUpStore), bandeja limpia, webhook re-verificado con túnel nuevo, app conectada a la WABA en Developers, repo público, diagramas Archify y capturas agregadas.
+**Historial de cambios:** este repo lleva control de versiones con Git (ver `git log`). Cambios principales: 28 nov 2026, instalación base (Docker, Ollama, Gemma, imagen Vocero 2.7.0); 2 dic 2026, actualización a Vocero 2.12.2, IA conectada, agente configurado, WhatsApp conectado, puente Ecwid construido, arranque en un clic preparado; 9–10 dic 2026, agente corregido (de configuración de demostración a Asistente de MakeUpStore), bandeja limpia, webhook re-verificado con túnel nuevo, app conectada a la WABA en Developers, repo público, diagramas Archify y capturas agregadas.
 
 **Pendiente en 2.1:** nada del entorno local; el puente aún no está desplegado en la PC (falta el token de Ecwid).
 
@@ -212,7 +212,7 @@ Detalle completo en [`docs/informe-pruebas.md`](docs/informe-pruebas.md). Resume
 
 **Pendiente (sin ejecutar, sin inventar resultados):**
 - **Prueba real de punta a punta: FALLIDA el 9 dic 2026 ~23:27.** Victor mandó un mensaje a 33 4942 9617; no llegó al panel (bandeja en 0 a las 23:28 y tras recargar a las 23:30) y Meta no registró ningún intento de entrega (sin HTTP, sin reintentos, sin alerta). Causa: la app no estaba conectada a la WABA en ese momento. La conexión se completó el 10 dic 00:15 (ver 3.1). **La prueba se repite en la sucursal antes del demo del 10 dic 17:30.**
-- Evaluación del Laboratorio C-01 a C-10: **iniciada el 9 dic 23:42 con 8 personas; a las 23:45 iba 1/8. Resultado final y respuestas: sin registrar.** El score 83 del 4 dic era del agente anterior («Martillito»); no se usa como resultado del agente actual.
+- Evaluación del Laboratorio C-01 a C-10: **iniciada el 9 dic 23:42 con 8 personas; a las 23:45 iba 1/8. Resultado final y respuestas: sin registrar.** El score 83 del 4 dic era de la configuración anterior del agente; no se usa como resultado del agente actual.
 - Pruebas de seguridad 1–14 (con evidencia por prueba): sin ejecutar.
 - Plan de contingencia ante interrupción del servicio (qué pasa si se cae la PC, el túnel o Ecwid — la base está en `arranque-un-clic/si-se-reinicia-la-pc.md`, falta probarlo).
 
