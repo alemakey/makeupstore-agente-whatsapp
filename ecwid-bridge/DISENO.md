@@ -5,7 +5,7 @@
 
 ## El problema
 
-El agente de WhatsApp (Vocero 2.12.1, Gemma 4B local) hoy solo tiene datos **fijos** en su base
+El agente de WhatsApp (Vocero 2.12.2, Gemma 4B local) hoy solo tiene datos **fijos** en su base
 de conocimiento: dirección, horarios, políticas. Cuando un cliente pregunta "¿cuánto cuesta X?"
 o "¿tienen en existencia?", el agente no tiene de dónde sacar el dato real y puede inventarlo.
 La regla del proyecto es: **todo lo vivo (precio, stock, pedidos, promos) se consulta en Ecwid

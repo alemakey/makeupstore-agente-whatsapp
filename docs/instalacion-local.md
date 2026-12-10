@@ -5,7 +5,7 @@
 **Repo de Vocero:** https://github.com/kevinrivm/vocero-crm (MIT, autor Kevin Belier).
 **Regla:** cada paso se verifica antes de seguir. Nada se corre sin revisarlo primero, y los valores exactos se confirman con captura en el momento.
 
-> **ESTADO AL 2 DIC 2026 (NOCHE): INSTALACIÓN COMPLETA.** Vocero 2.12.1 corre en local con 4
+> **ESTADO AL 2 DIC 2026 (NOCHE): INSTALACIÓN COMPLETA.** Vocero 2.12.2 corre en local con 4
 > contenedores sanos, panel en https://localhost, IA conectada a Ollama/Gemma 4B (prueba OK),
 > agente configurado, WhatsApp conectado con el número existente de la tienda y webhook
 > registrado con el túnel rápido. Lo que falta: pruebas del Laboratorio, encender el agente
@@ -44,7 +44,7 @@
 
 ## Paso 3 — Vocero (CRM) con su base de datos
 
-**Versión elegida por Victor el 2 dic: 2.12.1** (la que traen los docs oficiales), NO la 2.7.0
+**Versión elegida por Victor el 2 dic: 2.12.2** (la que traen los docs oficiales), NO la 2.7.0
 que se había descargado el 28 nov. La ruta Docker es la del compose del repo; la variante
 local es la misma ruta SIN dominio: `DOMAIN=localhost`, panel en **https://localhost**,
 salud en https://localhost/api/health, login en https://localhost/login. El puerto 3000 de
@@ -65,7 +65,7 @@ El stack es de 4 servicios: **app** (Vocero), **postgres** (postgres:16-alpine, 
 **Hecho (2 dic 11:57–12:33):** prerequisitos git 2.56.0, node v24.23.0, pnpm 10.33.0 ✓ ·
 `pnpm install` (437 paquetes) ✓ · `pnpm init-env` (.env creado, secretos generados, nunca
 mostrados) ✓ · `pnpm doctor` 9/9 ✓ · `docker compose up -d` 12:33, **4 contenedores sanos:
-vocero-app-1 (2.12.1), vocero-postgres-1, vocero-caddy-1, vocero-nea-1 (Nea 2.0.2)** ·
+vocero-app-1 (2.12.2), vocero-postgres-1, vocero-caddy-1, vocero-nea-1 (Nea 2.0.2)** ·
 panel abre en https://localhost · cuenta inicial creada por Victor.
 
 ## Paso 4 — El agente y el modelo local
@@ -164,10 +164,10 @@ propiedad de la cuenta y de la app.
 
 - **28 nov:** disco 33.3 GB libres ✓ · WSL actualizado ✓ · Docker Desktop v4.90.0 ✓ ·
   Ollama 0.40.19 + gemma3:4b descargado y probado en español ✓ · imagen Vocero 2.7.0
-  descargada ✓ (luego se actualizó a 2.12.1 por decisión de Victor).
+  descargada ✓ (luego se actualizó a 2.12.2 por decisión de Victor).
 - **2 dic 11:57–12:33:** repo clonado en `C:\Windows\System32\vocero` · `pnpm install` ✓ ·
   `pnpm init-env` ✓ · `pnpm doctor` 9/9 ✓ · `docker compose up -d` — **4 contenedores
-  sanos, Vocero 2.12.1** ✓ · panel en https://localhost ✓ · cuenta creada ✓.
+  sanos, Vocero 2.12.2** ✓ · panel en https://localhost ✓ · cuenta creada ✓.
 - **2 dic 13:02:** IA conectada (Otro compatible con OpenAI → Ollama local, gemma3:4b,
   "Conexión correcta (3618 ms)") ✓.
 - **2 dic 13:29–13:43:** agente configurado (nombre, instrucciones, saludo, KB + 5 Q&A);

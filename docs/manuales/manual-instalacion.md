@@ -1,6 +1,6 @@
 # Manual de Instalación — Agente de WhatsApp de MakeUpStore
 
-**Para:** quien despliega o reinstala el agente · **Versión del sistema:** Vocero 2.12.1 ·
+**Para:** quien despliega o reinstala el agente · **Versión del sistema:** Vocero 2.12.2 ·
 **Última actualización:** 2 de diciembre de 2026
 
 Este manual describe cómo dejar funcionando el agente de WhatsApp de MakeUpStore en la PC
@@ -15,7 +15,7 @@ reinstalar o para verificar cada parte.
 |---|---|---|
 | Docker Desktop | Corre los contenedores | PC de la sucursal |
 | Ollama + Gemma 4B | El modelo de IA, en local | PC de la sucursal |
-| Vocero 2.12.1 | El CRM de WhatsApp con el agente | 4 contenedores Docker |
+| Vocero 2.12.2 | El CRM de WhatsApp con el agente | 4 contenedores Docker |
 | Nea 2.0.2 | El agente de IA dentro de Vocero | Contenedor `vocero-nea-1` |
 | ecwid-bridge | Puente de solo lectura a Ecwid (precios, stock, pedidos) | Contenedor aparte (pendiente de token) |
 | cloudflared | El túnel para que Meta entregue los mensajes | Servicio de Windows |
@@ -65,7 +65,7 @@ El agente atiende lunes a sábado de 10:00 a 20:00. De noche la PC se apaga.
 ## 5. Vocero: clonar, configurar y levantar
 
 Vocero es de código abierto (MIT), repo: https://github.com/kevinrivm/vocero-crm,
-autor Kevin Belier. **Versión a instalar: 2.12.1** (la que traen los docs oficiales).
+autor Kevin Belier. **Versión a instalar: 2.12.2** (la que traen los docs oficiales).
 
 1. En PowerShell, clonar el repo en la PC (en la instalación quedó en
    `C:\Windows\System32\vocero`):
@@ -88,7 +88,7 @@ autor Kevin Belier. **Versión a instalar: 2.12.1** (la que traen los docs ofici
 7. Verificar los 4 contenedores:
    `docker ps`
    Deben estar los 4 sanos (healthy):
-   - `vocero-app-1` — Vocero 2.12.1 (puerto 3000 interno)
+   - `vocero-app-1` — Vocero 2.12.2 (puerto 3000 interno)
    - `vocero-postgres-1` — base de datos (postgres:16-alpine, base `vocero`)
    - `vocero-caddy-1` — publica 80/443
    - `vocero-nea-1` — el agente Nea 2.0.2 (puerto 8000 interno)

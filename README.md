@@ -7,7 +7,7 @@ WhatsApp de Meta y a la tienda en línea Ecwid.
 
 **Consultor:** Víctor Alfonso Martínez Reyna — Consultor de IA ·
 **MiPyME:** MakeUpStore México · **Fecha de este documento:** 2 de diciembre de 2026 ·
-**Versión del sistema:** Vocero 2.12.1, Nea 2.0.2, Gemma 4B (`gemma3:4b`)
+**Versión del sistema:** Vocero 2.12.2, Nea 2.0.2, Gemma 4B (`gemma3:4b`)
 
 > **Cómo leer este README:** está organizado siguiendo los productos del estándar de
 > competencia EC1836 «Creación de soluciones tecnológicas con Inteligencia Artificial en la
@@ -24,7 +24,7 @@ WhatsApp de Meta y a la tienda en línea Ecwid.
 
 | Parte | Estado |
 |---|---|
-| Instalación local (Vocero 2.12.1, 4 contenedores sanos, panel https://localhost) | ✅ Hecho |
+| Instalación local (Vocero 2.12.2, 4 contenedores sanos, panel https://localhost) | ✅ Hecho |
 | IA conectada (Ollama local, Gemma 4B, prueba «Conexión correcta», 3618 ms) | ✅ Hecho |
 | Agente configurado (nombre, instrucciones, saludo, base de conocimiento + 5 Q&A) | ✅ Hecho |
 | WhatsApp conectado (número existente 33 4942 9617, token válido, webhook registrado) | ✅ Hecho |
@@ -100,7 +100,7 @@ Ecwid — tienda 34042488 (productos, precios, stock, pedidos, cupones)
 **No incluido en este repo (a propósito):**
 - El código de Vocero: es el repo público de Kevin Belier
   (https://github.com/kevinrivm/vocero-crm); aquí solo se documenta cómo se despliega.
-  Se clona de ahí (versión 2.12.1).
+  Se clona de ahí (versión 2.12.2).
 - El paquete de la acreditación (productos 1.1–4.4): eso es certificación, no despliegue;
   vive aparte. Este README solo se organiza siguiendo su estructura.
 - Ningún secreto: no hay tokens, contraseñas ni archivos `.env` con valores (ver
@@ -129,7 +129,7 @@ este README y en `docs/manuales/manual-instalacion.md`, y la plantilla de variab
 entorno (`ecwid-bridge/.env.example`, sin valores reales).
 
 **Stack (según la propuesta autorizada):** Docker Desktop + Ollama + Gemma 4B local +
-Vocero 2.12.1 + Nea 2.0.2 + PostgreSQL 16 + Caddy + `ecwid-bridge` (Node.js) + túnel
+Vocero 2.12.2 + Nea 2.0.2 + PostgreSQL 16 + Caddy + `ecwid-bridge` (Node.js) + túnel
 Cloudflare. Repositorio de la solución: este repo (código propio: puente y scripts) más el
 repo público de Vocero, que se clona (no se copia aquí).
 
@@ -140,7 +140,7 @@ token de Ecwid que genera Victor). En este repo solo hay plantillas `.env.exampl
 
 **Historial de cambios:** este repo lleva control de versiones con Git (ver `git log`).
 Cambios principales: 28 nov 2026, instalación base (Docker, Ollama, Gemma, imagen Vocero
-2.7.0); 2 dic 2026, actualización a Vocero 2.12.1, IA conectada, agente configurado,
+2.7.0); 2 dic 2026, actualización a Vocero 2.12.2, IA conectada, agente configurado,
 WhatsApp conectado, puente Ecwid construido, arranque en un clic preparado.
 
 **Pendiente en 2.1:** nada del entorno local; el puente aún no está desplegado en la PC
@@ -157,7 +157,7 @@ y formas de pago; escala a una persona cuando el cliente lo pide, cuando es una 
 una devolución, o cuando no tiene el dato. Nunca inventa precios, existencias ni estados
 de pedido: si no tiene el dato, dice que lo va a verificar con la tienda.
 
-**Backend operativo:** Vocero 2.12.1 con 4 contenedores sanos en la PC (app, Postgres,
+**Backend operativo:** Vocero 2.12.2 con 4 contenedores sanos en la PC (app, Postgres,
 Caddy, Nea). Panel en https://localhost. Base de datos PostgreSQL 16 (`vocero`).
 
 **Integración con IA:** Ollama local, modelo `gemma3:4b`, proveedor «Otro compatible con
@@ -213,7 +213,7 @@ del servicio (qué pasa si se cae la PC, el túnel o Ecwid — la base está en
 `arranque-un-clic/si-se-reinicia-la-pc.md`, falta probarlo).
 
 **Para completar 2.3 hace falta:** correr las pruebas en el panel con Victor, anotar fecha,
-responsable y versión evaluada (Vocero 2.12.1 + Nea 2.0.2 + Gemma 4B), y registrar cada
+responsable y versión evaluada (Vocero 2.12.2 + Nea 2.0.2 + Gemma 4B), y registrar cada
 resultado con su evidencia (captura o registro).
 
 ---
@@ -266,7 +266,7 @@ agente, reglas de escalado y saludo en `docs/instrucciones-agente.md`. **Pendien
 Temperatura y máximo de tokens (no definidos en el panel al 2 dic) — anotar aquí cuando
 se configuren, con su justificación.
 
-**Dependencias externas (con versión y licencia):** Vocero 2.12.1 (MIT,
+**Dependencias externas (con versión y licencia):** Vocero 2.12.2 (MIT,
 kevinrivm/vocero-crm); Nea 2.0.2 (ghcr.io/kevinrivm/nea-agent); PostgreSQL 16-alpine;
 Caddy; Node.js 20-alpine (puente); Ollama 0.40.19 + Gemma 4B; cloudflared 2026.11.2;
 Docker Desktop 4.90.0. Actualización: Vocero y Nea se actualizan desde sus repos
@@ -276,7 +276,7 @@ oficiales; el puente, desde este repo.
 
 ## 3.1 — Puesta en producción ✅ (con pendientes)
 
-**Solución instalada y operativa:** Vocero 2.12.1 en la PC de la sucursal, 4 contenedores
+**Solución instalada y operativa:** Vocero 2.12.2 en la PC de la sucursal, 4 contenedores
 sanos, panel https://localhost, IA conectada y respondiendo, agente configurado
 (interruptor maestro APAGADO hasta las pruebas), WhatsApp conectado (33 4942 9617) y
 webhook registrado y verificado en Meta con el túnel rápido.
