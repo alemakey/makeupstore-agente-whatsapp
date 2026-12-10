@@ -47,24 +47,25 @@
 
 ## 🗺️ Mapa a EC1836
 
-| Producto EC1836 | Evidencia en este repo | Estado |
-|---|---|---|
-| 1.1 Diagnóstico de oportunidades | Contexto en Elemento 1 (el producto vive en el paquete oficial) | ✅ Hecho |
-| 1.2 Madurez digital | Contexto en Elemento 1 | ✅ Hecho |
-| 1.3 Propuesta | Diagrama en Elemento 1 (`diagramas/diagrama-1-3-mejorado.png`) | ✅ Hecho |
-| 1.4 Propuesta autorizada (firmada) | Contexto en Elemento 1 (la firmada vive en el paquete oficial) | ✅ Hecho |
-| 2.1 Entorno de desarrollo | Estructura, `ecwid-bridge/package.json`, `docs/manuales/manual-instalacion.md`, `.env.example` | ✅ Hecho |
-| 2.2 Solución funcionando | Panel, agente, WhatsApp, capturas en `capturas/` | ✅ Hecho (con pendientes de verificación) |
-| 2.3 Informe de pruebas | `docs/informe-pruebas.md` | ⏳ Parcial (resultados reales + pendientes sin inventar) |
-| 2.4 Documentación técnica | Esta sección + `docs/instalacion-local.md` + diagrama de arquitectura | ✅ Hecho (falta: parámetros del modelo, que el panel no expone) |
-| 3.1 Puesta en producción | Instalación en la PC, capturas en `capturas/` | ✅ Hecho (con pendientes) |
-| 3.2 Documentación de implementación | Esta sección + diagrama de infraestructura + respaldo | ✅ Parcial |
-| 3.3 Capacitación | Manuales en `docs/manuales/` | ⏳ Materiales listos, sesión por hacer |
-| 3.4 Acta final | Formato en el paquete oficial, sin firmar | ⏳ Pendiente |
-| 4.1 Informe de rendimiento | Requiere operación real | ⏳ Pendiente |
-| 4.2 Retroalimentación | Requiere operación real | ⏳ Pendiente |
-| 4.3 Plan de optimización | Requiere 4.1 y 4.2 | ⏳ Pendiente |
-| 4.4 Informe de cierre | Requiere operación real y acta | ⏳ Pendiente |
+Entregables oficiales en Google Drive (pública, cualquiera con el enlace puede verla): [Carpeta EC1836 - Entrega puntos 1 al 3](https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2)
+| Producto EC1836 | Evidencia en este repo | Estado | Entregable en Drive |
+|---|---|---|---|
+| 1.1 Diagnóstico de oportunidades | Contexto en Elemento 1 (el producto vive en el paquete oficial) | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1EI8koczAczDtxiEDA2GO_GuUfB9I34bd/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 1.2 Madurez digital | Contexto en Elemento 1 | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1oozNRF-W3mb3dtOE7qkYFKhjU_gOoNv_/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 1.3 Propuesta | Diagrama en Elemento 1 (`diagramas/diagrama-1-3-mejorado.png`) | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1RsFkqea72tNalm0BJfV70AFt6VMIweFw/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 1.4 Propuesta autorizada (firmada) | Contexto en Elemento 1 (la firmada vive en el paquete oficial) | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1yTsyd19SUBWbXNg_lpOoYv7LQlROR_sh/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 2.1 Entorno de desarrollo | Estructura, `ecwid-bridge/package.json`, `docs/manuales/manual-instalacion.md`, `.env.example` | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1_JNFxT2fsEyKRXkkeJMSzzVi991cd-6J/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 2.2 Solución funcionando | Panel, agente, WhatsApp, capturas en `capturas/` | ✅ Hecho (con pendientes de verificación) | [Ver en Drive](https://docs.google.com/document/d/1NkKST7BRm46NFXb_6GVA6Cu8DcT3Azy2/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 2.3 Informe de pruebas | `docs/informe-pruebas.md` | ⏳ Parcial (resultados reales + pendientes sin inventar) | [Ver en Drive](https://docs.google.com/document/d/13V3VRVRwySapueAX9PDKZkSKwgSUqPXR/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 2.4 Documentación técnica | Esta sección + `docs/instalacion-local.md` + diagrama de arquitectura | ✅ Hecho (falta: parámetros del modelo, que el panel no expone) | [Ver en Drive](https://docs.google.com/document/d/13KjfSyRq-vYSZ6RQ-HH44fxAbg-EItyr/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 3.1 Puesta en producción | Instalación en la PC, capturas en `capturas/` | ✅ Hecho (con pendientes) | [Ver en Drive](https://docs.google.com/document/d/1imFzod_FEqOlnk24gKDkKzZZS51w5oOg/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 3.2 Documentación de implementación | Esta sección + diagrama de infraestructura + respaldo | ✅ Parcial | [Ver en Drive](https://docs.google.com/document/d/1tTSwT_XwP-5jPGD-ok7gpGCSwQALs06v/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 3.3 Capacitación | Manuales en `docs/manuales/` | ⏳ Materiales listos, sesión por hacer | [Reporte](https://docs.google.com/document/d/1_Ka9GeX4GxJrjEJ7Y7v1jKajsxxsd_ap/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) · [Láminas](https://docs.google.com/presentation/d/1fim4Htht7uF2X-hTRqr8kYBiP9QP1p8z/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 3.4 Acta final | Formato en el paquete oficial, sin firmar | ⏳ Pendiente | [Ver en Drive](https://docs.google.com/document/d/1lvsrVW7bIAchIDm6Nj3Ajmhq_j5kKv75/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 4.1 Informe de rendimiento | Requiere operación real | ⏳ Pendiente | [Pendiente (entrega 13 dic)](https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2) |
+| 4.2 Retroalimentación | Requiere operación real | ⏳ Pendiente | [Pendiente (entrega 13 dic)](https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2) |
+| 4.3 Plan de optimización | Requiere 4.1 y 4.2 | ⏳ Pendiente | [Pendiente (entrega 13 dic)](https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2) |
+| 4.4 Informe de cierre | Requiere operación real y acta | ⏳ Pendiente | [Pendiente (entrega 13 dic)](https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2) |
 
 ---
 
