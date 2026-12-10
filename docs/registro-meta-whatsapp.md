@@ -2,7 +2,7 @@
 
 Preparada la noche del 26 nov 2026. Fuentes al final.
 
-> **ESTADO AL 2 DIC 2026 (NOCHE): LO QUE REALMENTE PASÓ ES DISTINTO A ESTA GUÍA.**
+> **ESTADO AL 10 DIC 2026: LO QUE REALMENTE PASÓ ES DISTINTO A ESTA GUÍA.**
 >
 > - **NO se registró ningún número nuevo.** Victor decidió el 2 dic usar el número EXISTENTE
 >   de MakeUpStore **+52 1 33 4942 9617** (WABA 1251991209669039, Phone Number ID
@@ -14,16 +14,28 @@ Preparada la noche del 26 nov 2026. Fuentes al final.
 >   28687892550885046 fue APROBADA por Victor mismo el 2 dic 15:47; el token se pegó en
 >   Vocero 16:35 y es válido para 33 4942 9617. **El token solo se muestra una vez: nunca
 >   va por chat, correo ni captura.**
-> - **App conectada:** la app MakeUpStore (2643576359451450) se conectó a la WABA en
->   Developers (WhatsApp > API Setup) el 2 dic 17:09, solo la cuenta 1251991209669039.
+> - **App conectada (CORREGIDO):** la nota del 2 dic decía que la app MakeUpStore
+>   (2643576359451450) se había conectado a la WABA el 2 dic 17:09, pero eso no era así:
+>   la app seguía sin activos conectados. **La conexión real se completó el 10 dic 00:11–00:15**
+>   en Developers (WhatsApp > API Setup): «Generar token de acceso» → inicio de sesión con
+>   Facebook para empresas → «Editar configuración» con solo la cuenta MakeUpStore marcada
+>   → continuar como Victor Reyna → permisos «Administrar tus cuentas de WhatsApp» y
+>   «Administrar y acceder a conversaciones en WhatsApp» → Facebook confirmó: «Victor Reyna
+>   se conectó a MakeUpStore». API Setup ahora muestra el selector «De» con +52 13349429617
+>   y Phone ID 739881572531384.
 > - **Webhook:** el botón «Registrar en Meta» de Vocero falló dos veces (la app no tenía
 >   permisos sobre la WABA). Se registró a mano en Developers el 2 dic 17:16–17:18 con el
->   túnel rápido https://conditioning-alpha-town-decisions.trycloudflare.com (Meta lo
->   verificó sin error; campo `messages` suscrito, v27.0).
-> - **Pendiente 18:52 del 2 dic:** Valeria pidió un token NUEVO (Meta solo muestra el valor
->   una vez) y hay que revisar dos avisos: «Hay un problema con esta app» y «El
->   administrador de negocios ya no es propietario de este activo».
-> - **Tech Provider: APLAZADO** por Victor hasta después del 3 dic.
+>   túnel rápido de ese día (Meta lo verificó sin error; campo `messages` suscrito, v27.0).
+>   **Re-verificado el 9 dic 23:14–23:17** con el túnel nuevo
+>   https://revenues-action-pipes-close.trycloudflare.com (ver
+>   `docs/tunel-estado-2026-12-09.md`).
+> - **Prueba real FALLIDA el 9 dic ~23:27:** el mensaje a 33 4942 9617 no llegó al panel y
+>   Meta no registró ningún intento de entrega, porque la app no estaba conectada entonces.
+>   Se repite en la sucursal antes del demo del 10 dic 17:30 (ver `docs/informe-pruebas.md`).
+> - **Pendiente de Meta (sin resolver):** alerta «Método de pago no vinculado o no apto en 2
+>   de tus cuentas» en API Setup. No está verificado si bloquea la respuesta del agente
+>   dentro de una conversación iniciada por el usuario. No se agregó ningún método de pago.
+> - **Tech Provider: APLAZADO** por Victor hasta después de la entrega del 13 dic.
 > - El resto de esta guía se conserva como referencia (costos, límites, qué no hacer).
 
 ## Lo primero: son DOS trámites, y solo uno urge para el demo del 3 de diciembre
