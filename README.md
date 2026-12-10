@@ -62,10 +62,10 @@ Entregables oficiales en Google Drive (pública, cualquiera con el enlace puede 
 | 3.2 Documentación de implementación | Esta sección + diagrama de infraestructura + respaldo | ✅ Parcial | [Ver en Drive](https://docs.google.com/document/d/1tTSwT_XwP-5jPGD-ok7gpGCSwQALs06v/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.3 Capacitación | Manuales en `docs/manuales/` | ⏳ Materiales listos, sesión por hacer | [Reporte](https://docs.google.com/document/d/1_Ka9GeX4GxJrjEJ7Y7v1jKajsxxsd_ap/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) · [Láminas](https://docs.google.com/presentation/d/1fim4Htht7uF2X-hTRqr8kYBiP9QP1p8z/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.4 Acta final | Formato en el paquete oficial, sin firmar | ⏳ Pendiente | [Ver en Drive](https://docs.google.com/document/d/1lvsrVW7bIAchIDm6Nj3Ajmhq_j5kKv75/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 4.1 Informe de rendimiento | Requiere operación real | ⏳ Pendiente | [Pendiente (entrega 13 dic)](https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2) |
-| 4.2 Retroalimentación | Requiere operación real | ⏳ Pendiente | [Pendiente (entrega 13 dic)](https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2) |
-| 4.3 Plan de optimización | Requiere 4.1 y 4.2 | ⏳ Pendiente | [Pendiente (entrega 13 dic)](https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2) |
-| 4.4 Informe de cierre | Requiere operación real y acta | ⏳ Pendiente | [Pendiente (entrega 13 dic)](https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2) |
+| 4.1 Informe de rendimiento | Requiere operación real | ⏳ Pendiente | [Ver en Drive](https://docs.google.com/spreadsheets/d/1dHDorF7W5Yn3EpujWpcBsP3UCB_cFElK/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 4.2 Retroalimentación | Requiere operación real | ⏳ Pendiente | [Ver en Drive](https://docs.google.com/document/d/11hpHTQv5JO_JNMwxycSd96Wxmn-B2jti/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 4.3 Plan de optimización | Requiere 4.1 y 4.2 | ⏳ Pendiente | [Ver en Drive](https://docs.google.com/document/d/1Zf1DlIW8tzhdu8BerbW-5e6IitEsFQBZ/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 4.4 Informe de cierre | Requiere operación real y acta | ⏳ Pendiente | [Ver en Drive](https://docs.google.com/document/d/1vHEjK0U75iVreKFz1Bzxo4n6BFBGVI-x/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 
 ---
 
