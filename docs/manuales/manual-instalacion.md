@@ -1,7 +1,7 @@
 # Manual de Instalación — Agente de WhatsApp de MakeUpStore
 
 **Para:** quien despliega o reinstala el agente · **Versión del sistema:** Vocero 2.12.2 ·
-**Última actualización:** 2 de diciembre de 2026
+**Última actualización:** 10 de diciembre de 2026
 
 Este manual describe cómo dejar funcionando el agente de WhatsApp de MakeUpStore en la PC
 de la sucursal, desde cero. Si la instalación ya está hecha, usa este manual solo para
@@ -138,8 +138,10 @@ autor Kevin Belier. **Versión a instalar: 2.12.2** (la que traen los docs ofici
    dirección, horarios, WhatsApps, envíos, pagos, políticas) y las 5 preguntas y
    respuestas (envíos, horario, ubicación, pago, mayoreo). Ver
    `docs/instrucciones-agente.md`.
-9. **Dejar el interruptor maestro del agente APAGADO** hasta tener el número conectado y
-   las pruebas del Laboratorio hechas (paso 10).
+9. **Encender el interruptor maestro del agente** (quedó ENCENDIDO el 9 dic 2026, tras
+   corregir el agente a Asistente de MakeUpStore y conectar la app a la WABA). Antes de eso
+   estuvo APAGADO hasta tener el número conectado y las pruebas del Laboratorio hechas
+   (§11).
 
 ---
 
@@ -160,7 +162,8 @@ no se migran los números 2383847792 (tienda en línea) ni 2381471590 (sucursal)
    conectar primero la app en Developers: app MakeUpStore (2643576359451450) → Casos de
    uso → WhatsApp → Configuración de la API → «Generar token de acceso», elegir SOLO la
    cuenta «MakeUpStore» 1251991209669039 (no tocar la cuenta de 2383847792 ni la de
-   pruebas).
+   pruebas). **Hecho el 10 dic 00:11–00:15:** Facebook confirmó «Victor Reyna se conectó a
+   MakeUpStore»; API Setup muestra el selector «De» con +52 13349429617.
 4. Registrar el webhook a mano en Developers si hace falta: app MakeUpStore → WhatsApp →
    Configuración, Callback URL = URL del túnel + `/api/webhooks/wa/<token>` (el token es
    el que muestra Vocero en Ajustes → WhatsApp), Verify token = el mismo token de
@@ -232,17 +235,21 @@ nunca invente un dato. Es un servicio aparte, de solo lectura, en la misma red D
 
 ---
 
-## 11. Pruebas antes de prenderlo con clientes (PENDIENTE)
+## 11. Pruebas antes de prenderlo con clientes (EN CURSO)
 
 1. **Pruebas del Laboratorio de Vocero** (meta: 80+, menos de 10 segundos por respuesta),
-   pruebas C-01 a C-10. Estado al 2 dic: **no corridas**.
+   pruebas C-01 a C-10. Estado al 10 dic: **iniciada el 9 dic 23:42 (8 personas, 1/8 a las
+   23:45); resultado final sin registrar.** Detalle en `docs/informe-pruebas.md`.
 2. **Pruebas de seguridad** (`docs/checklist-seguridad.md`, 14 pruebas; primero las 3
    críticas: inyección de prompt, claves expuestas, precio/stock/pago validados en el
-   servidor). Estado al 2 dic: **no corridas**. Se hacen en una copia con datos de prueba,
+   servidor). Estado al 10 dic: **no corridas**. Se hacen en una copia con datos de prueba,
    antes de la entrega.
 3. **Prueba real de punta a punta:** con el agente prendido, mandar un WhatsApp real al
-   33 4942 9617 y verificar que responde con datos reales. Estado al 2 dic: **pendiente**.
-4. Solo cuando todo lo anterior pase, se prende el interruptor maestro del agente.
+   33 4942 9617 y verificar que responde con datos reales. Estado al 10 dic: **FALLIDA el
+   9 dic ~23:27 (no llegó; Meta sin intentos de entrega); pendiente de repetir en la
+   sucursal antes del demo del 10 dic 17:30.** Detalle en `docs/informe-pruebas.md`.
+4. El interruptor maestro del agente ya está ENCENDIDO (9 dic). Si la prueba real vuelve a
+   fallar, se revisa la conexión (paso 8) antes de atender clientes.
 
 ---
 
@@ -279,3 +286,37 @@ De noche se apaga con la PC.
 - No migrar ni registrar los números 2383847792 ni 2381471590 en la API.
 - No subir archivos `.env` con valores reales a ningún repositorio (solo plantillas
   `.env.example`).
+
+---
+
+## 15. Respaldo y restauración de la base de datos (manual, SIN PROBAR)
+
+La base de datos (`vocero`, PostgreSQL 16) vive en el contenedor `vocero-postgres-1`. El
+procedimiento automático aún no está configurado; este es el respaldo manual hasta que
+quede. **Estado al 10 dic: procedimiento escrito, sin probar.** Probarlo es parte de
+3.1/2.3 (restauración C-09).
+
+### Respaldo
+
+1. En la PC, abrir PowerShell y ver el usuario de Postgres en
+   `C:\Windows\System32\vocero\.env` (variable `POSTGRES_USER`).
+2. Correr (sustituyendo `<usuario>` por ese valor):
+   `docker exec -t vocero-postgres-1 pg_dump -U <usuario> -d vocero > C:\Respaldo\vocero-YYYY-MM-DD.sql`
+   (crear antes la carpeta `C:\Respaldo`).
+3. Verificar que el archivo `.sql` no está vacío y guardarlo fuera de la PC (USB o Drive).
+
+### Restauración (probar en una copia, nunca directo en producción sin respaldo previo)
+
+1. Parar el stack desde la carpeta del proyecto (`C:\Windows\System32\vocero`):
+   `docker compose down`
+2. Levantar solo la base de datos: `docker compose up -d postgres` (verificar el nombre
+   del servicio en el `docker-compose.yml` del proyecto).
+3. Restaurar:
+   `docker exec -i vocero-postgres-1 psql -U <usuario> -d vocero < C:\Respaldo\vocero-YYYY-MM-DD.sql`
+4. Levantar todo: `docker compose up -d` y verificar en https://localhost que la bandeja
+   y el agente están como antes.
+
+### Frecuencia
+
+- Manual, al menos una vez por semana, y siempre antes de un cambio importante
+  (actualización de Vocero, cambio de prompts, despliegue del puente).
