@@ -13,7 +13,6 @@ Carpeta: `~/workspace/goals/vocero-crm-trial-deployment/files/arranque-un-clic/`
 
 ## Estado
 
-- **Pendiente de Victor:** elegir el nombre del dominio nuevo y comprarlo en Cloudflare (~$10.46 USD/año). Sin eso, el túnel con nombre no se puede crear.
-- **Pendiente (una sola vez, con Victor):** pasos del runbook `tunel-con-nombre.md` (crear el túnel, instalar el servicio, actualizar el webhook en Meta).
+- **Túnel con nombre: APLAZADO.** Victor decidió que la Fase 2 (VPS con URL fija, después del demo del 10 dic) sustituye el túnel con nombre. El runbook `tunel-con-nombre.md` queda por si hace falta.
 - **No se hizo nada en vivo:** no se tocó DNS, ni HostGator, ni Meta, ni Vocero, ni la PC. Todo lo de esta carpeta son archivos para instalar cuando Victor diga.
-- **El túnel rápido actual** (`trycloudflare.com`) sigue como está para la demo del 3 de diciembre.
+- **El túnel rápido actual** (`trycloudflare.com`) sigue como está para el demo del 10 de diciembre.
