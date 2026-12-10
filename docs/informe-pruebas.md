@@ -73,7 +73,7 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 | Resultado final | **Sin registrar** (score y respuestas desconocidos) |
 | Responsable | Victor |
 
-**No usar el score 83 del 4 dic 2026:** era del agente anterior («Martillito», de Ferretería El Martillo), no del agente actual (Asistente de MakeUpStore, corregido el 9 dic).
+**No usar el score 83 del 4 dic 2026:** era de una configuración anterior del agente, no del agente actual (Asistente de MakeUpStore, corregido el 9 dic).
 
 **Notas:**
 - El Laboratorio (`https://localhost/lab`) no tiene chat libre: solo botón «Correr evaluación», historial y escenarios fijos.
