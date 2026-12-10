@@ -8,8 +8,7 @@ Listo para copiar y pegar en el panel de Vocero (https://localhost → Agente).
 > digna ON, «Pasar a una persona» fijo en ON por diseño. «Cuándo vuelve la IA» quedó en 24 h
 > (valor por defecto). **Interruptor maestro del agente: ENCENDIDO** (desde el 9 dic 2026).
 >
-> **Corrección del 9 dic 23:21–23:25:** el agente era «Martillito», de Ferretería El Martillo
-> (demo de otro negocio). Se corrigió a **Asistente de MakeUpStore** (tono amable, cercano y
+> **Corrección del 9 dic 23:21–23:25:** el agente traía una configuración de demostración de otro negocio. Se corrigió a **Asistente de MakeUpStore** (tono amable, cercano y
 > directo; saludo «¡Hola! Soy el asistente de MakeUpStore. ¿En qué te puedo ayudar?»; base
 > de conocimiento de MakeUpStore, bloque de 653 caracteres). La bandeja se limpió de 8
 > conversaciones de demostración (quedó en 0; no se borraron contactos ni leads).
