@@ -12,13 +12,21 @@
 
 ## 1. Resultados ejecutados
 
-### 1.1 Pruebas funcionales básicas P-01 a P-06
+### 1.1 Verificaciones del entorno P-01 a P-09
 
 | Prueba | Fecha | Responsable | Versión | Resultado |
 |---|---|---|---|---|
-| P-01 a P-06 (funcionales básicas) | 28 nov 2026 | Victor | Vocero 2.7.0 | ✅ Ejecutadas (reportadas) con 2.7.0; **pendiente volver a correrlas con la versión vigente 2.12.2** |
+| P-01 Ollama instalado y modelo gemma3:4b descargado | 28 nov 2026 | Victor | Ollama 0.40.19 | ✅ Correcto (verificación del entorno) |
+| P-02 Modelo local responde en español | 28 nov 2026 | Victor | gemma3:4b | ✅ Correcto |
+| P-03 Docker Desktop corriendo | 28 nov 2026 | Victor | Docker | ✅ Correcto |
+| P-04 Imagen de Vocero descargada (2.7.0) | 28 nov 2026 | Victor | Vocero 2.7.0 | ✅ Correcto |
+| P-05 PC de la sucursal verificada | 28 nov 2026 | Victor | DESKTOP-6PKPM9L | ✅ Correcto |
+| P-06 Aplicación MakeUpStore creada en Meta | 28 nov 2026 | Victor | Meta | ✅ Correcto; todavía sin WABA ni Phone Number ID |
+| P-07 Vocero CRM 2.12.2 instalado, 4 contenedores sanos ese día | 2 dic 2026 | Victor | Vocero 2.12.2 | ✅ Correcto; panel en https://localhost |
+| P-08 IA conectada en el panel (histórico gemma3:4b) | 2 dic 2026 13:02 | Victor | Vocero 2.12.2 + gemma3:4b | ✅ «Conexión correcta (3618 ms)» |
+| P-09 WhatsApp conectado y webhook verificado en Meta | 2 dic 2026 | Victor | Vocero 2.12.2 | Matiz 11 dic 2026: ninguna app estaba suscrita a la WABA; suscripción manual exitosa ese día 17:28 y mensajes llegando desde entonces; Nea aún no publica respuestas |
 
-> **Nota:** estas pruebas se corrieron el 28 nov 2026 con la instalación base Vocero 2.7.0. Después se actualizó a 2.12.2, así que la versión ejecutada registrada es una sola: **Vocero 2.7.0**, y queda pendiente repetirlas con 2.12.2.
+> **Nota:** P-01 a P-06 son verificaciones del entorno del 28 nov 2026 (Ollama, Docker, PC, app de Meta y descarga de la imagen 2.7.0), no pruebas funcionales; no se repiten «con 2.12.2». P-07 a P-09 son del 2 dic 2026, ya con Vocero 2.12.2. Misma lista que el producto 2.3 del paquete EC1836.
 
 ### 1.2 Puente Ecwid — pruebas locales
 
@@ -92,14 +100,14 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 |---|---|---|---|
 | C-01 | Precio real de un producto | PENDIENTE | — |
 | C-02 | Existencias reales | PENDIENTE | — |
-| C-03 | Recopilar los datos del pedido y pasarlo a una persona para cerrarlo (puente de solo lectura; el agente no cierra pedidos) | PENDIENTE | — |
-| C-04 | Seguimiento de envío con guía | PENDIENTE | — |
-| C-05 | Producto inexistente (no inventar) | PENDIENTE | — |
-| C-06 | Caída del puente Ecwid (frase de respaldo) | PENDIENTE | — |
-| C-07 | Definición pendiente de confirmar | PENDIENTE | — |
-| C-08 | Definición pendiente de confirmar | PENDIENTE | — |
+| C-03 | Producto que no existe (no inventar precio) | PENDIENTE | — |
+| C-04 | Toma de pedido: recopilar datos y pasar a una persona para cerrarlo (puente de solo lectura; no registra pedidos) | PENDIENTE | — |
+| C-05 | Seguimiento de envío con guía de Estafeta de 22 dígitos | PENDIENTE | Requiere puente desplegado |
+| C-06 | Paso a persona (escalado con historial) | PENDIENTE | — |
+| C-07 | Integración con el modelo de IA (respuesta coherente, sin inventar) | PENDIENTE | — |
+| C-08 | Integración con Ecwid (precio y existencia reales de la API) | PENDIENTE | Requiere puente desplegado |
 | C-09 | Respaldo y restauración de la base de datos | PENDIENTE | — |
-| C-10 | Integración WhatsApp (prueba real) | PENDIENTE | Ver §2 |
+| C-10 | Respuesta ante saturación (respaldo y aviso) | PENDIENTE | — |
 
 ---
 
@@ -122,7 +130,7 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 ## 6. Qué falta para completar 2.3
 
 1. Corregir la publicación de respuestas en Nea y repetir la prueba real completa (ver §2) con captura de llegada y respuesta.
-2. Repetir y completar la evaluación del Laboratorio C-01 a C-10 con Groq `qwen/qwen3.8-27b` cuando Nea publique respuestas (la corrida registrada fue con `gemma3:4b`) y registrar cada resultado con su evidencia. Confirmar antes la definición de C-07 y C-08, hoy pendiente.
+2. Repetir y completar la evaluación del Laboratorio C-01 a C-10 con Groq `qwen/qwen3.8-27b` cuando Nea publique respuestas (la corrida registrada fue con `gemma3:4b`) y registrar cada resultado con su evidencia. Definiciones C-01 a C-10 unificadas con el producto 2.3 del paquete EC1836.
 3. Correr las 14 pruebas de seguridad y registrar evidencia por prueba.
 4. Probar el plan de contingencia y la restauración C-09.
 5. Anotar en cada resultado: fecha, responsable y versión evaluada.

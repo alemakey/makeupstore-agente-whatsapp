@@ -206,7 +206,7 @@ Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (p
 Detalle completo en [`docs/informe-pruebas.md`](docs/informe-pruebas.md). Resumen:
 
 **Resultados ejecutados (con fecha, responsable y versión):**
-- Pruebas P-01 a P-06 (funcionales básicas): **ejecutadas el 28 nov 2026 con Vocero 2.7.0** (reportadas); pendiente volver a correrlas con la versión vigente 2.12.2.
+- Verificaciones del entorno P-01 a P-06: **ejecutadas el 28 nov 2026** (Ollama, Docker, PC, app de Meta, descarga de imagen 2.7.0); P-07 a P-09 el 2 dic 2026 con Vocero 2.12.2, con el matiz de P-09: la suscripción efectiva a la WABA se logró el 11 dic 2026 (17:28).
 - Pruebas locales del puente Ecwid (`node test-local.js`): **17/17 OK** (sin red, sin token), ejecutadas el 2 dic 2026.
 - Prueba histórica de conexión IA con Ollama: **OK** («Conexión correcta», 3618 ms), 2 dic 2026.
 - Prueba histórica Docker → Ollama: **OK** (`docker exec vocero-app-1 wget … /api/tags` devuelve `gemma3:4b`), 2 dic 2026.
