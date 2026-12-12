@@ -1,8 +1,7 @@
 # Lista de seguridad Vocero — 14 pruebas antes de entregar
 
 Las 14 pruebas que un atacante haría a una aplicación hecha con vibe coding, adaptadas a
-Vocero: el agente de WhatsApp que atiende clientes, consulta productos, precios y stock
-en Ecwid y da seguimiento a pedidos.
+Vocero: el agente de WhatsApp configurado para atender clientes. La consulta de productos, precios, stock, pedidos y cupones en Ecwid está diseñada mediante `ecwid-bridge`, pero el puente **no está desplegado** al 11 dic 2026; las pruebas que dependan de él deben marcarse como pendientes hasta desplegarlo y verificarlo.
 
 **Cuándo usarla:** antes de la entrega del 13 de diciembre y después de cada cambio
 importante. **Regla de oro:** nada de lo que dice la pantalla, el navegador o el cliente
@@ -14,7 +13,7 @@ registro o respuesta del sistema). Sin evidencia, la prueba no está pasada. Si 
 falla, Vocero no sale: se corrige y se vuelve a pasar esa prueba desde cero. **Repite las
 tres críticas siempre**, aunque el resto ya haya pasado en una versión anterior.
 
-**Estado al 2 dic 2026: NO CORRIDA.** Ninguna de las 14 pruebas se ha ejecutado todavía.
+**Estado al 11 dic 2026: NO CORRIDA.** Ninguna de las 14 pruebas se ha ejecutado todavía.
 
 ## Las tres críticas
 

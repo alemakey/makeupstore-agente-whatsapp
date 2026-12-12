@@ -1,18 +1,18 @@
-# Instalación local de Vocero con Gemma 4B — PC del negocio
+# Instalación local de Vocero — PC del negocio
 
-**Objetivo:** agente de WhatsApp para la sucursal (10:00–20:00), con modelo local sin límites de API.
+> **Actualización 11 dic 2026:** esta guía conserva el procedimiento histórico con Ollama `gemma3:4b`. El proveedor configurado actualmente es Groq `qwen/qwen3.8-27b` (conexión probada y guardada como Activa). Los mensajes llegan a la bandeja, pero Nea todavía no publica respuestas reales. El puente Ecwid no está desplegado.
+
+**Objetivo:** agente de WhatsApp para la sucursal (10:00–20:00). La instalación inicial usó modelo local; el proveedor vigente se indica en la actualización superior.
 **PC:** DESKTOP-6PKPM9L, AMD A10-7860K, 16 GB RAM DDR3, SSD 112 GB.
 **Repo de Vocero:** https://github.com/kevinrivm/vocero-crm (MIT, autor Kevin Belier).
 **Regla:** cada paso se verifica antes de seguir. Nada se corre sin revisarlo primero, y los valores exactos se confirman con captura en el momento.
 
-> **ESTADO AL 10 DIC 2026: INSTALACIÓN COMPLETA Y ACTUALIZADA.** Vocero 2.12.2 corre en local con 4
-> contenedores sanos, panel en https://localhost, IA conectada a Ollama/Gemma 4B (prueba OK),
+> **ESTADO HISTÓRICO AL 10 DIC 2026.** Vocero 2.12.2 corría en local, panel en https://localhost, IA conectada entonces a Ollama/`gemma3:4b` (prueba OK),
 > agente corregido (Asistente de MakeUpStore) con el interruptor maestro ENCENDIDO (9 dic),
 > WhatsApp conectado con el número existente de la tienda, app conectada a la WABA en
 > Developers (10 dic 00:15) y webhook re-verificado con el túnel nuevo (9 dic 23:17). Lo que
-> falta: repetir la prueba real (falló el 9 dic), pruebas del Laboratorio, el token de Ecwid
-> para el puente y la Fase 2 (VPS con API de Gemini, después del demo). El túnel con nombre
-> quedó aplazado. Ver `docs/ESTADO-2026-12-10.md` en este repositorio.
+> En esa fecha faltaba repetir la prueba real. El estado vigente está en la actualización
+> superior y en `docs/pruebas-y-evidencia-incidentes.md`.
 
 ## Paso 0 — Punto de partida
 
@@ -29,7 +29,7 @@
 
 **Hecho (28 nov–2 dic):** Docker Desktop v4.90.0, Engine running; Docker 29.7.2 (daemon al abrir Docker Desktop).
 
-## Paso 2 — Ollama + Gemma 4B
+## Paso 2 — Histórico: Ollama + `gemma3:4b`
 
 1. Descargar Ollama para Windows desde la página oficial de Ollama e instalar.
 2. Verificar: en PowerShell, `ollama --version`.
@@ -70,7 +70,7 @@ mostrados) ✓ · `pnpm doctor` 9/9 ✓ · `docker compose up -d` 12:33, **4 con
 vocero-app-1 (2.12.2), vocero-postgres-1, vocero-caddy-1, vocero-nea-1 (Nea 2.0.2)** ·
 panel abre en https://localhost · cuenta inicial creada por Victor.
 
-## Paso 4 — El agente y el modelo local
+## Paso 4 — Histórico: el agente y el modelo local anterior
 
 1. En Vocero, Ajustes → IA: ahí va la conexión al modelo.
 2. **El desplegable de proveedor NO trae opción Ollama** (solo OpenRouter y "Otro compatible
@@ -99,7 +99,7 @@ panel abre en https://localhost · cuenta inicial creada por Victor.
 confirmado 13:03 · agente configurado: nombre **Asistente de MakeUpStore**, tono amable,
 cercano y directo, instrucciones + reglas de escalado + saludo pegados, base de conocimiento
 con bloque de texto libre + 5 Q&A · interruptor maestro APAGADO entonces.
-**Hecho (9 dic 23:21–23:25):** agente corregido (traía una configuración de demostración de otro negocio;
+**Hecho (9 dic 23:21–23:25):** agente corregido (era el agente anterior de otro negocio;
 ahora Asistente de MakeUpStore con su saludo, instrucciones y base de conocimiento) ·
 bandeja limpia de 8 conversaciones de demostración (0 conversaciones) · **interruptor
 maestro ENCENDIDO**.
@@ -128,11 +128,11 @@ maestro ENCENDIDO**.
    dirección fija `vocero.<dominio-nuevo>`, webhook actualizado una sola vez. Ver
    `arranque-un-clic/tunel-con-nombre.md`. **makeupstoremx.com NO se toca** (sigue en
    HostGator).
-6. Probar: mandar un WhatsApp al número y ver que el agente contesta con datos reales del catálogo.
+6. Probar por separado: (a) que el mensaje llegue a la bandeja y (b) que el agente publique una respuesta. Al 11 dic 2026 (a) está verificado y (b) sigue pendiente por Nea. Los datos reales del catálogo además requieren desplegar el puente Ecwid.
 
 **Hecho (2 dic):** token aprobado por Victor 15:47 y pegado en Vocero 16:35 ("Token válido
 para +52 1 33 4942 9617") · webhook registrado en Developers 17:16–17:18 con el túnel rápido
-https://conditioning-alpha-town-decisions.trycloudflare.com (Meta lo verificó sin error,
+`https://<túnel-rápido-histórico>.trycloudflare.com` (URL histórica/obsoleta) (Meta lo verificó sin error,
 campo `messages` suscrito, v27.0) · el botón «Registrar en Meta» de Vocero falló dos veces
 (falta de permisos de la app sobre la WABA) · **revisión pendiente a las 18:52**: nueva
 solicitud de token de Valeria + avisos de propiedad de la cuenta y de la app.
@@ -141,9 +141,9 @@ solicitud de token de Valeria + avisos de propiedad de la cuenta y de la app.
 Developers (WhatsApp > API Setup, solo la cuenta 1251991209669039; Facebook confirmó
 «Victor Reyna se conectó a MakeUpStore»).
 **Hecho (9 dic 23:14–23:17):** webhook re-verificado en Meta con el túnel nuevo
-https://revenues-action-pipes-close.trycloudflare.com (campo `messages` suscrito, v27.0).
+`https://<túnel-rápido-histórico>.trycloudflare.com` (URL histórica/obsoleta) (campo `messages` suscrito, v27.0).
 **Prueba real FALLIDA (9 dic ~23:27):** el mensaje a 33 4942 9617 no llegó (bandeja en 0;
-Meta sin intentos de entrega). Se repite en la sucursal antes del demo del 10 dic 17:30.
+Meta sin intentos de entrega). Actualización 11 dic: los mensajes ya llegan, pero Nea no publica la respuesta; ver `docs/pruebas-y-evidencia-incidentes.md`.
 Ver `docs/informe-pruebas.md`.
 
 ## Paso 6 — Pruebas antes de prenderlo con clientes
@@ -160,7 +160,7 @@ Ver `docs/informe-pruebas.md`.
 
 ## Operación diaria
 
-- Cada mañana: prender PC → Docker Desktop → Ollama → Vocero. El agente atiende 10:00–20:00.
+- Cada mañana: prender PC → verificar Docker Desktop, Vocero, túnel y proveedor vigente. Ollama corresponde a la etapa anterior. Horario previsto del agente: 10:00–20:00.
 - De noche la PC se apaga: los mensajes quedan sin respuesta hasta las 10:00 (la respuesta automática de la página sigue activa).
 - La tienda en línea sigue en Railway, 24 h. Esto es solo el agente de sucursal.
 - Arranque en un clic: ver `arranque-un-clic/` (script `arranque-vocero.bat` + acceso directo
@@ -170,10 +170,10 @@ Ver `docs/informe-pruebas.md`.
 
 - ~~Elegir el número de WhatsApp para la sucursal~~ → **Decidido 2 dic: el existente
   33 4942 9617.**
-- Pruebas del Laboratorio C-01–C-10 y prueba real con el agente prendido.
-- Token de Ecwid de solo lectura (lo genera Victor) para desplegar `ecwid-bridge/`.
-- Túnel con nombre con dominio nuevo (comprar el dominio en Cloudflare Registrar):
-  **APLAZADO** — lo sustituye la Fase 2 (VPS con URL fija, después del demo del 10 dic).
+- Corregir la publicación de respuestas en Nea y repetir la prueba real completa.
+- Pruebas del Laboratorio C-01–C-10, seguridad 1–14 y respaldo/restauración C-09.
+- Desplegar y verificar `ecwid-bridge/`; hoy no está desplegado.
+- Túnel fijo por DNS o VPS con URL fija: mejora posterior pendiente.
 - Registro como Meta Tech Provider: APLAZADO por Victor hasta después de la entrega del 13 dic.
 
 ## Progreso
@@ -196,11 +196,10 @@ Ver `docs/informe-pruebas.md`.
   (Asistente de MakeUpStore) ✓ · bandeja limpia (0 conversaciones) ✓ · interruptor maestro
   ENCENDIDO ✓.
 - **9 dic ~23:27:** prueba real FALLIDA (mensaje a 33 4942 9617 no llegó; Meta sin intentos
-  de entrega) — se repite antes del demo.
+  de entrega). Actualización 11 dic: llegada verificada; respuesta de Nea pendiente.
 - **9 dic 23:42:** evaluación del Laboratorio iniciada (8 personas, 1/8 a las 23:45);
   resultado final sin registrar.
 - **10 dic 00:11–00:15:** app MakeUpStore conectada a la WABA en Developers (API Setup) ✓ ·
   repo público ✓.
-- **10 dic:** decisión Fase 2 — VPS con API de Gemini (después del demo).
-- **Pendiente:** repetir la prueba real · Laboratorio C-01–C-10 · token Ecwid · revisión
-  Meta (método de pago) · capacitación · entrega 13 dic.
+- **10 dic:** se registró una decisión histórica de Fase 2; al 11 dic el VPS y el proveedor definitivo siguen pendientes de confirmar.
+- **Pendiente al 11 dic:** corregir la publicación de respuestas en Nea · Laboratorio C-01–C-10 · desplegar/verificar puente Ecwid · seguridad 1–14 · C-09 · capacitación/acta · entrega 13 dic 11:59.

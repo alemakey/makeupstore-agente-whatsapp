@@ -1,6 +1,8 @@
 # Manual de Usuario — Agente de WhatsApp de MakeUpStore
 
-**Para:** el personal de la sucursal · **Última actualización:** 2 de diciembre de 2026
+**Para:** el personal de la sucursal · **Última actualización:** 11 de diciembre de 2026
+
+> **Estado al 11 dic 2026:** los mensajes de WhatsApp llegan a la bandeja y la IA aparece en «Respondiendo», pero el agente todavía no publica respuestas reales por un problema abierto en Nea. Hasta corregirlo, el personal debe revisar la bandeja y contestar manualmente. El puente Ecwid tampoco está desplegado, así que no hay consulta automática en vivo de precios ni existencias.
 
 Este manual explica cómo usar el agente de WhatsApp de la tienda. No necesitas saber de
 computadoras: solo sigue los pasos.
@@ -9,23 +11,20 @@ computadoras: solo sigue los pasos.
 
 ## 1. Qué es el agente
 
-El agente es un asistente que atiende a los clientes por WhatsApp cuando escriben al número
-de la tienda. Contesta solo, en español, con mensajes cortos.
+El agente es un asistente configurado para atender a los clientes por WhatsApp en español, con mensajes cortos. Al 11 dic 2026 todavía no contesta mensajes reales; ver la nota de estado al inicio.
 
 **Lo que hace solo:**
-- Contesta preguntas sobre productos, precios y si hay en existencia.
-- Toma pedidos: pregunta nombre, producto, cantidad, ciudad y código postal.
-- Da seguimiento cuando un pedido ya se envió (con la guía).
+- Cuando la respuesta automática esté corregida, podrá contestar preguntas generales y ayudar a tomar datos de pedidos.
+- Precios, existencias, pedidos y cupones en vivo dependen del puente Ecwid, hoy no desplegado; el personal debe verificar esos datos.
 - Dice el horario, la dirección de la sucursal y cómo pagar.
 
 **Lo que NO hace:**
-- No da descuentos (no hay descuentos).
-- No cambia precios ni inventa existencias: si no tiene el dato, dice que lo va a
-  confirmar con la tienda.
+- No da descuentos generales. Puede haber promos esporádicas de envío; no se promete ninguna promo o cupón sin confirmación de la tienda.
+- No debe inventar precios ni existencias: si no tiene el dato confirmado, debe decir que lo va a confirmar con la tienda.
 - No cobra ni recibe pagos: los pagos son por depósito, transferencia u Oxxo, como siempre.
 
 **Horario del agente:** lunes a sábado de 10:00 a 20:00. Domingo cerrado. De noche la PC
-se apaga y el agente no contesta hasta las 10:00 de la mañana siguiente.
+se apaga y no hay atención automática hasta el siguiente horario de operación.
 
 ---
 
@@ -77,7 +76,7 @@ necesita ayuda de una persona.
   1. Revisa que el interruptor del agente esté prendido en el panel.
   2. Revisa que la PC tenga internet (abre cualquier página en el navegador).
   3. Si todo eso está bien y sigue sin contestar, avisa a Victor. Puede ser el túnel o el
-     número, y eso no se arregla desde la tienda.
+     número o Nea, y eso no se arregla desde la tienda.
 
 ---
 
@@ -115,7 +114,7 @@ la pantalla de inicio de sesión sin que nadie entre, el agente no arranca.
 - **WhatsApp tienda en línea:** 238 384 7792. **WhatsApp sucursal:** 238 147 1590.
 - **Envíos:** a todo México por Estafeta, desde $279, hasta 15 kg. Salen de lunes a viernes.
 - **Compra mínima en línea:** $500.
-- **Pagos:** depósito, transferencia u Oxxo. No hay descuentos.
+- **Pagos:** depósito, transferencia u Oxxo. No hay descuentos generales; puede haber promos esporádicas de envío confirmadas por la tienda.
 - **Mayoreo:** desde 1 pieza.
 - **Si un pedido llega dañado:** el cliente debe reportarlo en 48 horas con video de cómo
   recibe y abre el pedido. Los cambios son solo con crédito de tienda, no hay devoluciones
@@ -128,7 +127,7 @@ la pantalla de inicio de sesión sin que nadie entre, el agente no arranca.
 - No borrar contenedores ni imágenes de Docker.
 - No cambiar nada del túnel ni de Cloudflare.
 - No tocar archivos `.env` ni copiar tokens o contraseñas.
-- No reinstalar Docker, Ollama ni Vocero.
+- No reinstalar Docker ni Vocero, ni cambiar el proveedor de IA.
 - No apagar el agente desde el panel sin avisar a Victor.
 - No compartir la contraseña del panel con nadie.
 

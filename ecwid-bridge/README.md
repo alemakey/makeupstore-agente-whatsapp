@@ -6,6 +6,8 @@
 PowerShell donde está el proyecto Vocero (`C:\Windows\System32\vocero`).
 **Tiempo estimado:** 15–20 minutos (la primera construcción de la imagen tarda unos minutos).
 
+> **Estado al 11 dic 2026:** este procedimiento todavía no se ha ejecutado para desplegar el puente en producción. El código está probado localmente (17/17), pero el agente hoy no consulta Ecwid en vivo.
+
 > Nada de esto toca Vocero, su base de datos, el agente ni el número de WhatsApp. Solo se
 > agrega un servicio nuevo al lado. Si algo sale mal, se quita el servicio y todo queda
 > como estaba.
@@ -102,7 +104,7 @@ docker exec vocero-app-1 wget -qO- --header="X-Bridge-Key: TU_CLAVE" "http://ecw
 Si alguna de estas devuelve `ecwid_no_disponible`, revisa el token y los permisos
 (ver paso 2 del documento del token).
 
-## Paso 6 — Conectar el puente con el agente (en el panel de Vocero)
+## Paso 6 — Conectar el puente con el agente (pendiente; en el panel de Vocero)
 
 1. Abre el panel: `https://localhost` → **Agente** → **Herramientas** (si tu versión trae esa sección).
 2. Registra estas 4 herramientas (todas GET, base `http://ecwid-bridge:8787`, cabecera
@@ -125,7 +127,7 @@ Si alguna de estas devuelve `ecwid_no_disponible`, revisa el token y los permiso
    > conversación a una persona. Nunca inventes un precio, una existencia ni el estado de
    > un pedido.
 
-## Paso 7 — Pruebas del Laboratorio
+## Paso 7 — Pruebas del Laboratorio (pendientes)
 
 Antes de prender el agente con clientes reales, corre las pruebas del Laboratorio en Vocero
 (meta: 80+, menos de 10 segundos por respuesta), incluyendo:
@@ -139,7 +141,7 @@ Antes de prender el agente con clientes reales, corre las pruebas del Laboratori
 
 ## Operación diaria
 
-- El puente arranca solo con Docker (`restart: unless-stopped`), igual que Vocero.
+- Cuando se despliegue, el puente debería arrancar con Docker (`restart: unless-stopped`), igual que Vocero; verificarlo en la PC.
 - Cada mañana: PC → Docker Desktop → Vocero (el puente ya viene incluido).
 - De noche se apaga con la PC, igual que el agente de sucursal.
 - Para ver sus logs: `docker logs vocero-ecwid-bridge-1`

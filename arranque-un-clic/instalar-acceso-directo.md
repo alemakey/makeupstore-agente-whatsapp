@@ -1,16 +1,16 @@
 # Instalar el acceso directo "Abrir MakeUpStore" (un clic)
 
 **Para:** Victor (instalación única, ~10 minutos) · **PC:** la de la sucursal (DESKTOP-6PKPM9L)
-**Resultado:** al prender la PC e iniciar sesión, todo arranca solo. Y si algo no arrancó, el personal solo hace doble clic en un icono del escritorio.
+**Resultado buscado:** al prender la PC e iniciar sesión, los servicios locales arrancan. **Nota 11 dic 2026:** este procedimiento es histórico porque el script revisa Ollama y supone túnel con nombre; el proveedor vigente es Groq y el túnel usado es rápido con override. Actualizar el script antes de presentarlo como arranque vigente.
 
 ## Qué hace el acceso directo
 
 El archivo `arranque-vocero.bat` revisa y enciende, en orden, todo lo que el agente necesita:
 
 1. **Docker Desktop** (si no está corriendo, lo abre y espera hasta 3 minutos).
-2. **Ollama** con el modelo Gemma (si no responde, lo inicia).
+2. **Ollama** con `gemma3:4b` (proveedor histórico; ya no es el vigente).
 3. **Los contenedores de Vocero** (`docker compose up -d`: app, base de datos, Caddy y Nea).
-4. **El túnel con nombre** (revisa que el servicio `cloudflared` esté corriendo).
+4. **El túnel** (revisa `cloudflared`; la versión histórica suponía túnel con nombre).
 
 Al final muestra en pantalla **TODO VERDE** si todo está listo, o marca con **[X]** lo que falló. No hay que escribir ningún comando.
 
@@ -43,26 +43,26 @@ Desde ese momento, cada vez que alguien inicie sesión en la PC, el script corre
 2. Activa **"Start Docker Desktop when you sign in"** (Iniciar Docker Desktop al iniciar sesión).
 3. Guarda.
 
-## Paso 5 — Verificar que Ollama arranque solo
+## Paso 5 — Histórico: verificar que Ollama arranque solo
 
 Ollama ya arranca solo al iniciar sesión en Windows (queda su icono en la bandeja del sistema, junto al reloj). Si algún día no aparece el icono, abre Ollama desde el menú Inicio una vez y listo.
 
 ## Paso 6 — El túnel (servicio automático)
 
-El servicio `cloudflared` se instala una sola vez siguiendo la guía `tunel-con-nombre.md`. Una vez instalado, arranca solo con Windows, sin iniciar sesión siquiera. El script del paso 1 solo revisa que esté corriendo.
+El túnel con nombre sigue pendiente. Mientras se use túnel rápido, su URL puede cambiar al reiniciar cloudflared y habrá que actualizar el override. La guía `tunel-con-nombre.md` describe la mejora posterior.
 
 ## Cómo se usa cada mañana (para el personal)
 
 1. Prender la PC e iniciar sesión.
 2. Esperar 2–3 minutos (o hacer doble clic en **Abrir MakeUpStore** si no quieren esperar).
-3. Leer la ventana: si dice **TODO VERDE**, el agente ya está listo.
+3. Leer la ventana como revisión de servicios locales; **TODO VERDE no prueba que Jaime conteste** mientras el problema de Nea siga abierto.
 4. Abrir el panel en **https://localhost** (en esta misma PC).
 
 ## Qué NO hace el acceso directo
 
 - **No prende ni apaga el agente.** El interruptor del agente se maneja en el panel de Vocero como siempre.
 - **No toca WhatsApp, Meta ni Ecwid.** Solo enciende programas en la PC.
-- **No cambia el túnel.** El túnel es fijo (túnel con nombre) y no hay que actualizar nada.
+- **No actualiza el override.** Si cambia la URL del túnel rápido, hay que actualizarlo y verificar la entrega.
 
 ## Si la ventana muestra una [X]
 

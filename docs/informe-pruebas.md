@@ -1,9 +1,9 @@
 # Informe de pruebas — Producto 2.3 (EC1836)
 
-**Proyecto:** Agente de WhatsApp de MakeUpStore (Vocero 2.12.2 + Ollama/Gemma 4B)
-**Versión evaluada:** Vocero 2.12.2, Nea 2.0.2, Gemma 4B (`gemma3:4b`), PostgreSQL 16
+**Proyecto:** Agente de WhatsApp de MakeUpStore (Vocero 2.12.2 + Nea 2.0.2)
+**Versiones evaluadas:** etapa histórica Ollama `gemma3:4b`; proveedor vigente al 11 dic 2026 Groq `qwen/qwen3.8-27b`; PostgreSQL 16
 **Responsable:** Víctor Alfonso Martínez Reyna
-**Fecha de este documento:** 10 de diciembre de 2026
+**Fecha de este documento:** 11 de diciembre de 2026
 **Estado:** PARCIAL — resultados reales registrados abajo; lo pendiente está marcado como pendiente, sin inventar resultados.
 
 > Regla de este informe: cada resultado lleva fecha, responsable y versión evaluada. Lo que no se ha ejecutado se marca PENDIENTE y no se llena.
@@ -26,7 +26,7 @@
 
 El CI de este repo (`.github/workflows/ci.yml`) corre estas 17 pruebas en cada push.
 
-### 1.3 Conexión de IA (Ollama local)
+### 1.3 Conexión histórica de IA (Ollama local)
 
 | Prueba | Fecha | Responsable | Versión | Resultado |
 |---|---|---|---|---|
@@ -43,23 +43,24 @@ El CI de este repo (`.github/workflows/ci.yml`) corre estas 17 pruebas en cada p
 | Prueba | Fecha | Responsable | Versión | Resultado |
 |---|---|---|---|---|
 | Verificación del webhook (Developers, campo `messages` suscrito, v27.0) | 2 dic 2026 17:16–17:18 | Victor | Túnel rápido (2 dic) | ✅ **OK — Meta aceptó el callback sin error** |
-| Re-verificación del webhook con el túnel nuevo | 9 dic 2026 23:14–23:17 | Victor | Túnel https://revenues-action-pipes-close.trycloudflare.com | ✅ **OK — verificado, `messages` suscrito** |
+| Re-verificación del webhook con el túnel de esa fecha | 9 dic 2026 23:14–23:17 | Victor | URL de túnel rápido histórica/obsoleta | ✅ **OK en esa fecha — verificado, `messages` suscrito** |
 
 Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 
 ---
 
-## 2. Prueba real de punta a punta — FALLIDA el 9 dic 2026, PENDIENTE de repetir
+## 2. Prueba real de punta a punta — llegada verificada el 11 dic; respuesta pendiente
 
 | Dato | Valor |
 |---|---|
 | Fecha y hora | 9 dic 2026 ~23:27 |
 | Responsable | Victor |
-| Versión evaluada | Vocero 2.12.2 + Nea 2.0.2 + gemma3:4b |
+| Versión evaluada en esa prueba | Vocero 2.12.2 + Nea 2.0.2 + `gemma3:4b` |
 | Qué se hizo | Victor mandó un mensaje de WhatsApp a +52 1 33 4942 9617 |
 | Resultado | ❌ **FALLIDA — el mensaje no llegó al panel** (bandeja en 0 a las 23:28 y tras recargar a las 23:30). Meta no registró ningún intento de entrega: sin HTTP, sin reintentos, sin alerta de fallo (revisado 23:31–23:33 en Webhooks, Configuración de WhatsApp, Alertas, Registro de actividad y Pruebas). |
 | Causa | La app MakeUpStore no estaba conectada a la WABA en ese momento (en Developers aparecía «No tienes activos conectados»). La conexión se completó el **10 dic 2026 00:11–00:15** (WhatsApp > API Setup: solo la cuenta MakeUpStore seleccionada; permisos «Administrar tus cuentas de WhatsApp» y «Administrar y acceder a conversaciones en WhatsApp»; confirmación «Victor Reyna se conectó a MakeUpStore»). |
-| Qué falta | **Repetir la prueba en la sucursal antes del demo del 10 dic 17:30:** PC prendida, Docker arriba, Ollama corriendo, túnel arriba. Mandar un mensaje a 33 4942 9617, confirmar que llega a la bandeja de Vocero y que el agente responde. Si el túnel murió, levantar uno nuevo y actualizar el webhook en Meta antes de probar. |
+| Actualización 11 dic 2026 | Diagnóstico: ninguna app estaba suscrita a la WABA y no existía `override_callback_uri`; no era un override viejo de Brevo. Tras token con permisos, acceso total del usuario del sistema y suscripción manual con override al túnel rápido, los mensajes empezaron a llegar (primer «Hola» 17:29). Groq `qwen/qwen3.8-27b` quedó conectado, pero **Nea no publicó respuesta**. Ver `docs/pruebas-y-evidencia-incidentes.md`. |
+| Qué falta | Diagnosticar Nea en los registros de `vocero-nea-1`, corregir la publicación y repetir la prueba completa con evidencia. |
 
 ---
 
@@ -67,13 +68,13 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 
 | Dato | Valor |
 |---|---|
-| Versión evaluada | Vocero 2.12.2 + Nea 2.0.2 + gemma3:4b |
+| Versión evaluada en esa corrida | Vocero 2.12.2 + Nea 2.0.2 + `gemma3:4b` |
 | Inicio | 9 dic 2026 23:42, con 8 personas |
 | Avance observado | 1/8 a las 23:45 |
 | Resultado final | **Sin registrar** (score y respuestas desconocidos) |
 | Responsable | Victor |
 
-**No usar el score 83 del 4 dic 2026:** era de una configuración anterior del agente, no del agente actual (Asistente de MakeUpStore, corregido el 9 dic).
+**No usar el score 83 del 4 dic 2026:** era del agente anterior (el agente anterior de otro negocio), no del agente actual (Asistente de MakeUpStore, corregido el 9 dic).
 
 **Notas:**
 - El Laboratorio (`https://localhost/lab`) no tiene chat libre: solo botón «Correr evaluación», historial y escenarios fijos.
@@ -116,7 +117,7 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 
 ## 6. Qué falta para completar 2.3
 
-1. Repetir la prueba real en la sucursal (ver §2) y registrar el resultado con captura.
+1. Corregir la publicación de respuestas en Nea y repetir la prueba real completa (ver §2) con captura de llegada y respuesta.
 2. Completar la evaluación del Laboratorio C-01 a C-10 y registrar cada resultado con su evidencia.
 3. Correr las 14 pruebas de seguridad y registrar evidencia por prueba.
 4. Probar el plan de contingencia y la restauración C-09.

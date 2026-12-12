@@ -1,7 +1,9 @@
 # Manual de Instalación — Agente de WhatsApp de MakeUpStore
 
 **Para:** quien despliega o reinstala el agente · **Versión del sistema:** Vocero 2.12.2 ·
-**Última actualización:** 10 de diciembre de 2026
+**Última actualización:** 11 de diciembre de 2026
+
+> **Estado vigente al 11 dic 2026:** el proveedor configurado es Groq `qwen/qwen3.8-27b` (conexión probada y guardada como Activa). Ollama `gemma3:4b` y las secciones 4 y 6 describen la instalación histórica anterior. Los mensajes llegan a Vocero, pero Nea todavía no publica la respuesta del agente. El puente Ecwid está construido y probado localmente (17/17), pero no desplegado.
 
 Este manual describe cómo dejar funcionando el agente de WhatsApp de MakeUpStore en la PC
 de la sucursal, desde cero. Si la instalación ya está hecha, usa este manual solo para
@@ -14,10 +16,11 @@ reinstalar o para verificar cada parte.
 | Parte | Qué es | Dónde vive |
 |---|---|---|
 | Docker Desktop | Corre los contenedores | PC de la sucursal |
-| Ollama + Gemma 4B | El modelo de IA, en local | PC de la sucursal |
+| Groq `qwen/qwen3.8-27b` | Proveedor de IA vigente configurado en Vocero | Servicio externo |
+| Ollama + `gemma3:4b` | Proveedor histórico anterior | PC de la sucursal |
 | Vocero 2.12.2 | El CRM de WhatsApp con el agente | 4 contenedores Docker |
 | Nea 2.0.2 | El agente de IA dentro de Vocero | Contenedor `vocero-nea-1` |
-| ecwid-bridge | Puente de solo lectura a Ecwid (precios, stock, pedidos) | Contenedor aparte (pendiente de token) |
+| ecwid-bridge | Puente de solo lectura a Ecwid (precios, stock, pedidos, cupones) | Construido y probado localmente; **no desplegado** |
 | cloudflared | El túnel para que Meta entregue los mensajes | Servicio de Windows |
 
 **PC de la sucursal:** DESKTOP-6PKPM9L, AMD A10-7860K, 16 GB RAM DDR3, SSD 112 GB.
@@ -49,7 +52,7 @@ El agente atiende lunes a sábado de 10:00 a 20:00. De noche la PC se apaga.
 
 ---
 
-## 4. Ollama y el modelo Gemma 4B
+## 4. Histórico: Ollama y el modelo `gemma3:4b`
 
 1. Descargar Ollama para Windows desde su página oficial e instalar.
 2. Verificar en PowerShell: `ollama --version` (versión instalada: 0.40.19).
@@ -99,7 +102,7 @@ autor Kevin Belier. **Versión a instalar: 2.12.2** (la que traen los docs ofici
 
 ---
 
-## 6. Configuración de la IA (Ollama local)
+## 6. Histórico: configuración anterior de la IA (Ollama local)
 
 1. En el panel: **Ajustes → IA**.
 2. El desplegable de proveedor **NO trae opción Ollama**. Elegir **«Otro compatible con
@@ -180,7 +183,7 @@ Meta necesita llegar a la PC por internet para entregar los mensajes (webhook). 
 tiene dirección pública fija, así que se usa un túnel de Cloudflare (`cloudflared`,
 versión instalada: 2026.11.2).
 
-### 9.1 Túnel rápido (actual, para la demo)
+### 9.1 Túnel rápido (mecanismo usado; URL temporal)
 
 ```powershell
 cloudflared tunnel --url https://localhost:443 --no-tls-verify --http-host-header localhost
@@ -188,8 +191,7 @@ cloudflared tunnel --url https://localhost:443 --no-tls-verify --http-host-heade
 
 - `--http-host-header localhost` es necesario: Caddy solo responde cuando la petición dice
   `localhost`; sin él la página llega en blanco.
-- La URL que da (`https://<nombre>.trycloudflare.com`) **cambia en cada reinicio** de
-  cloudflared. Si se reinicia, hay que actualizar la Callback URL en Developers (paso 8.4).
+- La URL que da (`https://<nombre>.trycloudflare.com`) **cambia si cloudflared se reinicia**. En ese caso hay que actualizar el override/callback correspondiente y verificar de nuevo la entrega.
 - No cerrar la ventana de cloudflared mientras el agente deba recibir mensajes.
 - El login al panel **por el túnel puede fallar**; el panel se usa en https://localhost.
   El túnel es solo para que Meta entregue los mensajes.
@@ -204,11 +206,9 @@ actualiza **una sola vez** a la dirección fija.
 
 ---
 
-## 10. Puente Ecwid — datos en vivo (PENDIENTE del token)
+## 10. Puente Ecwid — datos en vivo (construido; NO desplegado)
 
-El agente, sin el puente, solo tiene los datos fijos de su base de conocimiento. El puente
-`ecwid-bridge` le da precios, existencias, pedidos y cupones en vivo desde Ecwid, para que
-nunca invente un dato. Es un servicio aparte, de solo lectura, en la misma red Docker.
+El agente, sin el puente desplegado, solo tiene los datos fijos de su base de conocimiento y hoy no consulta precios, existencias, pedidos ni cupones en vivo. El puente `ecwid-bridge` está diseñado para dar esos datos desde Ecwid cuando se despliegue y se verifique; es un servicio aparte, de solo lectura, en la misma red Docker. No debe afirmarse que el agente nunca inventa datos mientras esa integración no esté operando.
 
 1. Victor genera el token de **solo lectura** en su panel de Ecwid (ver
    `ecwid-bridge/como-generar-token-ecwid-solo-lectura.md`; permisos: `read_catalog`,
@@ -245,9 +245,9 @@ nunca invente un dato. Es un servicio aparte, de solo lectura, en la misma red D
    servidor). Estado al 10 dic: **no corridas**. Se hacen en una copia con datos de prueba,
    antes de la entrega.
 3. **Prueba real de punta a punta:** con el agente prendido, mandar un WhatsApp real al
-   33 4942 9617 y verificar que responde con datos reales. Estado al 10 dic: **FALLIDA el
+   33 4942 9617 y verificar que responde con datos reales. Estado histórico al 10 dic: **FALLIDA el
    9 dic ~23:27 (no llegó; Meta sin intentos de entrega); pendiente de repetir en la
-   sucursal antes del demo del 10 dic 17:30.** Detalle en `docs/informe-pruebas.md`.
+   sucursal.** Actualización 11 dic: los mensajes ya llegan, pero Nea no publica la respuesta; la prueba sigue incompleta. Detalle en `docs/informe-pruebas.md` y `docs/pruebas-y-evidencia-incidentes.md`.
 4. El interruptor maestro del agente ya está ENCENDIDO (9 dic). Si la prueba real vuelve a
    fallar, se revisa la conexión (paso 8) antes de atender clientes.
 
@@ -256,7 +256,7 @@ nunca invente un dato. Es un servicio aparte, de solo lectura, en la misma red D
 ## 12. Arranque en un clic (operación diaria)
 
 Ver `arranque-un-clic/`: el script `arranque-vocero.bat` y el acceso directo
-«Abrir MakeUpStore» levantan Docker, Ollama, los contenedores y revisan el túnel.
+«Abrir MakeUpStore» es un script histórico que revisa Docker, Ollama, los contenedores y el túnel; está pendiente de actualizar al proveedor vigente y no prueba que el agente conteste.
 Instalación única en `arranque-un-clic/instalar-acceso-directo.md`.
 
 Operación diaria: prender la PC → iniciar sesión → esperar 2–3 minutos (o doble clic en
@@ -271,7 +271,8 @@ De noche se apaga con la PC.
 |---|---|
 | `docker ps` no muestra los 4 contenedores | Docker Desktop corriendo; `docker compose up -d` en `C:\Windows\System32\vocero` |
 | El panel no carga en https://localhost | Docker + contenedores arriba; aviso de certificado → Avanzado → Continuar |
-| La prueba de IA falla («no contestó a tiempo») | Paso 6.5: OLLAMA_HOST, red Docker → Ollama, calentar el modelo |
+| La conexión del proveedor falla | Revisar la configuración vigente en Ajustes → IA; la sección 6 solo aplica a la etapa histórica con Ollama |
+| El proveedor conecta pero Jaime no contesta | Revisar Nea y sus registros (`vocero-nea-1`); al 11 dic 2026 este problema sigue abierto |
 | El túnel carga la página en blanco | Falta `--http-host-header localhost` en el comando de cloudflared |
 | El login por el túnel falla | Normal: el panel se usa en https://localhost |
 | Vocero dice «Token válido» pero el webhook falla | Conectar la app a la WABA en Developers (paso 8.3) y registrar el webhook a mano (paso 8.4) |

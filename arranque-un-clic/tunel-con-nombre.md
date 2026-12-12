@@ -10,10 +10,10 @@ En vez de usar el dominio de la tienda (`makeupstoremx.com`), se compra un **dom
 ## Antes de empezar
 
 - **El nombre del dominio lo elige Victor.** En esta guía se escribe como `<dominio-nuevo>` (por ejemplo, `vocero-makeupstore.com`). Sustitúyelo por el nombre elegido en todos los pasos.
-- **Cuenta de Cloudflare:** la de Valeria (`Valy.mendiola@gmail.com`), donde ya está la zona de `makeupstoremx.com`. La compra se hace desde esa cuenta.
+- **Cuenta de Cloudflare:** la de Valeria (`[correo personal retirado]`), donde ya está la zona de `makeupstoremx.com`. La compra se hace desde esa cuenta.
 - **Costo:** un `.com` en Cloudflare Registrar cuesta ~**$10.46 USD al año** (precio de costo, el mismo cada año al renovar; la privacidad WHOIS es gratis). Se paga con tarjeta al comprar el dominio. No hay que comprar nada más.
 - **En la PC:** `cloudflared` ya está instalado (versión 2026.11.2). Todo se hace en PowerShell, en la misma ventana de Vocero (`C:\Windows\System32\vocero`).
-- **El túnel rápido actual sigue funcionando** para la demo del 3 de diciembre. Este cambio se hace después, con calma.
+- **Estado:** el túnel fijo por DNS es una mejora posterior. Mientras se use túnel rápido, su URL cambia si cloudflared se reinicia y hay que actualizar el override.
 
 ## Paso 0 — Comprar el dominio nuevo en Cloudflare
 
@@ -123,7 +123,7 @@ Debe decir `STATE : 4 RUNNING`. Y la dirección **https://vocero.&lt;dominio-nue
 
 ## Paso 8 — Prueba real de punta a punta
 
-Con el agente encendido en el panel, manda un mensaje de WhatsApp real al número de la tienda y verifica que el agente responde. Si responde, todo quedó listo.
+Con el agente encendido en el panel, manda un mensaje de WhatsApp real y verifica por separado que llegue a la bandeja y que el agente publique una respuesta. Al 11 dic 2026 la llegada está verificada, pero la respuesta sigue pendiente por Nea.
 
 ## ¿Y la zona vieja de makeupstoremx.com en Cloudflare?
 

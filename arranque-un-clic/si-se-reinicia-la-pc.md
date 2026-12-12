@@ -6,8 +6,8 @@
 
 **Sí, casi todo.** Así está armado:
 
-- **El túnel** arranca solo con Windows, sin que nadie inicie sesión. La dirección del agente (`vocero.<dominio-nuevo>`) sigue siendo la misma.
-- **Docker Desktop y Ollama** arrancan solos al iniciar sesión.
+- **El túnel rápido** debe estar corriendo; si cloudflared se reinicia, su URL cambia y hay que actualizar el override. El túnel fijo por DNS sigue pendiente.
+- **Docker Desktop** debe estar corriendo. Ollama fue el proveedor anterior; el vigente es Groq.
 - **Vocero** (los 4 contenedores) lo levanta solo el acceso directo **Abrir MakeUpStore**, que está en la carpeta Inicio.
 
 **Una condición:** alguien tiene que **iniciar sesión en Windows**. Si la PC se queda en la pantalla de inicio de sesión sin que nadie entre, Docker y Vocero no arrancan (el túnel sí). Por eso, al prender la PC, hay que iniciar sesión y esperar 2–3 minutos.
@@ -35,10 +35,10 @@
 - No borrar contenedores ni imágenes de Docker.
 - No cambiar nada del túnel ni de Cloudflare.
 - No tocar archivos `.env` ni copiar tokens o contraseñas.
-- No reinstalar Docker, Ollama ni Vocero.
+- No reinstalar Docker ni Vocero, ni cambiar el proveedor de IA.
 
 ## ¿Y si el agente no contesta por WhatsApp pero el panel sí carga?
 
 1. Revisa que el interruptor del agente esté prendido en el panel.
 2. Revisa que la PC tenga internet.
-3. Si todo eso está bien y sigue sin contestar, avisa a Victor: puede ser el túnel o el número, y eso no se arregla desde la tienda.
+3. Si todo eso está bien y sigue sin contestar, avisa a Victor: puede ser el túnel, el número o Nea. Al 11 dic 2026 el problema abierto es que Nea recibe los mensajes y no publica la respuesta.

@@ -1,9 +1,11 @@
 @echo off
 REM ============================================================
 REM  ARRANQUE DE VOCERO - MakeUpStore (un clic)
-REM  Enciende todo lo necesario para que el agente de WhatsApp
-REM  funcione: Docker Desktop, Ollama, los contenedores de
-REM  Vocero y el tunel con nombre (servicio cloudflared).
+REM  SCRIPT HISTORICO (11 dic 2026): revisa Docker Desktop,
+REM  Ollama, los contenedores de Vocero y cloudflared.
+REM  Pendiente de actualizar al proveedor vigente (Groq) y
+REM  al tunel rapido/override. No prueba que Jaime conteste:
+REM  Nea todavia no publica respuestas reales.
 REM
 REM  Se puede ejecutar las veces que se quiera: es seguro
 REM  correrlo dos veces, no duplica nada ni borra nada.

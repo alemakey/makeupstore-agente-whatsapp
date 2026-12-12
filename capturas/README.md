@@ -15,8 +15,8 @@ Capturas verificadas del despliegue (panel, agente, webhook). Se enlazan desde e
 
 | # | Archivo | Qué debe mostrar | Estado |
 |---|---|---|---|
-| 5 | `captura-4-mensaje-prueba.jpg` (nombre por confirmar) | Celular con el mensaje de prueba a 33 4942 9617 y la respuesta del agente | ⏳ Pendiente — la prueba del 9 dic falló; se repite en la sucursal antes del demo del 10 dic |
-| 6 | `captura-5-inbox-vocero.jpg` (nombre por confirmar) | Bandeja de Vocero con la conversación de la prueba | ⏳ Pendiente — depende de la prueba real |
+| 5 | `captura-4-mensaje-prueba.jpg` (nombre por confirmar) | Celular con el mensaje de prueba a 33 4942 9617 y la respuesta del agente | ⏳ Pendiente — al 11 dic los mensajes llegan, pero Nea todavía no publica respuesta |
+| 6 | `captura-5-inbox-vocero.jpg` (nombre por confirmar) | Bandeja de Vocero con la conversación de la prueba | ⏳ Pendiente de seleccionar/guardar evidencia; la llegada ya está verificada, la respuesta no |
 
 ## Notas
 

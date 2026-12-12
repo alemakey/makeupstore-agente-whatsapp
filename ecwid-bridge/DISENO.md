@@ -1,15 +1,15 @@
 # Puente Ecwid en vivo para el agente de MakeUpStore — Diseño
 
 **Fecha:** 2 dic 2026 · **Tienda Ecwid:** 34042488 · **Versión:** 1.0 (Fase 1, solo lectura)
-**Estado:** código listo, falta el token de Ecwid (lo genera Victor en su panel) y el despliegue en la PC del negocio.
+**Estado al 11 dic 2026:** código construido y probado localmente (17/17), pero **no desplegado** en la PC del negocio. Por tanto, hoy el agente no consulta Ecwid en vivo.
 
 ## El problema
 
-El agente de WhatsApp (Vocero 2.12.2, Gemma 4B local) hoy solo tiene datos **fijos** en su base
+El agente de WhatsApp (Vocero 2.12.2; proveedor vigente Groq `qwen/qwen3.8-27b`, antes Ollama `gemma3:4b`) hoy solo tiene datos **fijos** en su base
 de conocimiento: dirección, horarios, políticas. Cuando un cliente pregunta "¿cuánto cuesta X?"
 o "¿tienen en existencia?", el agente no tiene de dónde sacar el dato real y puede inventarlo.
 La regla del proyecto es: **todo lo vivo (precio, stock, pedidos, promos) se consulta en Ecwid
-en el momento; el agente nunca inventa**.
+en el momento cuando el puente esté desplegado y verificado. Hoy esa garantía no está operando** porque el puente no está desplegado.
 
 ## La solución: un puente pequeño, aparte de Vocero
 
@@ -17,12 +17,12 @@ Un servicio aparte, `ecwid-bridge`, que vive en la misma PC y en la misma red Do
 Vocero. No se toca nada del código de Vocero: el puente solo **responde preguntas** sobre Ecwid
 por HTTP. Es un programa de Node.js sin dependencias (usa solo lo que ya trae Node), de unos
 pocos cientos de líneas, que consume muy poca RAM: cabe sin problema en la PC del negocio
-(AMD A10, 16 GB) junto a Docker, Ollama y Vocero.
+(AMD A10, 16 GB) junto a Docker y Vocero.
 
 ```
 Cliente por WhatsApp
         ▼
-Vocero (bandeja) → Nea (el agente, Gemma 4B)
+Vocero (bandeja) → Nea (el agente; proveedor vigente Groq `qwen/qwen3.8-27b`)
         │  cuando necesita un dato vivo, llama por HTTP interno
         ▼
 ecwid-bridge  (http://ecwid-bridge:8787, solo red interna de Docker)
@@ -73,7 +73,7 @@ revisar si existe la sección de herramientas del agente.
   filtra**, verificado: hay que paginar y filtrar por nombre aquí). Así la respuesta tarda
   menos de 1 segundo y no se golpea la API en cada mensaje.
 - **Detalle de producto:** caché de 60 segundos por producto.
-- **Pedidos y cupones:** nunca se cachean, siempre en vivo.
+- **Pedidos y cupones:** por diseño no se cachean; se consultarían en vivo cuando el puente esté desplegado.
 - Solo se guardan productos **activados** (`enabled=true`): el agente nunca ofrece productos
   apagados, y el puente no puede activar nada (no tiene permisos de escritura).
 
@@ -100,9 +100,8 @@ ahora con una herramienta real detrás.
   `read_orders`, `read_discount_coupons`, `read_store_profile`). Aunque alguien entrara al
   puente, no podría modificar stock, activar productos ni tocar pedidos: el código solo hace
   GET y el token no tiene permisos de escritura.
-- **Sin puerto publicado:** el puente no se expone a internet. Solo Vocero/Nea lo alcanzan
-  por la red interna de Docker (`http://ecwid-bridge:8787`). Si se configura
-  `BRIDGE_API_KEY`, además exige la cabecera `X-Bridge-Key` en cada llamada.
+- **Sin puerto publicado:** el puente no se expone a internet. Solo Vocero/Nea lo alcanzarían
+  por la red interna de Docker (`http://ecwid-bridge:8787`). **Pendiente de endurecer:** `BRIDGE_API_KEY` debe ser obligatoria en la configuración real; si no se configura, la cabecera `X-Bridge-Key` no debe darse por exigida.
 - **Logs sin secretos:** el puente registra método, ruta, estado y tiempo. Nunca registra
   el token ni el contenido de las respuestas.
 - **Límite interno:** 120 peticiones por minuto; si se supera, responde 429.
@@ -127,6 +126,8 @@ ahora con una herramienta real detrás.
 - No cobra nada: corre en la misma PC, $0 al mes.
 
 ## Pruebas antes de prender el agente con clientes
+
+> Estado: solo están verificadas las pruebas locales 17/17. Las pruebas en PC, con datos reales y de caída siguen pendientes porque el puente no está desplegado.
 
 1. `node test-local.js` → 17 pruebas locales OK (sin red, sin token).
 2. En la PC: `docker exec vocero-app-1 wget -qO- http://ecwid-bridge:8787/health` → `ok:true`.

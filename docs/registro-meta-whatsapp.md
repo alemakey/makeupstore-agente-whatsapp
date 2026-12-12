@@ -2,7 +2,7 @@
 
 Preparada la noche del 26 nov 2026. Fuentes al final.
 
-> **ESTADO AL 10 DIC 2026: LO QUE REALMENTE PASÓ ES DISTINTO A ESTA GUÍA.**
+> **ESTADO AL 11 DIC 2026: LO QUE REALMENTE PASÓ ES DISTINTO A ESTA GUÍA.**
 >
 > - **NO se registró ningún número nuevo.** Victor decidió el 2 dic usar el número EXISTENTE
 >   de MakeUpStore **+52 1 33 4942 9617** (WABA 1251991209669039, Phone Number ID
@@ -27,11 +27,9 @@ Preparada la noche del 26 nov 2026. Fuentes al final.
 >   permisos sobre la WABA). Se registró a mano en Developers el 2 dic 17:16–17:18 con el
 >   túnel rápido de ese día (Meta lo verificó sin error; campo `messages` suscrito, v27.0).
 >   **Re-verificado el 9 dic 23:14–23:17** con el túnel nuevo
->   https://revenues-action-pipes-close.trycloudflare.com (ver
+>   una URL de túnel rápido de esa fecha, hoy histórica/obsoleta (ver
 >   `docs/tunel-estado-2026-12-09.md`).
-> - **Prueba real FALLIDA el 9 dic ~23:27:** el mensaje a 33 4942 9617 no llegó al panel y
->   Meta no registró ningún intento de entrega, porque la app no estaba conectada entonces.
->   Se repite en la sucursal antes del demo del 10 dic 17:30 (ver `docs/informe-pruebas.md`).
+> - **Prueba real:** falló el 9 dic ~23:27 porque el mensaje no llegó. El diagnóstico posterior encontró que ninguna app estaba suscrita a la WABA y no existía `override_callback_uri`; no era un override viejo de Brevo. El 11 dic se corrigieron permisos/acceso y se hizo la suscripción manual con override al túnel rápido; desde las 17:28 los mensajes llegan a la bandeja. **La respuesta del agente sigue pendiente porque Nea no la publica.** Ver `docs/pruebas-y-evidencia-incidentes.md`.
 > - **Pendiente de Meta (sin resolver):** alerta «Método de pago no vinculado o no apto en 2
 >   de tus cuentas» en API Setup. No está verificado si bloquea la respuesta del agente
 >   dentro de una conversación iniciada por el usuario. No se agregó ningún método de pago.

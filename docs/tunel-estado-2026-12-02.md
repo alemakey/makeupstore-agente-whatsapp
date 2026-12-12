@@ -1,11 +1,13 @@
 # Estado del túnel — 2 de diciembre de 2026
 
-## Túnel rápido (actual)
+> **Documento histórico de su fecha.** El estado vigente al 11 dic 2026 está en `README.md` y `docs/pruebas-y-evidencia-incidentes.md`: mensajes llegando, Groq `qwen/qwen3.8-27b` conectado y respuesta de Nea todavía pendiente. Las URL de túnel rápido citadas aquí son históricas/obsoletas, no vigentes.
 
-- **URL:** https://conditioning-alpha-town-decisions.trycloudflare.com
+## Túnel rápido (histórico al 2 dic 2026)
+
+- **URL histórica/obsoleta:** `https://<túnel-rápido-2026-12-02>.trycloudflare.com`
 - **Comando (PowerShell, ventana de Vocero):**
   `cloudflared tunnel --url https://localhost:443 --no-tls-verify --http-host-header localhost`
-- **Estado:** funcionando desde el 2 dic 17:10. La página de Vocero carga por el túnel.
+- **Estado en esa fecha:** funcionando desde el 2 dic 17:10. No es la URL vigente.
 - **`--http-host-header localhost` es obligatorio:** Caddy solo responde cuando la petición
   dice `localhost`; sin esa opción la página llega en blanco (HTTP 200 vacío).
 - **La URL cambia en cada reinicio de cloudflared.** El webhook registrado en Meta apunta
@@ -23,7 +25,7 @@
 - **Dirección fija:** `https://vocero.<dominio-nuevo>` (por ejemplo
   `vocero.makeupstore.com`). No cambia jamás, ni con reinicios.
 - **Requiere:** comprar un dominio nuevo y barato en Cloudflare Registrar, desde la cuenta
-  de Valeria (Valy.mendiola@gmail.com). Un `.com` cuesta ~$10.46 USD/año a precio de costo,
+  de Valeria (correo retirado de este archivo). Un `.com` cuesta ~$10.46 USD/año a precio de costo,
   mismo precio cada año, privacidad WHOIS gratis. El dominio nace con DNS de Cloudflare:
   **no hay que cambiar nameservers en ningún lado**.
 - **makeupstoremx.com NO se toca:** sigue en HostGator (ns90/ns91.hostgator.mx). La zona

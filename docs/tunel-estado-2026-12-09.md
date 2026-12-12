@@ -1,11 +1,13 @@
 # Estado del túnel — 9 de diciembre de 2026
 
-## Túnel rápido (actual)
+> **Documento histórico de su fecha.** El estado vigente al 11 dic 2026 está en `README.md` y `docs/pruebas-y-evidencia-incidentes.md`: mensajes llegando, Groq `qwen/qwen3.8-27b` conectado y respuesta de Nea todavía pendiente. Las URL de túnel rápido citadas aquí son históricas/obsoletas, no vigentes.
 
-- **URL:** https://revenues-action-pipes-close.trycloudflare.com
+## Túnel rápido (histórico al 9 dic 2026)
+
+- **URL histórica/obsoleta:** `https://<túnel-rápido-2026-12-09>.trycloudflare.com`
 - **Comando (PowerShell, ventana de Vocero):**
   `cloudflared tunnel --url https://localhost:443 --no-tls-verify --http-host-header localhost`
-- **Estado:** funcionando desde el 9 dic. La ventana de PowerShell de `cloudflared` en la PC de la sucursal debe seguir abierta.
+- **Estado en esa fecha:** funcionando desde el 9 dic. No es una URL vigente permanente.
 - **`--http-host-header localhost` es obligatorio:** Caddy solo responde cuando la petición dice `localhost`; sin esa opción la página llega en blanco (HTTP 200 vacío).
 - **La URL cambia en cada reinicio de cloudflared.** El webhook registrado en Meta apunta a esta URL: si cloudflared se reinicia, hay que actualizar la Callback URL en Developers (WhatsApp → Configuración) y verificar que Meta la acepta.
 - **No cerrar la ventana de cloudflared** mientras el agente deba recibir mensajes.
@@ -13,14 +15,14 @@
 
 ## Webhook re-verificado con este túnel (9 dic 23:14–23:17)
 
-- Callback URL: `https://revenues-action-pipes-close.trycloudflare.com/api/webhooks/wa/<token>` (el token completo de 64 caracteres que muestra Vocero en Ajustes → WhatsApp).
+- Callback URL histórica: `https://<túnel-rápido-2026-12-09>.trycloudflare.com/api/webhooks/wa/<token>` (token omitido).
 - Verify token: el mismo token completo. La URL anterior en Meta solo traía los primeros 32 caracteres del token; por eso Meta rechazaba la verificación.
 - Campo `messages` suscrito, versión v27.0.
 - En el panel, Ajustes → WhatsApp muestra host `localhost`; Meta no puede alcanzar localhost, por eso en Meta se usa el host del túnel.
 
 ## Túnel anterior (2 dic, sustituido)
 
-- URL: https://conditioning-alpha-town-decisions.trycloudflare.com
+- URL histórica/obsoleta del 2 dic: `https://<túnel-rápido-2026-12-02>.trycloudflare.com`
 - Webhook registrado con esa URL el 2 dic 17:16–17:18 y verificado entonces. Ya no es la URL activa.
 
 ## Túnel con nombre (aplazado)

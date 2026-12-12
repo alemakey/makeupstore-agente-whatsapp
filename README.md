@@ -1,45 +1,46 @@
-# 🤖 Agente de WhatsApp de MakeUpStore — Vocero + Ollama/Gemma 4B
+# 🤖 Agente de WhatsApp de MakeUpStore — Vocero + Groq
 
 [![CI](https://github.com/alemakey/makeupstore-agente-whatsapp/actions/workflows/ci.yml/badge.svg)](https://github.com/alemakey/makeupstore-agente-whatsapp/actions/workflows/ci.yml)
 ![Vocero 2.12.2](https://img.shields.io/badge/Vocero-2.12.2-0070f3?style=for-the-badge)
-![Ollama Gemma 4B](https://img.shields.io/badge/Ollama-Gemma%204B-000000?style=for-the-badge)
+![Groq Qwen](https://img.shields.io/badge/Groq-qwen%2Fqwen3.8--27b-000000?style=for-the-badge)
 ![Docker](https://img.shields.io/badge/Docker-29.7.2-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Node.js 20](https://img.shields.io/badge/Node.js-20-339933?style=for-the-badge&logo=node.js&logoColor=white)
 ![WhatsApp Cloud API](https://img.shields.io/badge/WhatsApp-Cloud%20API-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)
 ![Ecwid](https://img.shields.io/badge/Ecwid-API-ff5a5f?style=for-the-badge)
 ![EC1836 CONOCER](https://img.shields.io/badge/EC1836-CONOCER-8B0000?style=for-the-badge)
 
-> Agente de WhatsApp con IA para **MakeUpStore México** (Tehuacán, Puebla), adaptado de Vocero CRM (código abierto, MIT, https://github.com/kevinrivm/vocero-crm) y desplegado en local en la PC de la sucursal con **Docker + Ollama + Gemma 4B**, conectado a la **API oficial de WhatsApp de Meta** y a la tienda en línea **Ecwid**.
+> Agente de WhatsApp con IA para **MakeUpStore México** (Tehuacán, Puebla), adaptado de Vocero CRM (código abierto, MIT, https://github.com/kevinrivm/vocero-crm) y desplegado en local en la PC de la sucursal con **Docker**. El proveedor de IA configurado al 11 dic 2026 es **Groq** (modelo `qwen/qwen3.8-27b`, conexión probada y guardada como Activa); antes se usó Ollama local con `gemma3:4b`. Los mensajes de WhatsApp sí llegan a la bandeja, pero **el agente todavía no contesta mensajes reales**: Nea recibe los turnos y no publica la respuesta. El puente hacia Ecwid está construido y probado localmente, pero **no está desplegado**, así que hoy no hay consulta en vivo de productos, precios ni existencias.
 >
 > Proyecto para la certificación **EC1836** «Creación de soluciones tecnológicas con Inteligencia Artificial en la modernización digital de la MiPyME» (CONOCER).
 
 **Consultor:** Víctor Alfonso Martínez Reyna — Consultor de IA ·
 **MiPyME:** MakeUpStore México ·
-**Fecha de este documento:** 10 de diciembre de 2026 ·
-**Versión del sistema:** Vocero 2.12.2, Nea 2.0.2, Gemma 4B (`gemma3:4b`) ·
+**Fecha de este documento:** 11 de diciembre de 2026 ·
+**Versión del sistema:** Vocero 2.12.2, Nea 2.0.2, Groq `qwen/qwen3.8-27b` (antes Ollama `gemma3:4b`) ·
 **Repositorio:** público, https://github.com/alemakey/makeupstore-agente-whatsapp
 
 ---
 
-## 📊 Estado general (10 dic 2026)
+## 📊 Estado general (11 dic 2026, noche)
 
 | Parte | Estado |
 |---|---|
-| Instalación local (Vocero 2.12.2, 4 contenedores sanos, panel https://localhost) | ✅ Hecho |
-| IA conectada (Ollama local, Gemma 4B, prueba «Conexión correcta», 3618 ms) | ✅ Hecho |
+| Instalación local (Vocero 2.12.2, panel https://localhost) | ✅ Hecho |
+| Proveedor de IA vigente: Groq `qwen/qwen3.8-27b`, conexión probada correcta y guardada como Activa | ✅ Conectado; **no prueba que el agente conteste** |
+| Proveedor anterior: Ollama local `gemma3:4b` | Histórico; ya no es el proveedor vigente |
 | Agente configurado (Asistente de MakeUpStore, instrucciones, saludo, base de conocimiento) | ✅ Hecho |
-| **Interruptor maestro del agente** | 🟢 **ENCENDIDO** (9 dic 2026) |
-| WhatsApp conectado (número existente 33 4942 9617, token válido, webhook verificado) | ✅ Hecho |
-| **App MakeUpStore conectada a la WABA en Developers (API Setup)** | ✅ Hecho (10 dic 00:15) |
-| **Webhook re-verificado en Meta con el túnel nuevo** | ✅ Hecho (9 dic 23:17) |
-| Túnel rápido activo (URL cambia en cada reinicio) | ✅ Hecho (temporal) |
-| Puente Ecwid (código listo, 17/17 pruebas locales) | ⏳ Pendiente del token |
-| Prueba real de punta a punta (mensaje a 33 4942 9617 con el agente prendido) | ❌ **Fallida el 9 dic; PENDIENTE de repetir** |
-| Evaluación del Laboratorio C-01 a C-10 | ⏳ Iniciada 9 dic 23:42 (8 personas); resultado final sin registrar |
+| **Interruptor maestro del agente / IA en la conversación** | 🟢 **ENCENDIDO / «Respondiendo»** |
+| WhatsApp conectado (número existente 33 4942 9617) | ✅ Hecho |
+| **Suscripción manual exitosa y llegada de mensajes a la bandeja** | ✅ **Verificado el 11 dic 17:28** |
+| **Respuesta real del agente por WhatsApp** | ❌ **PENDIENTE: Nea recibe los turnos despachados y no publica la respuesta** |
+| Puente Ecwid (código listo, 17/17 pruebas locales) | ⏳ **No desplegado**; sin consulta en vivo de productos, precios ni existencias |
+| Evaluación del Laboratorio C-01 a C-10 | ⏳ Sin resultado final registrado |
 | Pruebas de seguridad 1–14 | ⏳ Pendientes |
-| Túnel con nombre (dominio nuevo por comprar) | ⏳ Aplazado (lo sustituye la Fase 2) |
-| Fase 2: VPS 24 h con API de Gemini (en lugar de Ollama local) | ⏳ Decidida 10 dic; después del demo |
+| Respaldo/restauración C-09 | ⏳ Sin probar |
+| Túnel con nombre / VPS 24 h | ⏳ Pendiente |
 | Operación real de semanas (rendimiento, retroalimentación, optimización, cierre) | ⏳ Pendiente (Elemento 4) |
+
+> **Estado honesto de la prueba real:** la llegada de mensajes quedó verificada el 11 dic, pero la respuesta del agente no. El fallo de publicación se observó con Ollama, Gemini, OpenRouter y Groq; por tanto, no se afirma que la prueba de punta a punta haya pasado.
 
 > **Cómo leer este README:** está organizado siguiendo los productos del estándar de competencia EC1836, para que cada sección evidencie el producto que le corresponde: 2.1 entorno de desarrollo, 2.2 solución funcionando, 2.3 informe de pruebas, 2.4 documentación técnica, 3.1 puesta en producción, 3.2 documentación de implementación, 3.3 capacitación, 3.4 acta, y 4.1–4.4 optimización y cierre. En cada sección se dice qué está hecho, qué está pendiente y qué evidencia falta. **Nada de lo pendiente se presenta como terminado.**
 
@@ -48,17 +49,18 @@
 ## 🗺️ Mapa a EC1836
 
 Entregables oficiales en Google Drive (pública, cualquiera con el enlace puede verla): [Carpeta EC1836 - Entrega puntos 1 al 3](https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2)
+
 | Producto EC1836 | Evidencia en este repo | Estado | Entregable en Drive |
 |---|---|---|---|
 | 1.1 Diagnóstico de oportunidades | Contexto en Elemento 1 (el producto vive en el paquete oficial) | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1EI8koczAczDtxiEDA2GO_GuUfB9I34bd/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 1.2 Madurez digital | Contexto en Elemento 1 | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1oozNRF-W3mb3dtOE7qkYFKhjU_gOoNv_/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 1.3 Propuesta | Diagrama en Elemento 1 (`diagramas/diagrama-1-3-mejorado.png`) | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1RsFkqea72tNalm0BJfV70AFt6VMIweFw/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 1.4 Propuesta autorizada (firmada) | Contexto en Elemento 1 (la firmada vive en el paquete oficial) | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1yTsyd19SUBWbXNg_lpOoYv7LQlROR_sh/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 1.4 Propuesta autorizada | Contexto en Elemento 1 (el documento vive en el paquete oficial) | ⏳ Fecha exacta y firma visible pendientes de confirmar por Víctor | [Ver en Drive](https://docs.google.com/document/d/1yTsyd19SUBWbXNg_lpOoYv7LQlROR_sh/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.1 Entorno de desarrollo | Estructura, `ecwid-bridge/package.json`, `docs/manuales/manual-instalacion.md`, `.env.example` | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1_JNFxT2fsEyKRXkkeJMSzzVi991cd-6J/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 2.2 Solución funcionando | Panel, agente, WhatsApp, capturas en `capturas/` | ✅ Hecho (con pendientes de verificación) | [Ver en Drive](https://docs.google.com/document/d/1NkKST7BRm46NFXb_6GVA6Cu8DcT3Azy2/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 2.2 Solución funcionando | Panel, agente, WhatsApp, capturas en `capturas/` | ⏳ Parcial: mensajes llegan; falta que Nea publique la respuesta | [Ver en Drive](https://docs.google.com/document/d/1NkKST7BRm46NFXb_6GVA6Cu8DcT3Azy2/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.3 Informe de pruebas | `docs/informe-pruebas.md` | ⏳ Parcial (resultados reales + pendientes sin inventar) | [Ver en Drive](https://docs.google.com/document/d/13V3VRVRwySapueAX9PDKZkSKwgSUqPXR/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 2.4 Documentación técnica | Esta sección + `docs/instalacion-local.md` + diagrama de arquitectura | ✅ Hecho (falta: parámetros del modelo, que el panel no expone) | [Ver en Drive](https://docs.google.com/document/d/13KjfSyRq-vYSZ6RQ-HH44fxAbg-EItyr/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 3.1 Puesta en producción | Instalación en la PC, capturas en `capturas/` | ✅ Hecho (con pendientes) | [Ver en Drive](https://docs.google.com/document/d/1imFzod_FEqOlnk24gKDkKzZZS51w5oOg/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 2.4 Documentación técnica | Esta sección + `docs/instalacion-local.md` + diagrama de arquitectura | ⏳ Parcial: parámetros del modelo pendientes de verificar; diagramas por actualizar al proveedor vigente | [Ver en Drive](https://docs.google.com/document/d/13KjfSyRq-vYSZ6RQ-HH44fxAbg-EItyr/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 3.1 Puesta en producción | Instalación en la PC, capturas en `capturas/` | ⏳ Parcial: falta respuesta real, C-09 y seguridad 1–14 | [Ver en Drive](https://docs.google.com/document/d/1imFzod_FEqOlnk24gKDkKzZZS51w5oOg/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.2 Documentación de implementación | Esta sección + diagrama de infraestructura + respaldo | ✅ Parcial | [Ver en Drive](https://docs.google.com/document/d/1tTSwT_XwP-5jPGD-ok7gpGCSwQALs06v/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.3 Capacitación | Manuales en `docs/manuales/` | ⏳ Materiales listos, sesión por hacer | [Reporte](https://docs.google.com/document/d/1_Ka9GeX4GxJrjEJ7Y7v1jKajsxxsd_ap/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) · [Láminas](https://docs.google.com/presentation/d/1fim4Htht7uF2X-hTRqr8kYBiP9QP1p8z/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.4 Acta final | Formato en el paquete oficial, sin firmar | ⏳ Pendiente | [Ver en Drive](https://docs.google.com/document/d/1lvsrVW7bIAchIDm6Nj3Ajmhq_j5kKv75/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
@@ -81,19 +83,19 @@ Caddy (80/443) → Vocero app (Next.js, :3000 interno)
         │                 │
         │                 ├─ Postgres 16 (base "vocero")
         │                 └─ Nea 2.0.2 (el agente, :8000 interno)
-        │                       │  modelo local por HTTP
+        │                       │  proveedor configurado en Vocero
         │                       ▼
-        │                 Ollama (Gemma 4B, gemma3:4b) — en la PC, fuera de Docker
-        │                       │  datos en vivo (cuando esté el token)
-        ▼
-ecwid-bridge (Node.js, :8787, solo red interna de Docker)
-        │  GET a la API de Ecwid (solo lectura)
-        ▼
-Ecwid — tienda 34042488 (productos, precios, stock, pedidos, cupones)
+        │                 Groq — qwen/qwen3.8-27b (antes Ollama gemma3:4b)
+        │                       ⚠ Nea recibe el turno, pero aún no publica respuesta
+        │
+        └─ ecwid-bridge (Node.js, :8787) — construido, NO desplegado
+                                │  GET a la API de Ecwid (solo lectura), cuando se despliegue
+                                ▼
+                         Ecwid — tienda 34042488 (productos, precios, stock, pedidos, cupones)
 ```
 
-- **Fase 1 (actual):** agente de sucursal, PC del negocio, lunes a sábado 10:00–20:00.
-- **Fase 2 (después del demo del 10 dic):** agente 24 h en un VPS, con la **API de Gemini** en lugar de Ollama local (decisión del 10 dic 2026). Se acaba el túnel diario y la PC no tiene que estar prendida. Sin VPS comprado todavía y sin API key todavía.
+- **Fase 1 (actual):** agente de sucursal, PC del negocio, lunes a sábado 10:00–20:00. Los mensajes llegan a Vocero; la respuesta automática sigue pendiente por Nea.
+- **Fase 2:** agente 24 h en un VPS, pendiente. No se afirma un proveedor definitivo para esa fase en este documento.
 - **PC:** DESKTOP-6PKPM9L, AMD A10-7860K, 16 GB RAM DDR3, SSD 112 GB.
 
 ---
@@ -113,7 +115,7 @@ Ecwid — tienda 34042488 (productos, precios, stock, pedidos, cupones)
 │   ├── DISENO.md                 (diseño: endpoints, caché, seguridad, límites)
 │   └── como-generar-token-ecwid-solo-lectura.md
 ├── arranque-un-clic/             (arranque de un clic + túnel con nombre)
-│   ├── arranque-vocero.bat       (levanta Docker, Ollama, Vocero y revisa el túnel)
+│   ├── arranque-vocero.bat       (script histórico: levanta Docker, Ollama, Vocero y revisa el túnel; pendiente de actualizar al proveedor vigente)
 │   ├── instalar-acceso-directo.md
 │   ├── tunel-con-nombre.md       (runbook del túnel con nombre)
 │   └── si-se-reinicia-la-pc.md   (nota para el personal)
@@ -130,7 +132,7 @@ Ecwid — tienda 34042488 (productos, precios, stock, pedidos, cupones)
 └── docs/
     ├── ESTADO-2026-12-02.md      (estado detallado a la noche del 2 dic 2026)
     ├── ESTADO-2026-12-10.md      (estado detallado al 10 dic 2026)
-    ├── instalacion-local.md      (guía de instalación local de Vocero + Gemma)
+    ├── instalacion-local.md      (guía histórica de instalación local de Vocero + Ollama/Gemma; ver nota de estado vigente)
     ├── registro-meta-whatsapp.md (guía de registro en Meta y WhatsApp)
     ├── instrucciones-agente.md   (nombre, instrucciones, saludo y base de conocimiento)
     ├── informe-pruebas.md        (producto 2.3: resultados reales y pendientes)
@@ -145,13 +147,13 @@ Ecwid — tienda 34042488 (productos, precios, stock, pedidos, cupones)
 **No incluido en este repo (a propósito):**
 - El código de Vocero: es el repo público de Kevin Belier (https://github.com/kevinrivm/vocero-crm); aquí solo se documenta cómo se despliega. Se clona de ahí (versión 2.12.2).
 - El paquete de la acreditación (productos 1.1–4.4): eso es certificación, no despliegue; vive aparte. Este README solo se organiza siguiendo su estructura.
-- Ningún secreto: no hay tokens, contraseñas ni archivos `.env` con valores (ver «Seguridad» al final).
+- Ningún secreto: no hay tokens, contraseñas ni archivos `.env` con valores (ver «Seguridad» al final). Los correos personales se retiraron de los archivos vigentes en la revisión del 11 dic 2026; el historial Git anterior puede seguir conteniéndolos y requiere decisión de Víctor.
 
 ---
 
 ## Elemento 1 — Diagnóstico y propuesta (contexto, fuera de este repo)
 
-Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (propuesta) y 1.4 (propuesta autorizada, firmada por Valeria Mendiola Cortes ~23 nov 2026) existen en el paquete oficial de la acreditación, no en este repositorio. Se resumen aquí solo como contexto: la MiPyME es MakeUpStore México (mayoreo desde 1 pieza, Tehuacán, Puebla); la solución propuesta es un agente de WhatsApp a la medida que atiende clientes, consulta el catálogo, los precios y las existencias, toma pedidos y da seguimiento cuando el pedido ya se envió; Fase 1 local en la PC de la sucursal (10:00–20:00) y Fase 2 en un VPS (24 h).
+Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (propuesta) y 1.4 (propuesta autorizada) existen en el paquete oficial de la acreditación, no en este repositorio. **La fecha exacta de firma de 1.4 y la firma visible están pendientes de confirmar por Víctor; no se registra aquí una fecha aproximada como si fuera exacta.** Se resumen aquí solo como contexto: la MiPyME es MakeUpStore México (mayoreo desde 1 pieza, Tehuacán, Puebla); la solución propuesta es un agente de WhatsApp a la medida para atender clientes y, cuando el puente Ecwid esté desplegado, consultar catálogo, precios y existencias. Hoy ese puente no está desplegado y el agente aún no publica respuestas reales. Fase 1 local en la PC de la sucursal (10:00–20:00) y Fase 2 en un VPS (24 h), pendiente.
 
 **Diagrama de la propuesta (producto 1.3):**
 
@@ -163,29 +165,29 @@ Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (p
 
 **Evidencia en este repo:** la estructura de carpetas (`ecwid-bridge/`, `arranque-un-clic/`, `docs/`, `diagramas/`, `capturas/`), el archivo de dependencias del puente (`ecwid-bridge/package.json`, sin dependencias, Node ≥ 20), las instrucciones de instalación, configuración y ejecución en este README y en `docs/manuales/manual-instalacion.md`, y la plantilla de variables de entorno (`ecwid-bridge/.env.example`, sin valores reales).
 
-**Stack (según la propuesta autorizada):** Docker Desktop + Ollama + Gemma 4B local + Vocero 2.12.2 + Nea 2.0.2 + PostgreSQL 16 + Caddy + `ecwid-bridge` (Node.js) + túnel Cloudflare. Repositorio de la solución: este repo (código propio: puente y scripts) más el repo público de Vocero, que se clona (no se copia aquí).
+**Stack instalado/configurado:** Docker Desktop + Vocero 2.12.2 + Nea 2.0.2 + PostgreSQL 16 + Caddy + túnel Cloudflare. Proveedor de IA vigente al 11 dic 2026: Groq `qwen/qwen3.8-27b`; Ollama `gemma3:4b` fue el proveedor anterior. `ecwid-bridge` (Node.js) está construido y probado localmente, pero no desplegado. Repositorio de la solución: este repo (código propio: puente y scripts) más el repo público de Vocero, que se clona (no se copia aquí).
 
-**Variables de entorno y credenciales:** separadas del código. El `.env` de Vocero vive solo en la PC (`C:\Windows\System32\vocero\.env`, secretos generados con `pnpm init-env`, nunca mostrados). El `.env` del puente vive solo en la PC (`ecwid-bridge/.env`, con el token de Ecwid que genera Victor). En este repo solo hay plantillas `.env.example`.
+**Variables de entorno y credenciales:** separadas del código. El `.env` de Vocero vive solo en la PC (`C:\Windows\System32\vocero\.env`, secretos generados con `pnpm init-env`, nunca mostrados). Las credenciales del puente, cuando se despliegue, deben vivir solo en la PC (`ecwid-bridge/.env`). En este repo solo hay plantillas `.env.example`, sin valores reales.
 
-**Historial de cambios:** este repo lleva control de versiones con Git (ver `git log`). Cambios principales: 28 nov 2026, instalación base (Docker, Ollama, Gemma, imagen Vocero 2.7.0); 2 dic 2026, actualización a Vocero 2.12.2, IA conectada, agente configurado, WhatsApp conectado, puente Ecwid construido, arranque en un clic preparado; 9–10 dic 2026, agente corregido (de configuración de demostración a Asistente de MakeUpStore), bandeja limpia, webhook re-verificado con túnel nuevo, app conectada a la WABA en Developers, repo público, diagramas Archify y capturas agregadas.
+**Historial de cambios:** este repo lleva control de versiones con Git (ver `git log`). Cambios principales: 28 nov 2026, instalación base (Docker, Ollama, `gemma3:4b`, imagen Vocero 2.7.0); 2 dic 2026, actualización a Vocero 2.12.2, IA conectada, agente configurado, WhatsApp conectado, puente Ecwid construido, arranque en un clic preparado; 9–10 dic 2026, agente corregido (de el agente anterior a Asistente de MakeUpStore), bandeja limpia, webhook re-verificado, app conectada a la WABA en Developers, repo público, diagramas Archify y capturas agregadas; 11 dic 2026, suscripción manual exitosa, mensajes llegando a la bandeja y proveedor vigente Groq `qwen/qwen3.8-27b`, con la respuesta real todavía pendiente por Nea.
 
-**Pendiente en 2.1:** nada del entorno local; el puente aún no está desplegado en la PC (falta el token de Ecwid).
+**Pendiente en 2.1:** desplegar el puente Ecwid en la PC y verificar su operación; actualizar diagramas y script de arranque al proveedor vigente.
 
 ---
 
-## 2.2 — Solución funcionando ✅ (con pendientes de verificación)
+## 2.2 — Solución funcionando ⏳ PARCIAL
 
-**Qué hace el agente:** atiende clientes por WhatsApp en español, con mensajes cortos. Consulta productos, precios y existencias; toma pedidos (nombre, producto, cantidad, ciudad y código postal); da seguimiento de envíos con la guía; informa horario, dirección y formas de pago; escala a una persona cuando el cliente lo pide, cuando es una queja o una devolución, o cuando no tiene el dato. Nunca inventa precios, existencias ni estados de pedido: si no tiene el dato, dice que lo va a verificar con la tienda.
+**Alcance configurado del agente:** atender clientes por WhatsApp en español, con mensajes cortos; informar horario, dirección y formas de pago; escalar a una persona cuando el cliente lo pida, cuando sea una queja o una devolución, o cuando no tenga el dato. La consulta de productos, precios, existencias, pedidos y cupones en Ecwid depende del puente `ecwid-bridge`, que está construido y probado localmente (17/17), pero **no desplegado**; por tanto, hoy el agente no consulta esos datos en vivo y no debe afirmarse que nunca inventa precios o existencias. La instrucción de respaldo es decir que lo verificará con la tienda (ver `docs/instrucciones-agente.md`).
 
-**Backend operativo:** Vocero 2.12.2 con 4 contenedores sanos en la PC (app, Postgres, Caddy, Nea). Panel en https://localhost. Base de datos PostgreSQL 16 (`vocero`).
+**Backend:** Vocero 2.12.2 en la PC (app, Postgres, Caddy, Nea). Panel en https://localhost. Base de datos PostgreSQL 16 (`vocero`). Los mensajes de WhatsApp llegan a la bandeja desde la suscripción manual exitosa del 11 dic 17:28.
 
-**Integración con IA:** Ollama local, modelo `gemma3:4b`, proveedor «Otro compatible con OpenAI», Base URL `http://host.docker.internal:11434/v1`. Prueba de conexión: «Conexión correcta (3618 ms)» el 2 dic 2026. Manejo de errores: si el modelo no contesta, el agente no inventa; la regla de respaldo está en sus instrucciones (ver `docs/instrucciones-agente.md`).
+**Integración con IA vigente:** Groq, modelo `qwen/qwen3.8-27b`, conexión probada correcta y guardada como Activa el 11 dic 2026. Antes se usó Ollama local con `gemma3:4b` (prueba histórica «Conexión correcta (3618 ms)» el 2 dic 2026). **La conexión del proveedor no equivale a una respuesta publicada:** Nea recibe los turnos y todavía no publica la respuesta del agente.
 
 **Interfaz:** panel web de Vocero en https://localhost (bandeja, agente, ajustes). Se usa desde la PC de la sucursal.
 
 **Base de datos y respaldos:** PostgreSQL local en contenedor Docker. **Pendiente:** procedimiento de respaldo automatizado configurado y probado (restauración C-09). Hoy el respaldo es manual (ver `docs/manuales/manual-instalacion.md`, §15); el procedimiento automático se documenta en 3.2 cuando quede configurado.
 
-**Seguridad aplicada:** tokens fuera del código (variables de entorno en la PC); el puente Ecwid es de solo lectura (solo GET, token sin permisos de escritura); el puente no publica puerto (solo red interna de Docker) y puede exigir cabecera `X-Bridge-Key`; el panel usa contraseña propia y certificado local; la base de conocimiento del agente no incluye datos personales de clientes. Protección de datos personales: el aviso de privacidad de la tienda ya incluye el tratamiento por el agente de IA (LFPDPPP).
+**Seguridad aplicada y pendiente:** tokens fuera del código (variables de entorno en la PC); el puente Ecwid es de solo lectura (solo GET) y no publica puerto (solo red interna de Docker). **Pendiente de endurecer antes de desplegarlo:** la cabecera `X-Bridge-Key` debe ser obligatoria en la configuración real y debe revisarse el riesgo de consultar pedidos por un teléfono controlado por el modelo. El panel usa contraseña propia y certificado local; la base de conocimiento del agente no incluye datos personales de clientes. Protección de datos personales: el aviso de privacidad de la tienda ya incluye el tratamiento por el agente de IA (LFPDPPP).
 
 **Evidencia (capturas):**
 
@@ -195,38 +197,43 @@ Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (p
 
 ![Comportamiento del agente — tono, saludo y base de conocimiento](capturas/captura-1-agente-comportamiento-v2.jpg)
 
-**Pendiente en 2.2:** verificación en vivo de la solución completa (prueba real con el número — falló el 9 dic, ver 2.3 — y pruebas del Laboratorio); respaldo automatizado de la base de datos; parámetros del modelo (Temperatura, máximo de tokens): el panel de Vocero no los expone, así que quedan en los valores por defecto del modelo y se registran así (ver 2.4).
+**Pendiente en 2.2:** que Nea publique una respuesta real por WhatsApp; completar y registrar el Laboratorio C-01 a C-10; respaldo automatizado y restauración C-09 probada; parámetros del modelo (temperatura y máximo de tokens) **pendientes de verificar en la configuración real**, sin valores inventados (ver 2.4).
 
 ---
 
-## 2.3 — Informe de pruebas ⏳ PARCIAL (estado real al 10 dic 2026)
+## 2.3 — Informe de pruebas ⏳ PARCIAL (estado real al 11 dic 2026)
 
 Detalle completo en [`docs/informe-pruebas.md`](docs/informe-pruebas.md). Resumen:
 
 **Resultados ejecutados (con fecha, responsable y versión):**
 - Pruebas P-01 a P-06 (funcionales básicas): **ejecutadas el 28 nov 2026** (reportadas).
 - Pruebas locales del puente Ecwid (`node test-local.js`): **17/17 OK** (sin red, sin token), ejecutadas el 2 dic 2026.
-- Prueba de conexión IA: **OK** («Conexión correcta», 3618 ms), 2 dic 2026.
-- Prueba Docker → Ollama: **OK** (`docker exec vocero-app-1 wget … /api/tags` devuelve `gemma3:4b`), 2 dic 2026.
-- Verificación del webhook en Meta: **OK** (Meta aceptó el callback sin error, campo `messages` suscrito), 2 dic 2026 y **re-verificado el 9 dic 2026 23:14–23:17** con el túnel nuevo.
+- Prueba histórica de conexión IA con Ollama: **OK** («Conexión correcta», 3618 ms), 2 dic 2026.
+- Prueba histórica Docker → Ollama: **OK** (`docker exec vocero-app-1 wget … /api/tags` devuelve `gemma3:4b`), 2 dic 2026.
+- Verificación del webhook en Meta: **OK** (Meta aceptó el callback sin error, campo `messages` suscrito), 2 dic 2026 y **re-verificado el 9 dic 2026 23:14–23:17** con el túnel de esa fecha (URL histórica, no vigente).
+- Suscripción manual exitosa y llegada de mensajes a la bandeja: **OK el 11 dic 2026 17:28**.
+- Conexión del proveedor vigente Groq `qwen/qwen3.8-27b`: **probada correcta y guardada como Activa el 11 dic 2026**. Esto no demuestra todavía una respuesta publicada por Nea.
 
 **Pendiente (sin ejecutar, sin inventar resultados):**
-- **Prueba real de punta a punta: FALLIDA el 9 dic 2026 ~23:27.** Victor mandó un mensaje a 33 4942 9617; no llegó al panel (bandeja en 0 a las 23:28 y tras recargar a las 23:30) y Meta no registró ningún intento de entrega (sin HTTP, sin reintentos, sin alerta). Causa: la app no estaba conectada a la WABA en ese momento. La conexión se completó el 10 dic 00:15 (ver 3.1). **La prueba se repite en la sucursal antes del demo del 10 dic 17:30.**
-- Evaluación del Laboratorio C-01 a C-10: **iniciada el 9 dic 23:42 con 8 personas; a las 23:45 iba 1/8. Resultado final y respuestas: sin registrar.** El score 83 del 4 dic era de la configuración anterior del agente; no se usa como resultado del agente actual.
+- **Prueba real de punta a punta: INCOMPLETA.** El 9 dic 2026 ~23:27 el mensaje no llegó al panel. El 11 dic 2026, tras la suscripción manual exitosa de las 17:28, los mensajes sí llegaron a la bandeja y la IA quedó en «Respondiendo»; sin embargo, **Nea recibió los turnos y no publicó ninguna respuesta**. El mismo resultado se observó con Ollama, Gemini, OpenRouter y Groq. Por tanto, la llegada está verificada, pero la respuesta real sigue pendiente.
+- Evaluación del Laboratorio C-01 a C-10: **sin resultado final registrado**. El score 83 del 4 dic era del agente anterior (el agente anterior); no se usa como resultado del agente actual.
 - Pruebas de seguridad 1–14 (con evidencia por prueba): sin ejecutar.
+- Respaldo/restauración C-09: sin probar.
 - Plan de contingencia ante interrupción del servicio (qué pasa si se cae la PC, el túnel o Ecwid — la base está en `arranque-un-clic/si-se-reinicia-la-pc.md`, falta probarlo).
 
-**Para completar 2.3 hace falta:** correr las pruebas en el panel con Victor, anotar fecha, responsable y versión evaluada (Vocero 2.12.2 + Nea 2.0.2 + Gemma 4B), y registrar cada resultado con su evidencia (captura o registro).
+**Para completar 2.3 hace falta:** diagnosticar y corregir la publicación de respuestas en Nea; repetir la prueba real y registrar fecha, responsable, versión evaluada (Vocero 2.12.2 + Nea 2.0.2 + proveedor/modelo vigente) y evidencia; completar C-01 a C-10, seguridad 1–14, C-09 y contingencia sin inventar resultados.
 
 ---
 
-## 2.4 — Documentación técnica ✅ (parcial: faltan parámetros del modelo)
+## 2.4 — Documentación técnica ⏳ PARCIAL
 
-**Arquitectura:** ver el diagrama al inicio de este README y `docs/instalacion-local.md`. Componentes y flujos: cliente WhatsApp → API de Meta → túnel Cloudflare → Caddy → Vocero app → Nea → Ollama (Gemma 4B); Nea → ecwid-bridge → API de Ecwid; Vocero app → PostgreSQL.
+**Arquitectura vigente:** cliente WhatsApp → API de Meta → túnel Cloudflare → Caddy → Vocero app → Nea → Groq `qwen/qwen3.8-27b`; Vocero app → PostgreSQL. El flujo Nea → `ecwid-bridge` → API de Ecwid está diseñado y el puente está probado localmente, pero **no desplegado**. Ollama `gemma3:4b` corresponde a la etapa anterior.
 
-![Diagrama de arquitectura del sistema — Vocero + Ollama + Ecwid (EC1836 2.4)](diagramas/diagrama-arquitectura-sistema.png)
+> Los diagramas Archify enlazados en este repo todavía representan la etapa con Ollama y deben regenerarse antes de presentarlos como arquitectura vigente.
 
-**Endpoints del puente Ecwid** (base interna `http://ecwid-bridge:8787`, todos GET, JSON; detalle en `ecwid-bridge/DISENO.md`):
+![Diagrama histórico de arquitectura del sistema — Vocero + Ollama + Ecwid (EC1836 2.4; pendiente de actualizar)](diagramas/diagrama-arquitectura-sistema.png)
+
+**Endpoints diseñados del puente Ecwid** (base interna prevista `http://ecwid-bridge:8787`, todos GET, JSON; detalle en `ecwid-bridge/DISENO.md`). **El puente no está desplegado, así que estos endpoints no están operando en producción:**
 
 | Endpoint | Uso | Respuesta / error |
 |---|---|---|
@@ -234,42 +241,42 @@ Detalle completo en [`docs/informe-pruebas.md`](docs/informe-pruebas.md). Resume
 | `GET /v1/search?q=…&limit=8` | Buscar productos por nombre | Productos (caché 15 min) |
 | `GET /v1/product/{id}` | Precio, stock, opciones y variantes | Detalle (caché 60 s) |
 | `GET /v1/product/sku/{sku}` | Lo mismo, por SKU exacto | Directo a Ecwid |
-| `GET /v1/order?phone=…` | Últimos pedidos del cliente | Siempre en vivo |
-| `GET /v1/coupons` | Cupones vigentes | Siempre en vivo |
+| `GET /v1/order?phone=…` | Últimos pedidos del cliente | Diseño: sin caché |
+| `GET /v1/coupons` | Cupones vigentes | Diseño: sin caché |
 | `GET /v1/catalog/stats` | Productos activos en caché | Catálogo (caché 15 min) |
 
-Si Ecwid no responde: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"}` y el agente dice la frase de respaldo y pasa a una persona. Límite interno: 120 peticiones/min (429 si se supera).
+Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"}` y el agente debería decir la frase de respaldo y pasar a una persona. Límite interno diseñado: 120 peticiones/min (429 si se supera). Este comportamiento aún no está verificado en producción porque el puente no está desplegado.
 
 **Mantenimiento y actualización:** `docs/manuales/manual-instalacion.md` (reinstalación y fallos) y `ecwid-bridge/README.md` (actualizar el puente: copiar archivos nuevos y `docker compose up -d --build ecwid-bridge`; quitarlo: `docker compose down ecwid-bridge`).
 
 **Decisiones técnicas (con justificación):**
-- Modelo local Gemma 4B en vez de API en la nube: la PC (A10, 16 GB) solo admite un modelo pequeño; sin costo por consulta y sin depender de internet para la IA.
+- Etapa inicial con modelo local `gemma3:4b` mediante Ollama: se eligió por las limitaciones de la PC (A10, 16 GB). El 11 dic 2026 el proveedor configurado cambió a Groq `qwen/qwen3.8-27b`; la respuesta real sigue pendiente por Nea.
 - Despliegue local Fase 1 (Docker en la PC) en vez de nube: la sucursal opera 10:00–20:00 y el agente atiende en ese horario; la nube queda para la Fase 2 (24 h).
-- Proveedor «Otro compatible con OpenAI» apuntando a Ollama: el panel de Vocero no trae opción Ollama; el endpoint compatible de Ollama (`/v1`) lo resuelve sin tocar código.
+- Proveedor «Otro compatible con OpenAI»: se usó primero para Ollama local y después para conectar Groq sin tocar el código de Vocero.
 - Puente aparte en vez de modificar Vocero: Vocero no trae Ecwid; no se toca su código (se actualiza desde el repo público) y el puente se puede quitar sin afectar nada.
 - Túnel rápido por ahora (la URL cambia en cada reinicio): el túnel con nombre con dominio nuevo quedó aplazado; la Fase 2 (VPS con URL fija) lo sustituye.
 - Búsqueda del puente en local (paginando el catálogo): el parámetro `keyword` de Ecwid no filtra (verificado); el puente filtra por nombre en local.
-- **Fase 2 con API de Gemini (decisión del 10 dic 2026, después del demo):** el VPS correrá Vocero sin modelo local; el modelo será la API de Gemini (endpoint compatible con OpenAI), en lugar de Ollama. La API key se obtiene en Google AI Studio (capa gratuita) y es aparte de Gemini Plus. Modelo por elegir; no se usa OpenRouter.
+- **Fase 2 / VPS 24 h:** pendiente. No se registra aquí un proveedor definitivo ni un VPS ya contratado.
 
-**Configuración de IA:** modelo `gemma3:4b` (Ollama, local); proveedor «Otro compatible con OpenAI»; Base URL `http://host.docker.internal:11434/v1`; prompts: instrucciones del agente, reglas de escalado y saludo en `docs/instrucciones-agente.md`. **Parámetros del modelo (Temperatura, máximo de tokens): el panel de Vocero no los expone.** Quedan en los valores por defecto del modelo y se registran así; si una versión futura del panel los muestra, se anotan aquí con su justificación.
+**Configuración de IA vigente:** Groq, modelo `qwen/qwen3.8-27b`, conexión probada correcta y guardada como Activa el 11 dic 2026. Configuración histórica anterior: Ollama local `gemma3:4b`, proveedor «Otro compatible con OpenAI», Base URL `http://host.docker.internal:11434/v1`. Prompts: instrucciones del agente, reglas de escalado y saludo en `docs/instrucciones-agente.md`. **Parámetros del modelo (temperatura y máximo de tokens): pendientes de verificar en la configuración real; no se registran valores supuestos.**
 
-**Dependencias externas (con versión y licencia):** Vocero 2.12.2 (MIT, kevinrivm/vocero-crm); Nea 2.0.2 (ghcr.io/kevinrivm/nea-agent); PostgreSQL 16-alpine; Caddy; Node.js 20-alpine (puente); Ollama 0.40.19 (versión registrada al instalar el 28 nov) + Gemma 4B; cloudflared 2026.11.2; Docker 29.7.2 (motor, verificado en captura). Actualización: Vocero y Nea se actualizan desde sus repos oficiales; el puente, desde este repo.
+**Dependencias externas (con versión y licencia):** Vocero 2.12.2 (MIT, kevinrivm/vocero-crm); Nea 2.0.2 (ghcr.io/kevinrivm/nea-agent); PostgreSQL 16-alpine; Caddy; Node.js 20-alpine (puente); Groq (servicio externo, modelo `qwen/qwen3.8-27b`); Ollama 0.40.19 + `gemma3:4b` como etapa histórica; cloudflared 2026.11.2; Docker 29.7.2 (motor, verificado en captura). Actualización: Vocero y Nea se actualizan desde sus repos oficiales; el puente, desde este repo.
 
 ---
 
-## 3.1 — Puesta en producción ✅ (con pendientes)
+## 3.1 — Puesta en producción ⏳ PARCIAL
 
-**Solución instalada y operativa:** Vocero 2.12.2 en la PC de la sucursal, 4 contenedores sanos, panel https://localhost, IA conectada y respondiendo, agente configurado (interruptor maestro ENCENDIDO desde el 9 dic), WhatsApp conectado (33 4942 9617), app conectada a la WABA en Developers el 10 dic 00:15 y webhook re-verificado en Meta el 9 dic 23:17 con el túnel nuevo.
+**Solución instalada, todavía no operativa de punta a punta:** Vocero 2.12.2 en la PC de la sucursal, panel https://localhost, agente configurado e IA en «Respondiendo», WhatsApp conectado (33 4942 9617) y mensajes llegando a la bandeja desde la suscripción manual exitosa del 11 dic 17:28. **Nea aún no publica la respuesta del agente**, por lo que no se afirma producción completa.
 
 **Evidencia (webhook verificado en Meta):**
 
 ![Developers — webhook de WhatsApp verificado, campo messages suscrito](capturas/captura-3-developers-webhook-verificado.jpg)
 
-**Modelos/servicios de IA en producción:** Ollama + Gemma 4B respondiendo en local (prueba 3618 ms). Consumo de tokens/créditos: el modelo es local, **costo por consulta $0 USD**; no hay API de IA de pago en Fase 1. (En Fase 2, con la API de Gemini, se anota el procedimiento de monitoreo de consumo.)
+**Modelo/servicio de IA configurado:** Groq `qwen/qwen3.8-27b`, conexión probada correcta y guardada como Activa. No se registra consumo ni costo de respuestas reales porque Nea todavía no publica ninguna. Ollama + `gemma3:4b` fue la configuración histórica anterior.
 
 **Base de datos de producción:** PostgreSQL local en Docker. **Pendiente:** respaldos automatizados configurados (ver 2.2 y §15 del manual de instalación).
 
-**Medidas de seguridad en producción:** panel con contraseña propia; tokens solo en la PC (variables de entorno); puente sin puerto publicado; aviso de privacidad de la tienda con el tratamiento por IA. **Pendiente:** pruebas de seguridad 1–14 (ver 2.3) y la prueba real de punta a punta (repetir en la sucursal antes del demo).
+**Medidas de seguridad en producción:** panel con contraseña propia; tokens solo en la PC (variables de entorno); puente sin puerto publicado; aviso de privacidad de la tienda con el tratamiento por IA. **Pendiente:** diagnosticar Nea y lograr una respuesta real; pruebas de seguridad 1–14 (ver 2.3); respaldo/restauración C-09.
 
 **Pendiente de Meta (sin resolver):** alerta «Método de pago no vinculado o no apto en 2 de tus cuentas» en API Setup. No está verificado si bloquea la respuesta del agente dentro de una conversación iniciada por el usuario; la prueba real lo dirá. No se agregó ningún método de pago.
 
@@ -277,7 +284,7 @@ Si Ecwid no responde: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"}` y el
 
 ## 3.2 — Documentación de implementación ✅ (parcial)
 
-![Diagrama de infraestructura de producción — PC de sucursal y Fase 2 VPS (EC1836 3.2)](diagramas/diagrama-infraestructura-produccion.png)
+![Diagrama histórico de infraestructura — PC de sucursal y Fase 2 VPS (EC1836 3.2; pendiente de actualizar a Groq y al estado de Nea)](diagramas/diagrama-infraestructura-produccion.png)
 
 - **Diagrama de infraestructura:** arriba (también en `diagramas/diagrama-infraestructura-produccion.png`).
 - **Pasos ejecutados y resultados:** `docs/instalacion-local.md` (sección Progreso), `docs/ESTADO-2026-12-10.md` y `docs/informe-pruebas.md`.
@@ -318,7 +325,7 @@ No existe todavía: requiere aplicar instrumentos de satisfacción a los usuario
 
 ## 4.3 — Plan de optimización ⏳ PENDIENTE (requiere 4.1 y 4.2)
 
-No existe todavía: se elabora con los datos de rendimiento y retroalimentación. Mejoras ya previstas (sin estimar hasta medir): pasar el agente a VPS (Fase 2, 24 h, con API de Gemini); ajustes de prompts y calibración del modelo según la calidad observada; estrategia de actualización ante cambios de modelos, tecnologías y normatividad.
+No existe todavía: se elabora con los datos de rendimiento y retroalimentación. Mejoras ya previstas (sin estimar hasta medir): pasar el agente a VPS (Fase 2, 24 h, proveedor por confirmar); ajustes de prompts y calibración del modelo según la calidad observada; estrategia de actualización ante cambios de modelos, tecnologías y normatividad.
 
 ## 4.4 — Informe de cierre ⏳ PENDIENTE (requiere operación real y acta)
 
@@ -331,14 +338,14 @@ No existe todavía: resumen ejecutivo, entregables transferidos con su estatus, 
 1. Seguir `docs/manuales/manual-instalacion.md` (o `docs/instalacion-local.md`).
 2. Configurar el agente con `docs/instrucciones-agente.md`.
 3. Conectar WhatsApp con `docs/registro-meta-whatsapp.md`.
-4. Levantar el túnel (rápido ahora; VPS con URL fija en Fase 2, `arranque-un-clic/`).
+4. Levantar el túnel rápido y registrar/actualizar el override cuando cambie su URL; el túnel fijo por DNS o VPS con URL fija queda como mejora posterior.
 5. Desplegar el puente Ecwid (`ecwid-bridge/README.md`) cuando esté el token.
-6. Correr las pruebas (`docs/checklist-seguridad.md` + Laboratorio C-01 a C-10 + `docs/informe-pruebas.md`).
+6. Correr las pruebas (`docs/checklist-seguridad.md` + Laboratorio C-01 a C-10 + `docs/informe-pruebas.md` + `docs/pruebas-y-evidencia-incidentes.md`).
 7. Prender el interruptor maestro del agente solo después del punto 6 (ya está encendido desde el 9 dic 2026, tras corregir el agente y conectar la app).
 
 ## 🕙 Operación diaria
 
-Prender la PC → iniciar sesión → esperar 2–3 minutos (o doble clic en «Abrir MakeUpStore») → leer «TODO VERDE» → abrir https://localhost. El agente atiende 10:00–20:00, lunes a sábado. De noche se apaga con la PC. Detalle en `docs/manuales/manual-usuario.md`.
+Prender la PC → iniciar sesión → verificar Docker, Vocero, túnel y panel en https://localhost. El script «Abrir MakeUpStore» es histórico (revisa Ollama) y está pendiente de actualizar al proveedor vigente; no debe usarse como prueba de que Jaime contesta. Horario previsto: 10:00–20:00, lunes a sábado. Detalle en `docs/manuales/manual-usuario.md`.
 
 ## 🔒 Seguridad
 
