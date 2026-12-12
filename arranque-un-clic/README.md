@@ -6,10 +6,10 @@ Carpeta: `~/workspace/goals/vocero-crm-trial-deployment/files/arranque-un-clic/`
 
 | Archivo | Para qué es |
 |---|---|
-| [arranque-vocero.bat](sandbox://workspace/goals/vocero-crm-trial-deployment/files/arranque-un-clic/arranque-vocero.bat) | Script histórico de arranque: revisa Docker, Ollama, los contenedores de Vocero y el túnel. Pendiente de actualizar al proveedor vigente (Groq) y al túnel rápido/override; no prueba que Jaime conteste. |
-| [instalar-acceso-directo.md](sandbox://workspace/goals/vocero-crm-trial-deployment/files/arranque-un-clic/instalar-acceso-directo.md) | Instalación única (~10 min): copiar el `.bat`, crear el acceso directo **Abrir MakeUpStore** en el escritorio y ponerlo en Inicio para que arranque solo al iniciar sesión. |
-| [tunel-con-nombre.md](sandbox://workspace/goals/vocero-crm-trial-deployment/files/arranque-un-clic/tunel-con-nombre.md) | Runbook del túnel con nombre con **dominio nuevo comprado en Cloudflare Registrar** (~$10.46 USD/año, cuenta de Valeria). Sin cambio de nameservers, sin tocar `makeupstoremx.com` ni HostGator. El webhook de Meta se actualiza una sola vez. |
-| [si-se-reinicia-la-pc.md](sandbox://workspace/goals/vocero-crm-trial-deployment/files/arranque-un-clic/si-se-reinicia-la-pc.md) | Nota para el personal: qué vuelve solo tras un reinicio, qué hacer si el panel no carga (una sola revisión) y qué no tocar nunca. |
+| [arranque-vocero.bat](arranque-vocero.bat) | Script histórico de arranque: revisa Docker, Ollama, los contenedores de Vocero y el túnel. Pendiente de actualizar al proveedor vigente (Groq) y al túnel rápido/override; no prueba que el Asistente de MakeUpStore conteste. |
+| [instalar-acceso-directo.md](instalar-acceso-directo.md) | Instalación única (~10 min): copiar el `.bat`, crear el acceso directo **Abrir MakeUpStore** en el escritorio y ponerlo en Inicio para que arranque solo al iniciar sesión. |
+| [tunel-con-nombre.md](tunel-con-nombre.md) | Runbook del túnel con nombre con **dominio nuevo comprado en Cloudflare Registrar** (~$10.46 USD/año, cuenta de Valeria). Sin cambio de nameservers, sin tocar `makeupstoremx.com` ni HostGator. El webhook de Meta se actualiza una sola vez. |
+| [si-se-reinicia-la-pc.md](si-se-reinicia-la-pc.md) | Nota para el personal: qué vuelve solo tras un reinicio, qué hacer si el panel no carga (una sola revisión) y qué no tocar nunca. |
 
 ## Estado
 

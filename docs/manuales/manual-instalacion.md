@@ -110,7 +110,7 @@ autor Kevin Belier. **Versión a instalar: 2.12.2** (la que traen los docs ofici
    - **Base URL:** `http://host.docker.internal:11434/v1`
    - **Modelo:** `gemma3:4b`
    - **Llave:** cualquier texto de 8 o más caracteres (el campo la exige; en la
-     instalación se usó `ollama123` — es una clave tonta local, Ollama no la valida).
+     instalación se usó una clave tonta local de relleno, sin valor real; Ollama no la valida).
 3. Antes de probar, calienta el modelo (paso 4.4).
 4. Pulsa **Probar conexión**. Debe decir «Conexión correcta» (en la instalación:
    3618 ms). Pulsa **Guardar**.

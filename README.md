@@ -191,11 +191,11 @@ Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (p
 
 **Evidencia (capturas):**
 
-![Panel de Vocero con el número 33 4942 9617 conectado](capturas/captura-1-panel-numero-conectado.jpg)
+![Panel de Vocero con el número 33 4942 9617 conectado (captura del 9 dic 2026)](capturas/captura-1-panel-numero-conectado.jpg)
 
-![Agente encendido y corregido — Asistente de MakeUpStore](capturas/captura-1-agente-encendido-v2.jpg)
+![Agente encendido y corregido — Asistente de MakeUpStore (captura del 9 dic 2026; estado de ese día, no el actual)](capturas/captura-1-agente-encendido-v2.jpg)
 
-![Comportamiento del agente — tono, saludo y base de conocimiento](capturas/captura-1-agente-comportamiento-v2.jpg)
+![Comportamiento del agente — tono, saludo y base de conocimiento (captura del 9 dic 2026)](capturas/captura-1-agente-comportamiento-v2.jpg)
 
 **Pendiente en 2.2:** que Nea publique una respuesta real por WhatsApp; repetir con Groq `qwen/qwen3.8-27b` y registrar el Laboratorio C-01 a C-10 (la corrida registrada fue con `gemma3:4b`); respaldo automatizado y restauración C-09 probada; parámetros del modelo (temperatura y máximo de tokens) **pendientes de verificar en la configuración real**, sin valores inventados (ver 2.4).
 
@@ -270,7 +270,7 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 
 **Evidencia (webhook verificado en Meta):**
 
-![Developers — webhook de WhatsApp verificado, campo messages suscrito](capturas/captura-3-developers-webhook-verificado.jpg)
+![Developers — webhook de WhatsApp verificado (captura del 9 dic 2026; el campo messages suscrito no se ve en esta imagen, se verificó en el panel de Meta según la documentación)](capturas/captura-3-developers-webhook-verificado.jpg)
 
 **Modelo/servicio de IA configurado:** Groq `qwen/qwen3.8-27b`, conexión probada correcta y guardada como Activa. No se registra consumo ni costo de respuestas reales porque Nea todavía no publica ninguna. Ollama + `gemma3:4b` fue la configuración histórica anterior.
 
@@ -282,7 +282,7 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 
 ---
 
-## 3.2 — Documentación de implementación ✅ (parcial)
+## 3.2 — Documentación de implementación ⏳ Parcial
 
 ![Diagrama histórico de infraestructura — PC de sucursal y Fase 2 VPS (EC1836 3.2; pendiente de actualizar a Groq y al estado de Nea)](diagramas/diagrama-infraestructura-produccion.png)
 
@@ -301,7 +301,7 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 - `manual-usuario.md` — Manual de Usuario para el personal de la sucursal (encender, verificar TODO VERDE, usar el panel, pasar conversaciones a una persona, qué hacer si algo falla, lo que nunca se debe tocar).
 - `manual-instalacion.md` — Manual de Instalación técnico (mantenimiento del sistema).
 - `arranque-un-clic/si-se-reinicia-la-pc.md` — nota para el personal (reinicios, luz, panel que no carga).
-- Láminas de capacitación: **pendientes de elaborar** (10 láminas, basadas en los dos manuales; sin menciones ajenas al uso del sistema).
+- Láminas de capacitación: **elaboradas** (10 láminas, enlazadas en la tabla del mapa a EC1836); lo pendiente es la sesión de capacitación realizada.
 
 **Sesión de capacitación: pendiente.** Falta definir fecha, lugar, asistentes y duración, y registrar los temas cubiertos, los manuales entregados y las capturas de la sesión. Los temas a cubrir: qué hace el agente, cómo se enciende cada mañana, cómo se usa el panel, cómo se pasa una conversación a una persona, cómo reportar errores (avisar al momento) y por qué validar los datos críticos (precio, stock, pedidos) antes de confirmar nada al cliente.
 
@@ -318,6 +318,12 @@ El acta final se elabora cuando la solución quede entregada y funcionando con e
 ## 4.1 — Informe de rendimiento ⏳ PENDIENTE (requiere operación real)
 
 No existe todavía: requiere semanas de operación real con clientes. Cuando exista, debe contener disponibilidad (tiempo arriba del agente 10:00–20:00), latencia (tiempo de respuesta por mensaje; umbral: menos de 10 s), tasa de error (respuestas fallidas o con frase de respaldo), consumo de recursos (CPU/RAM de la PC), calidad de las respuestas del agente (ejemplos representativos, % de respuestas correctas), tiempos de procesamiento y costo por consulta (Fase 1 local: $0 USD), con periodo de medición, herramientas y responsable. **Umbrales definidos en la propuesta:** disponibilidad 99.5% (en horario), latencia < 10 s, errores < 2%. Sin datos reales no se llena nada.
+
+**Fecha de inicio de medición:** pendiente; arranca el primer día de operación real, cuando Nea publique respuestas. Plantilla de registro diario lista para usar desde ese día:
+
+| Fecha | Mensajes recibidos | Respuestas publicadas | Latencia promedio | Errores | Disponibilidad en horario | Notas |
+|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | Sin operación real todavía |
 
 ## 4.2 — Retroalimentación ⏳ PENDIENTE (requiere operación real)
 

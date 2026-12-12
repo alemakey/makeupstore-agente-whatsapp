@@ -55,7 +55,7 @@ El túnel con nombre sigue pendiente. Mientras se use túnel rápido, su URL pue
 
 1. Prender la PC e iniciar sesión.
 2. Esperar 2–3 minutos (o hacer doble clic en **Abrir MakeUpStore** si no quieren esperar).
-3. Leer la ventana como revisión de servicios locales; **TODO VERDE no prueba que Jaime conteste** mientras el problema de Nea siga abierto.
+3. Leer la ventana como revisión de servicios locales; **TODO VERDE no prueba que el Asistente de MakeUpStore conteste** mientras el problema de Nea siga abierto.
 4. Abrir el panel en **https://localhost** (en esta misma PC).
 
 ## Qué NO hace el acceso directo

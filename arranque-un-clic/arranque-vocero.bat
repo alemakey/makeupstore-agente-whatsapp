@@ -4,7 +4,7 @@ REM  ARRANQUE DE VOCERO - MakeUpStore (un clic)
 REM  SCRIPT HISTORICO (11 dic 2026): revisa Docker Desktop,
 REM  Ollama, los contenedores de Vocero y cloudflared.
 REM  Pendiente de actualizar al proveedor vigente (Groq) y
-REM  al tunel rapido/override. No prueba que Jaime conteste:
+REM  al tunel rapido/override. No prueba que el Asistente de MakeUpStore conteste:
 REM  Nea todavia no publica respuestas reales.
 REM
 REM  Se puede ejecutar las veces que se quiera: es seguro

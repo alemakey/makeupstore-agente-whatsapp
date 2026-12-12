@@ -92,7 +92,7 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 |---|---|---|---|
 | C-01 | Precio real de un producto | PENDIENTE | — |
 | C-02 | Existencias reales | PENDIENTE | — |
-| C-03 | Tomar un pedido | PENDIENTE | — |
+| C-03 | Recopilar los datos del pedido y pasarlo a una persona para cerrarlo (puente de solo lectura; el agente no cierra pedidos) | PENDIENTE | — |
 | C-04 | Seguimiento de envío con guía | PENDIENTE | — |
 | C-05 | Producto inexistente (no inventar) | PENDIENTE | — |
 | C-06 | Caída del puente Ecwid (frase de respaldo) | PENDIENTE | — |
