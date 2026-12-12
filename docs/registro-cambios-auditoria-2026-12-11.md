@@ -8,7 +8,7 @@
 - Los mensajes de WhatsApp sí llegan a la bandeja de Vocero desde la suscripción manual exitosa del 11 dic 2026 a las 17:28.
 - La IA aparece en «Respondiendo».
 - Proveedor vigente: Groq `qwen/qwen3.8-27b`, conexión probada correcta y guardada como Activa.
-- **Jaime todavía no contesta mensajes reales:** Nea v2.0.2 recibe los turnos y no publica la respuesta. Esto se observó con Ollama, Gemini, OpenRouter y Groq.
+- **El Asistente de MakeUpStore todavía no contesta mensajes reales:** Nea v2.0.2 recibe los turnos y no publica la respuesta. Esto se observó con Ollama, Gemini, OpenRouter y Groq.
 - `ecwid-bridge` está construido y probado localmente (17/17), pero **no desplegado**. Hoy no hay consulta en vivo de productos, precios, existencias, pedidos ni cupones.
 - Laboratorio C-01 a C-10, seguridad 1–14 y respaldo/restauración C-09 siguen sin resultado final probado.
 
@@ -82,7 +82,7 @@ En estos archivos se agregó nota de documento histórico, se retiraron correos 
 - `arranque-un-clic/tunel-con-nombre.md`
 - `arranque-un-clic/arranque-vocero.bat` (solo comentarios)
 
-Se marcó el arranque como histórico porque revisa Ollama y suponía túnel con nombre. No se cambió la lógica del script. «TODO VERDE» ya no se presenta como prueba de que Jaime contesta. Si cambia la URL del túnel rápido, debe actualizarse el override.
+Se marcó el arranque como histórico porque revisa Ollama y suponía túnel con nombre. No se cambió la lógica del script. «TODO VERDE» ya no se presenta como prueba de que el Asistente de MakeUpStore contesta. Si cambia la URL del túnel rápido, debe actualizarse el override.
 
 ## Correos personales e historial Git
 

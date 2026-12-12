@@ -16,7 +16,9 @@
 
 | Prueba | Fecha | Responsable | Versión | Resultado |
 |---|---|---|---|---|
-| P-01 a P-06 (funcionales básicas) | 28 nov 2026 | Victor | Vocero 2.7.0 → 2.12.2 | ✅ Ejecutadas (reportadas) |
+| P-01 a P-06 (funcionales básicas) | 28 nov 2026 | Victor | Vocero 2.7.0 | ✅ Ejecutadas (reportadas) con 2.7.0; **pendiente volver a correrlas con la versión vigente 2.12.2** |
+
+> **Nota:** estas pruebas se corrieron el 28 nov 2026 con la instalación base Vocero 2.7.0. Después se actualizó a 2.12.2, así que la versión ejecutada registrada es una sola: **Vocero 2.7.0**, y queda pendiente repetirlas con 2.12.2.
 
 ### 1.2 Puente Ecwid — pruebas locales
 
@@ -76,6 +78,8 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 
 **No usar el score 83 del 4 dic 2026:** era del agente anterior (el agente anterior de otro negocio), no del agente actual (Asistente de MakeUpStore, corregido el 9 dic).
 
+> **Proveedor de esa corrida:** el Laboratorio se corrió con Ollama `gemma3:4b`. Debe repetirse con el proveedor vigente, Groq `qwen/qwen3.8-27b`, cuando Nea publique respuestas; no se registra un resultado nuevo hasta ejecutar esa repetición.
+
 **Notas:**
 - El Laboratorio (`https://localhost/lab`) no tiene chat libre: solo botón «Correr evaluación», historial y escenarios fijos.
 - La evaluación carga mucho la PC: captura del 9 dic 23:54 mostró `llama-server` 76.9% CPU y 5,107.5 MB; CPU total 100%, memoria 83%.
@@ -92,8 +96,8 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 | C-04 | Seguimiento de envío con guía | PENDIENTE | — |
 | C-05 | Producto inexistente (no inventar) | PENDIENTE | — |
 | C-06 | Caída del puente Ecwid (frase de respaldo) | PENDIENTE | — |
-| C-07 | (según Laboratorio) | PENDIENTE | — |
-| C-08 | (según Laboratorio) | PENDIENTE | — |
+| C-07 | Definición pendiente de confirmar | PENDIENTE | — |
+| C-08 | Definición pendiente de confirmar | PENDIENTE | — |
 | C-09 | Respaldo y restauración de la base de datos | PENDIENTE | — |
 | C-10 | Integración WhatsApp (prueba real) | PENDIENTE | Ver §2 |
 
@@ -118,7 +122,7 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 ## 6. Qué falta para completar 2.3
 
 1. Corregir la publicación de respuestas en Nea y repetir la prueba real completa (ver §2) con captura de llegada y respuesta.
-2. Completar la evaluación del Laboratorio C-01 a C-10 y registrar cada resultado con su evidencia.
+2. Repetir y completar la evaluación del Laboratorio C-01 a C-10 con Groq `qwen/qwen3.8-27b` cuando Nea publique respuestas (la corrida registrada fue con `gemma3:4b`) y registrar cada resultado con su evidencia. Confirmar antes la definición de C-07 y C-08, hoy pendiente.
 3. Correr las 14 pruebas de seguridad y registrar evidencia por prueba.
 4. Probar el plan de contingencia y la restauración C-09.
 5. Anotar en cada resultado: fecha, responsable y versión evaluada.

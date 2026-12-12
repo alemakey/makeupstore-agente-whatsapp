@@ -154,7 +154,8 @@ Ver `docs/informe-pruebas.md`.
 - Probar: precio real, existencias reales, tomar un pedido, dar seguimiento.
 - Si inventa precios o stock, NO se conecta el número hasta corregirlo.
 - **Pendiente (10 dic):** pruebas C-01–C-10 del Laboratorio (evaluación iniciada el 9 dic
-  23:42, 1/8 a las 23:45; resultado final sin registrar); prueba real de punta a punta
+  23:42, 1/8 a las 23:45; resultado final sin registrar; esa corrida fue con `gemma3:4b`
+  y debe repetirse con Groq cuando Nea publique respuestas); prueba real de punta a punta
   (mensaje a 33 4942 9617 con el agente prendido) FALLIDA el 9 dic, pendiente de repetir;
   conector Ecwid construido pero sin token todavía (ver `ecwid-bridge/`).
 
@@ -197,8 +198,9 @@ Ver `docs/informe-pruebas.md`.
   ENCENDIDO ✓.
 - **9 dic ~23:27:** prueba real FALLIDA (mensaje a 33 4942 9617 no llegó; Meta sin intentos
   de entrega). Actualización 11 dic: llegada verificada; respuesta de Nea pendiente.
-- **9 dic 23:42:** evaluación del Laboratorio iniciada (8 personas, 1/8 a las 23:45);
-  resultado final sin registrar.
+- **9 dic 23:42:** evaluación del Laboratorio iniciada con `gemma3:4b` (8 personas, 1/8 a
+  las 23:45); resultado final sin registrar. Debe repetirse con Groq `qwen/qwen3.8-27b`
+  cuando Nea publique respuestas.
 - **10 dic 00:11–00:15:** app MakeUpStore conectada a la WABA en Developers (API Setup) ✓ ·
   repo público ✓.
 - **10 dic:** se registró una decisión histórica de Fase 2; al 11 dic el VPS y el proveedor definitivo siguen pendientes de confirmar.

@@ -239,7 +239,9 @@ El agente, sin el puente desplegado, solo tiene los datos fijos de su base de co
 
 1. **Pruebas del Laboratorio de Vocero** (meta: 80+, menos de 10 segundos por respuesta),
    pruebas C-01 a C-10. Estado al 10 dic: **iniciada el 9 dic 23:42 (8 personas, 1/8 a las
-   23:45); resultado final sin registrar.** Detalle en `docs/informe-pruebas.md`.
+   23:45); resultado final sin registrar.** Esa corrida fue con Ollama `gemma3:4b`; debe
+   repetirse con Groq `qwen/qwen3.8-27b` cuando Nea publique respuestas. Detalle en
+   `docs/informe-pruebas.md`.
 2. **Pruebas de seguridad** (`docs/checklist-seguridad.md`, 14 pruebas; primero las 3
    críticas: inyección de prompt, claves expuestas, precio/stock/pago validados en el
    servidor). Estado al 10 dic: **no corridas**. Se hacen en una copia con datos de prueba,
@@ -272,7 +274,7 @@ De noche se apaga con la PC.
 | `docker ps` no muestra los 4 contenedores | Docker Desktop corriendo; `docker compose up -d` en `C:\Windows\System32\vocero` |
 | El panel no carga en https://localhost | Docker + contenedores arriba; aviso de certificado → Avanzado → Continuar |
 | La conexión del proveedor falla | Revisar la configuración vigente en Ajustes → IA; la sección 6 solo aplica a la etapa histórica con Ollama |
-| El proveedor conecta pero Jaime no contesta | Revisar Nea y sus registros (`vocero-nea-1`); al 11 dic 2026 este problema sigue abierto |
+| El proveedor conecta pero el Asistente de MakeUpStore no contesta | Revisar Nea y sus registros (`vocero-nea-1`); al 11 dic 2026 este problema sigue abierto |
 | El túnel carga la página en blanco | Falta `--http-host-header localhost` en el comando de cloudflared |
 | El login por el túnel falla | Normal: el panel se usa en https://localhost |
 | Vocero dice «Token válido» pero el webhook falla | Conectar la app a la WABA en Developers (paso 8.3) y registrar el webhook a mano (paso 8.4) |

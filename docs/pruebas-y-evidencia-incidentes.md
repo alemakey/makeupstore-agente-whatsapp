@@ -6,7 +6,7 @@
 
 Este documento registra la cadena verificada de problemas reales, qué evidencia los confirmó, cómo se resolvió cada uno y qué sigue abierto. No contiene tokens, claves ni contraseñas.
 
-> **Estado honesto al cierre del 11 dic 2026:** los mensajes de WhatsApp sí llegan a la bandeja de Vocero y la IA aparece en «Respondiendo». El proveedor configurado es Groq `qwen/qwen3.8-27b`, con conexión probada correcta y guardada como Activa. **Jaime todavía no contesta mensajes reales**: Nea recibe los turnos despachados y no publica la respuesta. Por tanto, la prueba de punta a punta está incompleta.
+> **Estado honesto al cierre del 11 dic 2026:** los mensajes de WhatsApp sí llegan a la bandeja de Vocero y la IA aparece en «Respondiendo». El proveedor configurado es Groq `qwen/qwen3.8-27b`, con conexión probada correcta y guardada como Activa. **El Asistente de MakeUpStore todavía no contesta mensajes reales**: Nea recibe los turnos despachados y no publica la respuesta. Por tanto, la prueba de punta a punta está incompleta.
 
 ## Resumen de estado
 
@@ -16,7 +16,7 @@ Este documento registra la cadena verificada de problemas reales, qué evidencia
 | Túnel rápido y caída breve de internet | ⚠️ Operando con limitación | Cloudflared se reconectó; la URL puede cambiar si se reinicia |
 | Login del panel por túnel | ⚠️ Limitación abierta | El panel confía en `APP_BASE_URL=https://localhost` |
 | Proveedores de IA probados | ⚠️ Cadena diagnóstica cerrada; Groq conectado | Ningún proveedor produjo una respuesta publicada |
-| Nea no publica la respuesta | ❌ **Abierto** | Recibe turnos, pero Jaime no contesta |
+| Nea no publica la respuesta | ❌ **Abierto** | Recibe turnos, pero el Asistente de MakeUpStore no contesta |
 | Puente Ecwid | ⏳ No desplegado | Código probado localmente 17/17; sin consulta en vivo |
 
 ---
@@ -113,7 +113,7 @@ APP_BASE_URL=https://localhost
 
 ## 4. Cadena de pruebas de proveedores de IA
 
-La conexión de un proveedor no se trató como prueba suficiente: en cada caso se verificó si Jaime publicaba una respuesta real. Ninguno de los proveedores probados produjo esa respuesta.
+La conexión de un proveedor no se trató como prueba suficiente: en cada caso se verificó si el Asistente de MakeUpStore publicaba una respuesta real. Ninguno de los proveedores probados produjo esa respuesta.
 
 | Proveedor/modelo | Evidencia | Resultado |
 |---|---|---|
@@ -123,7 +123,7 @@ La conexión de un proveedor no se trató como prueba suficiente: en cada caso s
 | OpenRouter de pago con GLM | Conexión correcta, pero saldo en cero | No puede contestar sin crédito |
 | Groq gratuito, `llama-3.3-70b-versatile` | Error 404: modelo no disponible para la clave | Se descartó ese modelo |
 | Groq gratuito, `openai/gpt-oss-120b` | Se configuró después del 404 anterior | Sin respuesta publicada |
-| Groq gratuito, `qwen/qwen3.8-27b` | Conexión correcta y guardado como Activo | **Proveedor vigente; aun así Jaime no contestó** |
+| Groq gratuito, `qwen/qwen3.8-27b` | Conexión correcta y guardado como Activo | **Proveedor vigente; aun así el Asistente de MakeUpStore no contestó** |
 
 ### Conclusión de esta cadena
 
@@ -145,7 +145,7 @@ Cambiar de proveedor no resolvió la publicación de respuestas. El patrón com�
 
 ### Estado
 
-**Abierto, no resuelto.** No se afirma que Jaime ya contesta ni que la prueba real haya pasado.
+**Abierto, no resuelto.** No se afirma que el Asistente de MakeUpStore ya contesta ni que la prueba real haya pasado.
 
 ### Siguiente paso
 

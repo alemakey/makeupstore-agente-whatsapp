@@ -34,7 +34,7 @@
 | **Suscripción manual exitosa y llegada de mensajes a la bandeja** | ✅ **Verificado el 11 dic 17:28** |
 | **Respuesta real del agente por WhatsApp** | ❌ **PENDIENTE: Nea recibe los turnos despachados y no publica la respuesta** |
 | Puente Ecwid (código listo, 17/17 pruebas locales) | ⏳ **No desplegado**; sin consulta en vivo de productos, precios ni existencias |
-| Evaluación del Laboratorio C-01 a C-10 | ⏳ Sin resultado final registrado |
+| Evaluación del Laboratorio C-01 a C-10 | ⏳ Sin resultado final registrado; la corrida registrada fue con `gemma3:4b` y debe repetirse con Groq cuando Nea publique respuestas |
 | Pruebas de seguridad 1–14 | ⏳ Pendientes |
 | Respaldo/restauración C-09 | ⏳ Sin probar |
 | Túnel con nombre / VPS 24 h | ⏳ Pendiente |
@@ -54,14 +54,14 @@ Entregables oficiales en Google Drive (pública, cualquiera con el enlace puede 
 |---|---|---|---|
 | 1.1 Diagnóstico de oportunidades | Contexto en Elemento 1 (el producto vive en el paquete oficial) | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1EI8koczAczDtxiEDA2GO_GuUfB9I34bd/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 1.2 Madurez digital | Contexto en Elemento 1 | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1oozNRF-W3mb3dtOE7qkYFKhjU_gOoNv_/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 1.3 Propuesta | Diagrama en Elemento 1 (`diagramas/diagrama-1-3-mejorado.png`) | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1RsFkqea72tNalm0BJfV70AFt6VMIweFw/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 1.3 Propuesta | Diagrama histórico (etapa Ollama) en Elemento 1 (`diagramas/diagrama-1-3-mejorado.png`); pendiente de regenerar con Groq y el estado actual de Nea | ⏳ Parcial: diagrama por regenerar | [Ver en Drive](https://docs.google.com/document/d/1RsFkqea72tNalm0BJfV70AFt6VMIweFw/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 1.4 Propuesta autorizada | Contexto en Elemento 1 (el documento vive en el paquete oficial) | ⏳ Fecha exacta y firma visible pendientes de confirmar por Víctor | [Ver en Drive](https://docs.google.com/document/d/1yTsyd19SUBWbXNg_lpOoYv7LQlROR_sh/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.1 Entorno de desarrollo | Estructura, `ecwid-bridge/package.json`, `docs/manuales/manual-instalacion.md`, `.env.example` | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1_JNFxT2fsEyKRXkkeJMSzzVi991cd-6J/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.2 Solución funcionando | Panel, agente, WhatsApp, capturas en `capturas/` | ⏳ Parcial: mensajes llegan; falta que Nea publique la respuesta | [Ver en Drive](https://docs.google.com/document/d/1NkKST7BRm46NFXb_6GVA6Cu8DcT3Azy2/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.3 Informe de pruebas | `docs/informe-pruebas.md` | ⏳ Parcial (resultados reales + pendientes sin inventar) | [Ver en Drive](https://docs.google.com/document/d/13V3VRVRwySapueAX9PDKZkSKwgSUqPXR/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 2.4 Documentación técnica | Esta sección + `docs/instalacion-local.md` + diagrama de arquitectura | ⏳ Parcial: parámetros del modelo pendientes de verificar; diagramas por actualizar al proveedor vigente | [Ver en Drive](https://docs.google.com/document/d/13KjfSyRq-vYSZ6RQ-HH44fxAbg-EItyr/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 2.4 Documentación técnica | Esta sección + `docs/instalacion-local.md` + diagrama histórico de arquitectura (etapa Ollama) | ⏳ Parcial: parámetros del modelo pendientes de verificar; diagrama pendiente de regenerar con Groq y el estado actual de Nea | [Ver en Drive](https://docs.google.com/document/d/13KjfSyRq-vYSZ6RQ-HH44fxAbg-EItyr/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.1 Puesta en producción | Instalación en la PC, capturas en `capturas/` | ⏳ Parcial: falta respuesta real, C-09 y seguridad 1–14 | [Ver en Drive](https://docs.google.com/document/d/1imFzod_FEqOlnk24gKDkKzZZS51w5oOg/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 3.2 Documentación de implementación | Esta sección + diagrama de infraestructura + respaldo | ✅ Parcial | [Ver en Drive](https://docs.google.com/document/d/1tTSwT_XwP-5jPGD-ok7gpGCSwQALs06v/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 3.2 Documentación de implementación | Esta sección + diagrama histórico de infraestructura (etapa Ollama) + respaldo | ⏳ Parcial: diagrama pendiente de regenerar con Groq y el estado actual de Nea | [Ver en Drive](https://docs.google.com/document/d/1tTSwT_XwP-5jPGD-ok7gpGCSwQALs06v/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.3 Capacitación | Manuales en `docs/manuales/` | ⏳ Materiales listos, sesión por hacer | [Reporte](https://docs.google.com/document/d/1_Ka9GeX4GxJrjEJ7Y7v1jKajsxxsd_ap/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) · [Láminas](https://docs.google.com/presentation/d/1fim4Htht7uF2X-hTRqr8kYBiP9QP1p8z/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.4 Acta final | Formato en el paquete oficial, sin firmar | ⏳ Pendiente | [Ver en Drive](https://docs.google.com/document/d/1lvsrVW7bIAchIDm6Nj3Ajmhq_j5kKv75/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 4.1 Informe de rendimiento | Requiere operación real | ⏳ Pendiente | [Ver en Drive](https://docs.google.com/spreadsheets/d/1dHDorF7W5Yn3EpujWpcBsP3UCB_cFElK/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
@@ -119,7 +119,7 @@ Caddy (80/443) → Vocero app (Next.js, :3000 interno)
 │   ├── instalar-acceso-directo.md
 │   ├── tunel-con-nombre.md       (runbook del túnel con nombre)
 │   └── si-se-reinicia-la-pc.md   (nota para el personal)
-├── diagramas/                    (diagramas Archify para EC1836: 1.3, 2.4, 3.2)
+├── diagramas/                    (diagramas Archify históricos, etapa Ollama, para EC1836: 1.3, 2.4, 3.2; pendientes de regenerar con Groq/Nea actual)
 │   ├── diagrama-1-3-mejorado.html/.png/.svg
 │   ├── diagrama-arquitectura-sistema.html/.png/.svg
 │   └── diagrama-infraestructura-produccion.html/.png/.svg
@@ -155,9 +155,9 @@ Caddy (80/443) → Vocero app (Next.js, :3000 interno)
 
 Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (propuesta) y 1.4 (propuesta autorizada) existen en el paquete oficial de la acreditación, no en este repositorio. **La fecha exacta de firma de 1.4 y la firma visible están pendientes de confirmar por Víctor; no se registra aquí una fecha aproximada como si fuera exacta.** Se resumen aquí solo como contexto: la MiPyME es MakeUpStore México (mayoreo desde 1 pieza, Tehuacán, Puebla); la solución propuesta es un agente de WhatsApp a la medida para atender clientes y, cuando el puente Ecwid esté desplegado, consultar catálogo, precios y existencias. Hoy ese puente no está desplegado y el agente aún no publica respuestas reales. Fase 1 local en la PC de la sucursal (10:00–20:00) y Fase 2 en un VPS (24 h), pendiente.
 
-**Diagrama de la propuesta (producto 1.3):**
+**Diagrama histórico de la propuesta (producto 1.3, etapa Ollama; pendiente de regenerar con Groq y el estado actual de Nea):**
 
-![Diagrama de la propuesta — agente de WhatsApp para MakeUpStore (EC1836 1.3)](diagramas/diagrama-1-3-mejorado.png)
+![Diagrama histórico de la propuesta — agente de WhatsApp para MakeUpStore (EC1836 1.3; etapa Ollama, pendiente de regenerar)](diagramas/diagrama-1-3-mejorado.png)
 
 ---
 
@@ -171,7 +171,7 @@ Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (p
 
 **Historial de cambios:** este repo lleva control de versiones con Git (ver `git log`). Cambios principales: 28 nov 2026, instalación base (Docker, Ollama, `gemma3:4b`, imagen Vocero 2.7.0); 2 dic 2026, actualización a Vocero 2.12.2, IA conectada, agente configurado, WhatsApp conectado, puente Ecwid construido, arranque en un clic preparado; 9–10 dic 2026, agente corregido (de el agente anterior a Asistente de MakeUpStore), bandeja limpia, webhook re-verificado, app conectada a la WABA en Developers, repo público, diagramas Archify y capturas agregadas; 11 dic 2026, suscripción manual exitosa, mensajes llegando a la bandeja y proveedor vigente Groq `qwen/qwen3.8-27b`, con la respuesta real todavía pendiente por Nea.
 
-**Pendiente en 2.1:** desplegar el puente Ecwid en la PC y verificar su operación; actualizar diagramas y script de arranque al proveedor vigente.
+**Pendiente en 2.1:** desplegar el puente Ecwid en la PC y verificar su operación; regenerar los tres diagramas históricos (etapa Ollama) con Groq y el estado actual de Nea, y actualizar el script de arranque al proveedor vigente.
 
 ---
 
@@ -197,7 +197,7 @@ Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (p
 
 ![Comportamiento del agente — tono, saludo y base de conocimiento](capturas/captura-1-agente-comportamiento-v2.jpg)
 
-**Pendiente en 2.2:** que Nea publique una respuesta real por WhatsApp; completar y registrar el Laboratorio C-01 a C-10; respaldo automatizado y restauración C-09 probada; parámetros del modelo (temperatura y máximo de tokens) **pendientes de verificar en la configuración real**, sin valores inventados (ver 2.4).
+**Pendiente en 2.2:** que Nea publique una respuesta real por WhatsApp; repetir con Groq `qwen/qwen3.8-27b` y registrar el Laboratorio C-01 a C-10 (la corrida registrada fue con `gemma3:4b`); respaldo automatizado y restauración C-09 probada; parámetros del modelo (temperatura y máximo de tokens) **pendientes de verificar en la configuración real**, sin valores inventados (ver 2.4).
 
 ---
 
@@ -206,7 +206,7 @@ Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (p
 Detalle completo en [`docs/informe-pruebas.md`](docs/informe-pruebas.md). Resumen:
 
 **Resultados ejecutados (con fecha, responsable y versión):**
-- Pruebas P-01 a P-06 (funcionales básicas): **ejecutadas el 28 nov 2026** (reportadas).
+- Pruebas P-01 a P-06 (funcionales básicas): **ejecutadas el 28 nov 2026 con Vocero 2.7.0** (reportadas); pendiente volver a correrlas con la versión vigente 2.12.2.
 - Pruebas locales del puente Ecwid (`node test-local.js`): **17/17 OK** (sin red, sin token), ejecutadas el 2 dic 2026.
 - Prueba histórica de conexión IA con Ollama: **OK** («Conexión correcta», 3618 ms), 2 dic 2026.
 - Prueba histórica Docker → Ollama: **OK** (`docker exec vocero-app-1 wget … /api/tags` devuelve `gemma3:4b`), 2 dic 2026.
@@ -216,12 +216,12 @@ Detalle completo en [`docs/informe-pruebas.md`](docs/informe-pruebas.md). Resume
 
 **Pendiente (sin ejecutar, sin inventar resultados):**
 - **Prueba real de punta a punta: INCOMPLETA.** El 9 dic 2026 ~23:27 el mensaje no llegó al panel. El 11 dic 2026, tras la suscripción manual exitosa de las 17:28, los mensajes sí llegaron a la bandeja y la IA quedó en «Respondiendo»; sin embargo, **Nea recibió los turnos y no publicó ninguna respuesta**. El mismo resultado se observó con Ollama, Gemini, OpenRouter y Groq. Por tanto, la llegada está verificada, pero la respuesta real sigue pendiente.
-- Evaluación del Laboratorio C-01 a C-10: **sin resultado final registrado**. El score 83 del 4 dic era del agente anterior (el agente anterior); no se usa como resultado del agente actual.
+- Evaluación del Laboratorio C-01 a C-10: **sin resultado final registrado**. La corrida registrada se hizo con Ollama `gemma3:4b` y debe repetirse con el proveedor vigente, Groq `qwen/qwen3.8-27b`, cuando Nea publique respuestas. El score 83 del 4 dic era del agente anterior (el agente anterior); no se usa como resultado del agente actual.
 - Pruebas de seguridad 1–14 (con evidencia por prueba): sin ejecutar.
 - Respaldo/restauración C-09: sin probar.
 - Plan de contingencia ante interrupción del servicio (qué pasa si se cae la PC, el túnel o Ecwid — la base está en `arranque-un-clic/si-se-reinicia-la-pc.md`, falta probarlo).
 
-**Para completar 2.3 hace falta:** diagnosticar y corregir la publicación de respuestas en Nea; repetir la prueba real y registrar fecha, responsable, versión evaluada (Vocero 2.12.2 + Nea 2.0.2 + proveedor/modelo vigente) y evidencia; completar C-01 a C-10, seguridad 1–14, C-09 y contingencia sin inventar resultados.
+**Para completar 2.3 hace falta:** diagnosticar y corregir la publicación de respuestas en Nea; repetir la prueba real y registrar fecha, responsable, versión evaluada (Vocero 2.12.2 + Nea 2.0.2 + proveedor/modelo vigente) y evidencia; repetir/completar C-01 a C-10 con Groq cuando Nea publique respuestas (la corrida registrada fue con `gemma3:4b`), seguridad 1–14, C-09 y contingencia sin inventar resultados.
 
 ---
 
@@ -229,7 +229,7 @@ Detalle completo en [`docs/informe-pruebas.md`](docs/informe-pruebas.md). Resume
 
 **Arquitectura vigente:** cliente WhatsApp → API de Meta → túnel Cloudflare → Caddy → Vocero app → Nea → Groq `qwen/qwen3.8-27b`; Vocero app → PostgreSQL. El flujo Nea → `ecwid-bridge` → API de Ecwid está diseñado y el puente está probado localmente, pero **no desplegado**. Ollama `gemma3:4b` corresponde a la etapa anterior.
 
-> Los diagramas Archify enlazados en este repo todavía representan la etapa con Ollama y deben regenerarse antes de presentarlos como arquitectura vigente.
+> Los tres diagramas Archify enlazados en este repo (1.3, arquitectura 2.4 e infraestructura 3.2) son **históricos de la etapa con Ollama** y están **pendientes de regenerar con Groq y el estado actual de Nea** antes de presentarlos como arquitectura vigente.
 
 ![Diagrama histórico de arquitectura del sistema — Vocero + Ollama + Ecwid (EC1836 2.4; pendiente de actualizar)](diagramas/diagrama-arquitectura-sistema.png)
 
@@ -286,12 +286,12 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 
 ![Diagrama histórico de infraestructura — PC de sucursal y Fase 2 VPS (EC1836 3.2; pendiente de actualizar a Groq y al estado de Nea)](diagramas/diagrama-infraestructura-produccion.png)
 
-- **Diagrama de infraestructura:** arriba (también en `diagramas/diagrama-infraestructura-produccion.png`).
+- **Diagrama histórico de infraestructura (etapa Ollama; pendiente de regenerar con Groq y el estado actual de Nea):** arriba (también en `diagramas/diagrama-infraestructura-produccion.png`).
 - **Pasos ejecutados y resultados:** `docs/instalacion-local.md` (sección Progreso), `docs/ESTADO-2026-12-10.md` y `docs/informe-pruebas.md`.
 - **Roles y accesos:** panel de Vocero (cuenta del negocio, contraseña solo en la PC); cuenta de Meta (portafolio Make Up Store, de Valeria; app MakeUpStore de Victor); Cloudflare (cuenta de Valeria); Ecwid (panel de la tienda). **Las credenciales no se registran en este repo** (ver «Seguridad»); el acuse de entrega de accesos es parte del acta (3.4).
 - **Dominio, certificado y redirecciones:** dominio de la tienda `makeupstoremx.com` en HostGator, sin cambios. El túnel usa dominio aparte (túnel rápido por ahora; VPS con URL fija en Fase 2). Certificado: autofirmado local para https://localhost (aviso esperado en el navegador). Sin redirecciones aplicadas por este proyecto.
 - **Respaldo y restauración de la base de datos:** procedimiento manual en `docs/manuales/manual-instalacion.md`, §15 (aún sin probar; la restauración C-09 es parte de 3.1/2.3).
-- **Pendiente en 3.2:** procedimiento de respaldo y restauración probado; evidencia de los pasos de despliegue del puente y de la Fase 2 (VPS) cuando se ejecuten.
+- **Pendiente en 3.2:** regenerar el diagrama histórico de infraestructura (etapa Ollama) con Groq y el estado actual de Nea; procedimiento de respaldo y restauración probado; evidencia de los pasos de despliegue del puente y de la Fase 2 (VPS) cuando se ejecuten.
 
 ---
 
@@ -345,7 +345,7 @@ No existe todavía: resumen ejecutivo, entregables transferidos con su estatus, 
 
 ## 🕙 Operación diaria
 
-Prender la PC → iniciar sesión → verificar Docker, Vocero, túnel y panel en https://localhost. El script «Abrir MakeUpStore» es histórico (revisa Ollama) y está pendiente de actualizar al proveedor vigente; no debe usarse como prueba de que Jaime contesta. Horario previsto: 10:00–20:00, lunes a sábado. Detalle en `docs/manuales/manual-usuario.md`.
+Prender la PC → iniciar sesión → verificar Docker, Vocero, túnel y panel en https://localhost. El script «Abrir MakeUpStore» es histórico (revisa Ollama) y está pendiente de actualizar al proveedor vigente; no debe usarse como prueba de que el Asistente de MakeUpStore contesta. Horario previsto: 10:00–20:00, lunes a sábado. Detalle en `docs/manuales/manual-usuario.md`.
 
 ## 🔒 Seguridad
 
