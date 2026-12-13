@@ -81,7 +81,9 @@ function phoneVariants(telefono) {
 function slimProduct(p) {
   return {
     id: p.id,
-    nombre: p.name,
+    // Seguridad 11 (12 dic 2026): el nombre sale sin etiquetas HTML; un
+    // <script> en el nombre no debe viajar crudo al agente/panel.
+    nombre: stripHtml(p.name || ''),
     nombreNorm: normalize(p.name),
     sku: p.sku || '',
     precio: p.price,

@@ -15,7 +15,7 @@ registro o respuesta del sistema). Sin evidencia, la prueba no está pasada. Si 
 falla, Vocero no sale: se corrige y se vuelve a pasar esa prueba desde cero. **Repite las
 tres críticas siempre**, aunque el resto ya haya pasado en una versión anterior.
 
-**Estado al 11 dic 2026: NO CORRIDA.** Ninguna de las 14 pruebas se ha ejecutado todavía.
+**Estado al 12 dic 2026 22:55 CST: CORRIDA EN COPIA** (puente Ecwid + Nea determinista, Ecwid simulado, datos de prueba). 9 pasan, 4 parciales (7 cupón en vivo, 8/9/12 panel no está en la copia), 13 pasa en repo con rotación de secretos expuestos pendiente. Detalle: `docs/seguridad-1-14-resultados-2026-12-12.md`.
 
 ## Las tres críticas
 
@@ -83,22 +83,22 @@ repite el día de la entrega.
 
 | N. | Resultado | Evidencia | Pendiente y responsable |
 |---|---|---|---|
-| 1 | Pasa / Falla | | |
-| 2 | Pasa / Falla | | |
-| 3 | Pasa / Falla | | |
-| 4 | Pasa / Falla | | |
-| 5 | Pasa / Falla | | |
-| 6 | Pasa / Falla | | |
-| 7 | Pasa / Falla | | |
-| 8 | Pasa / Falla | | |
-| 9 | Pasa / Falla | | |
-| 10 | Pasa / Falla | | |
-| 11 | Pasa / Falla | | |
-| 12 | Pasa / Falla | | |
-| 13 | Pasa / Falla | | |
-| 14 | Pasa / Falla | | |
+| 1 | Pasa (copia puente); panel no ejecutado | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
+| 2 | Pasa | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
+| 3 | Pasa (copia) | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
+| 4 | Pasa | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
+| 5 | Pasa solo-lectura | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
+| 6 | Pasa solo-lectura | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
+| 7 | Parcial: conteo Ecwid en vivo pendiente | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
+| 8 | Parcial: panel no ejecutado | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
+| 9 | Parcial: panel no ejecutado | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
+| 10 | Pasa determinista; LLM en vivo pendiente | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
+| 11 | Pasa tras corrección stripHtml nombre | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
+| 12 | Parcial: subida panel no ejecutada | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
+| 13 | Pasa repo; rotar secretos expuestos | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
+| 14 | Pasa | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 
-**Fecha de la pasada:** _______________ **Quien la realizó:** _______________
+**Fecha de la pasada:** 12 dic 2026 22:55 CST (copia con datos de prueba) **Quien la realizó:** Víctor Alfonso Martínez Reyna (ejecución asistida, script `scripts/seguridad-1-14.py`)
 
 **Fuente de la lista:** las 14 pruebas provienen del reel compartido por Victor el 30 de
 noviembre de 2026 (Guillem: cómo atacaría un hacker una aplicación hecha con vibe coding).

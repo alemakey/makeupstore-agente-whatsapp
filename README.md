@@ -35,7 +35,7 @@
 | **Respuesta real del agente por WhatsApp** | ✅ Contestó 12 dic 18:13 y en español después; agendas Ecwid correctas 21:18; guía solo último pedido 22:03; reclamo con contexto 22:04 |
 | Puente Ecwid | ✅ Desplegado en laptop, catálogo cargó 18:52; pruebas en repo `ecwid-bridge/test-local.js` + `test-http.js` |
 | Laboratorio | Corrida preliminar Score 71 en instalación limpia 2.14.1 con Groq (12 dic); no es resultado final C-01 a C-10 |
-| Pruebas de seguridad 1–14 | ⏳ Pendientes |
+| Pruebas de seguridad 1–14 | 🟡 Copia 12 dic 22:55: 9 pasan, 4 parciales, 13 repo ok/rotación pendiente |
 | Respaldo/restauración C-09 | ✅ Verificado 12 dic 22:21, 52 tablas |
 | Túnel con nombre / VPS 24 h | ⏳ Pendiente |
 | Operación real de semanas (rendimiento, retroalimentación, optimización, cierre) | ⏳ Pendiente (Elemento 4) |
@@ -66,10 +66,10 @@ Entregables oficiales en Google Drive (pública, cualquiera con el enlace puede 
 | 1.3 Propuesta | Diagrama histórico (etapa Ollama) en Elemento 1 (`diagramas/diagrama-1-3-mejorado.png`); pendiente de regenerar con Groq y el estado actual de Nea | ⏳ Parcial: diagrama por regenerar | [Ver en Drive](https://docs.google.com/document/d/1RsFkqea72tNalm0BJfV70AFt6VMIweFw/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 1.4 Propuesta autorizada | PDF firmado en Drive (no en GitHub: el conector de subida solo admite UTF-8, no binarios; cualquiera con el enlace puede verlo) | ✅ Firmada por Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026 | [PDF firmado](https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk) · [DOCX](https://docs.google.com/document/d/1yTsyd19SUBWbXNg_lpOoYv7LQlROR_sh/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.1 Entorno de desarrollo | Estructura, `ecwid-bridge/package.json`, `docs/manuales/manual-instalacion.md`, `.env.example` | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1_JNFxT2fsEyKRXkkeJMSzzVi991cd-6J/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 2.2 Solución funcionando | Panel, agente, WhatsApp, capturas en `capturas/` | 🟡 Parcial: Nea publica respuestas reales en laptop 2.14.1 (12 dic); faltan seguridad 1–14 y operación medida | [Ver en Drive](https://docs.google.com/document/d/1NkKST7BRm46NFXb_6GVA6Cu8DcT3Azy2/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 2.2 Solución funcionando | Panel, agente, WhatsApp, capturas en `capturas/` | 🟡 Parcial: Nea publica respuestas reales en laptop 2.14.1 (12 dic); falta seguridad 1–14 en panel/en vivo (copia corrida) y operación medida | [Ver en Drive](https://docs.google.com/document/d/1NkKST7BRm46NFXb_6GVA6Cu8DcT3Azy2/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.3 Informe de pruebas | `docs/informe-pruebas.md` | ⏳ Parcial (resultados reales + pendientes sin inventar) | [Ver en Drive](https://docs.google.com/document/d/13V3VRVRwySapueAX9PDKZkSKwgSUqPXR/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.4 Documentación técnica | Esta sección + `docs/instalacion-local.md` + diagrama histórico de arquitectura (etapa Ollama) | ⏳ Parcial: parámetros del modelo pendientes de verificar; diagrama pendiente de regenerar con Groq y el estado actual de Nea | [Ver en Drive](https://docs.google.com/document/d/13KjfSyRq-vYSZ6RQ-HH44fxAbg-EItyr/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 3.1 Puesta en producción | Instalación en la PC, capturas en `capturas/` | 🟡 Parcial: respuesta real y C-09 verificados; falta seguridad 1–14 | [Ver en Drive](https://docs.google.com/document/d/1imFzod_FEqOlnk24gKDkKzZZS51w5oOg/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 3.1 Puesta en producción | Instalación en la PC, capturas en `capturas/` | 🟡 Parcial: respuesta real y C-09 verificados; falta seguridad 1–14 en panel/en vivo (copia corrida) | [Ver en Drive](https://docs.google.com/document/d/1imFzod_FEqOlnk24gKDkKzZZS51w5oOg/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.2 Documentación de implementación | Esta sección + diagrama histórico de infraestructura (etapa Ollama) + respaldo | ⏳ Parcial: diagrama pendiente de regenerar con Groq y el estado actual de Nea | [Ver en Drive](https://docs.google.com/document/d/1tTSwT_XwP-5jPGD-ok7gpGCSwQALs06v/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.3 Capacitación | Manuales en `docs/manuales/` | ⏳ Materiales listos, sesión por hacer | [Reporte](https://docs.google.com/document/d/1_Ka9GeX4GxJrjEJ7Y7v1jKajsxxsd_ap/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) · [Láminas](https://docs.google.com/presentation/d/1fim4Htht7uF2X-hTRqr8kYBiP9QP1p8z/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.4 Acta final | Formato en el paquete oficial, sin firmar | ⏳ Pendiente | [Ver en Drive](https://docs.google.com/document/d/1lvsrVW7bIAchIDm6Nj3Ajmhq_j5kKv75/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
@@ -206,7 +206,7 @@ Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (p
 
 ![Comportamiento del agente — tono, saludo y base de conocimiento (captura del 9 dic 2026)](capturas/captura-1-agente-comportamiento-v2.jpg)
 
-**Pendiente en 2.2:** Laboratorio final C-01 a C-10 (Score 71 = corrida preliminar con Groq, no resultado final); seguridad 1–14; operación medida. Respaldo/restauración C-09 verificados 12 dic. Parámetros: `max_tokens=800` en código; temperatura no fijada en código, no se inventa (ver 2.4).
+**Pendiente en 2.2:** Laboratorio final C-01 a C-10 (Score 71 = corrida preliminar con Groq, no resultado final); seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55); operación medida. Respaldo/restauración C-09 verificados 12 dic. Parámetros: `max_tokens=800` en código; temperatura no fijada en código, no se inventa (ver 2.4).
 
 ---
 
@@ -226,11 +226,11 @@ Detalle completo en [`docs/informe-pruebas.md`](docs/informe-pruebas.md). Resume
 **Pendiente (sin ejecutar, sin inventar resultados):**
 - **Histórico superado:** el 11 dic en sucursal 2.12.2 Nea no publicó; el 12 dic en laptop 2.14.1 sí publicó respuestas reales (ver arriba). No es el estado vigente.
 - Evaluación del Laboratorio C-01 a C-10: **sin resultado final registrado**. Hubo corrida preliminar Score 71 en instalación limpia 2.14.1 con Groq `qwen/qwen3.8-27b` (12 dic), que no sustituye la evaluación final C-01 a C-10; la corrida anterior con Ollama `gemma3:4b` tampoco es resultado final. El score 83 del 4 dic era del agente anterior (el agente anterior); no se usa como resultado del agente actual.
-- Pruebas de seguridad 1–14 (con evidencia por prueba): sin ejecutar.
+- Pruebas de seguridad 1–14: ejecutadas en copia 12 dic 22:55, 9 pasan/4 parciales/13 repo ok con rotación pendiente (`docs/seguridad-1-14-resultados-2026-12-12.md`).
 - Respaldo/restauración C-09: verificado 12 dic 22:21, 52 tablas.
 - Plan de contingencia ante interrupción del servicio (qué pasa si se cae la PC, el túnel o Ecwid — la base está en `arranque-un-clic/si-se-reinicia-la-pc.md`, falta probarlo).
 
-**Para completar 2.3 hace falta:** Laboratorio final C-01 a C-10, seguridad 1–14, contingencia probada más allá de C-09 y calidad IA medida, sin inventar resultados.
+**Para completar 2.3 hace falta:** Laboratorio final C-01 a C-10, seguridad 1–14 en panel/en vivo (copia corrida), contingencia probada más allá de C-09 y calidad IA medida, sin inventar resultados.
 
 ---
 
@@ -275,7 +275,7 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 
 ## 3.1 — Puesta en producción ⏳ PARCIAL
 
-**Solución en producción oficial:** Vocero 2.14.1 en laptop HP `C:\vocero-pruebas`, agente encendido, WhatsApp +52 1 33 4942 9617, respuestas reales y Ecwid en vivo verificados 12 dic. Sucursal 2.12.2 = respaldo apagado (ahí Nea no publicó el 11 dic). Parcial por seguridad 1–14, túnel fijo/VPS y operación medida, no por falta de respuesta.
+**Solución en producción oficial:** Vocero 2.14.1 en laptop HP `C:\vocero-pruebas`, agente encendido, WhatsApp +52 1 33 4942 9617, respuestas reales y Ecwid en vivo verificados 12 dic. Sucursal 2.12.2 = respaldo apagado (ahí Nea no publicó el 11 dic). Parcial por seguridad 1–14 en panel/en vivo (copia corrida), túnel fijo/VPS y operación medida, no por falta de respuesta.
 
 **Evidencia (webhook verificado en Meta):**
 
@@ -285,7 +285,7 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 
 **Base de datos de producción:** PostgreSQL local en Docker. **Respaldo automatizado diario 20:30 y restauración C-09 verificados 12 dic 22:21 (52 tablas);** pendiente copia externa semanal.
 
-**Medidas de seguridad en producción:** panel con contraseña propia; tokens solo en la PC (variables de entorno); puente sin puerto publicado; aviso de privacidad de la tienda con el tratamiento por IA. **Pendiente:** pruebas de seguridad 1–14 (ver 2.3), túnel fijo/VPS, copia externa backup y rotación de secretos expuestos. Respaldo/restauración C-09 verificado.
+**Medidas de seguridad en producción:** panel con contraseña propia; tokens solo en la PC (variables de entorno); puente sin puerto publicado; aviso de privacidad de la tienda con el tratamiento por IA. **Pendiente:** seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55, ver 2.3), túnel fijo/VPS, copia externa backup y rotación de secretos expuestos. Respaldo/restauración C-09 verificado.
 
 **Pendiente de Meta (sin resolver):** alerta «Método de pago no vinculado o no apto en 2 de tus cuentas» en API Setup. No bloqueó las respuestas reales verificadas el 12 dic; sigue sin agregarse método de pago. No se agregó ningún método de pago.
 
@@ -401,7 +401,7 @@ Desarrollado por **Víctor Alfonso Martínez Reyna** — Consultor de IA, como p
 - Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
 - Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), producción no tocada. Tareas diario 20:30 y prueba domingos 21:00 Ready.
-- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, diagramas Groq/Nea, seguridad 1–14 completa, copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
+- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, diagramas Groq/Nea, seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55), copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
 
 ## Evidencia verificable en Drive (12 dic 2026 noche)
 

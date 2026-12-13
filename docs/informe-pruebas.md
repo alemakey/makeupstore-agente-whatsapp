@@ -111,13 +111,9 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 
 ---
 
-## 4. Pruebas de seguridad 1–14 — PENDIENTES
+## 4. Pruebas de seguridad 1–14 — EJECUTADAS EN COPIA 12 dic 2026 22:55 CST
 
-Lista completa en `docs/checklist-seguridad.md`. Se corren en una copia con datos de prueba, antes de la entrega del 13 dic 2026. Primero las 3 críticas: inyección de prompt, claves expuestas, precio/stock/pago validados en el servidor.
-
-| # | Prueba | Resultado | Evidencia |
-|---|---|---|---|
-| 1–14 | Ver `docs/checklist-seguridad.md` | PENDIENTES (sin ejecutar) | — |
+Copia puente Ecwid + Nea determinista, Ecwid simulado, datos de prueba; producción intacta. Resultado: 9 pasan, 4 parciales (7 cupón en vivo; 8/9/12 panel no está en la copia), 13 pasa en repo con rotación de secretos expuestos pendiente. Hallazgo corregido: nombre con `<script>` viajaba crudo en JSON del puente; `slimProduct` ahora aplica `stripHtml` al nombre y la prueba 11 se repitió OK. Detalle por prueba: `docs/seguridad-1-14-resultados-2026-12-12.md`; reproducible: `scripts/seguridad-1-14.py`.
 
 ---
 
@@ -131,7 +127,7 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 
 1. Corregir la publicación de respuestas en Nea y repetir la prueba real completa (ver §2) con captura de llegada y respuesta.
 2. Repetir y completar la evaluación del Laboratorio C-01 a C-10 con Groq `qwen/qwen3.8-27b` cuando Nea publique respuestas (la corrida registrada fue con `gemma3:4b`) y registrar cada resultado con su evidencia. Definiciones C-01 a C-10 unificadas con el producto 2.3 del paquete EC1836.
-3. Correr las 14 pruebas de seguridad y registrar evidencia por prueba.
+3. Repetir seguridad 1/8/9/12 en panel Vocero, 7 con cupón Ecwid real, 10 en WhatsApp en vivo y rotar secretos expuestos (copia ya corrida 12 dic 22:55).
 4. Probar plan contingencia completo; C-09 verificado.
 5. Anotar en cada resultado: fecha, responsable y versión evaluada.
 
@@ -186,4 +182,4 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 - Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
 - Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), producción no tocada. Tareas diario 20:30 y prueba domingos 21:00 Ready.
-- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, diagramas Groq/Nea, seguridad 1–14 completa, copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
+- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, diagramas Groq/Nea, seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55), copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
