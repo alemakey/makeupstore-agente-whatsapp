@@ -1,0 +1,9 @@
+# Mitigación /register — pegar DENTRO del bloque del sitio en el Caddyfile de Vocero,
+# SOLO después de crear la organización/cuenta propietaria inicial.
+# Antes del primer arranque NO pegarlo: bloquearía la cuenta inicial.
+# No bloquea /login, /inbox ni el webhook de Meta.
+# Verificar sintaxis antes de recargar:  caddy validate --config /etc/caddy/Caddyfile
+# (ruta según el contenedor). Recargar Caddy, no todo el stack.
+
+@register path /register /register/* /api/auth/sign-up /api/auth/sign-up/*
+respond @register "Registro cerrado" 403

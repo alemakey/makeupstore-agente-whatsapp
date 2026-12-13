@@ -1,5 +1,8 @@
 # Seguridad 1–14 — resultados reales (12 dic 2026, 22:55 CST)
 
+> **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, instalar ahí el conector del túnel fijo ya creado `vocero.makeupstoremx.com` (Cloudflare, zona activa; túnel creado e inactivo hasta instalar el conector), actualizar APP_BASE_URL/DOMAIN, reiniciar Docker, actualizar webhook de Meta y registrar el override, y probar agendas, guía y reclamo. No instalar el conector en la laptop temporal. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
+
+
 **Alcance ejecutado:** copia local del puente Ecwid (`ecwid-bridge`) + funciones
 deterministas de Nea (`app/candados.py`, `app/makeupstore.py`), con Ecwid
 simulado y datos de prueba (cliente/pedido/producto ficticios, token y clave
@@ -96,3 +99,17 @@ restaurado y verificado en bandeja al terminar.
 (`lib.js` stripHtml) instalada en laptop 12 dic 23:01 CST, contenedor
 iniciado. Pendientes: cupón Ecwid real (7), WhatsApp en vivo (10),
 rotación token Ecwid y secretos `.env` expuestos (13).
+
+---
+
+# Cierre posible seguridad panel (12 dic 2026, noche)
+
+Documento completo: `docs/seguridad-panel-cierre-2026-12-12.md`.
+El código del panel Vocero no está en este repo (solo Nea + puente), así
+que `/register`, roles, subidas e intentos se cierran con mitigación
+Caddy/Cloudflare lista para aplicar (`seguridad-panel/Caddyfile.bloqueo-register.txt`),
+guion seguro de intentos (`scripts/prueba-panel-segura.py`, probado en
+simulado: 403/429/remoto rechazado), matrices de prueba roles/subidas y
+pasos exactos de cupón (7) y rotación (13) sin secretos. Siguen
+parciales hasta ejecutar en PC con captura/log; cupón requiere pedido
+real pagado de prueba o queda parcial honesto.
