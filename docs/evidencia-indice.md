@@ -102,3 +102,22 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
   límite sin ejecutar. Prueba 9 parcial.
 - Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §6; evidencia
   Drive `20-svg-miembro-roles-2326.md`.
+
+## Actualización 12 dic 2026 23:35 CST — fallo contraseña de equipo
+
+- **Alta de equipo FALLA:** 3 cuentas Miembro de prueba creadas
+  (`prueba-seguridad{,2,3}@example.com`), sin baja en interfaz;
+  contraseña temporal de una sola vista, y la de la cuenta 3, copiada
+  con el aviso intacto, fue rechazada en `/login` («Correo o
+  contraseña incorrectos.»). Valor expuesto en chat, no reproducido.
+- Roles (8) e intentos (9) siguen parciales: sin sesión de Miembro,
+  permisos/secretos sin verificar, 5 intentos sin ejecutar.
+- **Riesgo Zoe:** capacitación 13 dic y CRM en vacaciones sin acceso
+  propio garantizado; no compartir contraseña del Propietario.
+  Prueba manual mañana antes de capacitar/firmar: avisar antes de
+  crear, copiar del aviso, login en incógnito, verificar permisos;
+  si falla, capacitar supervisado y constancia en acta.
+- **Limpieza:** borrar las 3 cuentas de prueba desde backend en la
+  migración a sucursal y verificar Equipo con captura.
+- Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §7; evidencia
+  Drive `21-fallo-contrasena-equipo-2335.md`.

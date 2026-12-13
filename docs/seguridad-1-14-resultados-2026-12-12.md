@@ -146,3 +146,30 @@ puede usarlo. Prueba 7 **cerrada con hallazgo**. Detalle:
 - **9 Intentos — parcial:** 5 intentos no ejecutados; límite/bloqueo
   sin conclusión.
 - Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §6.
+
+---
+
+# Actualización prueba 8/9 — fallo contraseña de equipo (12 dic 2026, 23:26–23:35 CST)
+
+- **8 Roles — parcial con FALLA de alta:** 3 cuentas Miembro de
+  prueba creadas (`prueba-seguridad{,2,3}@example.com`), rol
+  automático sin selector, **sin eliminar/desactivar en interfaz**.
+  La contraseña temporal se muestra una sola vez; la de la cuenta 3,
+  copiada con el aviso intacto, fue **rechazada en `/login`** con el
+  correo correcto («Correo o contraseña incorrectos.»): el alta de
+  equipo genera una contraseña que no entra (causa en backend/Better
+  Auth, fuera de este repo). Permisos de Miembro y secretos de
+  WhatsApp siguen sin verificar. La contraseña de prueba3 quedó
+  expuesta en chat (no reproducida): borrar las 3 cuentas desde
+  backend en la migración a sucursal, verificar Equipo con captura.
+- **9 Intentos — parcial:** mensaje genérico correcto; 5 intentos y
+  límite sin ejecutar.
+- **Riesgo operativo Zoe:** capacitación 13 dic temprano y CRM en
+  vacaciones sin acceso propio garantizado. No compartir la
+  contraseña del Propietario. Prueba manual mañana antes de
+  capacitar/firmar: avisar antes de crear (contraseña de una sola
+  vista), copiar del aviso, login en incógnito sin cerrar sesión
+  propietaria, verificar permisos de Miembro; si falla, capacitar
+  supervisado, constancia en acta 3.4 y revisión backend; repetir
+  tras migración.
+- Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §7.

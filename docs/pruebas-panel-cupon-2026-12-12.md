@@ -116,3 +116,46 @@ que la cierra. Sin secretos ni código de cupón en este documento.
   con `scripts/prueba-panel-segura.py`.
 - Sesión propietaria restaurada y verificada en bandeja. Detalle:
   evidencia `20-svg-miembro-roles-2326.md` (Drive EC1836).
+
+## 7. Fallo contraseña de equipo, riesgo Zoe, limpieza (23:26–23:35)
+
+- **FALLA verificada en el alta de equipo:** se crearon 3 cuentas
+  Miembro de prueba (`prueba-seguridad@example.com`,
+  `prueba-seguridad2@example.com`, `prueba-seguridad3@example.com`),
+  rol automático sin selector y **sin eliminar/desactivar en
+  interfaz**. La contraseña temporal se muestra una sola vez en el
+  aviso «Cuenta creada» y no puede volver a verse ni restablecerse
+  desde el panel; las de las cuentas 1 y 2 se perdieron al salir de
+  la página. La de la cuenta 3 **sí se copió con el aviso intacto**
+  y aun así `/login` dio «Correo o contraseña incorrectos.» con el
+  correo correcto: la contraseña temporal generada no sirve para
+  entrar (causa raíz en backend/Better Auth, fuera de este repo, por
+  revisar). Un formulario prueba4 se preparó sin crear y se descartó:
+  no existe. La contraseña de prueba3 quedó expuesta en chat (valor
+  no reproducido en ningún documento): cuenta comprometida, a borrar.
+- **Roles (8) e intentos (9) siguen parciales:** nunca hubo sesión de
+  Miembro; sin verificar si Miembro ve Ajustes/Equipo o secretos de
+  WhatsApp en claro; 5 intentos controlados sin ejecutar. El mensaje
+  de error genérico es correcto.
+- **Riesgo Zoe:** capacitación 13 dic temprano y CRM a su cargo en
+  vacaciones, pero hoy no se le puede garantizar cuenta propia que
+  entre. No compartir la contraseña del Propietario (acceso total +
+  secretos en claro, sin trazabilidad). Capacitar supervisado hasta
+  que la prueba manual dé OK; el acta 3.4 no debe afirmar operación
+  con acceso propio si no ocurrió.
+- **Prueba manual mañana (13 dic, antes de capacitar/firmar):**
+  1) avisar antes de crear que la contraseña se ve una sola vez y
+  preparar dónde copiarla; 2) crear cuenta de Zoe y copiar del aviso
+  sin salir de la página; 3) probar login de inmediato en incógnito
+  sin cerrar la sesión propietaria; 4) si entra, verificar permisos
+  de Miembro (Ajustes/Equipo/secretos, sin reproducir valores) y
+  cerrar 8/9 con intentos solo contra cuenta de prueba; 5) si no
+  entra, no crear más cuentas a ciegas ni compartir la del
+  propietario, dejar constancia en el acta y revisar el backend;
+  repetir tras la migración a sucursal.
+- **Limpieza pendiente:** borrar las 3 cuentas de prueba desde la
+  base de datos/backend durante la migración a sucursal (la interfaz
+  no lo permite), con respaldo previo, sin tocar al propietario ni
+  cuentas reales; verificar en Equipo que solo quedan las reales y
+  guardar captura. Detalle: evidencia
+  `21-fallo-contrasena-equipo-2335.md` (Drive EC1836).
