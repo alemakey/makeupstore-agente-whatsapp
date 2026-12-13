@@ -121,3 +121,14 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
   migración a sucursal y verificar Equipo con captura.
 - Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §7; evidencia
   Drive `21-fallo-contrasena-equipo-2335.md`.
+
+## Roles crítico e intentos (12 dic 2026, 23:35–23:40 CST)
+
+- Contraseña manual de equipo sí entra; la generada no (§7).
+- Prueba 8 **falla crítica**: Miembro ve secretos WhatsApp en claro,
+  crea cuentas y edita Agente/Marca sin restricción efectiva.
+- Prueba 9 pasa en lo esencial: límite «Demasiados intentos» al 4.º
+  intento contra cuenta de prueba; propietario no bloqueado.
+- Pedidos prueba Ecwid 12304/12305/12306 borrados, GET 404 verificado.
+- Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §8; evidencia
+  Drive `22-roles-critico-intentos-2339.md`.

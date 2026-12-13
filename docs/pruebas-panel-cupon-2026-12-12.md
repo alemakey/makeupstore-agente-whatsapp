@@ -159,3 +159,38 @@ que la cierra. Sin secretos ni código de cupón en este documento.
   cuentas reales; verificar en Equipo que solo quedan las reales y
   guardar captura. Detalle: evidencia
   `21-fallo-contrasena-equipo-2335.md` (Drive EC1836).
+
+## 8. Roles crítico, intentos y limpieza Ecwid (23:35–23:40 CST)
+
+- **Contraseña manual sí entra; la generada no:** Víctor creó
+  «Prueba manual» (`prueba-manual@example.com`, Miembro) escribiendo
+  él la contraseña temporal y sí inició sesión como Miembro.
+  Contraste §7: las generadas automáticamente fueron rechazadas.
+  Para Zoe: cuenta con contraseña escrita manualmente + login de
+  prueba inmediato.
+- **Prueba 8 FALLA (crítica):** en sesión real de Miembro no hay
+  restricción efectiva frente al Propietario. Como Miembro se vio
+  Ajustes > WhatsApp completo con URL secreta del webhook y verify
+  token **en claro con copiar** (valores no reproducidos), controles
+  «Desconectar»/«Guardar conexión»/«Registrar en Meta»; Ajustes >
+  Equipo con crear cuentas y lista de miembros; Agente (interruptor,
+  comportamiento, base de conocimiento) y Marca editables. Nada se
+  cambió. Recomendación: restringir en servidor Ajustes, secretos,
+  creación de cuentas, Agente y Marca solo al Propietario o permisos
+  reales por rol; mientras tanto una cuenta de equipo equivale a
+  propietario — solo confianza total, incluida Zoe en vacaciones.
+- **Prueba 9 pasa en lo esencial:** intentos solo contra la cuenta
+  de prueba: 1–3 «Correo o contraseña incorrectos.» sin CAPTCHA;
+  4.º «Demasiados intentos. Espera unos minutos.» y ahí se detuvo
+  (sin quinto). Umbral general no afirmado; duración/alcance por
+  documentar. El límite no bloqueó al Propietario: sesión restaurada
+  y verificada en bandeja.
+- **Pedidos prueba Ecwid borrados y verificados** (orden de Víctor,
+  API tienda 34042488, sin tocar otras apps/tokens): 12304, 12305 y
+  12306, verificados antes como prueba «No surtir», DELETE 200
+  `deleteCount: 1` cada uno y GET posterior **404 ORDER_NOT_FOUND**
+  en los tres. Sin dinero real ni stock afectado.
+- Pendiente: borrar las 4 cuentas de prueba desde backend en la
+  migración a sucursal; restringir Miembro en servidor; rotación de
+  secretos; bloqueo `/register`. Detalle: evidencia
+  `22-roles-critico-intentos-2339.md` (Drive EC1836).

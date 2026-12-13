@@ -173,3 +173,15 @@ puede usarlo. Prueba 7 **cerrada con hallazgo**. Detalle:
   supervisado, constancia en acta 3.4 y revisión backend; repetir
   tras migración.
 - Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §7.
+
+## Actualización 23:35–23:40 CST — pruebas 8 y 9 cerradas
+
+- **8 Roles: FALLA crítica.** Sesión Miembro real (contraseña manual
+  sí entra; la generada no) sin restricción efectiva: secretos
+  WhatsApp en claro con copiar, crear cuentas, Agente y Marca
+  editables. Restringir en servidor solo a Propietario.
+- **9 Intentos: pasa en lo esencial.** 1–3 error genérico; 4.º
+  «Demasiados intentos. Espera unos minutos.»; propietario no
+  bloqueado, sesión restaurada.
+- Pedidos prueba Ecwid 12304/12305/12306 borrados y verificados 404.
+- Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §8.
