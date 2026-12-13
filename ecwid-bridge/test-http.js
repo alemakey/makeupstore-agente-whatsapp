@@ -42,6 +42,26 @@ const ecwidFalso = http.createServer((req, res) => {
   if (url.pathname === '/customers') {
     return json({ items: [{ id: 77, name: 'Cliente Secreto', email: 'secreto@example.com' }] });
   }
+  if (url.pathname === '/orders/12303') {
+    return json({
+      orderNumber: 12303, paymentStatus: 'PAID', fulfillmentStatus: 'SHIPPED',
+      trackingNumber: '4355909746781780798160', total: 4844.5,
+      shippingPerson: { name: 'Cliente Secreto', phone: '+52 238 384 7792' },
+      billingPerson: { name: 'Cliente Secreto', phone: '2383847792' },
+      items: [{ name: 'Termo', quantity: 1, price: 115 }],
+    });
+  }
+  if (url.pathname === '/orders/12304') {
+    return json({
+      orderNumber: 12304, paymentStatus: 'PAID', fulfillmentStatus: 'SHIPPED',
+      trackingNumber: '9999999999999999999999', customerId: 88,
+      shippingPerson: { name: 'Otra Persona', phone: '5512345678' },
+      billingPerson: { name: 'Otra Persona', phone: '5512345678' },
+    });
+  }
+  if (url.pathname === '/customers/88') {
+    return json({ id: 88, name: 'Otra Persona', phone: '5512345678' });
+  }
   if (url.pathname === '/orders') {
     return json({
       items: [{
@@ -97,6 +117,27 @@ async function pedir(base, ruta, clave) {
       !texto.includes('2397') && !texto.includes('Termo') && !('cliente' in r.body));
     r = await pedir(base, '/v1/order?phone=5212383847792');
     check('pedido sin clave -> 401', r.status === 401);
+
+    // Respaldo por número de pedido (12 dic 2026): guía solo si teléfono coincide.
+    r = await pedir(base, '/v1/order?phone=5212383847792&orderId=12303', clave);
+    check('respaldo teléfono coincide -> guía',
+      r.status === 200 && r.body.verificacion === 'telefono_coincide' &&
+      r.body.pedidos[0].numeroPedido === 12303 &&
+      r.body.pedidos[0].guia === '4355909746781780798160');
+    check('respaldo sin nombre ni total ni productos',
+      !JSON.stringify(r.body).includes('Cliente Secreto') &&
+      !JSON.stringify(r.body).includes('4844') &&
+      !JSON.stringify(r.body).includes('Termo'));
+    r = await pedir(base, '/v1/order?phone=5212383847792&orderId=12304', clave);
+    check('respaldo teléfono NO coincide -> sin guía ni existencia',
+      r.status === 200 && r.body.verificacion === 'no_coincide' &&
+      r.body.pedidos.length === 0 &&
+      !JSON.stringify(r.body).includes('9999999999999999999999'));
+    r = await pedir(base, '/v1/order?phone=5212383847792&orderId=99999', clave);
+    check('respaldo pedido inexistente -> misma respuesta vacía',
+      r.status === 200 && r.body.verificacion === 'no_coincide' && r.body.pedidos.length === 0);
+    r = await pedir(base, '/v1/order?phone=5212383847792&orderId=abc', clave);
+    check('respaldo orderId inválido -> 400', r.status === 400);
   } finally {
     server.close();
     ecwidFalso.close();

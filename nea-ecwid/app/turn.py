@@ -33,7 +33,11 @@ from app.candados import (
     promete_traspaso,
     quitar_enlaces,
 )
-from app.ecwid import consulta_pedido_obligatoria, consulta_producto_obligatoria
+from app.ecwid import (
+    consulta_pedido_obligatoria,
+    consulta_producto_obligatoria,
+    numero_pedido_desde,
+)
 from app.makeupstore import respuesta_makeupstore
 from app.llm import LlmExhausted
 from app.stall import (
@@ -631,7 +635,10 @@ async def _responder(
             if motivo_handoff and runtime.handoff_reason is None:
                 runtime.handoff_reason = motivo_handoff
             logger.info("turno %s: respuesta MakeUpStore determinista", crm_conv_id)
-        if consulta_pedido_obligatoria(texto_actual):
+        numero_pedido = numero_pedido_desde(texto_actual, previos_asistente)
+        if numero_pedido:
+            runtime.numero_pedido_respaldo = numero_pedido
+        if consulta_pedido_obligatoria(texto_actual) or numero_pedido:
             logger.info("turno %s: Ecwid obligatorio, consulto pedido/guía antes del LLM", crm_conv_id)
             resultado_pedido = await runtime.execute("consultar_pedido_ecwid", {})
             messages.append({

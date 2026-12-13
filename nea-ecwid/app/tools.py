@@ -765,6 +765,9 @@ class ToolRuntime:
         # $98/$100/$105/$118 sin llamar al puente (12 dic 2026).
         self.ecwid_productos: dict[str, Any] | None = None
         self.ecwid_pedido: dict[str, Any] | None = None
+        # Número de pedido extraído por turn.py del mensaje del cliente.
+        # El LLM no lo propone: su esquema no trae argumentos.
+        self.numero_pedido_respaldo: str | None = None
         self.respuesta_determinista: str | None = None
 
     async def execute(self, name: str, args: dict[str, Any]) -> dict[str, Any]:
@@ -798,7 +801,9 @@ class ToolRuntime:
                 self.ecwid_productos = resultado
                 return resultado
             if name == "consultar_pedido_ecwid":
-                resultado = await self._ecwid().consultar_pedido(self._conv.wa_identity)
+                resultado = await self._ecwid().consultar_pedido(
+                    self._conv.wa_identity, self.numero_pedido_respaldo
+                )
                 self.ecwid_pedido = resultado
                 return resultado
             if name == "consultar_fuente" and self.fuentes:

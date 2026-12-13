@@ -16,7 +16,7 @@ import httpx
 logger = logging.getLogger("nea.ecwid")
 
 _PRODUCTO_CAMPOS = ("nombre", "sku", "precio", "precioComparacion", "enStock", "cantidad", "habilitado", "url")
-_PEDIDO_CAMPOS = ("estadoPago", "estadoEnvio", "guia")
+_PEDIDO_CAMPOS = ("numeroPedido", "estadoPago", "estadoEnvio", "guia")
 
 
 def _filtrar(obj: Any, campos: tuple[str, ...]) -> dict[str, Any]:
@@ -213,16 +213,28 @@ def respuesta_pedido_ecwid(resultado: dict[str, Any] | None) -> str | None:
         )
     pedidos = [p for p in resultado.get("pedidos") or [] if isinstance(p, dict)]
     if not pedidos:
+        if resultado.get("verificacion") == "no_coincide":
+            # No confirmar existencia: mismo mensaje si no existe o si el
+            # teléfono del pedido es otro.
+            return (
+                "Con ese número de pedido no pude verificar que sea de este "
+                "WhatsApp, así que no te doy una guía que podría ser de otra "
+                "persona. Revisa el número o dime si quieres que una persona "
+                "del equipo lo revise contigo."
+            )
         return (
             "No encontré pedidos recientes asociados a este número de "
-            "WhatsApp. ¿Quieres que una persona del equipo lo revise contigo?"
+            "WhatsApp. ¿Me das tu número de pedido? Lo verifico contra este "
+            "mismo WhatsApp y te doy el estado y la guía."
         )
-    lineas = ["Esto es lo que tengo de tu pedido más reciente:"]
+    lineas = ["Esto es lo que tengo de tu pedido:"]
     for p in pedidos[:3]:
         envio = _ESTADO_ENVIO.get(str(p.get("estadoEnvio") or ""), "")
         pago = _ESTADO_PAGO.get(str(p.get("estadoPago") or ""), "")
         guia = re.sub(r"\D", "", str(p.get("guia") or ""))
         partes = []
+        if p.get("numeroPedido"):
+            partes.append(f"pedido {p['numeroPedido']}")
         if envio:
             partes.append(f"envío: {envio}")
         if pago:
@@ -319,6 +331,27 @@ def respuesta_productos_ecwid(resultado: dict[str, Any] | None) -> str | None:
     return "\n\n".join(lineas)
 
 
+def numero_pedido_desde(
+    texto: str, historial_asistente: list[str] | None = None
+) -> str | None:
+    """Número de pedido que dio el cliente, o None.
+
+    Explícito («mi pedido es 12303», «pedido #12303») siempre; número pelón
+    solo si el asistente acaba de pedirlo (respaldo tras no encontrar pedidos
+    por teléfono, caso real 12 dic 2026 21:37). Nunca guía de 22 dígitos ni
+    teléfono de 10: el rango es 3-8 dígitos.
+    """
+    norm = _normalizar(texto)
+    m = re.search(r"\b(?:pedido|orden|compra)\b[^0-9]{0,20}?(\d{3,8})\b", norm)
+    if m:
+        return m.group(1)
+    if re.fullmatch(r"\d{3,8}", norm):
+        ultimo = _normalizar((historial_asistente or [""])[-1])
+        if "numero de pedido" in ultimo:
+            return norm
+    return None
+
+
 class EcwidBridge:
     def __init__(self, base_url: str, api_key: str, client: httpx.AsyncClient | None = None):
         self._base = (base_url or "http://ecwid-bridge:8787").rstrip("/")
@@ -361,19 +394,30 @@ class EcwidBridge:
                                   "Incluye el enlace url de cada producto que menciones. "
                                   "Si no hay resultados, dilo y ofrece confirmar con el equipo; nunca inventes.")}
 
-    async def consultar_pedido(self, wa_identity: str) -> dict[str, Any]:
+    async def consultar_pedido(
+        self, wa_identity: str, numero_pedido: str | None = None
+    ) -> dict[str, Any]:
         # El teléfono sale de la conversación, NUNCA de un argumento del LLM:
         # así nadie puede pedir el pedido/guía de otra persona.
         digitos = re.sub(r"\D", "", str(wa_identity or ""))
         if len(digitos) < 10:
             return {"ok": False, "error": "sin_telefono",
                     "detalle": "no tengo el teléfono de esta conversación; pasa a una persona del equipo"}
+        params: dict[str, Any] = {"phone": digitos}
+        # El número lo extrae turn.py del mensaje del cliente (nunca el LLM);
+        # el puente solo da la guía si el teléfono coincide con el pedido.
+        if numero_pedido and re.fullmatch(r"\d{3,10}", str(numero_pedido)):
+            params["orderId"] = str(numero_pedido)
         try:
-            data = await self._get("/v1/order", {"phone": digitos})
+            data = await self._get("/v1/order", params)
         except Exception as exc:
             logger.warning("ecwid consultar_pedido falló: %s", type(exc).__name__)
             return {"ok": False, "error": "ecwid_no_disponible",
                     "detalle": "no pude consultar el pedido; no afirmes guía ni estado, ofrece confirmar con el equipo"}
         pedidos = [_filtrar(p, _PEDIDO_CAMPOS) for p in data.get("pedidos") or []][:5]
         return {"ok": True, "pedidos": pedidos,
-                "instrucciones": "Solo estado de pago/envío y guía. Si no hay pedidos, dilo sin inventar; no pidas datos personales por chat."}
+                "verificacion": data.get("verificacion"),
+                "instrucciones": ("Solo estado de pago/envío y guía. Si no hay pedidos por "
+                                  "teléfono, pide el número de pedido como respaldo; si el "
+                                  "número no verifica contra este WhatsApp, no des guía ni "
+                                  "confirmes que el pedido exista.")}

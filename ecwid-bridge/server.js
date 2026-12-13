@@ -15,6 +15,7 @@ const {
   slimProduct,
   detalleProducto,
   slimOrder,
+  telefonoCoincidePedido,
   slimCoupon,
   cuponVigente,
 } = require('./lib');
@@ -143,6 +144,33 @@ async function pedidosPorTelefono(telefono) {
   return { pedidos: [] };
 }
 
+// Respaldo por número de pedido: consulta /orders/{id} y SOLO devuelve
+// estado/guía si el teléfono de WhatsApp coincide con el del pedido
+// (envío, facturación o ficha de cliente). Si no coincide o no existe,
+// misma respuesta vacía: no se confirma existencia ajena.
+async function pedidoPorNumero(telefono, numeroPedido) {
+  let pedido;
+  try {
+    pedido = await ecwid(`/orders/${encodeURIComponent(numeroPedido)}`);
+  } catch (e) {
+    if (e && e.status === 404) return { pedidos: [], verificacion: 'no_coincide' };
+    throw e;
+  }
+  let telefonoCliente = '';
+  if (!telefonoCoincidePedido(pedido, telefono) && pedido.customerId) {
+    try {
+      const cliente = await ecwid(`/customers/${encodeURIComponent(pedido.customerId)}`);
+      telefonoCliente = cliente && cliente.phone;
+    } catch (e) {
+      if (!(e && e.status === 404)) throw e;
+    }
+  }
+  if (!telefonoCoincidePedido(pedido, telefono, telefonoCliente)) {
+    return { pedidos: [], verificacion: 'no_coincide' };
+  }
+  return { pedidos: [slimOrder(pedido)], verificacion: 'telefono_coincide' };
+}
+
 // ---------- límite de peticiones (protección simple) ----------
 let ventanaInicio = Date.now();
 let contadorVentana = 0;
@@ -234,9 +262,18 @@ const server = http.createServer(async (req, res) => {
     }
 
     // GET /v1/order?phone=521238... — últimos pedidos del cliente (por teléfono de WhatsApp).
+    // Respaldo: &orderId=12303 — ese pedido, solo si el teléfono coincide.
     if (ruta === '/v1/order') {
       const phone = url.searchParams.get('phone') || '';
       if (!phone) return responder(res, 400, { ok: false, error: 'falta_phone' });
+      const orderId = url.searchParams.get('orderId') || '';
+      if (orderId) {
+        if (!/^\d{3,10}$/.test(orderId)) {
+          return responder(res, 400, { ok: false, error: 'order_id_invalido' });
+        }
+        const r = await pedidoPorNumero(phone, orderId);
+        return responder(res, 200, { ok: true, ...r });
+      }
       const r = await pedidosPorTelefono(phone);
       return responder(res, 200, { ok: true, ...r });
     }

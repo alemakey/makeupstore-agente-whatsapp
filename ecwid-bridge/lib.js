@@ -117,6 +117,7 @@ function detalleProducto(p) {
 // el teléfono lo propone el modelo y no debe servir para extraer datos personales.
 function slimOrder(o) {
   return {
+    numeroPedido: o.orderNumber || o.id || null,
     estadoPago: o.paymentStatus,
     estadoEnvio: o.fulfillmentStatus,
     guia: o.trackingNumber || '',
@@ -135,6 +136,24 @@ function slimCoupon(c) {
   };
 }
 
+// ¿El teléfono de WhatsApp coincide con el del pedido? Compara últimos 10
+// dígitos contra envío/facturación (y cliente, si el puente lo trae).
+// Respaldo 12 dic 2026: sin pedidos por teléfono se pide número de pedido,
+// pero la guía SOLO sale si el teléfono coincide; si no, no se confirma
+// ni que el pedido exista.
+function telefonoCoincidePedido(pedido, telefono, telefonoCliente) {
+  const ult10 = (v) => String(v || '').replace(/\D/g, '').slice(-10);
+  const buscado = ult10(telefono);
+  if (buscado.length < 10) return false;
+  const candidatos = [
+    pedido && pedido.shippingPerson && pedido.shippingPerson.phone,
+    pedido && pedido.billingPerson && pedido.billingPerson.phone,
+    pedido && pedido.phone,
+    telefonoCliente,
+  ];
+  return candidatos.some((c) => ult10(c) === buscado);
+}
+
 function cuponVigente(c) {
   if (!c || c.enabled === false) return false;
   if (!c.expirationDate) return true;
@@ -151,6 +170,7 @@ module.exports = {
   slimProduct,
   detalleProducto,
   slimOrder,
+  telefonoCoincidePedido,
   slimCoupon,
   cuponVigente,
 };
