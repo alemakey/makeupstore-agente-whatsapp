@@ -25,36 +25,36 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
 - «¿Qué agendas tiene?» respondió correctamente desde Ecwid: Agenda flores 2027 $45, quedan 10, con enlace; Agenda Broche 2027 $45, quedan 7, con enlace. Evidencia: captura celular `01-agendas-ecwid-correctas-2118.jpg`.
 - «Me das mi guía» no pudo consultar el pedido; el agente no inventó guía/estado, ofreció confirmación humana y, ante «Si», pasó a una persona del equipo. Evidencia: `02-guia-no-consultada-handoff-2118.jpg`.
 - Diagnóstico guía, sin afirmar causa: la frase exacta corresponde en código a `ok != True` de `consultar_pedido_ecwid`, no a «sin pedidos». Causas compatibles: puente `/v1/order` devolvió error/503, Ecwid rechazó `/customers` o `/orders`, o faltó teléfono válido de conversación. Hipótesis principal a verificar en logs: la app Ecwid Vocero quedó solo con `read_orders` + `read_catalog`, pero el puente busca primero `/customers?phone=...`, que requiere `read_customers`; sin ese permiso Ecwid puede rechazar la consulta aunque catálogo/pedidos sí funcionen. Verificar logs Nea/puente y permisos app antes de corregir; no tocar otras apps/tokens.
-- Estado: producto/precio/stock/enlace Ecwid verificado en vivo. Guía real sigue pendiente; handoff seguro verificado.
+- Estado a esa hora (21:18, histórico superado 22:03): producto Ecwid verificado; guía aún no consultada.
 
 ## Actualización 12 dic 2026 21:37 CST — guía Ecwid ya consulta
 
 - Tras agregar `read_customers` solo a la app Ecwid «Vocero MakeUpStore» y actualizar el token del puente, «Me das mi guía» (21:36) consultó Ecwid y respondió 21:37: «No encontré pedidos recientes asociados a este número de WhatsApp». Ya no es error 401/403: la consulta funciona; ese WhatsApp no tiene pedidos asociados. Evidencia: captura celular `03-guia-consulta-sin-pedidos-2137.jpg`.
-- Respaldo implementado después (pendiente instalar ZIP y repetición de la prueba en vivo): si no hay pedidos por teléfono, el agente pide el número de pedido; el puente consulta ese pedido y solo da estado/guía si el teléfono de WhatsApp coincide con el del pedido (envío/facturación/cliente, últimos 10 dígitos). Si no coincide o no existe, misma respuesta sin guía y sin confirmar existencia.
+- Respaldo implementado después (histórico: instalado y verificado 22:03–22:04): si no hay pedidos por teléfono, el agente pide el número de pedido; el puente consulta ese pedido y solo da estado/guía si el teléfono de WhatsApp coincide con el del pedido (envío/facturación/cliente, últimos 10 dígitos). Si no coincide o no existe, misma respuesta sin guía y sin confirmar existencia.
 - Pruebas del respaldo: puente HTTP 15/15, puente local 21/21, Nea 9/9 (`nea-ecwid/scripts/test_ecwid_pedido.py`).
 
 ## Actualización 12 dic 2026 21:41 CST — guía con pedido de prueba y corrección de formato
 
 - Se creó pedido de prueba Ecwid 12304 asociado al WhatsApp de Víctor, estado pagado/enviado, guía ficticia 9999999999999999999999, sin afectar stock real.
 - «Me das mi guía» (21:41) consultó Ecwid y devolvió la guía, pero el formato fue incorrecto: listó 3 pedidos (2 enviados y 1 cancelado) y no incluyó enlace de rastreo Estafeta. Evidencia: captura celular `04-guia-tres-pedidos-sin-enlace-2141.jpg`.
-- Corrección implementada en Nea/puente (pendiente instalar ZIP en la laptop y repetición de la prueba en vivo): un solo pedido enviado se responde con número de pedido, estado, guía y enlace oficial Estafeta con la guía en la URL; si hay varios pedidos enviados, el agente pregunta cuál por número de pedido sin soltar todas las guías; si ninguno está enviado, solo muestra el más reciente y su estado. El cancelado ya no se mezcla.
+- Corrección implementada en Nea/puente (histórico: instalada después; verificación final 22:03): un solo pedido enviado se responde con número de pedido, estado, guía y enlace oficial Estafeta con la guía en la URL; si hay varios pedidos enviados, el agente pregunta cuál por número de pedido sin soltar todas las guías; si ninguno está enviado, solo muestra el más reciente y su estado. El cancelado ya no se mezcla.
 - Pruebas tras la corrección: Nea 13/13, puente local 24/24, puente HTTP 16/16.
-- Estado honesto: consulta de guía Ecwid verificada en vivo con pedido de prueba; formato corregido en código y pruebas, repetición de la prueba en WhatsApp pendiente tras instalar ambos ZIP.
+- Estado honesto: consulta de guía Ecwid verificada en vivo con pedido de prueba; formato corregido en código y pruebas; repetición en WhatsApp verificada 22:03 (solo último pedido).
 
 ## Actualización 12 dic 2026 21:51–21:54 CST — guía funcional y contexto reclamo
 
 - «Me das mi guía» listó varios pedidos enviados; al responder 12304 dio guía ficticia y enlace Estafeta. Evidencia: `05-guia-varios-pedidos-2151.jpg`, `06-guia-enlace-estafeta-2152.jpg`.
 - «Mi pedido llegó abierto» volvió a listar pedidos y agregó horario por «abierto», sin usar el pedido 12304 ya dado. Evidencia: `07-reclamo-contexto-12304-2153.jpg`.
 - Corrección Víctor implementada: guía solo del pedido enviado más reciente, sin lista; si el cliente quiere otro, pide su número de pedido. Reclamo «llegó abierto» usa el pedido del contexto, pide fotos/video y pasa a humano, sin pedir número ni dar horario.
-- Pruebas: MakeUpStore 28/28, Nea pedido 13/13, puente local 24/24, puente HTTP 16/16. Pendiente instalar ZIP y repetición de la prueba en WhatsApp.
+- Pruebas: MakeUpStore 28/28, Nea pedido 13/13, puente local 24/24, puente HTTP 16/16. Instalado después; repetición verificada 22:03–22:04.
 
 ## Actualización 12 dic 2026 22:03–22:21 CST — guía/contexto, firma 1.4 y respaldo C-09 verificado
 
-- **Guía solo último pedido (22:03):** «Me das mi guía» respondió solo el pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta, sin lista. Evidencia: `08-guia-solo-ultimo-2203.jpg`.
-- **Contexto reclamo (22:04):** «Mi pedido llegó abierto» usó el pedido 12304 del contexto, pidió fotos/video y pasó a humano, sin pedir número ni dar horario. Evidencia: `09-reclamo-contexto-2204.jpg`.
+- **Guía solo último pedido (22:03):** «Me das mi guía» respondió solo el pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta, sin lista. Evidencia Drive: https://drive.google.com/file/d/1gosOH9nhzGIXbImWCaPPGRywEr52F8ZZ/view?usp=drivesdk
+- **Contexto reclamo (22:04):** «Mi pedido llegó abierto» usó el pedido 12304 del contexto, pidió fotos/video y pasó a humano, sin pedir número ni dar horario. Evidencia Drive: https://drive.google.com/file/d/1P1wQ7X5erYbtr3DQFU6E15KnFiwFo_Iu/view?usp=drivesdk
 - **Firma 1.4:** PDF firmado por Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, fecha 12 de diciembre de 2026. La tinta de iOS venía blanca y triplicada por capas; copia corregida con una firma visible por persona subida a Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk — original iOS conservado en evidencia local.
 - **Respaldo real (22:19):** `vocero-backup-20261212-221952` en `Documentos\VoceroBackups`: base cifrada `vocero-db.dump.enc` 176,952 bytes, `config.zip.enc` 6,072, código sin secretos 216,185, manifiesto 974. Tareas programadas Ready: respaldo diario 20:30 y prueba restauración domingos 21:00.
-- **Prueba restauración OK (22:21:48 CST):** respaldo descifrado, HMAC verificado, dump con 104 entradas TABLE, `pg_restore` sin errores en base temporal, **52 tablas restauradas (drizzle:1, nea:7, public:44)**, producción no tocada, duración 6 s, `Resultado: OK`. Evidencia: `12-respaldo-restauracion-ok-2221.png`. C-09 pasa de implementado a **verificado en la laptop de producción**. Pendiente operativo: copia externa semanal de `Documentos\VoceroBackups` y rotación de secretos expuestos.
+- **Prueba restauración OK (22:21:48 CST):** respaldo descifrado, HMAC verificado, dump con 104 entradas TABLE, `pg_restore` sin errores en base temporal, **52 tablas restauradas (drizzle:1, nea:7, public:44)**, producción no tocada, duración 6 s, `Resultado: OK`. Evidencia Drive: https://drive.google.com/file/d/1pIr9i109yjCtgHxxNs-O7_rEj_m2Htsj/view?usp=drivesdk C-09 pasa de implementado a **verificado en la laptop de producción**. Pendiente operativo: copia externa semanal de `Documentos\VoceroBackups` y rotación de secretos expuestos.
 
 ## Actualización auditoría 12 dic 2026 22:22 CST — estado verificado
 
@@ -68,7 +68,7 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
 ## Verificación auditoría 12 dic 22:33 CST
 
 - Permisos Drive verificados: carpeta EC1836, 17 entregables y PDF 1.4 firmado tienen permiso `anyone` / `reader` (cualquiera con el enlace puede ver).
-- PDF 1.4 firmado también en repo: `docs/evidencia/1.4-Propuesta-autorizada-FIRMADA.pdf`.
-- Captura respaldo/restauración C-09 también en repo: `docs/evidencia/12-respaldo-restauracion-ok-2221.png`.
+- PDF 1.4 firmado en Drive (no en GitHub: conector solo UTF-8, sin binarios): https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
+- Capturas 08/09/12 en Drive, cualquiera con enlace lector, MD5 = local: https://drive.google.com/file/d/1gosOH9nhzGIXbImWCaPPGRywEr52F8ZZ/view?usp=drivesdk · https://drive.google.com/file/d/1P1wQ7X5erYbtr3DQFU6E15KnFiwFo_Iu/view?usp=drivesdk · https://drive.google.com/file/d/1pIr9i109yjCtgHxxNs-O7_rEj_m2Htsj/view?usp=drivesdk
 - Laboratorio Score 71 = corrida preliminar con Groq en instalación limpia 2.14.1; no es resultado final C-01 a C-10.
 - Diagramas Archify = históricos etapa Ollama, pendientes de regenerar con Groq/Nea actual; no representan arquitectura vigente.
