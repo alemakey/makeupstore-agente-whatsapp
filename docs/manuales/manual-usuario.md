@@ -1,8 +1,14 @@
 # Manual de Usuario — Agente de WhatsApp de MakeUpStore
 
-**Para:** el personal de la sucursal · **Última actualización:** 11 de diciembre de 2026
+**Para:** el personal de la sucursal · **Última actualización:** 13 de diciembre de 2026
 
-> **Estado al 11 dic 2026:** los mensajes de WhatsApp llegan a la bandeja y la IA aparece en «Respondiendo», pero el agente todavía no publica respuestas reales por un problema abierto en Nea. Hasta corregirlo, el personal debe revisar la bandeja y contestar manualmente. El puente Ecwid tampoco está desplegado, así que no hay consulta automática en vivo de precios ni existencias.
+> **Estado vigente al 13 dic 2026:** el agente **ya contesta en WhatsApp real** en la
+> laptop temporal de demostración (Vocero 2.14.1, Groq `qwen/qwen3.8-27b`), con el
+> puente Ecwid desplegado. Probado el 12 dic: agendas con precio, existencia y enlace
+> reales de Ecwid; guía solo del pedido enviado más reciente, con enlace de Estafeta; y
+> reclamos que conservan el contexto y pasan a una persona sin prometer reembolso.
+> Después de la entrega el sistema se traslada a la sucursal (o a VPS si es posible);
+> tu cuenta y tu rol se conservan.
 
 Este manual explica cómo usar el agente de WhatsApp de la tienda. No necesitas saber de
 computadoras: solo sigue los pasos.
@@ -11,72 +17,93 @@ computadoras: solo sigue los pasos.
 
 ## 1. Qué es el agente
 
-El agente es un asistente configurado para atender a los clientes por WhatsApp en español, con mensajes cortos. Al 11 dic 2026 todavía no contesta mensajes reales; ver la nota de estado al inicio.
+El agente es un asistente que atiende a los clientes por WhatsApp en español de México,
+con mensajes cortos.
 
 **Lo que hace solo:**
-- Cuando la respuesta automática esté corregida, podrá contestar preguntas generales y ayudar a tomar datos de pedidos.
-- Precios, existencias, pedidos y cupones en vivo dependen del puente Ecwid, hoy no desplegado; el personal debe verificar esos datos.
-- Dice el horario, la dirección de la sucursal y cómo pagar.
+
+- Contesta preguntas generales, saludo, cómo comprar, apartado, factura, pago y contacto.
+- Consulta Ecwid antes de responder de productos: nombre, precio, existencia y enlace
+  reales, solo de productos activos con existencia. Si Ecwid no lo tiene, no inventa.
+- Dice mayoreo (desde 1 pieza), envío, horario, dirección de la sucursal y cómo pagar.
+- Si el cliente pide su guía, consulta su pedido y da **solo el pedido enviado más
+  reciente**, con su guía y el enlace de rastreo de Estafeta. Si quiere otro pedido,
+  le pide el número de pedido.
+- Si el cliente reporta que su pedido llegó abierto, dañado o incompleto, usa el
+  pedido del que ya se estaba hablando, pide fotos/video y pasa la conversación a una
+  persona.
 
 **Lo que NO hace:**
-- No da descuentos generales. Puede haber promos esporádicas de envío; no se promete ninguna promo o cupón sin confirmación de la tienda.
-- No debe inventar precios ni existencias: si no tiene el dato confirmado, debe decir que lo va a confirmar con la tienda.
-- No cobra ni recibe pagos: los pagos son por depósito, transferencia u Oxxo, como siempre.
 
-**Horario del agente:** lunes a sábado de 10:00 a 20:00. Domingo cerrado. De noche la PC
-se apaga y no hay atención automática hasta el siguiente horario de operación.
+- No da descuentos generales. Puede haber promos esporádicas de envío; no se promete
+  ninguna promo o cupón sin confirmación de la tienda.
+- No inventa precios, existencias, enlaces, guías ni fechas: si no tiene el dato
+  confirmado, lo pasa a una persona.
+- No cobra ni recibe pagos: los pagos son por depósito, transferencia u Oxxo, como siempre.
+- No promete reembolso ni cambio en reclamos: eso lo revisa una persona.
+
+**Horario de la tienda:** lunes a sábado de 10:00 a 20:00; domingo cerrado, salvo
+horarios especiales anunciados. El agente atiende mientras el equipo donde corre esté
+encendido y con internet.
 
 ---
 
-## 2. Cómo se enciende cada mañana
+## 2. Tu cuenta y tu rol
 
-1. Prende la PC e inicia sesión con tu usuario.
-2. Espera 2–3 minutos. Todo arranca solo.
-3. Si quieres, haz doble clic en el icono del escritorio **Abrir MakeUpStore**.
-4. Se abre una ventana negra que va revisando todo. Al final debe decir **TODO VERDE**.
-   Eso significa que el agente ya está listo.
-5. Abre el navegador y entra a **https://localhost**. Ahí se ve el panel del agente.
-
-Si la ventana no dice TODO VERDE y marca algo con **[X]**, ve al punto 6.
+- Entras con **tu propia cuenta**, rol **Miembro**: solo ves **Bandeja, Pipeline y
+  Contactos**. No ves Ajustes ni secretos, y si escribes la dirección de Ajustes el
+  sistema te regresa a la Bandeja. Eso es normal, no es una falla.
+- La primera vez entras con una contraseña temporal que te da el Propietario y el
+  sistema **te obliga a cambiarla por una tuya** antes de dejarte trabajar.
+- **Nunca uses la contraseña del Propietario ni compartas la tuya.** Si olvidas tu
+  contraseña, el Propietario te la restablece y entras con una temporal nueva.
+- **Registro cerrado (v7, a instalar y verificar temprano el 13 dic):** nadie se crea
+  una cuenta solo; las cuentas las crea el Propietario en Ajustes → Equipo.
+- **Subidas seguras (v7):** el logo, el CSV de contactos y los adjuntos se validan;
+  los archivos falsos o maliciosos se rechazan.
 
 ---
 
 ## 3. Cómo se ve que todo está bien
 
-- La ventana de «Abrir MakeUpStore» dice **TODO VERDE**.
-- El panel abre en https://localhost y se ve la bandeja de conversaciones.
-- El interruptor del agente está prendido en el panel.
+- El panel abre y se ve la bandeja de conversaciones.
+- El interruptor del agente está prendido y Nea aparece en línea.
+- El agente contesta en español y, de productos, da precio y enlace de la tienda.
 
-Si algo de esto no se ve, ve al punto 6.
+Mientras la laptop temporal atienda el número: **no cierres Docker, Vocero ni la
+ventana del túnel (`cloudflared`)**. Si algo deja de contestar, avisa a Víctor; no
+toques archivos `.env`, tokens ni Cloudflare.
 
 ---
 
 ## 4. Cómo se pasa una conversación a una persona
 
-El agente pasa la conversación a un humano solo cuando:
+El agente pasa la conversación a un humano cuando:
 
 - El cliente lo pide.
-- Es una queja o una devolución.
-- El agente no tiene el dato del producto.
+- Es una queja, un daño, un faltante o una devolución.
+- El agente no tiene el dato confirmado.
 
-Cuando eso pasa, la conversación queda marcada para que alguien del personal la atienda.
-**Tú la atiendes desde el mismo panel**, contestando como siempre lo haces por WhatsApp.
+Cuando eso pasa, la conversación queda marcada y **tú la atiendes desde la Bandeja**,
+contestando como siempre lo haces por WhatsApp. En reclamos pide fotos/video de cómo
+recibió y abrió el paquete, y **no prometas reembolso ni cambio** hasta que Víctor lo
+autorice.
 
-También puedes pasar una conversación a mano desde el panel cuando veas que el cliente
+También puedes tomar una conversación a mano desde el panel cuando veas que el cliente
 necesita ayuda de una persona.
 
 ---
 
 ## 5. Qué hacer si el agente no responde o dice que lo va a confirmar
 
-- Si el agente le dice al cliente «Déjame confirmarlo con el equipo de la tienda y te
-  escribo en un momento», **tú tienes que contestar ese mensaje**. Busca la conversación
-  en el panel, verifica el dato (precio, existencia o estado del pedido) y responde.
+- Si el agente le dice al cliente que lo va a confirmar con la tienda, **tú tienes que
+  contestar ese mensaje**: busca la conversación en la Bandeja, verifica el dato
+  (precio, existencia o estado del pedido) y responde.
 - Si el agente no responde nada a un cliente:
   1. Revisa que el interruptor del agente esté prendido en el panel.
-  2. Revisa que la PC tenga internet (abre cualquier página en el navegador).
-  3. Si todo eso está bien y sigue sin contestar, avisa a Victor. Puede ser el túnel o el
-     número o Nea, y eso no se arregla desde la tienda.
+  2. Revisa que el equipo tenga internet (abre cualquier página en el navegador).
+  3. Si todo eso está bien y sigue sin contestar, avisa a Víctor. Puede ser el túnel,
+     el número o Nea, y eso no se arregla desde la tienda.
 
 ---
 
@@ -85,50 +112,58 @@ necesita ayuda de una persona.
 Haz esto, en orden, **una sola cosa a la vez**:
 
 1. **¿Está abierto Docker Desktop?** Busca el icono de la ballena en la bandeja del
-   sistema (junto al reloj, abajo a la derecha). Si no está, ábrelo desde el menú Inicio
-   y espera 2 minutos.
-2. **Haz doble clic en Abrir MakeUpStore** (icono del escritorio) y lee lo que dice la
-   ventana.
-3. **Si sigue sin cargar, reinicia la PC** y repite desde el paso 1.
-4. **Si después del reinicio sigue igual, avisa a Victor.** No toques nada más.
+   sistema (junto al reloj, abajo a la derecha). Si no está, ábrelo desde el menú
+   Inicio y espera 2 minutos.
+2. **Si sigue sin cargar, avisa a Víctor** antes de reiniciar nada: en la laptop
+   temporal, reiniciar cambia la dirección del túnel y hay que registrarla otra vez.
+3. **No toques** contenedores, archivos `.env`, tokens ni Cloudflare.
 
-### Si se va la luz o se reinicia la PC a mitad del día
+### Si se va la luz o se reinicia el equipo
 
-1. Prende la PC e inicia sesión.
-2. Espera 2–3 minutos (o haz doble clic en **Abrir MakeUpStore**).
-3. Abre https://localhost: si carga el panel, ya quedó todo.
-4. Si la ventana dice **TODO VERDE**, listo.
+1. Prende el equipo e inicia sesión en Windows (sin iniciar sesión, nada arranca).
+2. Espera 2–3 minutos y abre el panel: si carga la bandeja, ya quedó.
+3. Avisa a Víctor para que verifique el túnel y el registro en Meta.
 
-**Los mensajes de WhatsApp que llegaron mientras la PC estaba apagada no se pierden:**
+Los mensajes de WhatsApp que llegaron mientras el equipo estaba apagado no se pierden:
 vuelven a llegar cuando todo ya está arriba.
-
-**Una condición:** alguien tiene que **iniciar sesión en Windows**. Si la PC se queda en
-la pantalla de inicio de sesión sin que nadie entre, el agente no arranca.
 
 ---
 
 ## 7. Datos de la tienda (para cuando atiendas tú)
 
 - **Sucursal:** Calle 5 Norte 112 C, Col. Centro, Tehuacán, Puebla.
-- **Horario:** lunes a sábado de 10:00 a 20:00. Domingo cerrado.
+- **Horario:** lunes a sábado de 10:00 a 20:00; domingo cerrado salvo especiales.
 - **WhatsApp tienda en línea:** 238 384 7792. **WhatsApp sucursal:** 238 147 1590.
 - **Envíos:** a todo México por Estafeta, desde $279, hasta 15 kg. Salen de lunes a viernes.
-- **Compra mínima en línea:** $500.
-- **Pagos:** depósito, transferencia u Oxxo. No hay descuentos generales; puede haber promos esporádicas de envío confirmadas por la tienda.
+- **Compra mínima en línea:** $500 (solo tienda en línea; no se menciona para asustar
+  a quien pregunta, en sucursal se vende desde 1 pieza).
+- **Pagos:** depósito, transferencia u Oxxo. No hay descuentos generales; puede haber
+  promos esporádicas de envío confirmadas por la tienda.
 - **Mayoreo:** desde 1 pieza.
-- **Si un pedido llega dañado:** el cliente debe reportarlo en 48 horas con video de cómo
-  recibe y abre el pedido. Los cambios son solo con crédito de tienda, no hay devoluciones
-  en efectivo.
+- **Si un pedido llega dañado:** el cliente debe mandar video de cómo recibe y abre el
+  pedido. No hay devoluciones en efectivo; el daño de paquetería lo revisa una persona
+  sin prometer reembolso.
 
 ---
 
 ## 8. Lo que el personal NUNCA debe tocar
 
 - No borrar contenedores ni imágenes de Docker.
-- No cambiar nada del túnel ni de Cloudflare.
+- No cambiar nada del túnel ni de Cloudflare, y no cerrar su ventana.
 - No tocar archivos `.env` ni copiar tokens o contraseñas.
 - No reinstalar Docker ni Vocero, ni cambiar el proveedor de IA.
-- No apagar el agente desde el panel sin avisar a Victor.
-- No compartir la contraseña del panel con nadie.
+- No apagar el agente desde el panel sin avisar a Víctor.
+- No compartir tu contraseña del panel con nadie.
 
-Si algo de esto hace falta, avisa a Victor y él lo hace.
+Si algo de esto hace falta, avisa a Víctor y él lo hace.
+
+---
+
+## Capturas de referencia
+
+- Agendas Ecwid correctas (12 dic 21:18): `01-agendas-ecwid-correctas-2118.jpg`.
+- Guía solo último pedido (12 dic 22:03): `08-guia-solo-ultimo-2203.jpg`
+  (Drive https://drive.google.com/file/d/1gosOH9nhzGIXbImWCaPPGRywEr52F8ZZ/view?usp=drivesdk).
+- Reclamo con contexto (12 dic 22:04): `09-reclamo-contexto-2204.jpg`
+  (Drive https://drive.google.com/file/d/1P1wQ7X5erYbtr3DQFU6E15KnFiwFo_Iu/view?usp=drivesdk).
+- Instalación completa: capturas numeradas 01–56 en `manual-instalacion-capturas/`.
