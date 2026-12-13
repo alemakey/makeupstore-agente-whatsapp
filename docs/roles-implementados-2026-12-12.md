@@ -83,6 +83,9 @@ empaquetado para la laptop temporal. **Histórico 23:53:** no aplicado entonces;
   y cambió la contraseña (00:39 CST).
 - Prueba 8 (roles): de falla crítica a **cerrada en la laptop
   temporal**; repetir matriz completa en sucursal.
-- Evidencia Drive `25-roles-v6-verificados-0039.md` + ZIP v6.
+- Evidencia roles v6: [25-roles-v6-verificados-0039.md](https://docs.google.com/document/d/11su2qjfPfkeUuzkizzs693Gfx73MtvcG/edit?usp=drivesdk) +
+  [ZIP v6 en Drive](https://drive.google.com/file/d/1CHj6Tc7dBNqZiSyP4fCYzTbEJxqBLA2Q/view?usp=drivesdk); ver también
+  [informe de pruebas](informe-pruebas.md) e
+  [índice de evidencia](evidencia-indice.md).
 - Pendiente: Supervisor/Mantenimiento/Consulta en vivo, cuentas
   desechables por quitar, rotación de secretos, bloqueo `/register`.

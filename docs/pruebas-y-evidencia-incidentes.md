@@ -1,5 +1,7 @@
 # Pruebas y evidencia — incidentes, resoluciones y problema abierto
 
+> **Nota auditoría Claude (13 dic 2026):** el 17/17 y el estado «no desplegado» de este documento son históricos de su fecha y están supersedidos: el puente Ecwid quedó desplegado y el CI vigente corre **24/24 locales + 16/16 HTTP**; ver [informe de pruebas](informe-pruebas.md).
+
 **Proyecto:** Agente de WhatsApp de MakeUpStore (Vocero 2.12.2 + Nea 2.0.2)  
 **Actualización:** 11 de diciembre de 2026, noche  
 **Entrega EC1836:** 13 de diciembre de 2026, 11:59

@@ -1,5 +1,7 @@
 # Registro de cambios — auditoría EC1836, 11 dic 2026
 
+> **Nota auditoría Claude (13 dic 2026):** el 17/17 y el estado «no desplegado» de este documento son históricos de su fecha y están supersedidos: el puente Ecwid quedó desplegado y el CI vigente corre **24/24 locales + 16/16 HTTP**; ver [informe de pruebas](informe-pruebas.md).
+
 **Alcance:** correcciones documentales locales, seguras y honestas.  
 **No se subió nada a GitHub.** La copia local estaba desincronizada del remoto público; estos cambios deben revisarse y reconciliarse mañana antes de cualquier subida. Tampoco se reescribió el historial Git.
 

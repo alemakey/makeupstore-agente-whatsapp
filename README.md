@@ -439,5 +439,8 @@ Cualquiera con el enlace puede verla (`anyone`/`reader`, MD5 Drive = MD5 local v
   nunca con la contraseña del Propietario.
 - Pendiente: Supervisor/Mantenimiento/Consulta en vivo, quitar
   cuentas desechables, rotación de secretos y bloqueo `/register`.
-- Evidencia: Drive `25-roles-v6-verificados-0039.md` + ZIP v6;
-  detalle en `docs/roles-implementados-2026-12-12.md`.
+- Evidencia roles v6: [25-roles-v6-verificados-0039.md](https://docs.google.com/document/d/11su2qjfPfkeUuzkizzs693Gfx73MtvcG/edit?usp=drivesdk) +
+  [ZIP v6 en Drive](https://drive.google.com/file/d/1CHj6Tc7dBNqZiSyP4fCYzTbEJxqBLA2Q/view?usp=drivesdk); detalle en
+  [roles-implementados-2026-12-12.md](docs/roles-implementados-2026-12-12.md),
+  [informe de pruebas](docs/informe-pruebas.md) e
+  [índice de evidencia](docs/evidencia-indice.md).

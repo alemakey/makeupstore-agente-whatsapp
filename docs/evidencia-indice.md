@@ -171,6 +171,9 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
   y cambió la contraseña (00:39 CST).
 - Prueba 8 (roles): de falla crítica a **cerrada en la laptop
   temporal**; repetir matriz completa en sucursal.
-- Evidencia Drive `25-roles-v6-verificados-0039.md` + ZIP v6.
+- Evidencia roles v6: [25-roles-v6-verificados-0039.md](https://docs.google.com/document/d/11su2qjfPfkeUuzkizzs693Gfx73MtvcG/edit?usp=drivesdk) +
+  [ZIP v6 en Drive](https://drive.google.com/file/d/1CHj6Tc7dBNqZiSyP4fCYzTbEJxqBLA2Q/view?usp=drivesdk); detalle en
+  [roles-implementados-2026-12-12.md](roles-implementados-2026-12-12.md) e
+  [informe de pruebas](informe-pruebas.md).
 - Pendiente: Supervisor/Mantenimiento/Consulta en vivo, cuentas
   desechables por quitar, rotación de secretos, bloqueo `/register`.

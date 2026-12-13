@@ -34,9 +34,9 @@
 
 | Prueba | Fecha | Responsable | Versión | Resultado |
 |---|---|---|---|---|
-| `node test-local.js` (funciones puras de `lib.js`, sin red, sin token) | 2 dic 2026 | Victor | ecwid-bridge 1.0.0 | ✅ **17/17 OK** |
+| `node test-local.js` (funciones puras de `lib.js`, sin red, sin token) | 2 dic 2026 | Victor | ecwid-bridge 1.0.0 | ✅ **17/17 OK (histórico, supersedido)** |
 
-El CI de este repo (`.github/workflows/ci.yml`) corre estas 17 pruebas en cada push.
+> **Corrección auditoría Claude (13 dic 2026):** el 17/17 fue el resultado histórico del 2 dic y ya no es el conteo vigente. El CI actual ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) corre en cada push **24/24 pruebas locales + 16/16 pruebas HTTP** del puente Ecwid (ver actualización 12 dic 21:41 abajo).
 
 ### 1.3 Conexión histórica de IA (Ollama local)
 
@@ -211,5 +211,7 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
   nunca con la contraseña del Propietario.
 - Pendiente: Supervisor/Mantenimiento/Consulta en vivo, quitar
   cuentas desechables, rotación de secretos y bloqueo `/register`.
-- Evidencia: Drive `25-roles-v6-verificados-0039.md` + ZIP v6;
-  detalle en `docs/roles-implementados-2026-12-12.md`.
+- Evidencia roles v6: [25-roles-v6-verificados-0039.md](https://docs.google.com/document/d/11su2qjfPfkeUuzkizzs693Gfx73MtvcG/edit?usp=drivesdk) +
+  [ZIP v6 en Drive](https://drive.google.com/file/d/1CHj6Tc7dBNqZiSyP4fCYzTbEJxqBLA2Q/view?usp=drivesdk); detalle en
+  [roles-implementados-2026-12-12.md](roles-implementados-2026-12-12.md) e
+  [índice de evidencia](evidencia-indice.md).
