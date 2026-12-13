@@ -68,10 +68,10 @@ Entregables oficiales en Google Drive (cualquiera con el enlace puede verla; dec
 | 1.3 Propuesta | Diagramas actualizados Gemini 12 dic 2026 insertados en anexo 1.3/2.4/3.2 (Drive); ver `docs/diagramas-gemini-2026-12-12.md` | ✅ Diagramas actualizados | [Ver en Drive](https://docs.google.com/document/d/1RsFkqea72tNalm0BJfV70AFt6VMIweFw/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 1.4 Propuesta autorizada | PDF firmado en Drive (no en GitHub: el conector de subida solo admite UTF-8, no binarios; cualquiera con el enlace puede verlo) | ✅ Firmada por Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026 | [PDF firmado](https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk) · [DOCX](https://docs.google.com/document/d/1yTsyd19SUBWbXNg_lpOoYv7LQlROR_sh/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.1 Entorno de desarrollo | Estructura, `ecwid-bridge/package.json`, `docs/manuales/manual-instalacion.md`, `.env.example` | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1_JNFxT2fsEyKRXkkeJMSzzVi991cd-6J/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 2.2 Solución funcionando | Panel, agente, WhatsApp, capturas en `capturas/` | 🟡 Parcial: Nea publica respuestas reales en laptop 2.14.1 (12 dic); falta seguridad restante: `/register`, subidas completas y rotación y operación medida | [Ver en Drive](https://docs.google.com/document/d/1NkKST7BRm46NFXb_6GVA6Cu8DcT3Azy2/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 2.2 Solución funcionando | Panel, agente, WhatsApp, capturas en `capturas/` | 🟡 Parcial: Nea publica respuestas reales en laptop 2.14.1 (12 dic); falta seguridad restante: v7 (`/register`+subidas) lista sin instalar y rotación decidida sin aplicar y operación medida | [Ver en Drive](https://docs.google.com/document/d/1NkKST7BRm46NFXb_6GVA6Cu8DcT3Azy2/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.3 Informe de pruebas | `docs/informe-pruebas.md` | ⏳ Parcial (resultados reales + pendientes sin inventar) | [Ver en Drive](https://docs.google.com/document/d/13V3VRVRwySapueAX9PDKZkSKwgSUqPXR/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.4 Documentación técnica | Esta sección + `docs/instalacion-local.md` + diagramas Gemini actualizados 12 dic (Drive 2.4) | ⏳ Parcial: parámetros documentados desde código (`max_tokens=800`, timeout 45 s; temperatura no fijada); diagramas vigentes insertados; falta validar contra instrumento ECE/OC | [Ver en Drive](https://docs.google.com/document/d/13KjfSyRq-vYSZ6RQ-HH44fxAbg-EItyr/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 3.1 Puesta en producción | Instalación en la PC, capturas en `capturas/` | 🟡 Parcial: respuesta real y C-09 verificados en laptop temporal; falta migración a sucursal/conector/webhook final y seguridad restante: `/register`, subidas completas y rotación | [Ver en Drive](https://docs.google.com/document/d/1imFzod_FEqOlnk24gKDkKzZZS51w5oOg/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 3.1 Puesta en producción | Instalación en la PC, capturas en `capturas/` | 🟡 Parcial: respuesta real y C-09 verificados en laptop temporal; falta migración a sucursal/conector/webhook final y seguridad restante: v7 (`/register`+subidas) lista sin instalar y rotación decidida sin aplicar | [Ver en Drive](https://docs.google.com/document/d/1imFzod_FEqOlnk24gKDkKzZZS51w5oOg/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.2 Documentación de implementación | Esta sección + diagramas Gemini actualizados 12 dic (Drive 3.2) + respaldo | ⏳ Parcial: diagramas vigentes insertados; falta validarlos contra instrumento ECE/OC | [Ver en Drive](https://docs.google.com/document/d/1tTSwT_XwP-5jPGD-ok7gpGCSwQALs06v/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.3 Capacitación | Manuales en `docs/manuales/` | ⏳ Materiales listos; sesión real con Zoe pendiente hoy 13 dic, aún no realizada | [Reporte](https://docs.google.com/document/d/1_Ka9GeX4GxJrjEJ7Y7v1jKajsxxsd_ap/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) · [Láminas](https://docs.google.com/presentation/d/1fim4Htht7uF2X-hTRqr8kYBiP9QP1p8z/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.4 Acta final | Formato en el paquete oficial, sin firmar | ⏳ Pendiente tras capacitación real | [Ver en Drive](https://docs.google.com/document/d/1lvsrVW7bIAchIDm6Nj3Ajmhq_j5kKv75/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
@@ -208,7 +208,7 @@ Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (p
 
 ![Comportamiento del agente — tono, saludo y base de conocimiento (captura del 9 dic 2026)](capturas/captura-1-agente-comportamiento-v2.jpg)
 
-**Pendiente en 2.2:** Laboratorio final C-01 a C-10 (Score 71 = corrida preliminar con Groq, no resultado final); seguridad restante: bloqueo `/register`, subidas completas y rotación de secretos (roles 8, intentos 9 y cupón 7 cerrados con hallazgos); operación medida. Respaldo/restauración C-09 verificados 12 dic. Parámetros: `max_tokens=800` en código; temperatura no fijada en código, no se inventa (ver 2.4).
+**Pendiente en 2.2:** Laboratorio final C-01 a C-10 (Score 71 = corrida preliminar con Groq, no resultado final); seguridad restante: v7 (`/register`+subidas) lista sin instalar y rotación decidida sin aplicar (roles 8, intentos 9 y cupón 7 cerrados con hallazgos); operación medida. Respaldo/restauración C-09 verificados 12 dic. Parámetros: `max_tokens=800` en código; temperatura no fijada en código, no se inventa (ver 2.4).
 
 ---
 
@@ -228,11 +228,11 @@ Detalle completo en [`docs/informe-pruebas.md`](docs/informe-pruebas.md). Resume
 **Pendiente (sin ejecutar, sin inventar resultados):**
 - **Histórico superado:** el 11 dic en sucursal 2.12.2 Nea no publicó; el 12 dic en laptop 2.14.1 sí publicó respuestas reales (ver arriba). No es el estado vigente.
 - Evaluación del Laboratorio C-01 a C-10: **sin resultado final registrado**. Hubo corrida preliminar Score 71 en instalación limpia 2.14.1 con Groq `qwen/qwen3.8-27b` (12 dic), que no sustituye la evaluación final C-01 a C-10; la corrida anterior con Ollama `gemma3:4b` tampoco es resultado final. El score 83 del 4 dic era del agente anterior (el agente anterior); no se usa como resultado del agente actual.
-- Pruebas de seguridad 1–14: corrida inicial en copia 12 dic 22:55 con 9 que pasan y 4 parciales; después cupón 7, roles 8 e intentos 9 cerrados con hallazgos. Quedan parciales subidas completas (12), bloqueo `/register` y rotación (13) (`docs/seguridad-1-14-resultados-2026-12-12.md`).
+- Pruebas de seguridad 1–14: corrida inicial en copia 12 dic 22:55 con 9 que pasan y 4 parciales; después cupón 7, roles 8 e intentos 9 cerrados con hallazgos. Quedan parciales subidas/`/register` con v7 lista sin instalar; rotación (13) decidida sin aplicar (`docs/seguridad-1-14-resultados-2026-12-12.md`).
 - Respaldo/restauración C-09: verificado 12 dic 22:21, 52 tablas.
 - Plan de contingencia ante interrupción del servicio (qué pasa si se cae la PC, el túnel o Ecwid — la base está en `arranque-un-clic/si-se-reinicia-la-pc.md`, falta probarlo).
 
-**Para completar 2.3 hace falta:** Laboratorio final C-01 a C-10, seguridad restante: `/register`, subidas completas y rotación, contingencia probada más allá de C-09 y calidad IA medida, sin inventar resultados.
+**Para completar 2.3 hace falta:** Laboratorio final C-01 a C-10, seguridad restante: v7 (`/register`+subidas) lista sin instalar y rotación decidida sin aplicar, contingencia probada más allá de C-09 y calidad IA medida, sin inventar resultados.
 
 ---
 
@@ -277,7 +277,7 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 
 ## 3.1 — Puesta en producción ⏳ PARCIAL
 
-**Solución en instalación temporal:** Vocero 2.14.1 en laptop HP `C:\vocero-pruebas`, agente encendido, WhatsApp +52 1 33 4942 9617, respuestas reales y Ecwid en vivo verificados 12 dic. Sucursal 2.12.2 = histórica, no producción final (ahí Nea no publicó el 11 dic). Parcial por seguridad restante: `/register`, subidas completas y rotación, conector del túnel fijo en sucursal y operación medida, no por falta de respuesta.
+**Solución en instalación temporal:** Vocero 2.14.1 en laptop HP `C:\vocero-pruebas`, agente encendido, WhatsApp +52 1 33 4942 9617, respuestas reales y Ecwid en vivo verificados 12 dic. Sucursal 2.12.2 = histórica, no producción final (ahí Nea no publicó el 11 dic). Parcial por seguridad restante: v7 (`/register`+subidas) lista sin instalar y rotación decidida sin aplicar, conector del túnel fijo en sucursal y operación medida, no por falta de respuesta.
 
 **Evidencia (webhook verificado en Meta):**
 
@@ -287,7 +287,7 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 
 **Base de datos de la instalación temporal:** PostgreSQL local en Docker. **Respaldo automatizado diario 20:30 y restauración C-09 verificados 12 dic 22:21 (52 tablas);** pendiente copia externa semanal.
 
-**Medidas de seguridad en la instalación temporal:** roles v6 verificados (Miembro sin Ajustes/secretos), tokens fuera del repo, puente sin puerto publicado y aviso de privacidad con tratamiento por IA. **Pendiente:** subidas completas, bloqueo `/register`, rotación de secretos expuestos, migración/conector del túnel fijo en sucursal y copia externa de respaldo. Respaldo/restauración C-09 verificado.
+**Medidas de seguridad en la instalación temporal:** roles v6 verificados (Miembro sin Ajustes/secretos), tokens fuera del repo, puente sin puerto publicado y aviso de privacidad con tratamiento por IA. **Pendiente:** v7 lista sin instalar; rotación decidida sin aplicar, migración/conector del túnel fijo en sucursal y copia externa de respaldo. Respaldo/restauración C-09 verificado.
 
 **Pendiente de Meta (sin resolver):** alerta «Método de pago no vinculado o no apto en 2 de tus cuentas» en API Setup. No bloqueó las respuestas reales verificadas el 12 dic; sigue sin agregarse método de pago. No se agregó ningún método de pago.
 
@@ -403,7 +403,7 @@ Desarrollado por **Víctor Alfonso Martínez Reyna** — Consultor de IA, como p
 - Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
 - Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), producción no tocada. Tareas diario 20:30 y prueba domingos 21:00 Ready.
-- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, conector del túnel fijo en sucursal, seguridad restante: bloqueo `/register`, subidas completas y rotación de secretos (roles 8, intentos 9 y cupón 7 cerrados con hallazgos), copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
+- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, conector del túnel fijo en sucursal, seguridad restante: v7 (`/register`+subidas) lista sin instalar y rotación decidida sin aplicar (roles 8, intentos 9 y cupón 7 cerrados con hallazgos), copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
 
 ## Evidencia verificable en Drive (12 dic 2026 noche)
 
@@ -444,3 +444,23 @@ Cualquiera con el enlace puede verla (`anyone`/`reader`, MD5 Drive = MD5 local v
   [roles-implementados-2026-12-12.md](docs/roles-implementados-2026-12-12.md),
   [informe de pruebas](docs/informe-pruebas.md) e
   [índice de evidencia](docs/evidencia-indice.md).
+
+## Seguridad v7 lista, NO instalada — 13 dic 2026, 01:10 CST
+
+Parche acumulativo `roles-vocero-laptop-2026-12-12-v7.zip` (89 KB,
+SHA-256 `b241c301a6dcead9a60cda1552b193a30d2198d39ad4991327ddb6c4ea365b73`,
+incluye roles v6 verificados) preparado y probado en clon:
+typecheck limpio, vitest 94/94 (seguridad-v7 8/8, registration 4/4).
+**Víctor lo instala temprano el 13 dic 2026; todavía NO está
+instalado ni probado en vivo.** Contenido: `/register` muestra
+«Registro cerrado» con organización creada (nadie se registra solo;
+cuentas solo por Propietario en Equipo; API 403; instancia vacía sí
+crea la cuenta inicial) y subidas seguras (logo SVG sin
+script/`on*`/`javascript:`/`foreignObject`, tope 256 KB; CSV
+contactos con fórmulas neutralizadas y máximo 5 MB; adjuntos por
+magic bytes, máximo 100 MB). Tras instalar: verificar «Registro
+cerrado» y rechazos en vivo antes de declarar cerradas `/register`
+y subidas (12). Rotación de secretos: Víctor decidió dejarla así
+el 13 dic; queda como decisión registrada, no corrección aplicada.
+Evidencia: [26-seguridad-v7-lista-no-instalada-0110.md](https://docs.google.com/document/d/1MXTN8EOqpff60cjyws6siFP3mQ8RGb5X/edit?usp=drivesdk)
++ [ZIP v7 en Drive](https://drive.google.com/file/d/1x6qEtfN-f8P4y8XF7fy5JKBG7Luthm9g/view?usp=drivesdk).

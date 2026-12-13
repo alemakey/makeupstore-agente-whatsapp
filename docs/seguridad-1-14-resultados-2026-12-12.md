@@ -205,3 +205,23 @@ puede usarlo. Prueba 7 **cerrada con hallazgo**. Detalle:
 - Evidencia Drive `25-roles-v6-verificados-0039.md` + ZIP v6.
 - Pendiente: Supervisor/Mantenimiento/Consulta en vivo, cuentas
   desechables por quitar, rotación de secretos, bloqueo `/register`.
+
+## Seguridad v7 lista, NO instalada — 13 dic 2026, 01:10 CST
+
+Parche acumulativo `roles-vocero-laptop-2026-12-12-v7.zip` (89 KB,
+SHA-256 `b241c301a6dcead9a60cda1552b193a30d2198d39ad4991327ddb6c4ea365b73`,
+incluye roles v6 verificados) preparado y probado en clon:
+typecheck limpio, vitest 94/94 (seguridad-v7 8/8, registration 4/4).
+**Víctor lo instala temprano el 13 dic 2026; todavía NO está
+instalado ni probado en vivo.** Contenido: `/register` muestra
+«Registro cerrado» con organización creada (nadie se registra solo;
+cuentas solo por Propietario en Equipo; API 403; instancia vacía sí
+crea la cuenta inicial) y subidas seguras (logo SVG sin
+script/`on*`/`javascript:`/`foreignObject`, tope 256 KB; CSV
+contactos con fórmulas neutralizadas y máximo 5 MB; adjuntos por
+magic bytes, máximo 100 MB). Tras instalar: verificar «Registro
+cerrado» y rechazos en vivo antes de declarar cerradas `/register`
+y subidas (12). Rotación de secretos: Víctor decidió dejarla así
+el 13 dic; queda como decisión registrada, no corrección aplicada.
+Evidencia: [26-seguridad-v7-lista-no-instalada-0110.md](https://docs.google.com/document/d/1MXTN8EOqpff60cjyws6siFP3mQ8RGb5X/edit?usp=drivesdk)
++ [ZIP v7 en Drive](https://drive.google.com/file/d/1x6qEtfN-f8P4y8XF7fy5JKBG7Luthm9g/view?usp=drivesdk).

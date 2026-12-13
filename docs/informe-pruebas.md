@@ -115,7 +115,7 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 
 ## 4. Pruebas de seguridad 1–14 — EJECUTADAS EN COPIA 12 dic 2026 22:55 CST
 
-Copia puente Ecwid + Nea determinista, Ecwid simulado, datos de prueba; instalación temporal intacta. Resultado inicial 22:55: 9 pasan, 4 parciales (7 cupón en vivo; 8/9/12 panel no estaba en la copia) y 13 con rotación pendiente. Actualización posterior: cupón 7 cerrado con hallazgo, intentos 9 con límite al cuarto intento y roles 8 cerrados en laptop temporal con v6 el 13 dic; quedan parciales subidas completas (12), bloqueo `/register` y rotación (13). Hallazgo corregido: nombre con `<script>` viajaba crudo en JSON del puente; `slimProduct` ahora aplica `stripHtml` al nombre y la prueba 11 se repitió OK. Detalle por prueba: `docs/seguridad-1-14-resultados-2026-12-12.md`; reproducible: `scripts/seguridad-1-14.py`.
+Copia puente Ecwid + Nea determinista, Ecwid simulado, datos de prueba; instalación temporal intacta. Resultado inicial 22:55: 9 pasan, 4 parciales (7 cupón en vivo; 8/9/12 panel no estaba en la copia) y 13 con rotación pendiente. Actualización posterior: cupón 7 cerrado con hallazgo, intentos 9 con límite al cuarto intento y roles 8 cerrados en laptop temporal con v6 el 13 dic; quedan parciales subidas/`/register` con v7 lista sin instalar; rotación (13) decidida sin aplicar. Hallazgo corregido: nombre con `<script>` viajaba crudo en JSON del puente; `slimProduct` ahora aplica `stripHtml` al nombre y la prueba 11 se repitió OK. Detalle por prueba: `docs/seguridad-1-14-resultados-2026-12-12.md`; reproducible: `scripts/seguridad-1-14.py`.
 
 ---
 
@@ -184,7 +184,7 @@ Documentado para caída de PC, túnel, Groq 429 y Ecwid; respaldo/restauración 
 - Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
 - Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), producción no tocada. Tareas diario 20:30 y prueba domingos 21:00 Ready.
-- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, conector del túnel fijo en sucursal, seguridad restante: bloqueo `/register`, subidas completas y rotación de secretos (roles 8, intentos 9 y cupón 7 cerrados con hallazgos), copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
+- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, conector del túnel fijo en sucursal, seguridad restante: v7 (`/register`+subidas) lista sin instalar y rotación decidida sin aplicar (roles 8, intentos 9 y cupón 7 cerrados con hallazgos), copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
 
 
 ## Impacto roles v6 verificados — 13 dic 2026, 00:37–00:41 CST
@@ -215,3 +215,23 @@ Documentado para caída de PC, túnel, Groq 429 y Ecwid; respaldo/restauración 
   [ZIP v6 en Drive](https://drive.google.com/file/d/1CHj6Tc7dBNqZiSyP4fCYzTbEJxqBLA2Q/view?usp=drivesdk); detalle en
   [roles-implementados-2026-12-12.md](roles-implementados-2026-12-12.md) e
   [índice de evidencia](evidencia-indice.md).
+
+## Seguridad v7 lista, NO instalada — 13 dic 2026, 01:10 CST
+
+Parche acumulativo `roles-vocero-laptop-2026-12-12-v7.zip` (89 KB,
+SHA-256 `b241c301a6dcead9a60cda1552b193a30d2198d39ad4991327ddb6c4ea365b73`,
+incluye roles v6 verificados) preparado y probado en clon:
+typecheck limpio, vitest 94/94 (seguridad-v7 8/8, registration 4/4).
+**Víctor lo instala temprano el 13 dic 2026; todavía NO está
+instalado ni probado en vivo.** Contenido: `/register` muestra
+«Registro cerrado» con organización creada (nadie se registra solo;
+cuentas solo por Propietario en Equipo; API 403; instancia vacía sí
+crea la cuenta inicial) y subidas seguras (logo SVG sin
+script/`on*`/`javascript:`/`foreignObject`, tope 256 KB; CSV
+contactos con fórmulas neutralizadas y máximo 5 MB; adjuntos por
+magic bytes, máximo 100 MB). Tras instalar: verificar «Registro
+cerrado» y rechazos en vivo antes de declarar cerradas `/register`
+y subidas (12). Rotación de secretos: Víctor decidió dejarla así
+el 13 dic; queda como decisión registrada, no corrección aplicada.
+Evidencia: [26-seguridad-v7-lista-no-instalada-0110.md](https://docs.google.com/document/d/1MXTN8EOqpff60cjyws6siFP3mQ8RGb5X/edit?usp=drivesdk)
++ [ZIP v7 en Drive](https://drive.google.com/file/d/1x6qEtfN-f8P4y8XF7fy5JKBG7Luthm9g/view?usp=drivesdk).

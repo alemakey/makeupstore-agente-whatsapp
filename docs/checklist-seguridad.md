@@ -1,4 +1,3 @@
-
 > **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, instalar ahí el conector del túnel fijo ya creado `vocero.makeupstoremx.com` (Cloudflare, zona activa; túnel creado e inactivo hasta instalar el conector), actualizar APP_BASE_URL/DOMAIN, reiniciar Docker, actualizar webhook de Meta y registrar el override, y probar agendas, guía y reclamo. No instalar el conector en la laptop temporal. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
 > **Instalación temporal 12–13 dic 2026:** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 histórica, todavía no producción final. Lo histórico abajo se conserva fechado.
 
@@ -134,3 +133,23 @@ lista. Documento interno de MakeUpStore. No incluye datos de clientes ni credenc
   cuentas desechables, rotación de secretos y bloqueo `/register`.
 - Evidencia: Drive `25-roles-v6-verificados-0039.md` + ZIP v6;
   detalle en `docs/roles-implementados-2026-12-12.md`.
+
+## Seguridad v7 lista, NO instalada — 13 dic 2026, 01:10 CST
+
+Parche acumulativo `roles-vocero-laptop-2026-12-12-v7.zip` (89 KB,
+SHA-256 `b241c301a6dcead9a60cda1552b193a30d2198d39ad4991327ddb6c4ea365b73`,
+incluye roles v6 verificados) preparado y probado en clon:
+typecheck limpio, vitest 94/94 (seguridad-v7 8/8, registration 4/4).
+**Víctor lo instala temprano el 13 dic 2026; todavía NO está
+instalado ni probado en vivo.** Contenido: `/register` muestra
+«Registro cerrado» con organización creada (nadie se registra solo;
+cuentas solo por Propietario en Equipo; API 403; instancia vacía sí
+crea la cuenta inicial) y subidas seguras (logo SVG sin
+script/`on*`/`javascript:`/`foreignObject`, tope 256 KB; CSV
+contactos con fórmulas neutralizadas y máximo 5 MB; adjuntos por
+magic bytes, máximo 100 MB). Tras instalar: verificar «Registro
+cerrado» y rechazos en vivo antes de declarar cerradas `/register`
+y subidas (12). Rotación de secretos: Víctor decidió dejarla así
+el 13 dic; queda como decisión registrada, no corrección aplicada.
+Evidencia: [26-seguridad-v7-lista-no-instalada-0110.md](https://docs.google.com/document/d/1MXTN8EOqpff60cjyws6siFP3mQ8RGb5X/edit?usp=drivesdk)
++ [ZIP v7 en Drive](https://drive.google.com/file/d/1x6qEtfN-f8P4y8XF7fy5JKBG7Luthm9g/view?usp=drivesdk).
