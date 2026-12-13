@@ -21,7 +21,7 @@ Fecha: 12 de diciembre de 2026, tarde (corte ~19:31 CST). Entrega EC1836: 13 dic
 - 1.2 y 1.4 sin nota nueva (1.4 espera firma/fecha).
 - Subido a Drive 12 dic 19:30-19:31 CST por orden de Víctor, conservando IDs/enlaces; 17/17 archivos verificados tamaño+MD5. Carpeta: https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2
 - Evidencia: capturas manual 01–55, PDF bandeja/agente/regla/IA/Laboratorio 18:39, PDF error 18:52, foto WhatsApp agendas inventadas 18:58, captura error proveedor 19:06.
-- Pendientes auditoría conocidos: firma/fecha 1.4, capacitación/acta firmas, respaldo/restauración C-09 sin probar, E5832 sin datos, Docker Desktop v4.90.0 sin verificar en documentos, historial Git con correos personales, Nea fork y puente subidos a GitHub 12 dic 19:34.
+- Pendientes auditoría conocidos: firma/fecha 1.4, capacitación/acta firmas, respaldo/restauración C-09 sin probar, E5832 sin datos, Docker Desktop sin verificar en documentos, historial Git con correos personales, Nea fork y puente subidos a GitHub 12 dic 19:34.
 
 ## Preguntas para Claude
 1. ¿La nota honesta de estado en los 13 documentos ayuda o resta puntos frente a evaluador?
@@ -46,4 +46,4 @@ Fecha: 12 de diciembre de 2026, tarde (corte ~19:31 CST). Entrega EC1836: 13 dic
 - Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
 - Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), producción no tocada. Tareas diario 20:30 y prueba domingos 21:00 Ready.
-- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, diagramas Groq/Nea, seguridad 1–14 completa, copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
+- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, seguridad 1–14 completa, copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.

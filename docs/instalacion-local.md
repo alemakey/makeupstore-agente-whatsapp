@@ -29,7 +29,7 @@
 3. Verificar: abrir PowerShell y correr `docker --version`. Debe mostrar la versión instalada.
 4. Docker Desktop debe estar corriendo cada mañana antes de arrancar el agente (se puede configurar para que inicie con Windows).
 
-**Hecho (28 nov–2 dic):** Docker Desktop v4.90.0, Engine running; Docker 29.7.2 (daemon al abrir Docker Desktop).
+**Hecho (28 nov–2 dic):** Docker Desktop, Engine running; Docker 29.7.2 (daemon al abrir Docker Desktop).
 
 ## Paso 2 — Histórico: Ollama + `gemma3:4b`
 
@@ -181,7 +181,7 @@ Ver `docs/informe-pruebas.md`.
 
 ## Progreso
 
-- **28 nov:** disco 33.3 GB libres ✓ · WSL actualizado ✓ · Docker Desktop v4.90.0 ✓ ·
+- **28 nov:** disco 33.3 GB libres ✓ · WSL actualizado ✓ · Docker Desktop ✓ ·
   Ollama 0.40.19 + gemma3:4b descargado y probado en español ✓ · imagen Vocero 2.7.0
   descargada ✓ (luego se actualizó a 2.12.2 por decisión de Victor).
 - **2 dic 11:57–12:33:** repo clonado en `C:\Windows\System32\vocero` · `pnpm install` ✓ ·

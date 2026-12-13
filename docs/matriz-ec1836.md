@@ -42,7 +42,7 @@ Ver `docs/plantillas-acta-capacitacion-ec1836.md`: acta y capacitación con dato
 - Copia externa semanal backup; C-09 verificado 22:21.
 - Dominio fijo/certificado o VPS 24 h.
 - Rotar token Ecwid expuesto en capturas tras estabilizar demo.
-- Regenerar diagramas etapa Ollama.
+- Diagramas regenerados en Gemini 12 dic 2026 e insertados en 1.3/2.4/3.2 (Drive); ver docs/diagramas-gemini-2026-12-12.md.
 
 
 ## Prueba viva 12 dic 2026 21:18 CST
@@ -72,7 +72,7 @@ Ver `docs/plantillas-acta-capacitacion-ec1836.md`: acta y capacitación con dato
 - Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
 - Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), producción no tocada. Tareas diario 20:30 y prueba domingos 21:00 Ready.
-- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, diagramas Groq/Nea, seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55), copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
+- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55), copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
 
 ## Evidencia Drive verificada
 

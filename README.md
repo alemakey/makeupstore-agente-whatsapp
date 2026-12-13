@@ -63,7 +63,7 @@ Entregables oficiales en Google Drive (pública, cualquiera con el enlace puede 
 |---|---|---|---|
 | 1.1 Diagnóstico de oportunidades | Contexto en Elemento 1 (el producto vive en el paquete oficial) | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1EI8koczAczDtxiEDA2GO_GuUfB9I34bd/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 1.2 Madurez digital | Contexto en Elemento 1 | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1oozNRF-W3mb3dtOE7qkYFKhjU_gOoNv_/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 1.3 Propuesta | Diagrama histórico (etapa Ollama) en Elemento 1 (`diagramas/diagrama-1-3-mejorado.png`); pendiente de regenerar con Groq y el estado actual de Nea | ⏳ Parcial: diagrama por regenerar | [Ver en Drive](https://docs.google.com/document/d/1RsFkqea72tNalm0BJfV70AFt6VMIweFw/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 1.3 Propuesta | Diagramas actualizados Gemini 12 dic 2026 insertados en anexo 1.3/2.4/3.2 (Drive); ver `docs/diagramas-gemini-2026-12-12.md` | ✅ Diagramas actualizados | [Ver en Drive](https://docs.google.com/document/d/1RsFkqea72tNalm0BJfV70AFt6VMIweFw/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 1.4 Propuesta autorizada | PDF firmado en Drive (no en GitHub: el conector de subida solo admite UTF-8, no binarios; cualquiera con el enlace puede verlo) | ✅ Firmada por Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026 | [PDF firmado](https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk) · [DOCX](https://docs.google.com/document/d/1yTsyd19SUBWbXNg_lpOoYv7LQlROR_sh/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.1 Entorno de desarrollo | Estructura, `ecwid-bridge/package.json`, `docs/manuales/manual-instalacion.md`, `.env.example` | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1_JNFxT2fsEyKRXkkeJMSzzVi991cd-6J/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.2 Solución funcionando | Panel, agente, WhatsApp, capturas en `capturas/` | 🟡 Parcial: Nea publica respuestas reales en laptop 2.14.1 (12 dic); falta seguridad 1–14 en panel/en vivo (copia corrida) y operación medida | [Ver en Drive](https://docs.google.com/document/d/1NkKST7BRm46NFXb_6GVA6Cu8DcT3Azy2/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
@@ -128,7 +128,7 @@ Caddy (80/443) → Vocero app (Next.js, :3000 interno)
 │   ├── instalar-acceso-directo.md
 │   ├── tunel-con-nombre.md       (runbook del túnel con nombre)
 │   └── si-se-reinicia-la-pc.md   (nota para el personal)
-├── diagramas/                    (diagramas Archify históricos, etapa Ollama, para EC1836: 1.3, 2.4, 3.2; pendientes de regenerar con Groq/Nea actual)
+├── diagramas/                    (diagramas Archify históricos etapa Ollama + diagramas Gemini actualizados 12 dic 2026 (arquitectura/flujo/datos, insertados en Drive 1.3/2.4/3.2))
 │   ├── diagrama-1-3-mejorado.html/.png/.svg
 │   ├── diagrama-arquitectura-sistema.html/.png/.svg
 │   └── diagrama-infraestructura-produccion.html/.png/.svg
@@ -364,7 +364,7 @@ Prender la PC → iniciar sesión → verificar Docker, Vocero, túnel y panel e
 
 ## 🔒 Seguridad
 
-- **Nunca** van en este repo (ni en ningún documento): tokens de Meta (EAAG), token de verificación del webhook, tokens de Ecwid, contraseñas (incluidas las temporales) ni archivos `.env` con valores. Solo plantillas `.env.example` con placeholders.
+- **Nunca** van en este repo (ni en ningún documento): tokens de Meta, token de verificación del webhook, tokens de Ecwid, contraseñas (incluidas las temporales) ni archivos `.env` con valores. Solo plantillas `.env.example` con placeholders.
 - Los identificadores del despliegue (números públicos del negocio, WABA ID, Phone Number ID, App ID, Store ID de Ecwid) sí pueden ir: son identificadores, no secretos.
 - El puente Ecwid es de solo lectura: nunca modifica stock, nunca activa productos, nunca crea ni cambia pedidos.
 - Antes de la entrega del 13 de diciembre y después de cada cambio importante: pasar la lista de `docs/checklist-seguridad.md` en una copia con datos de prueba.
@@ -401,7 +401,7 @@ Desarrollado por **Víctor Alfonso Martínez Reyna** — Consultor de IA, como p
 - Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
 - Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), producción no tocada. Tareas diario 20:30 y prueba domingos 21:00 Ready.
-- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, diagramas Groq/Nea, seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55), copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
+- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55), copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
 
 ## Evidencia verificable en Drive (12 dic 2026 noche)
 
