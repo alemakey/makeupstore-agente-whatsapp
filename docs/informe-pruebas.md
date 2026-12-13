@@ -2,10 +2,10 @@
 
 > **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, instalar ahí el conector del túnel fijo ya creado `vocero.makeupstoremx.com` (Cloudflare, zona activa; túnel creado e inactivo hasta instalar el conector), actualizar APP_BASE_URL/DOMAIN, reiniciar Docker, actualizar webhook de Meta y registrar el override, y probar agendas, guía y reclamo. No instalar el conector en la laptop temporal. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
 
-**Proyecto:** Agente de WhatsApp de MakeUpStore (Vocero 2.12.2 + Nea 2.0.2)
-**Versiones evaluadas:** etapa histórica Ollama `gemma3:4b`; proveedor vigente al 11 dic 2026 Groq `qwen/qwen3.8-27b`; PostgreSQL 16
+**Proyecto:** Agente de WhatsApp de MakeUpStore (instalación temporal Vocero 2.14.1 + fork Nea Ecwid base 2.0.2; sucursal histórica Vocero 2.12.2)
+**Versiones evaluadas:** etapa histórica Ollama `gemma3:4b`; proveedor vigente Groq `qwen/qwen3.8-27b`; PostgreSQL 16
 **Responsable:** Víctor Alfonso Martínez Reyna
-**Fecha de este documento:** 12 de diciembre de 2026
+**Fecha de este documento:** 13 de diciembre de 2026 (actualización de madrugada; entrega hoy 11:59 CST)
 **Estado:** PARCIAL — resultados reales registrados abajo; lo pendiente está marcado como pendiente, sin inventar resultados.
 
 > Regla de este informe: cada resultado lleva fecha, responsable y versión evaluada. Lo que no se ha ejecutado se marca PENDIENTE y no se llena.
@@ -26,7 +26,7 @@
 | P-06 Aplicación MakeUpStore creada en Meta | 28 nov 2026 | Victor | Meta | ✅ Correcto; todavía sin WABA ni Phone Number ID |
 | P-07 Vocero CRM 2.12.2 instalado, 4 contenedores sanos ese día | 2 dic 2026 | Victor | Vocero 2.12.2 | ✅ Correcto; panel en https://localhost |
 | P-08 IA conectada en el panel (histórico gemma3:4b) | 2 dic 2026 13:02 | Victor | Vocero 2.12.2 + gemma3:4b | ✅ «Conexión correcta (3618 ms)» |
-| P-09 WhatsApp conectado y webhook verificado en Meta | 2 dic 2026 | Victor | Vocero 2.12.2 | Matiz 11 dic 2026: ninguna app estaba suscrita a la WABA; suscripción manual exitosa ese día 17:28 y mensajes llegando desde entonces; Nea aún no publica respuestas |
+| P-09 WhatsApp conectado y webhook verificado en Meta | 2 dic 2026 | Victor | Vocero 2.12.2 | Matiz histórico 11 dic 2026: ninguna app estaba suscrita a la WABA; suscripción manual exitosa ese día 17:28 y mensajes llegando desde entonces; Nea aún no publicaba en sucursal. Supersedido el 12 dic: en laptop temporal sí publicó respuestas reales |
 
 > **Nota:** P-01 a P-06 son verificaciones del entorno del 28 nov 2026 (Ollama, Docker, PC, app de Meta y descarga de la imagen 2.7.0), no pruebas funcionales; no se repiten «con 2.12.2». P-07 a P-09 son del 2 dic 2026, ya con Vocero 2.12.2. Misma lista que el producto 2.3 del paquete EC1836.
 
@@ -61,7 +61,7 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 
 ---
 
-## 2. Prueba real de punta a punta — llegada verificada el 11 dic; respuesta pendiente
+## 2. Prueba real histórica 9–11 dic — llegada verificada; respuesta entonces pendiente (supersedida el 12 dic)
 
 | Dato | Valor |
 |---|---|
@@ -72,7 +72,7 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 | Resultado | ❌ **FALLIDA — el mensaje no llegó al panel** (bandeja en 0 a las 23:28 y tras recargar a las 23:30). Meta no registró ningún intento de entrega: sin HTTP, sin reintentos, sin alerta de fallo (revisado 23:31–23:33 en Webhooks, Configuración de WhatsApp, Alertas, Registro de actividad y Pruebas). |
 | Causa | La app MakeUpStore no estaba conectada a la WABA en ese momento (en Developers aparecía «No tienes activos conectados»). La conexión se completó el **10 dic 2026 00:11–00:15** (WhatsApp > API Setup: solo la cuenta MakeUpStore seleccionada; permisos «Administrar tus cuentas de WhatsApp» y «Administrar y acceder a conversaciones en WhatsApp»; confirmación «Victor Reyna se conectó a MakeUpStore»). |
 | Actualización 11 dic 2026 | Diagnóstico: ninguna app estaba suscrita a la WABA y no existía `override_callback_uri`; no era un override viejo de Brevo. Tras token con permisos, acceso total del usuario del sistema y suscripción manual con override al túnel rápido, los mensajes empezaron a llegar (primer «Hola» 17:29). Groq `qwen/qwen3.8-27b` quedó conectado, pero **Nea no publicó respuesta**. Ver `docs/pruebas-y-evidencia-incidentes.md`. |
-| Qué falta | Diagnosticar Nea en los registros de `vocero-nea-1`, corregir la publicación y repetir la prueba completa con evidencia. |
+| Qué faltaba entonces | Diagnosticar Nea y repetir la prueba completa. **Actualización:** el 12 dic, en instalación limpia temporal 2.14.1, el agente sí publicó respuestas reales y verificó agendas, guía solo último pedido y reclamo con contexto; ver actualizaciones abajo. La sucursal histórica 2.12.2 no quedó como producción final. |
 
 ---
 
@@ -80,7 +80,7 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 
 | Dato | Valor |
 |---|---|
-| Versión evaluada en esa corrida | Vocero 2.12.2 + Nea 2.0.2 + `gemma3:4b` |
+| Versión evaluada en esa corrida histórica | Vocero 2.12.2 + Nea 2.0.2 + `gemma3:4b` |
 | Inicio | 9 dic 2026 23:42, con 8 personas |
 | Avance observado | 1/8 a las 23:45 |
 | Resultado final | **Sin registrar** (score y respuestas desconocidos) |
@@ -88,7 +88,7 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 
 **No usar el score 83 del 4 dic 2026:** era del agente anterior (el agente anterior de otro negocio), no del agente actual (Asistente de MakeUpStore, corregido el 9 dic).
 
-> **Proveedor de esa corrida:** el Laboratorio se corrió con Ollama `gemma3:4b`. Debe repetirse con el proveedor vigente, Groq `qwen/qwen3.8-27b`, cuando Nea publique respuestas; no se registra un resultado nuevo hasta ejecutar esa repetición.
+> **Proveedor de esa corrida histórica:** Ollama `gemma3:4b`, sin resultado final. Después, el 12 dic en instalación limpia temporal 2.14.1 con Groq, hubo una corrida preliminar Score 71; tampoco sustituye el Laboratorio final C-01 a C-10, que sigue pendiente de ejecutar y registrar caso por caso.
 
 **Notas:**
 - El Laboratorio (`https://localhost/lab`) no tiene chat libre: solo botón «Correr evaluación», historial y escenarios fijos.
@@ -104,10 +104,10 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 | C-02 | Existencias reales | PENDIENTE | — |
 | C-03 | Producto que no existe (no inventar precio) | PENDIENTE | — |
 | C-04 | Toma de pedido: recopilar datos y pasar a una persona para cerrarlo (puente de solo lectura; no registra pedidos) | PENDIENTE | — |
-| C-05 | Seguimiento de envío con guía de Estafeta de 22 dígitos | PENDIENTE | Requiere puente desplegado |
+| C-05 | Seguimiento de envío con guía de Estafeta de 22 dígitos | PENDIENTE en Laboratorio final | Puente desplegado y guía verificada en vivo con pedido ficticio 22:03; falta registrar el caso C-05 final |
 | C-06 | Paso a persona (escalado con historial) | PENDIENTE | — |
 | C-07 | Integración con el modelo de IA (respuesta coherente, sin inventar) | PENDIENTE | — |
-| C-08 | Integración con Ecwid (precio y existencia reales de la API) | PENDIENTE | Requiere puente desplegado |
+| C-08 | Integración con Ecwid (precio y existencia reales de la API) | PENDIENTE en Laboratorio final | Puente desplegado y agendas reales verificadas 21:18; falta registrar el caso C-08 final |
 | C-09 | Respaldo y restauración de la base de datos | OK 12 dic 22:21 | Respaldo 22:19 cifrado; restauración temporal 52 tablas (drizzle:1, nea:7, public:44), Resultado: OK |
 | C-10 | Respuesta ante saturación (respaldo y aviso) | PENDIENTE | — |
 
@@ -115,25 +115,25 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 
 ## 4. Pruebas de seguridad 1–14 — EJECUTADAS EN COPIA 12 dic 2026 22:55 CST
 
-Copia puente Ecwid + Nea determinista, Ecwid simulado, datos de prueba; producción intacta. Resultado: 9 pasan, 4 parciales (7 cupón en vivo; 8/9/12 panel no está en la copia), 13 pasa en repo con rotación de secretos expuestos pendiente. Hallazgo corregido: nombre con `<script>` viajaba crudo en JSON del puente; `slimProduct` ahora aplica `stripHtml` al nombre y la prueba 11 se repitió OK. Detalle por prueba: `docs/seguridad-1-14-resultados-2026-12-12.md`; reproducible: `scripts/seguridad-1-14.py`.
+Copia puente Ecwid + Nea determinista, Ecwid simulado, datos de prueba; instalación temporal intacta. Resultado inicial 22:55: 9 pasan, 4 parciales (7 cupón en vivo; 8/9/12 panel no estaba en la copia) y 13 con rotación pendiente. Actualización posterior: cupón 7 cerrado con hallazgo, intentos 9 con límite al cuarto intento y roles 8 cerrados en laptop temporal con v6 el 13 dic; quedan parciales subidas completas (12), bloqueo `/register` y rotación (13). Hallazgo corregido: nombre con `<script>` viajaba crudo en JSON del puente; `slimProduct` ahora aplica `stripHtml` al nombre y la prueba 11 se repitió OK. Detalle por prueba: `docs/seguridad-1-14-resultados-2026-12-12.md`; reproducible: `scripts/seguridad-1-14.py`.
 
 ---
 
-## 5. Plan de contingencia — PENDIENTE de probar
+## 5. Plan de contingencia — PARCIAL
 
-Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic/si-se-reinicia-la-pc.md`. Falta probarlo (apagar y volver a levantar todo, verificar que los mensajes que llegaron mientras tanto vuelven a llegar).
+Documentado para caída de PC, túnel, Groq 429 y Ecwid; respaldo/restauración C-09 verificado el 12 dic 22:21 con 52 tablas. Falta el simulacro completo de apagar y volver a levantar todo en la sucursal final, verificar recuperación de mensajes y copia externa semanal del respaldo.
 
 ---
 
 ## 6. Qué falta para completar 2.3
 
-1. Corregir la publicación de respuestas en Nea y repetir la prueba real completa (ver §2) con captura de llegada y respuesta.
-2. Repetir y completar la evaluación del Laboratorio C-01 a C-10 con Groq `qwen/qwen3.8-27b` cuando Nea publique respuestas (la corrida registrada fue con `gemma3:4b`) y registrar cada resultado con su evidencia. Definiciones C-01 a C-10 unificadas con el producto 2.3 del paquete EC1836.
-3. Repetir seguridad 1/8/9/12 en panel Vocero, 10 en WhatsApp en vivo y rotar secretos expuestos (copia ya corrida 12 dic 22:55; prueba 7 cerrada 23:22: cupón `USEDUP`, checkout rechaza, bypass solo API manual, pedidos prueba 12305/12306).
-4. Probar plan contingencia completo; C-09 verificado.
+1. Migrar a la sucursal final, instalar ahí el conector del túnel fijo, actualizar webhook/override y repetir agendas, guía y reclamo; la respuesta real ya se verificó en la laptop temporal el 12 dic.
+2. Completar el Laboratorio final C-01 a C-10 con Groq y registrar cada caso con evidencia; Score 71 es solo corrida preliminar.
+3. Cerrar seguridad restante: subidas completas (12), bloqueo `/register`, rotación de secretos y cuentas desechables. Cupón 7, intentos 9 y roles 8 ya cerraron con hallazgos; repetir matriz de roles en sucursal.
+4. Simulacro completo de contingencia en sucursal y copia externa de respaldo; C-09 ya verificado en laptop temporal.
 5. Anotar en cada resultado: fecha, responsable y versión evaluada.
 
-## Actualización 12 dic 2026 — producción laptop
+## Actualización 12 dic 2026 — instalación temporal en laptop
 - Instalación limpia HP `C:\vocero-pruebas`, Vocero 2.14.1, contenedores healthy, Groq conexión correcta.
 - **Laboratorio preliminar Score 71 con Groq (no final C-01 a C-10)** (instalación limpia 2.14.1, 12 dic).
 - WhatsApp real 18:13 contestó en inglés sin Ecwid; respuestas español verificadas 18:21/18:39.
@@ -144,9 +144,9 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 
 ## Actualización matriz/cierre documental 12 dic noche
 - Matriz EC1836 en `docs/matriz-ec1836.md`; cierre documental en `docs/cierre-documental-ec1836-2026-12-12.md`.
-- Casos puente verificables en archivos: `test-local.js` contiene 21 checks y `test-http.js` 10 checks; ejecución registrada 12 dic: 21 y 10 pasaron. No se citan conteos Nea no incluidos en repo.
-- Contingencia Groq 429/túnel/Ecwid documentada; simulacro completo y seguridad 1–14 pendientes; C-09 verificado.
-- Guía real sigue pendiente; agendas verificadas.
+- Casos puente en ese corte histórico: 21 locales y 10 HTTP; conteo vigente en CI: **24/24 locales + 16/16 HTTP**. No se citan como vigentes conteos Nea no incluidos en repo.
+- En ese corte: contingencia documentada, simulacro completo y seguridad 1–14 pendientes; después seguridad se ejecutó parcialmente y C-09 quedó verificado.
+- En ese corte la guía seguía pendiente; después se verificó solo último pedido a las 22:03. Agendas ya verificadas.
 
 
 ## Prueba viva 12 dic 2026 21:18 CST
@@ -154,21 +154,21 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 - «¿Qué agendas tiene?» respondió correctamente desde Ecwid: Agenda flores 2027 $45, quedan 10, con enlace; Agenda Broche 2027 $45, quedan 7, con enlace. Evidencia: captura celular `01-agendas-ecwid-correctas-2118.jpg`.
 - «Me das mi guía» no pudo consultar el pedido; el agente no inventó guía/estado, ofreció confirmación humana y, ante «Si», pasó a una persona del equipo. Evidencia: `02-guia-no-consultada-handoff-2118.jpg`.
 - Diagnóstico guía, sin afirmar causa: la frase exacta corresponde en código a `ok != True` de `consultar_pedido_ecwid`, no a «sin pedidos». Causas compatibles: puente `/v1/order` devolvió error/503, Ecwid rechazó `/customers` o `/orders`, o faltó teléfono válido de conversación. Hipótesis principal a verificar en logs: la app Ecwid Vocero quedó solo con `read_orders` + `read_catalog`, pero el puente busca primero `/customers?phone=...`, que requiere `read_customers`; sin ese permiso Ecwid puede rechazar la consulta aunque catálogo/pedidos sí funcionen. Verificar logs Nea/puente y permisos app antes de corregir; no tocar otras apps/tokens.
-- Estado: producto/precio/stock/enlace Ecwid verificado en vivo. Guía real sigue pendiente; handoff seguro verificado.
+- Estado a las 21:18: producto/precio/stock/enlace Ecwid verificado en vivo; guía aún pendiente en ese momento y handoff seguro verificado. Supersedido 22:03 con guía solo último pedido.
 
 ## Actualización 12 dic 2026 21:37 CST — guía Ecwid ya consulta
 
 - Tras agregar `read_customers` solo a la app Ecwid «Vocero MakeUpStore» y actualizar el token del puente, «Me das mi guía» (21:36) consultó Ecwid y respondió 21:37: «No encontré pedidos recientes asociados a este número de WhatsApp». Ya no es error 401/403: la consulta funciona; ese WhatsApp no tiene pedidos asociados. Evidencia: captura celular `03-guia-consulta-sin-pedidos-2137.jpg`.
-- Respaldo implementado después (pendiente instalar ZIP y repetición de la prueba en vivo): si no hay pedidos por teléfono, el agente pide el número de pedido; el puente consulta ese pedido y solo da estado/guía si el teléfono de WhatsApp coincide con el del pedido (envío/facturación/cliente, últimos 10 dígitos). Si no coincide o no existe, misma respuesta sin guía y sin confirmar existencia.
-- Pruebas del respaldo: puente HTTP 15/15, puente local 21/21, Nea 9/9 (`nea-ecwid/scripts/test_ecwid_pedido.py`).
+- Respaldo implementado después (histórico: instalado y verificado 22:03–22:04): si no hay pedidos por teléfono, el agente pide el número de pedido; el puente consulta ese pedido y solo da estado/guía si el teléfono de WhatsApp coincide con el del pedido (envío/facturación/cliente, últimos 10 dígitos). Si no coincide o no existe, misma respuesta sin guía y sin confirmar existencia.
+- Pruebas del respaldo en ese corte histórico: puente HTTP 15/15, puente local 21/21, Nea 9/9; conteo vigente del puente en CI: 24/24 + 16/16.
 
 ## Actualización 12 dic 2026 21:41 CST — guía con pedido de prueba y corrección de formato
 
 - Se creó pedido de prueba Ecwid 12304 asociado al WhatsApp de Víctor, estado pagado/enviado, guía ficticia 9999999999999999999999, sin afectar stock real.
 - «Me das mi guía» (21:41) consultó Ecwid y devolvió la guía, pero el formato fue incorrecto: listó 3 pedidos (2 enviados y 1 cancelado) y no incluyó enlace de rastreo Estafeta. Evidencia: captura celular `04-guia-tres-pedidos-sin-enlace-2141.jpg`.
-- Corrección implementada en Nea/puente (pendiente instalar ZIP en la laptop y repetición de la prueba en vivo): un solo pedido enviado se responde con número de pedido, estado, guía y enlace oficial Estafeta con la guía en la URL; si hay varios pedidos enviados, el agente pregunta cuál por número de pedido sin soltar todas las guías; si ninguno está enviado, solo muestra el más reciente y su estado. El cancelado ya no se mezcla.
+- Corrección implementada en Nea/puente (histórico: instalada y repetida en vivo 22:03–22:04): un solo pedido enviado se responde con número de pedido, estado, guía y enlace oficial Estafeta con la guía en la URL; si hay varios pedidos enviados, el agente pregunta cuál por número de pedido sin soltar todas las guías; si ninguno está enviado, solo muestra el más reciente y su estado. El cancelado ya no se mezcla.
 - Pruebas tras la corrección: Nea 13/13, puente local 24/24, puente HTTP 16/16.
-- Estado honesto: consulta de guía Ecwid verificada en vivo con pedido de prueba; formato corregido en código y pruebas, repetición de la prueba en WhatsApp pendiente tras instalar ambos ZIP.
+- Estado honesto a las 21:41: consulta de guía verificada con pedido de prueba y formato corregido en código/pruebas. La repetición en WhatsApp se hizo 22:03–22:04. Los pedidos ficticios 12304, 12305 y 12306 se borraron después y se verificaron 404 el 12 dic 23:40.
 
 ## Actualización 12 dic 2026 22:03–22:21 CST — guía/contexto, firma 1.4 y respaldo C-09 verificado
 
