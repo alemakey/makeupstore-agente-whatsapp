@@ -9,7 +9,7 @@
 ![Ecwid](https://img.shields.io/badge/Ecwid-API-ff5a5f?style=for-the-badge)
 ![EC1836 CONOCER](https://img.shields.io/badge/EC1836-CONOCER-8B0000?style=for-the-badge)
 
-> Agente WhatsApp MakeUpStore. **Producción oficial 12 dic 2026: laptop HP EliteBook 850 G5, C:\vocero-pruebas, Vocero 2.14.1, número +52 1 33 4942 9617 registrado ahí, Groq qwen/qwen3.8-27b, puente Ecwid desplegado.** Contestó WhatsApp real 12 dic 18:13 en inglés sin Ecwid y después en español verificado 18:21/18:39. Sucursal C:\Windows\System32\vocero 2.12.2 = respaldo apagado/no producción. Agendas Ecwid correctas verificadas 21:18; guía Ecwid ya consulta 21:37 (sin pedidos asociados a ese WhatsApp); respaldo por número de pedido implementado, pendiente instalar y reprueba viva.
+> Agente WhatsApp MakeUpStore. **Producción oficial 12 dic 2026: laptop HP EliteBook 850 G5, C:\vocero-pruebas, Vocero 2.14.1, número +52 1 33 4942 9617 registrado ahí, Groq qwen/qwen3.8-27b, puente Ecwid desplegado.** Contestó WhatsApp real 12 dic 18:13 en inglés sin Ecwid y después en español verificado 18:21/18:39. Sucursal C:\Windows\System32\vocero 2.12.2 = respaldo apagado/no producción. Agendas Ecwid correctas verificadas 21:18; guía Ecwid ya consulta 21:37 (sin pedidos asociados a ese WhatsApp); respaldo por número de pedido implementado, pendiente instalar y repetir la prueba en vivo.
 >
 > Proyecto para la certificación **EC1836** «Creación de soluciones tecnológicas con Inteligencia Artificial en la modernización digital de la MiPyME» (CONOCER).
 
@@ -32,9 +32,9 @@
 | **Interruptor maestro del agente / IA en la conversación** | 🟢 **ENCENDIDO / «Respondiendo»** |
 | WhatsApp conectado (número existente 33 4942 9617) | ✅ Hecho |
 | **Suscripción manual exitosa y llegada de mensajes a la bandeja** | ✅ **Verificado el 11 dic 17:28** |
-| **Respuesta real del agente por WhatsApp** | ✅ Contestó 12 dic 18:13 y en español después; agendas Ecwid correctas 21:18; guía consulta 21:37, respaldo por número pendiente de reprueba |
+| **Respuesta real del agente por WhatsApp** | ✅ Contestó 12 dic 18:13 y en español después; agendas Ecwid correctas 21:18; guía consulta 21:37, respaldo por número pendiente de repetir la prueba |
 | Puente Ecwid | ✅ Desplegado en laptop, catálogo cargó 18:52; pruebas en repo `ecwid-bridge/test-local.js` + `test-http.js` |
-| Laboratorio | Score 71 en instalación limpia 2.14.1 (12 dic); ver `docs/evidencia-indice.md` |
+| Laboratorio | Corrida preliminar Score 71 en instalación limpia 2.14.1 con Groq (12 dic); no es resultado final C-01 a C-10 |
 | Pruebas de seguridad 1–14 | ⏳ Pendientes |
 | Respaldo/restauración C-09 | ✅ Verificado 12 dic 22:21, 52 tablas |
 | Túnel con nombre / VPS 24 h | ⏳ Pendiente |
@@ -64,7 +64,7 @@ Entregables oficiales en Google Drive (pública, cualquiera con el enlace puede 
 | 1.1 Diagnóstico de oportunidades | Contexto en Elemento 1 (el producto vive en el paquete oficial) | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1EI8koczAczDtxiEDA2GO_GuUfB9I34bd/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 1.2 Madurez digital | Contexto en Elemento 1 | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1oozNRF-W3mb3dtOE7qkYFKhjU_gOoNv_/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 1.3 Propuesta | Diagrama histórico (etapa Ollama) en Elemento 1 (`diagramas/diagrama-1-3-mejorado.png`); pendiente de regenerar con Groq y el estado actual de Nea | ⏳ Parcial: diagrama por regenerar | [Ver en Drive](https://docs.google.com/document/d/1RsFkqea72tNalm0BJfV70AFt6VMIweFw/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 1.4 Propuesta autorizada | Contexto en Elemento 1 (el documento vive en el paquete oficial) | ⏳ Fecha exacta y firma visible pendientes de confirmar por Víctor | [Ver en Drive](https://docs.google.com/document/d/1yTsyd19SUBWbXNg_lpOoYv7LQlROR_sh/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 1.4 Propuesta autorizada | PDF firmado en `docs/evidencia/1.4-Propuesta-autorizada-FIRMADA.pdf` y Drive | ✅ Firmada por Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026 | [PDF firmado](https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk) · [DOCX](https://docs.google.com/document/d/1yTsyd19SUBWbXNg_lpOoYv7LQlROR_sh/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.1 Entorno de desarrollo | Estructura, `ecwid-bridge/package.json`, `docs/manuales/manual-instalacion.md`, `.env.example` | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1_JNFxT2fsEyKRXkkeJMSzzVi991cd-6J/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.2 Solución funcionando | Panel, agente, WhatsApp, capturas en `capturas/` | ⏳ Parcial: mensajes llegan; falta que Nea publique la respuesta | [Ver en Drive](https://docs.google.com/document/d/1NkKST7BRm46NFXb_6GVA6Cu8DcT3Azy2/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.3 Informe de pruebas | `docs/informe-pruebas.md` | ⏳ Parcial (resultados reales + pendientes sin inventar) | [Ver en Drive](https://docs.google.com/document/d/13V3VRVRwySapueAX9PDKZkSKwgSUqPXR/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
@@ -162,7 +162,7 @@ Caddy (80/443) → Vocero app (Next.js, :3000 interno)
 
 ## Elemento 1 — Diagnóstico y propuesta (contexto, fuera de este repo)
 
-Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (propuesta) y 1.4 (propuesta autorizada) existen en el paquete oficial de la acreditación, no en este repositorio. **La fecha exacta de firma de 1.4 y la firma visible están pendientes de confirmar por Víctor; no se registra aquí una fecha aproximada como si fuera exacta.** Se resumen aquí solo como contexto: la MiPyME es MakeUpStore México (mayoreo desde 1 pieza, Tehuacán, Puebla); la solución propuesta es un agente de WhatsApp a la medida para atender clientes y, cuando el puente Ecwid esté desplegado, consultar catálogo, precios y existencias. Al 12 dic el puente está desplegado en la laptop producción y el agente contestó WhatsApp real; agendas Ecwid correctas 21:18; guía consulta 21:37, respaldo por número pendiente de reprueba. Fase 2 VPS 24 h pendiente.
+Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (propuesta) y 1.4 (propuesta autorizada) existen en el paquete oficial de la acreditación, no en este repositorio. **La propuesta 1.4 está firmada por Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna el 12 de diciembre de 2026.** PDF: `docs/evidencia/1.4-Propuesta-autorizada-FIRMADA.pdf`; copia Drive cualquiera con enlace lector: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk Se resumen aquí solo como contexto: la MiPyME es MakeUpStore México (mayoreo desde 1 pieza, Tehuacán, Puebla); la solución propuesta es un agente de WhatsApp a la medida para atender clientes y, cuando el puente Ecwid esté desplegado, consultar catálogo, precios y existencias. Al 12 dic el puente está desplegado en la laptop producción y el agente contestó WhatsApp real; agendas Ecwid correctas 21:18; guía consulta 21:37, respaldo por número pendiente de repetir la prueba. Fase 2 VPS 24 h pendiente.
 
 **Diagrama histórico de la propuesta (producto 1.3, etapa Ollama; pendiente de regenerar con Groq y el estado actual de Nea):**
 
@@ -225,7 +225,7 @@ Detalle completo en [`docs/informe-pruebas.md`](docs/informe-pruebas.md). Resume
 
 **Pendiente (sin ejecutar, sin inventar resultados):**
 - **Prueba real de punta a punta: INCOMPLETA.** El 9 dic 2026 ~23:27 el mensaje no llegó al panel. El 11 dic 2026, tras la suscripción manual exitosa de las 17:28, los mensajes sí llegaron a la bandeja y la IA quedó en «Respondiendo»; sin embargo, **Nea recibió los turnos y no publicó ninguna respuesta**. El mismo resultado se observó con Ollama, Gemini, OpenRouter y Groq. Por tanto, la llegada está verificada, pero la respuesta real sigue pendiente.
-- Evaluación del Laboratorio C-01 a C-10: **sin resultado final registrado**. La corrida registrada se hizo con Ollama `gemma3:4b` y debe repetirse con el proveedor vigente, Groq `qwen/qwen3.8-27b`, cuando Nea publique respuestas. El score 83 del 4 dic era del agente anterior (el agente anterior); no se usa como resultado del agente actual.
+- Evaluación del Laboratorio C-01 a C-10: **sin resultado final registrado**. Hubo corrida preliminar Score 71 en instalación limpia 2.14.1 con Groq `qwen/qwen3.8-27b` (12 dic), que no sustituye la evaluación final C-01 a C-10; la corrida anterior con Ollama `gemma3:4b` tampoco es resultado final. El score 83 del 4 dic era del agente anterior (el agente anterior); no se usa como resultado del agente actual.
 - Pruebas de seguridad 1–14 (con evidencia por prueba): sin ejecutar.
 - Respaldo/restauración C-09: verificado 12 dic 22:21, 52 tablas.
 - Plan de contingencia ante interrupción del servicio (qué pasa si se cae la PC, el túnel o Ecwid — la base está en `arranque-un-clic/si-se-reinicia-la-pc.md`, falta probarlo).
@@ -259,7 +259,7 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 **Mantenimiento y actualización:** `docs/manuales/manual-instalacion.md` (reinstalación y fallos) y `ecwid-bridge/README.md` (actualizar el puente: copiar archivos nuevos y `docker compose up -d --build ecwid-bridge`; quitarlo: `docker compose down ecwid-bridge`).
 
 **Decisiones técnicas (con justificación):**
-- Etapa inicial con modelo local `gemma3:4b` mediante Ollama: se eligió por las limitaciones de la PC (A10, 16 GB). El 11 dic 2026 el proveedor configurado cambió a Groq `qwen/qwen3.8-27b`; agendas Ecwid correctas 21:18; guía consulta 21:37, respaldo por número pendiente de reprueba.
+- Etapa inicial con modelo local `gemma3:4b` mediante Ollama: se eligió por las limitaciones de la PC (A10, 16 GB). El 11 dic 2026 el proveedor configurado cambió a Groq `qwen/qwen3.8-27b`; agendas Ecwid correctas 21:18; guía consulta 21:37, respaldo por número pendiente de repetir la prueba.
 - Despliegue local Fase 1 (Docker en la PC) en vez de nube: la sucursal opera 10:00–20:00 y el agente atiende en ese horario; la nube queda para la Fase 2 (24 h).
 - Proveedor «Otro compatible con OpenAI»: se usó primero para Ollama local y después para conectar Groq sin tocar el código de Vocero.
 - Puente aparte en vez de modificar Vocero: Vocero no trae Ecwid; no se toca su código (se actualiza desde el repo público) y el puente se puede quitar sin afectar nada.
@@ -392,7 +392,7 @@ Desarrollado por **Víctor Alfonso Martínez Reyna** — Consultor de IA, como p
 ## Actualización 12 dic 2026 21:37 CST — guía Ecwid ya consulta
 
 - Tras agregar `read_customers` solo a la app Ecwid «Vocero MakeUpStore» y actualizar el token del puente, «Me das mi guía» (21:36) consultó Ecwid y respondió 21:37: «No encontré pedidos recientes asociados a este número de WhatsApp». Ya no es error 401/403: la consulta funciona; ese WhatsApp no tiene pedidos asociados. Evidencia: captura celular `03-guia-consulta-sin-pedidos-2137.jpg`.
-- Respaldo implementado después (pendiente instalar ZIP y reprueba viva): si no hay pedidos por teléfono, el agente pide el número de pedido; el puente consulta ese pedido y solo da estado/guía si el teléfono de WhatsApp coincide con el del pedido (envío/facturación/cliente, últimos 10 dígitos). Si no coincide o no existe, misma respuesta sin guía y sin confirmar existencia.
+- Respaldo implementado después (pendiente instalar ZIP y repetición de la prueba en vivo): si no hay pedidos por teléfono, el agente pide el número de pedido; el puente consulta ese pedido y solo da estado/guía si el teléfono de WhatsApp coincide con el del pedido (envío/facturación/cliente, últimos 10 dígitos). Si no coincide o no existe, misma respuesta sin guía y sin confirmar existencia.
 - Pruebas del respaldo: puente HTTP 15/15, puente local 21/21, Nea 9/9 (`nea-ecwid/scripts/test_ecwid_pedido.py`).
 
 ## Actualización auditoría 12 dic 2026 22:22 CST — estado verificado

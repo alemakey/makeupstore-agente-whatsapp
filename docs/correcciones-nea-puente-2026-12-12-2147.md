@@ -19,4 +19,4 @@ Autorización expresa de Víctor para procesar el repositorio propio e implement
 - Puente HTTP: 16/16.
 
 ## Pendiente honesto
-Instalar ZIP finales en la laptop y reprueba WhatsApp en vivo. No afirmar funcionamiento en vivo hasta esa reprueba.
+Instalar ZIP finales en la laptop y repetición de la prueba en WhatsApp en vivo. No afirmar funcionamiento en vivo hasta esa repetición de la prueba.

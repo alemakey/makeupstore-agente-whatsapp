@@ -13,7 +13,7 @@ Producción oficial declarada: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, 
 | 3 | E5829 P3 Propuesta | 🟡 | README; `docs/cierre-documental-ec1836-2026-12-12.md` presupuesto/calendarización y LFPDPPP/ciberseguridad; diagrama histórico Ollama | Diagrama actualizado Groq/Nea/Ecwid; validar presupuesto contra propuesta autorizada |
 | 4 | E5829 P4 Propuesta autorizada | 🟡 | 1.4 firmada Valeria/Víctor 12 dic en Drive | Validar contra instrumento ECE/OC |
 | 5 | E5830 P1 Entorno de desarrollo | 🟡 | Estructura, `ecwid-bridge/package.json`, `nea-ecwid/requirements.txt`, `.env.example`, manual instalación, historial GitHub | Consolidar instalación producción laptop en un solo runbook vigente; evidencia separación credenciales sin mostrar secretos |
-| 6 | E5830 P2 Solución con IA | 🟡 | `ecwid-bridge/`, fork `nea-ecwid/`, respuestas deterministas, Laboratorio 71, WhatsApp real 12 dic | Guía/contexto verificados; roles/cifrado completos y operación clientes pendientes |
+| 6 | E5830 P2 Solución con IA | 🟡 | `ecwid-bridge/`, fork `nea-ecwid/`, respuestas deterministas, Laboratorio preliminar 71 (Groq; no final C-01 a C-10), WhatsApp real 12 dic | Guía/contexto verificados; roles/cifrado completos y operación clientes pendientes |
 | 7 | E5830 P3 Reporte de pruebas | 🟡 | `docs/informe-pruebas.md`; `ecwid-bridge/test-local.js`; `ecwid-bridge/test-http.js`; cierre documental con casos/resultados y contingencia | Seguridad 1–14, contingencia probada (C-09 verificado), calidad IA medida; no citar conteos Nea no incluidos |
 | 8 | E5830 P4 Documentación técnica | 🟡 | README, DISENO puente, cierre documental endpoints/errores y parámetros/prompts reales | Diagrama actualizado; temperatura no fijada en código; verificar prompts panel vs repo tras cada cambio |
 | 9 | E5831 Desempeño capacitación | ❌ | Manuales y plantilla en `docs/plantillas-acta-capacitacion-ec1836.md` | Sesión real con asistentes, casos reales, errores/soporte y validación |
@@ -55,7 +55,7 @@ Ver `docs/plantillas-acta-capacitacion-ec1836.md`: acta y capacitación con dato
 ## Actualización 12 dic 2026 21:37 CST — guía Ecwid ya consulta
 
 - Tras agregar `read_customers` solo a la app Ecwid «Vocero MakeUpStore» y actualizar el token del puente, «Me das mi guía» (21:36) consultó Ecwid y respondió 21:37: «No encontré pedidos recientes asociados a este número de WhatsApp». Ya no es error 401/403: la consulta funciona; ese WhatsApp no tiene pedidos asociados. Evidencia: captura celular `03-guia-consulta-sin-pedidos-2137.jpg`.
-- Respaldo implementado después (pendiente instalar ZIP y reprueba viva): si no hay pedidos por teléfono, el agente pide el número de pedido; el puente consulta ese pedido y solo da estado/guía si el teléfono de WhatsApp coincide con el del pedido (envío/facturación/cliente, últimos 10 dígitos). Si no coincide o no existe, misma respuesta sin guía y sin confirmar existencia.
+- Respaldo implementado después (pendiente instalar ZIP y repetición de la prueba en vivo): si no hay pedidos por teléfono, el agente pide el número de pedido; el puente consulta ese pedido y solo da estado/guía si el teléfono de WhatsApp coincide con el del pedido (envío/facturación/cliente, últimos 10 dígitos). Si no coincide o no existe, misma respuesta sin guía y sin confirmar existencia.
 - Pruebas del respaldo: puente HTTP 15/15, puente local 21/21, Nea 9/9 (`nea-ecwid/scripts/test_ecwid_pedido.py`).
 
 ## Actualización 12 dic 2026 22:03–22:21 CST — guía/contexto, firma 1.4 y respaldo C-09 verificado

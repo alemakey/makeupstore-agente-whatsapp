@@ -27,9 +27,9 @@ Calendarización real/prevista:
 | 2 dic 2026 | Instalación histórica sucursal 2.12.2 | Histórico/respaldo apagado |
 | 10 dic 2026 | Demo puntos 1–3 | Realizada; retroalimentación/grabación no verificadas en repo |
 | 11 dic 2026 17:28 | Suscripción manual Meta, mensajes llegan a sucursal | Hecho; Nea sucursal no publicó |
-| 12 dic 2026 tarde | Instalación limpia laptop 2.14.1, Laboratorio 71, Meta registrado 18:11, WhatsApp real 18:13 | Hecho con errores documentados |
+| 12 dic 2026 tarde | Instalación limpia laptop 2.14.1, Laboratorio preliminar 71 (Groq; no final C-01 a C-10), Meta registrado 18:11, WhatsApp real 18:13 | Hecho con errores documentados |
 | 12 dic 2026 18:52 | Puente Ecwid desplegado, catálogo cargó | Hecho; errores provider/agendas inventadas/429/agendas agendas documentados |
-| 12 dic 2026 noche | Nea/puente pulidos, matriz y cierre documental | Código/docs; reprueba viva pendiente |
+| 12 dic 2026 noche | Nea/puente pulidos, matriz y cierre documental | Código/docs; repetición de la prueba en vivo pendiente |
 | 13 dic 2026 11:59 | Entrega proyecto EC1836 | Pendiente al corte |
 | 14–21 dic 2026 | Prevalidación | Previsto |
 | 4–15 ene 2027 | Evaluación oficial | Previsto |
@@ -82,7 +82,7 @@ Principio: si falta dato verificado, el agente no inventa precio, stock, enlace,
 
 | Falla | Detección | Respuesta al cliente | Acción equipo | Recuperación/verificación |
 |---|---|---|---|---|
-| Groq 429 OTPM/rate limit | Logs Nea 429, IA pausada | Producto/guía deterministas siguen sin LLM; conversación general: confirmar con equipo/handoff | Revisar límite, esperar ventana, no comprar crédito sin decisión; reactivar IA si quedó pausada | Reprueba mensaje general + agendas; registrar hora/modelo/error |
+| Groq 429 OTPM/rate limit | Logs Nea 429, IA pausada | Producto/guía deterministas siguen sin LLM; conversación general: confirmar con equipo/handoff | Revisar límite, esperar ventana, no comprar crédito sin decisión; reactivar IA si quedó pausada | Repetición de la prueba mensaje general + agendas; registrar hora/modelo/error |
 | Groq 400 provider/reasoning | Logs 400 `provider`/`reasoning` unsupported | Sin respuesta inventada; handoff si no resuelve | Código apaga parámetro rechazado y reintenta sin gastar reintento; verificar versión Nea instalada | Logs sin 400 repetido y respuesta español |
 | Groq caído/timeout | `LlmExhausted`, handoff error | Silencio degradado + handoff según diseño; equipo atiende manual | Atender por WhatsApp/panel, revisar proveedor/clave sin mostrarla | Mensaje prueba y Laboratorio si aplica |
 | Túnel rápido cae o cambia URL | Webhook no llega, override viejo, laptop hibernó/reinició | Equipo atiende por números tienda/sucursal; no prometer agente | Levantar cloudflared, actualizar `APP_BASE_URL`, reiniciar Docker si aplica, registrar override Meta nuevo | GET subscribed_apps y WhatsApp prueba llega/responde |
@@ -176,7 +176,7 @@ Seguridad 1–14, contingencia simulada completa, calidad IA con muestra medida,
 ## Actualización 12 dic 2026 21:37 CST — guía Ecwid ya consulta
 
 - Tras agregar `read_customers` solo a la app Ecwid «Vocero MakeUpStore» y actualizar el token del puente, «Me das mi guía» (21:36) consultó Ecwid y respondió 21:37: «No encontré pedidos recientes asociados a este número de WhatsApp». Ya no es error 401/403: la consulta funciona; ese WhatsApp no tiene pedidos asociados. Evidencia: captura celular `03-guia-consulta-sin-pedidos-2137.jpg`.
-- Respaldo implementado después (pendiente instalar ZIP y reprueba viva): si no hay pedidos por teléfono, el agente pide el número de pedido; el puente consulta ese pedido y solo da estado/guía si el teléfono de WhatsApp coincide con el del pedido (envío/facturación/cliente, últimos 10 dígitos). Si no coincide o no existe, misma respuesta sin guía y sin confirmar existencia.
+- Respaldo implementado después (pendiente instalar ZIP y repetición de la prueba en vivo): si no hay pedidos por teléfono, el agente pide el número de pedido; el puente consulta ese pedido y solo da estado/guía si el teléfono de WhatsApp coincide con el del pedido (envío/facturación/cliente, últimos 10 dígitos). Si no coincide o no existe, misma respuesta sin guía y sin confirmar existencia.
 - Pruebas del respaldo: puente HTTP 15/15, puente local 21/21, Nea 9/9 (`nea-ecwid/scripts/test_ecwid_pedido.py`).
 
 ## Actualización 12 dic 2026 22:03–22:21 CST — guía/contexto, firma 1.4 y respaldo C-09 verificado

@@ -5,7 +5,7 @@ Producción oficial: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.1
 | Fecha/hora CST | Evidencia | Dónde |
 |---|---|---|
 | 12 dic tarde | Instalación limpia 2.14.1, contenedores healthy, Groq conexión correcta, agente encendido | Capturas manual instalación 01–36; paquete Drive |
-| 12 dic | Laboratorio Score 71, instalación limpia 2.14.1 | PDF Laboratorio 18:39; Drive paquete EC1836 |
+| 12 dic | Laboratorio corrida preliminar Score 71 con Groq, instalación limpia 2.14.1; no resultado final C-01 a C-10 | PDF Laboratorio 18:39; Drive paquete EC1836 |
 | 12 dic 18:11 | Meta registrado/verificado, override túnel, subscribed_apps | Capturas manual; docs/contexto-auditoria |
 | 12 dic 18:13 | WhatsApp real contestó en inglés sin Ecwid | Bandeja PDF 18:39; foto celular |
 | 12 dic 18:21/18:39 | Respuestas en español verificadas en bandeja | PDF bandeja/agente/regla/IA |
@@ -30,23 +30,23 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
 ## Actualización 12 dic 2026 21:37 CST — guía Ecwid ya consulta
 
 - Tras agregar `read_customers` solo a la app Ecwid «Vocero MakeUpStore» y actualizar el token del puente, «Me das mi guía» (21:36) consultó Ecwid y respondió 21:37: «No encontré pedidos recientes asociados a este número de WhatsApp». Ya no es error 401/403: la consulta funciona; ese WhatsApp no tiene pedidos asociados. Evidencia: captura celular `03-guia-consulta-sin-pedidos-2137.jpg`.
-- Respaldo implementado después (pendiente instalar ZIP y reprueba viva): si no hay pedidos por teléfono, el agente pide el número de pedido; el puente consulta ese pedido y solo da estado/guía si el teléfono de WhatsApp coincide con el del pedido (envío/facturación/cliente, últimos 10 dígitos). Si no coincide o no existe, misma respuesta sin guía y sin confirmar existencia.
+- Respaldo implementado después (pendiente instalar ZIP y repetición de la prueba en vivo): si no hay pedidos por teléfono, el agente pide el número de pedido; el puente consulta ese pedido y solo da estado/guía si el teléfono de WhatsApp coincide con el del pedido (envío/facturación/cliente, últimos 10 dígitos). Si no coincide o no existe, misma respuesta sin guía y sin confirmar existencia.
 - Pruebas del respaldo: puente HTTP 15/15, puente local 21/21, Nea 9/9 (`nea-ecwid/scripts/test_ecwid_pedido.py`).
 
 ## Actualización 12 dic 2026 21:41 CST — guía con pedido de prueba y corrección de formato
 
 - Se creó pedido de prueba Ecwid 12304 asociado al WhatsApp de Víctor, estado pagado/enviado, guía ficticia 9999999999999999999999, sin afectar stock real.
 - «Me das mi guía» (21:41) consultó Ecwid y devolvió la guía, pero el formato fue incorrecto: listó 3 pedidos (2 enviados y 1 cancelado) y no incluyó enlace de rastreo Estafeta. Evidencia: captura celular `04-guia-tres-pedidos-sin-enlace-2141.jpg`.
-- Corrección implementada en Nea/puente (pendiente instalar ZIP en la laptop y reprueba viva): un solo pedido enviado se responde con número de pedido, estado, guía y enlace oficial Estafeta con la guía en la URL; si hay varios pedidos enviados, el agente pregunta cuál por número de pedido sin soltar todas las guías; si ninguno está enviado, solo muestra el más reciente y su estado. El cancelado ya no se mezcla.
+- Corrección implementada en Nea/puente (pendiente instalar ZIP en la laptop y repetición de la prueba en vivo): un solo pedido enviado se responde con número de pedido, estado, guía y enlace oficial Estafeta con la guía en la URL; si hay varios pedidos enviados, el agente pregunta cuál por número de pedido sin soltar todas las guías; si ninguno está enviado, solo muestra el más reciente y su estado. El cancelado ya no se mezcla.
 - Pruebas tras la corrección: Nea 13/13, puente local 24/24, puente HTTP 16/16.
-- Estado honesto: consulta de guía Ecwid verificada en vivo con pedido de prueba; formato corregido en código y pruebas, reprueba WhatsApp pendiente tras instalar ambos ZIP.
+- Estado honesto: consulta de guía Ecwid verificada en vivo con pedido de prueba; formato corregido en código y pruebas, repetición de la prueba en WhatsApp pendiente tras instalar ambos ZIP.
 
 ## Actualización 12 dic 2026 21:51–21:54 CST — guía funcional y contexto reclamo
 
 - «Me das mi guía» listó varios pedidos enviados; al responder 12304 dio guía ficticia y enlace Estafeta. Evidencia: `05-guia-varios-pedidos-2151.jpg`, `06-guia-enlace-estafeta-2152.jpg`.
 - «Mi pedido llegó abierto» volvió a listar pedidos y agregó horario por «abierto», sin usar el pedido 12304 ya dado. Evidencia: `07-reclamo-contexto-12304-2153.jpg`.
 - Corrección Víctor implementada: guía solo del pedido enviado más reciente, sin lista; si el cliente quiere otro, pide su número de pedido. Reclamo «llegó abierto» usa el pedido del contexto, pide fotos/video y pasa a humano, sin pedir número ni dar horario.
-- Pruebas: MakeUpStore 28/28, Nea pedido 13/13, puente local 24/24, puente HTTP 16/16. Pendiente instalar ZIP y reprueba WhatsApp.
+- Pruebas: MakeUpStore 28/28, Nea pedido 13/13, puente local 24/24, puente HTTP 16/16. Pendiente instalar ZIP y repetición de la prueba en WhatsApp.
 
 ## Actualización 12 dic 2026 22:03–22:21 CST — guía/contexto, firma 1.4 y respaldo C-09 verificado
 
@@ -63,3 +63,12 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
 - Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), producción no tocada. Tareas diario 20:30 y prueba domingos 21:00 Ready.
 - Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, diagramas Groq/Nea, seguridad 1–14 completa, copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
+
+
+## Verificación auditoría 12 dic 22:33 CST
+
+- Permisos Drive verificados: carpeta EC1836, 17 entregables y PDF 1.4 firmado tienen permiso `anyone` / `reader` (cualquiera con el enlace puede ver).
+- PDF 1.4 firmado también en repo: `docs/evidencia/1.4-Propuesta-autorizada-FIRMADA.pdf`.
+- Captura respaldo/restauración C-09 también en repo: `docs/evidencia/12-respaldo-restauracion-ok-2221.png`.
+- Laboratorio Score 71 = corrida preliminar con Groq en instalación limpia 2.14.1; no es resultado final C-01 a C-10.
+- Diagramas Archify = históricos etapa Ollama, pendientes de regenerar con Groq/Nea actual; no representan arquitectura vigente.

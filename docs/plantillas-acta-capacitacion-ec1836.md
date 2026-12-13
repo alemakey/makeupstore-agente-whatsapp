@@ -17,11 +17,11 @@ Datos reales conocidos al 12 dic 2026. Campos de sesión, asistentes, acuses y f
 
 | Entregable | Estatus honesto |
 |---|---|
-| Vocero 2.14.1 instalado laptop producción, agente Asistente de MakeUpStore | Instalado/configurado; reprueba agendas/guía pendiente |
+| Vocero 2.14.1 instalado laptop producción, agente Asistente de MakeUpStore | Instalado/configurado; repetición de la prueba agendas/guía pendiente |
 | Meta WhatsApp registrado, override túnel rápido | Registrado 12 dic; túnel fijo/VPS pendiente |
 | Groq `qwen/qwen3.8-27b` conectado | Conectado; errores 400/429 documentados y corregidos en código |
 | Puente Ecwid solo lectura | Desplegado, catálogo cargó; token expuesto en capturas pendiente rotar |
-| Fork Nea Ecwid | Código en repo con atribución MIT/modificación; instalación ZIP pulidos y reprueba pendientes de confirmar |
+| Fork Nea Ecwid | Código en repo con atribución MIT/modificación; instalación ZIP pulidos y repetición de la prueba pendientes de confirmar |
 | Manuales usuario/instalación, matriz, índice evidencia, cierre documental | En repo/Drive según enlaces |
 | Capacitación equipo | Pendiente sesión real |
 | Respaldo automatizado/restauración C-09 | Pendiente probar |

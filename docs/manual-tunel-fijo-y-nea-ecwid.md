@@ -15,7 +15,7 @@ docker compose ps
 docker compose logs nea ecwid-bridge --tail 80
 ```
 
-- **Corrección «agendas agendas» (12 dic 2026 noche):** logs mostraron `GET /v1/search?q=agendas+agendas` 200 y «Ecwid obligatorio resuelto — respondo sin LLM», pero no encontró porque catálogo dice «Agenda» singular. Nea y puente ahora singularizan, deduplican y coinciden parcial por prefijo: consulta queda `agenda`. Actualizar también puente: descarga `ecwid-bridge-endurecido.zip`, descomprime y copia `ecwid-bridge\lib.js` y `ecwid-bridge\server.js` a `C:\vocero-pruebas\ecwid-bridge\`, luego `docker compose up -d --build nea ecwid-bridge`. Reprueba: «¿Qué agendas tiene?» debe dar Agenda flores/broche 2027 $45 con enlaces; logs `q=agenda` o `q=agenda+2027`.
+- **Corrección «agendas agendas» (12 dic 2026 noche):** logs mostraron `GET /v1/search?q=agendas+agendas` 200 y «Ecwid obligatorio resuelto — respondo sin LLM», pero no encontró porque catálogo dice «Agenda» singular. Nea y puente ahora singularizan, deduplican y coinciden parcial por prefijo: consulta queda `agenda`. Actualizar también puente: descarga `ecwid-bridge-endurecido.zip`, descomprime y copia `ecwid-bridge\lib.js` y `ecwid-bridge\server.js` a `C:\vocero-pruebas\ecwid-bridge\`, luego `docker compose up -d --build nea ecwid-bridge`. Repetición de la prueba: «¿Qué agendas tiene?» debe dar Agenda flores/broche 2027 $45 con enlaces; logs `q=agenda` o `q=agenda+2027`.
 
 
 Puente (descarga `ecwid-bridge-endurecido.zip` y descomprime en Descargas):

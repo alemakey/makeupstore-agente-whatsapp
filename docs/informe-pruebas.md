@@ -74,7 +74,7 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 
 ---
 
-## 3. Evaluación del Laboratorio — C-01 a C-10 (INICIADA, resultado final sin registrar)
+## 3. Evaluación del Laboratorio — C-01 a C-10 (resultado final sin registrar; corrida preliminar 71 con Groq)
 
 | Dato | Valor |
 |---|---|
@@ -137,7 +137,7 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 
 ## Actualización 12 dic 2026 — producción laptop
 - Instalación limpia HP `C:\vocero-pruebas`, Vocero 2.14.1, contenedores healthy, Groq conexión correcta.
-- **Laboratorio Score 71** (instalación limpia 2.14.1, 12 dic).
+- **Laboratorio preliminar Score 71 con Groq (no final C-01 a C-10)** (instalación limpia 2.14.1, 12 dic).
 - WhatsApp real 18:13 contestó en inglés sin Ecwid; respuestas español verificadas 18:21/18:39.
 - Puente Ecwid desplegado, catálogo cargó 18:52. Errores documentados: provider Groq, agendas inventadas $98-$118 sin búsqueda, 429 OTPM, `agendas agendas` sin resultados.
 - 21:18 agendas correctas; guía no consultada, handoff seguro.
@@ -161,16 +161,16 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 ## Actualización 12 dic 2026 21:37 CST — guía Ecwid ya consulta
 
 - Tras agregar `read_customers` solo a la app Ecwid «Vocero MakeUpStore» y actualizar el token del puente, «Me das mi guía» (21:36) consultó Ecwid y respondió 21:37: «No encontré pedidos recientes asociados a este número de WhatsApp». Ya no es error 401/403: la consulta funciona; ese WhatsApp no tiene pedidos asociados. Evidencia: captura celular `03-guia-consulta-sin-pedidos-2137.jpg`.
-- Respaldo implementado después (pendiente instalar ZIP y reprueba viva): si no hay pedidos por teléfono, el agente pide el número de pedido; el puente consulta ese pedido y solo da estado/guía si el teléfono de WhatsApp coincide con el del pedido (envío/facturación/cliente, últimos 10 dígitos). Si no coincide o no existe, misma respuesta sin guía y sin confirmar existencia.
+- Respaldo implementado después (pendiente instalar ZIP y repetición de la prueba en vivo): si no hay pedidos por teléfono, el agente pide el número de pedido; el puente consulta ese pedido y solo da estado/guía si el teléfono de WhatsApp coincide con el del pedido (envío/facturación/cliente, últimos 10 dígitos). Si no coincide o no existe, misma respuesta sin guía y sin confirmar existencia.
 - Pruebas del respaldo: puente HTTP 15/15, puente local 21/21, Nea 9/9 (`nea-ecwid/scripts/test_ecwid_pedido.py`).
 
 ## Actualización 12 dic 2026 21:41 CST — guía con pedido de prueba y corrección de formato
 
 - Se creó pedido de prueba Ecwid 12304 asociado al WhatsApp de Víctor, estado pagado/enviado, guía ficticia 9999999999999999999999, sin afectar stock real.
 - «Me das mi guía» (21:41) consultó Ecwid y devolvió la guía, pero el formato fue incorrecto: listó 3 pedidos (2 enviados y 1 cancelado) y no incluyó enlace de rastreo Estafeta. Evidencia: captura celular `04-guia-tres-pedidos-sin-enlace-2141.jpg`.
-- Corrección implementada en Nea/puente (pendiente instalar ZIP en la laptop y reprueba viva): un solo pedido enviado se responde con número de pedido, estado, guía y enlace oficial Estafeta con la guía en la URL; si hay varios pedidos enviados, el agente pregunta cuál por número de pedido sin soltar todas las guías; si ninguno está enviado, solo muestra el más reciente y su estado. El cancelado ya no se mezcla.
+- Corrección implementada en Nea/puente (pendiente instalar ZIP en la laptop y repetición de la prueba en vivo): un solo pedido enviado se responde con número de pedido, estado, guía y enlace oficial Estafeta con la guía en la URL; si hay varios pedidos enviados, el agente pregunta cuál por número de pedido sin soltar todas las guías; si ninguno está enviado, solo muestra el más reciente y su estado. El cancelado ya no se mezcla.
 - Pruebas tras la corrección: Nea 13/13, puente local 24/24, puente HTTP 16/16.
-- Estado honesto: consulta de guía Ecwid verificada en vivo con pedido de prueba; formato corregido en código y pruebas, reprueba WhatsApp pendiente tras instalar ambos ZIP.
+- Estado honesto: consulta de guía Ecwid verificada en vivo con pedido de prueba; formato corregido en código y pruebas, repetición de la prueba en WhatsApp pendiente tras instalar ambos ZIP.
 
 ## Actualización 12 dic 2026 22:03–22:21 CST — guía/contexto, firma 1.4 y respaldo C-09 verificado
 

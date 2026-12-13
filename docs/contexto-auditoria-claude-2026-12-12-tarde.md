@@ -2,7 +2,7 @@
 Fecha: 12 de diciembre de 2026, tarde (corte ~19:31 CST). Entrega EC1836: 13 dic 2026 11:59. Solo hechos verificados; no afirmar éxito no probado. Paquete subido a Drive 19:30-19:31 CST conservando IDs/enlaces; 17/17 verificados por tamaño y MD5 contra local.
 
 ## Qué cambió hoy (12 dic tarde)
-- Instalación limpia en otra laptop (HP EliteBook 850 G5, solo C:): Vocero 2.14.1 en C:\vocero-pruebas, 4 contenedores healthy, Groq «Otro compatible» qwen/qwen3.8-27b conexión correcta, agente Asistente de MakeUpStore encendido, Laboratorio Score 71.
+- Instalación limpia en otra laptop (HP EliteBook 850 G5, solo C:): Vocero 2.14.1 en C:\vocero-pruebas, 4 contenedores healthy, Groq «Otro compatible» qwen/qwen3.8-27b conexión correcta, agente Asistente de MakeUpStore encendido, Laboratorio preliminar Score 71 con Groq (no final C-01 a C-10).
 - Meta registrado/verificado 18:11: número +52 1 33 4942 9617, WABA 1251991209669039, Phone ID 739881572531384, app 2643576359451450, portafolio de Valeria. Token sistema sin caducidad aprobado por Valeria; acceso total a WABA asignado; suscripción manual con override al túnel rápido nuevo, success true, GET subscribed_apps verificado.
 - WhatsApp real 18:13: contestó, pero en inglés y afirmando agendas sin consultar Ecwid. Regla español de México guardada; respuestas posteriores en español verificadas en bandeja (18:21 Estafeta, revisado 18:39).
 - Puente Ecwid endurecido desplegado en la laptop: app nueva «Vocero MakeUpStore» solo lectura (read_orders, read_catalog), sin tocar demás apps/tokens; BRIDGE_API_KEY obligatoria; /v1/order solo estado+guía sin datos cliente; desactivados 404. Catálogo cargó 18:52 sin 403.
@@ -17,7 +17,7 @@ Fecha: 12 de diciembre de 2026, tarde (corte ~19:31 CST). Entrega EC1836: 13 dic
 - Sucursal histórica 2.12.2 sigue sin publicar respuestas; operación con clientes no inicia; E5832 sin operación medida.
 
 ## Estado paquete EC1836
-- 13 documentos locales actualizados 12 dic tarde con nota de estado completa (1.1, 1.3, 2.1, 2.2, 2.3, 2.4, 3.1, 3.2, 3.3, 3.4, 4.2, 4.3, 4.4) en paquete-entrega-oficial-actualizado-2026-12-03; frases vencidas «reprueba pendiente» y «puente no desplegado» corregidas en tablas. Respaldo previo en hidden_files/respaldo-paquete-antes-actualizacion-2026-12-12-tarde.
+- 13 documentos locales actualizados 12 dic tarde con nota de estado completa (1.1, 1.3, 2.1, 2.2, 2.3, 2.4, 3.1, 3.2, 3.3, 3.4, 4.2, 4.3, 4.4) en paquete-entrega-oficial-actualizado-2026-12-03; frases vencidas «repetición de la prueba pendiente» y «puente no desplegado» corregidas en tablas. Respaldo previo en hidden_files/respaldo-paquete-antes-actualizacion-2026-12-12-tarde.
 - 1.2 y 1.4 sin nota nueva (1.4 espera firma/fecha).
 - Subido a Drive 12 dic 19:30-19:31 CST por orden de Víctor, conservando IDs/enlaces; 17/17 archivos verificados tamaño+MD5. Carpeta: https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2
 - Evidencia: capturas manual 01–55, PDF bandeja/agente/regla/IA/Laboratorio 18:39, PDF error 18:52, foto WhatsApp agendas inventadas 18:58, captura error proveedor 19:06.
@@ -38,7 +38,7 @@ Fecha: 12 de diciembre de 2026, tarde (corte ~19:31 CST). Entrega EC1836: 13 dic
 - README estado verdadero 12 dic, producción oficial laptop HP C:\vocero-pruebas 2.14.1, sucursal 2.12.2 respaldo apagado.
 - Atribución fork Nea MIT Kevin + modificación Víctor.
 - Conteos pruebas no en repo retirados; puente pruebas en repo.
-- Índice evidencia/Laboratorio 71, IA vs determinista, diagramas históricos, token rotar después.
+- Índice evidencia/Laboratorio preliminar 71 (Groq; no final C-01 a C-10), IA vs determinista, diagramas históricos, token rotar después.
 
 ## Actualización auditoría 12 dic 2026 22:22 CST — estado verificado
 
