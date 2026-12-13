@@ -185,3 +185,23 @@ puede usarlo. Prueba 7 **cerrada con hallazgo**. Detalle:
   bloqueado, sesión restaurada.
 - Pedidos prueba Ecwid 12304/12305/12306 borrados y verificados 404.
 - Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §8.
+
+
+## Actualización v6 verificada — 13 dic 2026, 00:37–00:41 CST
+
+- Paquete `roles-vocero-laptop-2026-12-12-v6.zip` (60,784 bytes,
+  SHA-256 `fbce118165bc0a9d3585567d0fd9c4f3403da999c3f862fa8542f3bc6285dfc0`)
+  instalado en la laptop temporal; doble clic en
+  `INSTALAR-ROLES.bat`, reconstruye solo `app`.
+- Diálogos propios en Equipo (sin `prompt/confirm/alert` nativos):
+  restablecer con temporal de una sola vista + botón copiar,
+  sesiones revocadas y cambio forzado al primer ingreso.
+- Verificado en vivo: selector 5 roles; cambio de rol persistente;
+  **Miembro sin Ajustes — acceso directo redirige a Bandeja**;
+  **restablecer y quitar acceso confirmados**; Víctor restableció
+  y cambió la contraseña (00:39 CST).
+- Prueba 8 (roles): de falla crítica a **cerrada en la laptop
+  temporal**; repetir matriz completa en sucursal.
+- Evidencia Drive `25-roles-v6-verificados-0039.md` + ZIP v6.
+- Pendiente: Supervisor/Mantenimiento/Consulta en vivo, cuentas
+  desechables por quitar, rotación de secretos, bloqueo `/register`.
