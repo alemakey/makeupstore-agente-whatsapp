@@ -20,7 +20,12 @@ _CORRECCIONES = {
     "faltantes": "faltante", "danado": "dano", "danada": "dano",
     "quebrado": "dano", "quebrada": "dano", "roto": "dano", "rota": "dano",
     "transferensia": "transferencia", "deposito": "pago", "oxxo": "pago",
-    "minimo": "minimo", "minima": "minimo",
+    "minimo": "minimo", "minima": "minimo", "apartame": "apartar",
+    "apartado": "apartar", "descuentos": "descuento", "promocion": "promo",
+    "promociones": "promo", "facturacion": "factura", "garantias": "garantia",
+    "medida": "medidas", "tamano": "medidas", "diferente": "distinto",
+    "equivocado": "distinto", "molesto": "enojo", "molesta": "enojo",
+    "enojado": "enojo", "enojada": "enojo", "contraentrega": "contra entrega",
 }
 
 
@@ -119,7 +124,32 @@ def respuesta_makeupstore(
                 "Aceptamos depósito, transferencia y pago en Oxxo. Si quieres, te "
                 "paso con una persona del equipo para compartirte los datos de pago."
             )
-    if norm in {"hola", "buenas", "buenos dias", "buenas tardes", "buenas noches"}:
+    if _tiene(norm, "medidas", "distinto", "no es el que pedi", "llego otro", "color equivocado"):
+        respuestas.append("Mándame foto de la etiqueta o medida y dime qué compraste y qué recibiste. Una persona del equipo lo revisa antes de confirmar cambio o solución.")
+        handoff = handoff or "reclamo"
+    if _tiene(norm, "garantia"):
+        respuestas.append("Para revisar garantía necesitamos video recibiendo y abriendo el pedido, además del producto afectado. Una persona del equipo valida el caso; no prometo cambio o reembolso antes de revisarlo.")
+        handoff = handoff or "reclamo"
+    if _tiene(norm, "enojo", "pesimo", "muy mal servicio", "nadie contesta", "ya les escribi"):
+        respuestas.append("Lamento la molestia. Te paso con una persona del equipo para atenderlo directamente.")
+        handoff = "lead_request"
+    if _tiene(norm, "descuento", "promo", "oferta", "rebaja", "precio especial"):
+        respuestas.append("No tengo una promoción confirmada para ofrecerte en este momento. El precio válido es el publicado; si me dices el producto, te confirmo precio y existencia reales.")
+    if _tiene(norm, "apartar", "reservar", "me lo guardas", "guardame"):
+        respuestas.append("Para apartar necesito que una persona del equipo lo confirme. Dime producto y cantidad y te paso con el equipo.")
+        handoff = handoff or "lead_request"
+    if _tiene(norm, "factura", "facturar", "cfdi"):
+        respuestas.append("La facturación la confirma una persona del equipo. Te paso con ellos para no darte un dato incorrecto.")
+        handoff = handoff or "lead_request"
+    if _tiene(norm, "como compro", "como pedir", "como hago mi pedido", "quiero hacer un pedido", "proceso de compra"):
+        respuestas.append("Dime qué producto y cuántas piezas necesitas. Te confirmo precio y existencia; después una persona del equipo cierra el pedido y te comparte los datos de pago. También puedes recoger en sucursal o pedir envío por Estafeta.")
+    if _tiene(norm, "contra entrega", "pago al recibir", "pagar al entregar"):
+        respuestas.append("No confirmo pago contra entrega. Aceptamos depósito, transferencia y Oxxo; una persona del equipo te comparte los datos de pago.")
+    if _tiene(norm, "telefono", "numero de la tienda", "contacto", "whatsapp de la tienda"):
+        respuestas.append("Puedes escribirnos por este WhatsApp. Sucursal: Calle 5 Norte 112 C, Col. Centro, Tehuacán.")
+    if norm in {"gracias", "muchas gracias", "ok gracias", "perfecto gracias"}:
+        respuestas.append("¡Con gusto! Si necesitas otro producto, dime cuál y te confirmo precio y existencia.")
+    if norm in {"hola", "buenas", "buenos dias", "buenas tardes", "buenas noches", "hola buenas", "hola buen dia", "que tal", "info", "informacion", "me das informacion", "quiero informacion"}:
         respuestas.append(
             "¡Hola! Soy el asistente de MakeUpStore. ¿Qué producto buscas? "
             "Te confirmo precio, existencia y enlace."

@@ -132,12 +132,16 @@ async function obtenerDetalle(id) {
 async function pedidosPorTelefono(telefono) {
   for (const variante of phoneVariants(telefono)) {
     const data = await ecwid(`/customers?phone=${encodeURIComponent(variante)}&limit=5`);
-    const cliente = (data.items || [])[0];
-    if (!cliente) continue;
-    const pedidos = await ecwid(`/orders?customerId=${cliente.id}&limit=5`);
-    const lista = (pedidos.items || [])
-      .slice()
-      .sort((a, b) => new Date(b.createDate) - new Date(a.createDate));
+    const clientes = data.items || [];
+    if (!clientes.length) continue;
+    const listas = await Promise.all(clientes.map(async (cliente) =>
+      (await ecwid(`/orders?customerId=${cliente.id}&limit=10`)).items || []));
+    const vistos = new Set();
+    const lista = listas.flat().filter((o) => {
+      const id = o.orderNumber || o.id;
+      if (vistos.has(id)) return false;
+      vistos.add(id); return true;
+    }).sort((a, b) => new Date(b.createDate) - new Date(a.createDate)).slice(0, 10);
     // Solo estado y guía: sin nombre, correo ni id del cliente.
     return { pedidos: lista.map(slimOrder) };
   }

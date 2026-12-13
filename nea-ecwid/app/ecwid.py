@@ -35,6 +35,8 @@ _DISPARADORES = {
     "stock", "existencia", "existencias", "disponible", "disponibles",
     "disponibilidad", "quedan", "queda", "tienen", "tiene", "tienes", "hay",
     "venden", "vende", "manejan", "maneja", "ofrecen", "ofrece", "busco",
+    "foto", "fotos", "imagen", "color", "colores", "medida", "medidas",
+    "modelo", "modelos", "detalle", "detalles", "informacion", "info",
     "buscando", "necesito", "quiero", "comprar", "compra", "producto",
     "productos", "catalogo", "enlace", "link", "lave", "enlase", "linke",
 }
@@ -326,7 +328,7 @@ def _producto_vendible(p: dict[str, Any]) -> bool:
         p.get("nombre")
         and p.get("habilitado") is True
         and p.get("enStock") is True
-        and cantidad is not None and cantidad > 0
+        and (cantidad is None or cantidad > 0)
         and precio is not None and precio >= 0
         and url.startswith(("http://", "https://"))
     )
@@ -379,10 +381,11 @@ def respuesta_productos_ecwid(resultado: dict[str, Any] | None) -> str | None:
         )
     lineas = ["Sí, tenemos estas opciones disponibles:"]
     for p in productos:
-        cantidad = int(_numero(p.get("cantidad")) or 0)
+        cantidad = _numero(p.get("cantidad"))
+        existencia = f"quedan {int(cantidad)}" if cantidad is not None else "disponible"
         lineas.append(
             f"• {p['nombre']}: {_precio_texto(p.get('precio'))} "
-            f"(quedan {cantidad})\n{str(p['url']).strip()}"
+            f"({existencia})\n{str(p['url']).strip()}"
         )
     lineas.append("¿Te interesa alguna de estas?")
     return "\n\n".join(lineas)
