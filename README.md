@@ -1,5 +1,8 @@
 # 🤖 Agente de WhatsApp de MakeUpStore — Vocero + Groq
 
+> **Plan actualizado 13 de diciembre de 2026, 01:18 CST (Víctor): hoy no tiene acceso a la sucursal. Para la entrega/demostración de hoy, la instalación se queda en la laptop temporal; ahí se instala v7 temprano, se verifica seguridad en vivo y se capacita a Zoe. La migración a sucursal, el conector del túnel fijo, el webhook final y la repetición de pruebas quedan para después, cuando haya acceso. La laptop sigue siendo temporal/demostración, no producción final; producción final sigue siendo local en sucursal.**
+
+
 > **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, instalar ahí el conector del túnel fijo ya creado `vocero.makeupstoremx.com` (Cloudflare, zona activa; túnel creado e inactivo hasta instalar el conector), actualizar APP_BASE_URL/DOMAIN, reiniciar Docker, actualizar webhook de Meta y registrar el override, y probar agendas, guía y reclamo. No instalar el conector en la laptop temporal. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
 
 [![CI](https://github.com/alemakey/makeupstore-agente-whatsapp/actions/workflows/ci.yml/badge.svg)](https://github.com/alemakey/makeupstore-agente-whatsapp/actions/workflows/ci.yml)
@@ -451,7 +454,7 @@ Parche acumulativo `roles-vocero-laptop-2026-12-12-v7.zip` (89 KB,
 SHA-256 `b241c301a6dcead9a60cda1552b193a30d2198d39ad4991327ddb6c4ea365b73`,
 incluye roles v6 verificados) preparado y probado en clon:
 typecheck limpio, vitest 94/94 (seguridad-v7 8/8, registration 4/4).
-**Víctor lo instala temprano el 13 dic 2026; todavía NO está
+**Víctor lo instala temprano el 13 dic 2026 en la laptop de demostración; todavía NO está
 instalado ni probado en vivo.** Contenido: `/register` muestra
 «Registro cerrado» con organización creada (nadie se registra solo;
 cuentas solo por Propietario en Equipo; API 403; instancia vacía sí
