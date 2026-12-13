@@ -132,3 +132,17 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
 - Pedidos prueba Ecwid 12304/12305/12306 borrados, GET 404 verificado.
 - Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §8; evidencia
   Drive `22-roles-critico-intentos-2339.md`.
+
+## Diseño de roles (12 dic 2026, 23:42 CST) — NO aplicado
+
+- Roles definidos: Propietario, Mantenimiento (sin secretos),
+  Supervisor, Miembro (Zoe, solo bandeja) y Consulta (lectura
+  enmascarada). Denegar por defecto en servidor; secretos solo a
+  Propietario con reautenticación y auditoría.
+- Paquete de 7 archivos (matriz, plantillas RBAC, migración SQL
+  parametrizada, plan sucursal, matriz de aceptación) en Drive como
+  `roles-vocero-2026-12-12.zip`; el código del panel no vive en este
+  repo, así que **nada está aplicado**: se aplica en el fork/clon de
+  sucursal el 13 dic con matriz de aceptación por rol.
+- Detalle: `docs/diseno-roles-vocero-2026-12-12.md`; evidencia Drive
+  `23-diseno-roles-2342.md`.
