@@ -413,3 +413,31 @@ Cualquiera con el enlace puede verla (`anyone`/`reader`, MD5 Drive = MD5 local v
 - Reclamo con contexto 22:04, captura 09: https://drive.google.com/file/d/1P1wQ7X5erYbtr3DQFU6E15KnFiwFo_Iu/view?usp=drivesdk
 - Respaldo/restauración C-09 OK 22:21, captura 12: https://drive.google.com/file/d/1pIr9i109yjCtgHxxNs-O7_rEj_m2Htsj/view?usp=drivesdk
 - PDF 1.4 firmado: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk — **no está en GitHub**: la subida por conector solo admite UTF-8, no binarios (PDF/JPG/PNG); la copia verificable es Drive.
+
+
+## Impacto roles v6 verificados — 13 dic 2026, 00:37–00:41 CST
+
+- Roles Propietario/Mantenimiento/Supervisor/Miembro/Consulta
+  instalados en la laptop temporal con
+  `roles-vocero-laptop-2026-12-12-v6.zip` (SHA-256
+  `fbce118165bc0a9d3585567d0fd9c4f3403da999c3f862fa8542f3bc6285dfc0`);
+  servidor deniega por defecto y Ajustes/secretos son solo del
+  Propietario.
+- Verificado en vivo: selector 5 roles, cambio de rol persistente,
+  **Miembro sin Ajustes (acceso directo redirige a Bandeja)**,
+  **restablecer contraseña y quitar acceso confirmados** con
+  diálogos propios, temporal de una sola vista + copiar, sesiones
+  revocadas y cambio forzado al primer ingreso (Víctor restableció
+  y cambió la contraseña 00:39 CST).
+- Seguridad prueba 8: de falla crítica (Miembro veía secretos
+  WhatsApp) a **cerrada en la laptop temporal**; repetir matriz
+  completa por rol en la migración a sucursal, donde producción
+  final aplicará el mismo paquete.
+- Manuales/diagramas: la arquitectura no cambia (Meta → túnel →
+  Vocero 2.14.1 → Groq/Nea/Ecwid/Backup); cambia el control de
+  acceso interno del panel. Zoe entra como Miembro (solo Bandeja),
+  nunca con la contraseña del Propietario.
+- Pendiente: Supervisor/Mantenimiento/Consulta en vivo, quitar
+  cuentas desechables, rotación de secretos y bloqueo `/register`.
+- Evidencia: Drive `25-roles-v6-verificados-0039.md` + ZIP v6;
+  detalle en `docs/roles-implementados-2026-12-12.md`.

@@ -209,3 +209,31 @@ Ver `docs/informe-pruebas.md`.
   repo público ✓.
 - **10 dic:** se registró una decisión histórica de Fase 2; al 11 dic el VPS y el proveedor definitivo siguen pendientes de confirmar.
 - **Pendiente al 11 dic:** corregir la publicación de respuestas en Nea · Laboratorio C-01–C-10 · desplegar/verificar puente Ecwid · seguridad 1–14 · C-09 · capacitación/acta · entrega 13 dic 11:59.
+
+
+## Impacto roles v6 verificados — 13 dic 2026, 00:37–00:41 CST
+
+- Roles Propietario/Mantenimiento/Supervisor/Miembro/Consulta
+  instalados en la laptop temporal con
+  `roles-vocero-laptop-2026-12-12-v6.zip` (SHA-256
+  `fbce118165bc0a9d3585567d0fd9c4f3403da999c3f862fa8542f3bc6285dfc0`);
+  servidor deniega por defecto y Ajustes/secretos son solo del
+  Propietario.
+- Verificado en vivo: selector 5 roles, cambio de rol persistente,
+  **Miembro sin Ajustes (acceso directo redirige a Bandeja)**,
+  **restablecer contraseña y quitar acceso confirmados** con
+  diálogos propios, temporal de una sola vista + copiar, sesiones
+  revocadas y cambio forzado al primer ingreso (Víctor restableció
+  y cambió la contraseña 00:39 CST).
+- Seguridad prueba 8: de falla crítica (Miembro veía secretos
+  WhatsApp) a **cerrada en la laptop temporal**; repetir matriz
+  completa por rol en la migración a sucursal, donde producción
+  final aplicará el mismo paquete.
+- Manuales/diagramas: la arquitectura no cambia (Meta → túnel →
+  Vocero 2.14.1 → Groq/Nea/Ecwid/Backup); cambia el control de
+  acceso interno del panel. Zoe entra como Miembro (solo Bandeja),
+  nunca con la contraseña del Propietario.
+- Pendiente: Supervisor/Mantenimiento/Consulta en vivo, quitar
+  cuentas desechables, rotación de secretos y bloqueo `/register`.
+- Evidencia: Drive `25-roles-v6-verificados-0039.md` + ZIP v6;
+  detalle en `docs/roles-implementados-2026-12-12.md`.
