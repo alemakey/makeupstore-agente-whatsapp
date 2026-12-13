@@ -19,7 +19,7 @@ Este documento registra la cadena verificada de problemas reales, qué evidencia
 | Login del panel por túnel | ⚠️ Limitación abierta | El panel confía en `APP_BASE_URL=https://localhost` |
 | Proveedores de IA probados | ⚠️ Cadena diagnóstica cerrada; Groq conectado | Ningún proveedor produjo una respuesta publicada |
 | Nea no publica la respuesta | ❌ **Abierto** | Recibe turnos, pero el Asistente de MakeUpStore no contesta |
-| Puente Ecwid | ⏳ No desplegado | Código probado localmente 17/17; sin consulta en vivo |
+| Puente Ecwid | ✅ Desplegado (laptop temporal, 12–13 dic 2026) | Consulta Ecwid en vivo verificada (agendas/guía); CI vigente 24/24 locales + 16/16 HTTP |
 
 ---
 
@@ -160,10 +160,10 @@ Revisar los registros del contenedor `vocero-nea-1` para obtener el error exacto
 
 ---
 
-## 6. Puente Ecwid: construido, no desplegado
+## 6. Puente Ecwid: construido y desplegado (actualización 13 dic 2026)
 
 - `ecwid-bridge` está construido como servicio de solo lectura.
-- Sus pruebas locales pasaron **17/17**.
+- Sus pruebas vigentes pasan **24/24 locales + 16/16 HTTP** en CI (el conteo histórico de su fecha quedó supersedido).
 - **No está desplegado** en la PC del negocio.
 - Por tanto, hoy el agente no consulta en vivo productos, precios, existencias, pedidos ni cupones de Ecwid.
 - No debe afirmarse que el agente ya consulta esos datos ni que nunca inventa precios o existencias.

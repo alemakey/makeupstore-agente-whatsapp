@@ -5,12 +5,11 @@
 > pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la
 > producción final. Producción final: local en la sucursal. Migración
 > pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo
-> verificado, instalar ahí el conector del túnel fijo ya creado
-> `vocero.makeupstoremx.com` (Cloudflare, zona activa; túnel creado e
-> inactivo hasta instalar el conector), actualizar APP_BASE_URL/DOMAIN,
-> reiniciar Docker, actualizar webhook de Meta y registrar el override, y
-> probar agendas, guía y reclamo. No instalar el conector en la laptop
-> temporal. La instalación actual de sucursal 2.12.2 todavía no es la
+> verificado, mover ahí el conector del túnel fijo
+> `vocero.makeupstoremx.com`, **activo en la laptop desde el 13 dic 2026
+> 09:47 CST** (webhook registrado en Meta y respuesta verificada),
+> detener el conector de la laptop (nunca dos a la vez), registrar en
+> Meta otra vez y probar agendas, guía y reclamo. La instalación actual de sucursal 2.12.2 todavía no es la
 > producción final.**
 
 **Límite honesto:** el código del panel Vocero (Next.js/Better Auth) **no
@@ -58,11 +57,11 @@ redirige a `/login`; ocultar «Crear la cuenta inicial» cuando ya hay
 organización. Prueba de aceptación en copia: segundo registro → 403, sin
 cuenta creada; login normal sigue.
 
-## 2. Roles (prueba 8) — parcial, matriz de prueba
+## 2. Roles (prueba 8) — estado oficial único: CERRADA EN LA LAPTOP TEMPORAL
 
-Estado: 1 propietario, alta sin selector de rol, sin baja/desactivación
-visibles; **sin verificar** si un miembro no propietario ve Ajustes >
-WhatsApp (muestra URL secreta del webhook y verify token en claro).
+**Estado oficial único (13 dic 2026): prueba 8 CERRADA EN LA LAPTOP TEMPORAL** con v6 el 13 dic 2026 00:37–00:41 CST (responsable: Víctor; Miembro sin Ajustes, URL directa redirige a Bandeja, restablecer + cambio forzado y quitar acceso verificados; v7 instalada y «Registro cerrado» verificado 09:53–09:58 CST). Pendiente: repetir matriz completa Supervisor/Mantenimiento/Consulta y en el equipo final (sucursal/VPS). Lo que sigue es la matriz histórica de esa noche (12 dic, antes del parche), conservada como guion de repetición:
+
+Estado histórico entonces: 1 propietario, alta sin selector de rol, sin baja/desactivación visibles; sin verificar si un miembro no propietario veía Ajustes > WhatsApp.
 
 Cierre seguro, en copia o con cuenta de prueba desechable en sucursal
 (nunca con cuentas reales):

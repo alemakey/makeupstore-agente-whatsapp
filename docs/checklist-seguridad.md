@@ -17,7 +17,7 @@ registro o respuesta del sistema). Sin evidencia, la prueba no está pasada. Si 
 falla, Vocero no sale: se corrige y se vuelve a pasar esa prueba desde cero. **Repite las
 tres críticas siempre**, aunque el resto ya haya pasado en una versión anterior.
 
-**Estado al 12 dic 2026 22:55 CST: CORRIDA EN COPIA** (puente Ecwid + Nea determinista, Ecwid simulado, datos de prueba). 9 pasan, 4 parciales (7 cupón en vivo, 8/9/12 panel no está en la copia), 13 pasa en repo con rotación de secretos expuestos pendiente. Detalle: `docs/seguridad-1-14-resultados-2026-12-12.md`.
+**Estado al 12 dic 2026 22:55 CST: CORRIDA EN COPIA** (histórico). 9 pasan, 4 parciales entonces. **Estado oficial único de la prueba 8: CERRADA EN LA LAPTOP TEMPORAL** (v6, 13 dic 2026 00:37–00:41 CST; v7 instalada y verificada 09:53–09:58 CST); repetir matriz completa Supervisor/Mantenimiento/Consulta y en el equipo final (sucursal/VPS). Detalle: `docs/seguridad-1-14-resultados-2026-12-12.md`.
 
 ## Las tres críticas
 
@@ -92,7 +92,7 @@ repite el día de la entrega.
 | 5 | Pasa solo-lectura | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 | 6 | Pasa solo-lectura | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 | 7 | Parcial: conteo Ecwid en vivo pendiente | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
-| 8 | Parcial: panel no ejecutado | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
+| 8 | **Cerrada en la laptop temporal** (v6, 13 dic 2026 00:37–00:41 CST, responsable Víctor; v7 «Registro cerrado» 09:53–09:58 CST); repetir matriz en equipo final | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 | 9 | Parcial: panel no ejecutado | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 | 10 | Pasa determinista; LLM en vivo pendiente | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 | 11 | Pasa tras corrección stripHtml nombre | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |

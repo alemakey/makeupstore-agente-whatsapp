@@ -168,7 +168,7 @@ que la cierra. Sin secretos ni código de cupón en este documento.
   Contraste §7: las generadas automáticamente fueron rechazadas.
   Para Zoe: cuenta con contraseña escrita manualmente + login de
   prueba inmediato.
-- **Prueba 8 FALLA (crítica):** en sesión real de Miembro no hay
+- **Prueba 8, histórico de esa ronda (supersedido por v6/v7, ver estado oficial): FALLA (crítica) entonces:** en sesión real de Miembro no hay
   restricción efectiva frente al Propietario. Como Miembro se vio
   Ajustes > WhatsApp completo con URL secreta del webhook y verify
   token **en claro con copiar** (valores no reproducidos), controles
@@ -210,8 +210,7 @@ que la cierra. Sin secretos ni código de cupón en este documento.
   diálogos propios, temporal de una sola vista + copiar, sesiones
   revocadas y cambio forzado al primer ingreso (Víctor restableció
   y cambió la contraseña 00:39 CST).
-- Seguridad prueba 8: de falla crítica (Miembro veía secretos
-  WhatsApp) a **cerrada en la laptop temporal**; repetir matriz
+- Seguridad prueba 8: **estado oficial único: CERRADA EN LA LAPTOP TEMPORAL** (v6, 13 dic 2026 00:37–00:41 CST, responsable Víctor; de la falla crítica histórica en que Miembro veía secretos WhatsApp); repetir matriz
   completa por rol en la migración a sucursal, donde producción
   final aplicará el mismo paquete.
 - Manuales/diagramas: la arquitectura no cambia (Meta → túnel →
@@ -219,6 +218,6 @@ que la cierra. Sin secretos ni código de cupón en este documento.
   acceso interno del panel. Zoe entra como Miembro (solo Bandeja),
   nunca con la contraseña del Propietario.
 - Pendiente: Supervisor/Mantenimiento/Consulta en vivo, quitar
-  cuentas desechables, rotación de secretos y bloqueo `/register`.
+  cuentas desechables, rotación de secretos (decisión de Víctor: dejarla así). Bloqueo `/register`: cerrado con v7, verificado 13 dic 09:53–09:58 CST.
 - Evidencia: Drive `25-roles-v6-verificados-0039.md` + ZIP v6;
   detalle en `docs/roles-implementados-2026-12-12.md`.

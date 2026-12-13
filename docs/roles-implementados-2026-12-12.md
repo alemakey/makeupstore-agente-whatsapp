@@ -19,7 +19,7 @@ empaquetado para la laptop temporal. **Histórico 23:53:** no aplicado entonces;
 - Servidor deniega por defecto: todo `/api/settings/*` es solo
   Propietario, salvo estado/prueba de Mantenimiento. Antes un Miembro
   veía la URL secreta del webhook y el verify token en claro, y
-  WhatsApp PUT/DELETE no comprobaba rol (prueba 8, falla crítica).
+  WhatsApp PUT/DELETE no comprobaba rol (prueba 8, falla crítica histórica, supersedida: estado oficial único **cerrada en la laptop temporal** con v6 el 13 dic 2026 00:37–00:41 CST).
 - Páginas de Ajustes solo Propietario, también por URL directa; Agente
   y Laboratorio Supervisor o superior; Resultados con permiso de
   reportes. Menú según rol.
@@ -65,7 +65,7 @@ empaquetado para la laptop temporal. **Histórico 23:53:** no aplicado entonces;
   revisar registros del contenedor `app`.
 - Borrar las 4 cuentas de prueba `@example.com` con el SQL incluido,
   con respaldo previo, y verificar Equipo con captura.
-- Rotación de secretos y bloqueo `/register` siguen pendientes.
+- Histórico de esa noche: rotación y bloqueo `/register` pendientes entonces; `/register` cerrado con v7 (verificado 13 dic 09:53–09:58 CST), rotación dejada así por decisión de Víctor.
 
 
 ## Actualización v6 verificada — 13 dic 2026, 00:37–00:41 CST
@@ -81,31 +81,27 @@ empaquetado para la laptop temporal. **Histórico 23:53:** no aplicado entonces;
   **Miembro sin Ajustes — acceso directo redirige a Bandeja**;
   **restablecer y quitar acceso confirmados**; Víctor restableció
   y cambió la contraseña (00:39 CST).
-- Prueba 8 (roles): de falla crítica a **cerrada en la laptop
-  temporal**; repetir matriz completa en sucursal.
+- Prueba 8 (roles): **estado oficial único: CERRADA EN LA LAPTOP TEMPORAL** (v6, 13 dic 2026 00:37–00:41 CST, responsable Víctor); repetir matriz completa Supervisor/Mantenimiento/Consulta y en el equipo final (sucursal/VPS).
 - Evidencia roles v6: [25-roles-v6-verificados-0039.md](https://docs.google.com/document/d/11su2qjfPfkeUuzkizzs693Gfx73MtvcG/edit?usp=drivesdk) +
   [ZIP v6 en Drive](https://drive.google.com/file/d/1CHj6Tc7dBNqZiSyP4fCYzTbEJxqBLA2Q/view?usp=drivesdk); ver también
   [informe de pruebas](informe-pruebas.md) e
   [índice de evidencia](evidencia-indice.md).
 - Pendiente: Supervisor/Mantenimiento/Consulta en vivo, cuentas
-  desechables por quitar, rotación de secretos, bloqueo `/register`.
+  desechables por quitar, rotación de secretos (decisión de Víctor: dejarla así). Bloqueo `/register`: cerrado con v7, «Registro cerrado» verificado 13 dic 09:53–09:58 CST.
 
-## Seguridad v7 lista, NO instalada — 13 dic 2026, 01:10 CST
+## Seguridad v7 — lista 13 dic 2026 01:10 CST, instalada y verificada 13 dic 09:53–09:58 CST
 
 Parche acumulativo `roles-vocero-laptop-2026-12-12-v7.zip` (89 KB,
 SHA-256 `b241c301a6dcead9a60cda1552b193a30d2198d39ad4991327ddb6c4ea365b73`,
 incluye roles v6 verificados) preparado y probado en clon:
 typecheck limpio, vitest 94/94 (seguridad-v7 8/8, registration 4/4).
-**Víctor lo instala temprano el 13 dic 2026; todavía NO está
-instalado ni probado en vivo.** Contenido: `/register` muestra
+**Víctor lo instaló el 13 dic 2026; «Registro cerrado» verificado en vivo 09:53–09:58 CST en `vocero.makeupstoremx.com/register` y Nea en línea.** Contenido: `/register` muestra
 «Registro cerrado» con organización creada (nadie se registra solo;
 cuentas solo por Propietario en Equipo; API 403; instancia vacía sí
 crea la cuenta inicial) y subidas seguras (logo SVG sin
 script/`on*`/`javascript:`/`foreignObject`, tope 256 KB; CSV
 contactos con fórmulas neutralizadas y máximo 5 MB; adjuntos por
-magic bytes, máximo 100 MB). Tras instalar: verificar «Registro
-cerrado» y rechazos en vivo antes de declarar cerradas `/register`
-y subidas (12). Rotación de secretos: Víctor decidió dejarla así
+magic bytes, máximo 100 MB). «Registro cerrado» ya verificado en vivo; los rechazos de subidas maliciosas (12) quedan probados en clon (94/94) y pendientes de repetición en vivo en el equipo final. Rotación de secretos: Víctor decidió dejarla así
 el 13 dic; queda como decisión registrada, no corrección aplicada.
 Evidencia: [26-seguridad-v7-lista-no-instalada-0110.md](https://docs.google.com/document/d/1MXTN8EOqpff60cjyws6siFP3mQ8RGb5X/edit?usp=drivesdk)
 + [ZIP v7 en Drive](https://drive.google.com/file/d/1x6qEtfN-f8P4y8XF7fy5JKBG7Luthm9g/view?usp=drivesdk).

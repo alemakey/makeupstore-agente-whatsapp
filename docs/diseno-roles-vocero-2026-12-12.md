@@ -1,8 +1,8 @@
-# Diseño de roles Vocero (no aplicado) — 12 de diciembre de 2026, 23:42 CST
+# Diseño de roles Vocero (histórico 12 dic 2026, 23:42 CST; aplicado después con v6/v7)
 
 ## Estado honesto
 
-Diseño y plantillas preparados. **No está aplicado.** El código del panel
+Diseño y plantillas preparados esa noche. **Histórico: no estaba aplicado entonces; se aplicó con v6 (verificado 13 dic 2026 00:37–00:41 CST) y v7 (instalada, «Registro cerrado» verificado 13 dic 09:53–09:58 CST). Estado oficial único de la prueba 8: CERRADA EN LA LAPTOP TEMPORAL; repetir matriz completa en el equipo final (sucursal/VPS).** El código del panel
 Vocero (Next.js/Better Auth) no vive en el repo MakeUpStore; el parche se
 aplica en el fork/clon de la PC de sucursal durante la migración del
 13 de diciembre de 2026, con matriz de aceptación por rol antes de darlo
@@ -14,7 +14,7 @@ Sesión real de Miembro (`prueba-manual@example.com`, contraseña manual):
 sin restricción efectiva frente a Propietario. Vio Ajustes > WhatsApp con
 URL secreta del webhook y verify token en claro (valores no reproducidos),
 controles de conexión, creación de cuentas en Equipo, Agente y Marca
-editables. Prueba 8 de seguridad: **falla crítica**. Las contraseñas
+editables. Prueba 8 de seguridad, histórico de esa noche (supersedido): **falla crítica entonces**. Las contraseñas
 temporales generadas automáticamente fueron rechazadas en `/login`; la
 manual sí entró. No hay baja/desactivación de miembros en la interfaz;
 quedan 4 cuentas de prueba por borrar desde backend en la migración.

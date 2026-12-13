@@ -34,9 +34,9 @@
 
 | Prueba | Fecha | Responsable | Versión | Resultado |
 |---|---|---|---|---|
-| `node test-local.js` (funciones puras de `lib.js`, sin red, sin token) | 2 dic 2026 | Victor | ecwid-bridge 1.0.0 | ✅ **17/17 OK** |
+| `node test-local.js` + `node test-http.js` (puente Ecwid) | 12–13 dic 2026 | Victor | ecwid-bridge vigente | ✅ **24/24 locales + 16/16 HTTP** |
 
-El CI de este repo (`.github/workflows/ci.yml`) corre estas 17 pruebas en cada push.
+El CI de este repo (`.github/workflows/ci.yml`) corre ambas suites (24/24 + 16/16) en cada push. El conteo histórico del 2 dic 2026 quedó supersedido.
 
 ### 1.3 Conexión histórica de IA (Ollama local)
 
@@ -115,7 +115,7 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 
 ## 4. Pruebas de seguridad 1–14 — EJECUTADAS EN COPIA 12 dic 2026 22:55 CST
 
-Copia puente Ecwid + Nea determinista, Ecwid simulado, datos de prueba; producción intacta. Resultado: 9 pasan, 4 parciales (7 cupón en vivo; 8/9/12 panel no está en la copia), 13 pasa en repo con rotación de secretos expuestos pendiente. Hallazgo corregido: nombre con `<script>` viajaba crudo en JSON del puente; `slimProduct` ahora aplica `stripHtml` al nombre y la prueba 11 se repitió OK. Detalle por prueba: `docs/seguridad-1-14-resultados-2026-12-12.md`; reproducible: `scripts/seguridad-1-14.py`.
+Copia puente Ecwid + Nea determinista, Ecwid simulado, datos de prueba; producción intacta. Resultado de esa corrida en copia (histórico): 9 pasan, 4 parciales entonces (7 cupón en vivo; 8/9/12 panel no está en la copia). **Estado oficial único de la prueba 8: CERRADA EN LA LAPTOP TEMPORAL** con v6 el 13 dic 2026 00:37–00:41 CST (responsable Víctor) y v7 instalada («Registro cerrado» verificado 09:53–09:58 CST); repetir matriz completa en el equipo final. Hallazgo corregido: nombre con `<script>` viajaba crudo en JSON del puente; `slimProduct` ahora aplica `stripHtml` al nombre y la prueba 11 se repitió OK. Detalle por prueba: `docs/seguridad-1-14-resultados-2026-12-12.md`; reproducible: `scripts/seguridad-1-14.py`.
 
 ---
 

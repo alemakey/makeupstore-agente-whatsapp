@@ -185,7 +185,7 @@ docker run cloudflare/cloudflared:latest tunnel --no-autoupdate run --token <TOK
 Ruta publicada: `vocero.makeupstoremx.com` →
 `https://host.docker.internal:443`, HTTP Host Header `localhost`, Origin
 Server Name/SNI `localhost`, Disable TLS verification activado. En `.env`:
-`APP_BASE_URL=https://vocero.makeupstoremx.com` y **`DOMAIN=localhost`** (con
+`APP_BASE_URL=https://vocero.makeupstoremx.com` y **`DOMAIN=localhost`**. El usuario final entra a `https://vocero.makeupstoremx.com` y el **certificado público TLS lo emite y gestiona Cloudflare en el borde**; el túnel va cifrado hasta `cloudflared`. `DOMAIN=localhost` es solo el nombre interno del origen (Caddy con certificado interno para `localhost`, salto interno con Host/SNI `localhost` y `noTLSVerify`), no el dominio ni el certificado que ve el usuario final (con
 el dominio fijo en `DOMAIN`, Caddy falla el certificado ACME detrás del túnel
 y el panel da 502; verificado el 13 dic). Panel:
 https://vocero.makeupstoremx.com/login. Webhook ya registrado en Meta, Nea en

@@ -1,5 +1,20 @@
 # Índice de evidencia — 12 dic 2026
 
+> **Estado oficial único — 13 dic 2026, 10:15 CST (corrección auditoría Claude):**
+> **Prueba 8 (roles): CERRADA EN LA LAPTOP TEMPORAL** con v6 el 13 dic 2026
+> 00:37–00:41 CST (responsable: Víctor; Miembro sin Ajustes, URL directa
+> redirige a Bandeja, restablecer con temporal + cambio forzado y quitar
+> acceso verificados en vivo; v7 instalada el 13 dic y «Registro cerrado»
+> verificado 09:53–09:58 CST). Las menciones «parcial» y «falla crítica»
+> de rondas anteriores son **históricas, con fecha, y están supersedidas**.
+> Pendiente honesto: repetir la matriz completa
+> Supervisor/Mantenimiento/Consulta y la prueba 8 en el equipo final
+> (sucursal/VPS) tras la migración. **Túnel fijo: ACTIVO** en la laptop
+> desde el 13 dic 2026 09:47 CST en `vocero.makeupstoremx.com`, webhook
+> registrado en Meta y respuesta WhatsApp verificada; cualquier mención
+> «inactivo» es histórica y está supersedida.
+
+
 > **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
 
 Producción oficial: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, número +52 1 33 4942 9617 registrado ahí. Sucursal `C:\Windows\System32\vocero` 2.12.2: respaldo apagado/no producción.
@@ -69,7 +84,7 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
 
 ## Verificación auditoría 12 dic 22:33 CST
 
-- Permisos Drive verificados: carpeta EC1836, 17 entregables y PDF 1.4 firmado tienen permiso `anyone` / `reader` (cualquiera con el enlace puede ver).
+- Permisos Drive verificados: carpeta EC1836, 17 entregables y PDF 1.4 firmado tienen permiso `anyone` / `reader` (cualquiera con el enlace puede ver). **Decisión de Víctor (13 dic 2026): Drive sin restringir**, porque no se sabe quién revisará la entrega; se mantiene así hasta que él decida otra cosa. Riesgo aceptado por el propietario, no un olvido.
 - PDF 1.4 firmado en Drive (no en GitHub: conector solo UTF-8, sin binarios): https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Capturas 08/09/12 en Drive, cualquiera con enlace lector, MD5 = local: https://drive.google.com/file/d/1gosOH9nhzGIXbImWCaPPGRywEr52F8ZZ/view?usp=drivesdk · https://drive.google.com/file/d/1P1wQ7X5erYbtr3DQFU6E15KnFiwFo_Iu/view?usp=drivesdk · https://drive.google.com/file/d/1pIr9i109yjCtgHxxNs-O7_rEj_m2Htsj/view?usp=drivesdk
 - Laboratorio Score 71 = corrida preliminar con Groq en instalación limpia 2.14.1; no es resultado final C-01 a C-10.
@@ -79,7 +94,7 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
 
 - Subida `.txt` inerte en Ajustes > Marca: **rechazada** (tipos logo PNG/SVG/ICO/JPEG/WebP ≤256 KB). Prueba 12 parcial con rechazo en vivo; SVG/CSV/adjunto sin verificar.
 - `/register` abierto también con sesión propietaria; correo inválido marcado, sin captcha visible, formulario no enviado. Mitigación Caddy/Cloudflare lista, pendiente aplicar en sucursal.
-- Roles (8) e intentos (9): parciales; 1 propietario, sin cuenta de prueba, sin intentos contra cuenta real.
+- Roles (8) e intentos (9), histórico de esa ronda (supersedido, ver estado oficial): parciales entonces; 1 propietario, sin cuenta de prueba, sin intentos contra cuenta real.
 - Cupón Ecwid de prueba un solo uso (`SINGLE`, 1%, vigencia corta) **creado por panel**; código omitido en docs a propósito. Sin pago todavía: bloqueo de segundo uso no probado. Detalle: `docs/pruebas-panel-cupon-2026-12-12.md`.
 
 ## Actualización 12 dic 2026 23:22 CST — cupón consumido (prueba 7 cerrada)
@@ -97,7 +112,7 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
 - Cuenta «Prueba seguridad» creada con rol automático **Miembro**,
   sin selector y **sin baja/desactivación en interfaz** (hallazgo).
   Permisos de Miembro sin verificar (no se logró su sesión).
-  Prueba 8 parcial.
+  Prueba 8, histórico de esa ronda (supersedido): parcial entonces.
 - Intentos login: solo mensaje genérico verificado; 5 intentos y
   límite sin ejecutar. Prueba 9 parcial.
 - Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §6; evidencia
@@ -110,7 +125,7 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
   contraseña temporal de una sola vista, y la de la cuenta 3, copiada
   con el aviso intacto, fue rechazada en `/login` («Correo o
   contraseña incorrectos.»). Valor expuesto en chat, no reproducido.
-- Roles (8) e intentos (9) siguen parciales: sin sesión de Miembro,
+- Roles (8) e intentos (9), histórico de esa ronda (supersedido): seguían parciales entonces: sin sesión de Miembro,
   permisos/secretos sin verificar, 5 intentos sin ejecutar.
 - **Riesgo Zoe:** capacitación 13 dic y CRM en vacaciones sin acceso
   propio garantizado; no compartir contraseña del Propietario.
@@ -125,7 +140,7 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
 ## Roles crítico e intentos (12 dic 2026, 23:35–23:40 CST)
 
 - Contraseña manual de equipo sí entra; la generada no (§7).
-- Prueba 8 **falla crítica**: Miembro ve secretos WhatsApp en claro,
+- Prueba 8, histórico 23:35–23:40 (supersedido por v6/v7): **falla crítica entonces**: Miembro ve secretos WhatsApp en claro,
   crea cuentas y edita Agente/Marca sin restricción efectiva.
 - Prueba 9 pasa en lo esencial: límite «Demasiados intentos» al 4.º
   intento contra cuenta de prueba; propietario no bloqueado.

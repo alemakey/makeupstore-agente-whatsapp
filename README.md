@@ -300,7 +300,7 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 - **Diagrama histórico de infraestructura (etapa Ollama; pendiente de regenerar con Groq y el estado actual de Nea):** arriba (también en `diagramas/diagrama-infraestructura-produccion.png`).
 - **Pasos ejecutados y resultados:** `docs/instalacion-local.md` (sección Progreso), `docs/ESTADO-2026-12-10.md` y `docs/informe-pruebas.md`.
 - **Roles y accesos:** panel de Vocero (cuenta del negocio, contraseña solo en la PC); cuenta de Meta (portafolio Make Up Store, de Valeria; app MakeUpStore de Victor); Cloudflare (cuenta de Valeria); Ecwid (panel de la tienda). **Las credenciales no se registran en este repo** (ver «Seguridad»); el acuse de entrega de accesos es parte del acta (3.4).
-- **Dominio, certificado y redirecciones:** zona `makeupstoremx.com` en Cloudflare (tienda Ecwid y correo intactos); panel fijo `vocero.makeupstoremx.com` activo desde el 13 dic 2026 vía túnel Cloudflare. Certificado público lo pone Cloudflare; Caddy local sigue como `localhost` (`DOMAIN=localhost`).
+- **Dominio, certificado y redirecciones (E5831):** el usuario final entra a `https://vocero.makeupstoremx.com`; el **certificado público TLS lo emite y gestiona Cloudflare en el borde** para ese dominio, y el túnel Cloudflare va cifrado hasta el conector `cloudflared` en la laptop. Solo el salto interno contenedor→host va a `https://host.docker.internal:443` con Host/SNI `localhost` y `noTLSVerify`, contra el certificado interno de Caddy para `localhost`. Por eso `DOMAIN=localhost`: es el nombre interno del origen, **no** el dominio ni el certificado que ve el usuario final (con el dominio fijo en `DOMAIN`, Caddy intentaba ACME detrás del túnel y daba 502, verificado 13 dic 2026). Zona `makeupstoremx.com` en Cloudflare, tienda Ecwid y correo intactos.
 - **Respaldo y restauración de la base de datos:** procedimiento manual en `docs/manuales/manual-instalacion.md`, §15 (verificado 12 dic 22:21, 52 tablas).
 - **Pendiente en 3.2:** regenerar el diagrama histórico (etapa Ollama) con Groq/Nea actual y túnel fijo. Respaldo y restauración ya probados (C-09, 12 dic 22:21).
 
@@ -407,7 +407,7 @@ Desarrollado por **Víctor Alfonso Martínez Reyna** — Consultor de IA, como p
 
 ## Evidencia verificable en Drive (12 dic 2026 noche)
 
-Cualquiera con el enlace puede verla (`anyone`/`reader`, MD5 Drive = MD5 local verificado):
+Cualquiera con el enlace puede verla (`anyone`/`reader`, MD5 Drive = MD5 local verificado). **Decisión de Víctor (13 dic 2026): Drive sin restringir**, porque no se sabe quién revisará la entrega; se mantiene así hasta que él decida otra cosa. Riesgo aceptado por el propietario, no un olvido:
 
 - Guía solo último pedido 22:03, captura 08: https://drive.google.com/file/d/1gosOH9nhzGIXbImWCaPPGRywEr52F8ZZ/view?usp=drivesdk
 - Reclamo con contexto 22:04, captura 09: https://drive.google.com/file/d/1P1wQ7X5erYbtr3DQFU6E15KnFiwFo_Iu/view?usp=drivesdk
