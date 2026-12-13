@@ -41,6 +41,32 @@ def _tiene(norm: str, *frases: str) -> bool:
     return any(f in norm if " " in f else f in palabras for f in frases)
 
 
+def _numero_pedido_contexto(
+    historial_usuario: list[str] | None,
+    historial_asistente: list[str] | None,
+) -> str | None:
+    """Pedido ya confirmado en la conversación; no volver a pedirlo.
+
+    Caso real 12 dic 2026: cliente dio 12304, agente confirmó ese pedido y
+    al siguiente mensaje («Mi pedido llegó abierto») volvió a listar pedidos.
+    Se acepta «pedido 12304» en cualquier historial o un número pelón del
+    cliente (respuesta a «¿cuál es tu número de pedido?»). Nunca una guía
+    larga ni un teléfono.
+    """
+    for mensaje in reversed(historial_asistente or []):
+        m = re.search(r"\bpedido\s*#?\s*(\d{3,7})\b", normalizar_makeupstore(mensaje))
+        if m:
+            return m.group(1)
+    for mensaje in reversed(historial_usuario or []):
+        norm = normalizar_makeupstore(mensaje)
+        m = re.search(r"\bpedido\s*#?\s*(\d{3,7})\b", norm)
+        if m:
+            return m.group(1)
+        if re.fullmatch(r"\d{3,7}", norm):
+            return norm
+    return None
+
+
 def respuesta_makeupstore(
     texto: str,
     historial_usuario: list[str] | None = None,
@@ -66,13 +92,24 @@ def respuesta_makeupstore(
     handoff: str | None = None
 
     # Reclamos primero: nunca prometer reembolso, cambio o descuento.
-    if _tiene(norm, "faltante", "falto", "faltaron", "no llego completo", "incompleto",
+    # «Llegó abierto» es daño/reclamo, NO horario de tienda. Si el pedido ya
+    # se confirmó en la conversación, se usa ese contexto y no se vuelve a
+    # pedir el número ni se lista ningún pedido.
+    pedido_contexto = _numero_pedido_contexto(historial_usuario, historial_asistente)
+    llego_abierto = _tiene(
+        norm, "llego abierto", "llego abierta", "caja abierta", "paquete abierto",
+        "pedido abierto", "venia abierto", "venia abierta", "estaba abierto",
+        "estaba abierta",
+    )
+    if llego_abierto or _tiene(norm, "faltante", "falto", "faltaron", "no llego completo", "incompleto",
               "dano", "defectuoso", "defectuosa", "no sirve", "no prende",
               "reembolso", "devolucion", "devolver", "cambio de producto"):
+        referencia = f" de tu pedido {pedido_contexto}" if pedido_contexto else ""
         respuestas.append(
-            "Lamento lo ocurrido. Para revisarlo sin darte una respuesta incorrecta, "
-            "mándame por favor qué producto fue, qué faltó o qué daño tiene y, si lo "
-            "tienes, el video recibiendo y abriendo el pedido. Una persona del equipo "
+            f"Lamento lo ocurrido{referencia}. Para revisarlo sin darte una respuesta "
+            "incorrecta, mándame por favor fotos del paquete/producto y, si lo "
+            "tienes, el video recibiendo y abriendo el pedido; dime también qué "
+            "producto fue y qué faltó o qué daño tiene. Una persona del equipo "
             "lo revisa; no te prometo reembolso o cambio hasta validar el caso."
         )
         handoff = "reclamo"
@@ -98,7 +135,10 @@ def respuesta_makeupstore(
         respuestas.append(
             "Estamos en Calle 5 Norte 112 C, Col. Centro, Tehuacán, Puebla."
         )
-    if _tiene(norm, "horario", "a que hora", "abren", "cierran", "abierto", "domingo", "sabado"):
+    if handoff != "reclamo" and _tiene(
+        norm, "horario", "a que hora", "abren", "cierran", "esta abierto",
+        "estan abiertos", "abierto hoy", "abren hoy", "domingo", "sabado",
+    ):
         respuestas.append(
             "Abrimos de lunes a sábado de 10:00 a 20:00. Domingo cerrado. "
             "La tienda en línea está disponible las 24 horas."

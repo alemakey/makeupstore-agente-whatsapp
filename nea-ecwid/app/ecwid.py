@@ -246,7 +246,10 @@ def _bloque_pedido(p: dict[str, Any], intro: str) -> str:
             lineas.append("Si Estafeta te pide la guía, pega el número de arriba.")
     elif str(p.get("estadoEnvio") or "") in _ENVIADOS:
         lineas.append("Guía: aún no registrada en la tienda.")
-    lineas.append("¿Necesitas algo más de tu pedido?")
+    lineas.append(
+        "¿Necesitas algo más de tu pedido? Si buscas otro, dime su número "
+        "de pedido y te doy su guía."
+    )
     return "\n\n".join(lineas)
 
 
@@ -254,10 +257,9 @@ def respuesta_pedido_ecwid(resultado: dict[str, Any] | None) -> str | None:
     """Respuesta autoritativa de pedido: estado y guía salen del puente.
 
     Caso real 12 dic 2026 21:41: salieron 3 pedidos (2 enviados y 1
-    cancelado) sin enlace Estafeta. Regla: un solo pedido enviado -> ese,
-    con número, guía y enlace; varios enviados -> preguntar cuál por
-    número de pedido, sin soltar todas las guías; ninguno enviado -> solo
-    el más reciente y su estado.
+    cancelado) sin enlace Estafeta. Corrección Víctor 21:54: guía solo del
+    pedido enviado MÁS RECIENTE, sin lista. Si el cliente quiere otro,
+    pide su número de pedido; ninguno enviado -> solo el más reciente.
     """
     if not isinstance(resultado, dict):
         return None
@@ -292,16 +294,7 @@ def respuesta_pedido_ecwid(resultado: dict[str, Any] | None) -> str | None:
         return _bloque_pedido(p, intro)
     enviados = [p for p in pedidos
                 if str(p.get("estadoEnvio") or "") in _ENVIADOS]
-    if len(enviados) > 1:
-        lineas = ["Tienes varios pedidos enviados. ¿Cuál es tu número de pedido?"]
-        for p in enviados:
-            fecha = _fecha_corta(p.get("fechaPedido"))
-            lineas.append(
-                f"• Pedido {p.get('numeroPedido')}"
-                + (f" del {fecha}" if fecha else ""))
-        lineas.append("Dime el número y te doy su guía y enlace de rastreo.")
-        return "\n\n".join(lineas)
-    if len(enviados) == 1:
+    if enviados:
         p = enviados[0]
         numero = p.get("numeroPedido")
         intro = (f"Tu pedido enviado más reciente es el {numero}:"

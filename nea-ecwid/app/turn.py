@@ -635,10 +635,14 @@ async def _responder(
             if motivo_handoff and runtime.handoff_reason is None:
                 runtime.handoff_reason = motivo_handoff
             logger.info("turno %s: respuesta MakeUpStore determinista", crm_conv_id)
-        numero_pedido = numero_pedido_desde(texto_actual, previos_asistente)
+        # Reclamo con contexto («mi pedido llegó abierto» tras dar 12304):
+        # no consultar/listar pedidos otra vez; la respuesta determinista
+        # ya usa el pedido de la conversación y pasa a humano.
+        es_reclamo = runtime.handoff_reason == "reclamo"
+        numero_pedido = None if es_reclamo else numero_pedido_desde(texto_actual, previos_asistente)
         if numero_pedido:
             runtime.numero_pedido_respaldo = numero_pedido
-        if consulta_pedido_obligatoria(texto_actual) or numero_pedido:
+        if not es_reclamo and (consulta_pedido_obligatoria(texto_actual) or numero_pedido):
             logger.info("turno %s: Ecwid obligatorio, consulto pedido/guía antes del LLM", crm_conv_id)
             resultado_pedido = await runtime.execute("consultar_pedido_ecwid", {})
             messages.append({
