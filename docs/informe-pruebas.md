@@ -142,3 +142,10 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 - Puente Ecwid desplegado, catálogo cargó 18:52. Errores documentados: provider Groq, agendas inventadas $98-$118 sin búsqueda, 429 OTPM, `agendas agendas` sin resultados.
 - Pendiente: reprueba agendas $45/$45 con enlaces y guía real tras ZIP pulidos. No afirmar éxito.
 - Pruebas puente en repo: `ecwid-bridge/test-local.js` y `test-http.js` (ejecutables con `npm test`). Conteos Nea no incluidos en repo no se citan.
+
+
+## Actualización matriz/cierre documental 12 dic noche
+- Matriz EC1836 en `docs/matriz-ec1836.md`; cierre documental en `docs/cierre-documental-ec1836-2026-12-12.md`.
+- Casos puente verificables en archivos: `test-local.js` contiene 21 checks y `test-http.js` 10 checks; ejecución registrada 12 dic: 21 y 10 pasaron. No se citan conteos Nea no incluidos en repo.
+- Contingencia Groq 429/túnel/Ecwid documentada; simulacro completo, seguridad 1–14 y C-09 pendientes.
+- Reprueba WhatsApp agendas $45/$45 con enlaces y guía real sigue pendiente.

@@ -49,6 +49,7 @@
 - **Diagramas:** los 3 Archify son históricos etapa Ollama, pendientes de regenerar; no son arquitectura vigente.
 - **Token Ecwid:** expuesto en capturas 12 dic 18:29/18:49/18:50 (no en repo); rotar después de estabilizar demo actualizando solo `ecwid-bridge/.env`.
 - **Evidencia:** índice en [`docs/evidencia-indice.md`](docs/evidencia-indice.md).
+- **Matriz EC1836:** [`docs/matriz-ec1836.md`](docs/matriz-ec1836.md). **Cierre documental:** [`docs/cierre-documental-ec1836-2026-12-12.md`](docs/cierre-documental-ec1836-2026-12-12.md). **Plantillas acta/capacitación:** [`docs/plantillas-acta-capacitacion-ec1836.md`](docs/plantillas-acta-capacitacion-ec1836.md).
 
 > **Cómo leer este README:** está organizado siguiendo los productos del estándar de competencia EC1836, para que cada sección evidencie el producto que le corresponde: 2.1 entorno de desarrollo, 2.2 solución funcionando, 2.3 informe de pruebas, 2.4 documentación técnica, 3.1 puesta en producción, 3.2 documentación de implementación, 3.3 capacitación, 3.4 acta, y 4.1–4.4 optimización y cierre. En cada sección se dice qué está hecho, qué está pendiente y qué evidencia falta. **Nada de lo pendiente se presenta como terminado.**
 
