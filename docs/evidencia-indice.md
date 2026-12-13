@@ -87,3 +87,18 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
 - Pedido prueba 12305 ($100, descuento cupón $1, total $99 MXN, no surtir ni cobrar) consumió el cupón `SINGLE`; quedó `USEDUP` y el checkout rechaza reutilizarlo.
 - Pedido prueba 12306 por vía manual/API también salió con descuento ($99, `orderCount: 2`): bypass solo privilegiado de administración/API, no explotable por clientes. Puente Vocero solo lectura no puede usarlo.
 - Prueba 7 cerrada con hallazgo. Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §5. Código del cupón omitido.
+
+## Actualización 12 dic 2026 23:26 CST — SVG, cuenta Miembro, roles/intentos
+
+- SVG inerte en Marca: **aceptado** como logo propio y **revertido**
+  con «Quitar» (persistió tras recargar). Con el `.txt` rechazado,
+  vía del logo ejecutada en vivo; SVG-script/CSV/adjunto sin
+  verificar. Prueba 12 parcial.
+- Cuenta «Prueba seguridad» creada con rol automático **Miembro**,
+  sin selector y **sin baja/desactivación en interfaz** (hallazgo).
+  Permisos de Miembro sin verificar (no se logró su sesión).
+  Prueba 8 parcial.
+- Intentos login: solo mensaje genérico verificado; 5 intentos y
+  límite sin ejecutar. Prueba 9 parcial.
+- Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §6; evidencia
+  Drive `20-svg-miembro-roles-2326.md`.

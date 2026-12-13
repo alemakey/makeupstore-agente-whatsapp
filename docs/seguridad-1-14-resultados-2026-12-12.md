@@ -129,3 +129,20 @@ Bypass solo con acceso privilegiado de administración/API, no
 explotable por clientes; el puente Vocero solo lectura (POST → 405) no
 puede usarlo. Prueba 7 **cerrada con hallazgo**. Detalle:
 `docs/pruebas-panel-cupon-2026-12-12.md` §5. Código omitido.
+
+---
+
+# Actualización pruebas 8/9/12 — SVG y cuenta Miembro (12 dic 2026, 23:22–23:26 CST)
+
+- **12 Subida — parcial, vía logo en vivo:** `.txt` rechazado (23:20)
+  y SVG inerte aceptado como logo propio y revertido con «Quitar»
+  (reversión persistió tras recargar). SVG con script, CSV y
+  adjuntos sin verificar.
+- **8 Roles — parcial con hallazgo:** cuenta «Prueba seguridad»
+  creada, rol automático **Miembro** sin selector, y **sin opción de
+  eliminar/desactivar en la interfaz**. Permisos de Miembro sin
+  verificar (no se logró su sesión; mensaje de error genérico).
+  Borrar/desactivar desde backend o rotar contraseña al terminar.
+- **9 Intentos — parcial:** 5 intentos no ejecutados; límite/bloqueo
+  sin conclusión.
+- Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §6.

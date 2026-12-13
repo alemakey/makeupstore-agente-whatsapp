@@ -90,3 +90,29 @@ que la cierra. Sin secretos ni código de cupón en este documento.
 - Prueba 7: **cerrada con hallazgo**. Nada que desactivar (cupón
   `USEDUP`); 12305/12306 quedan de prueba, no surtir ni cobrar.
   Código del cupón omitido, como siempre.
+
+## 6. SVG aceptado/revertido, cuenta Miembro sin baja, roles/intentos parciales (23:22–23:26)
+
+- **SVG inerte (111 bytes, sin script)** en Ajustes > Marca: aceptado
+  de inmediato como «Logo propio» (vista previa y barra lateral, sin
+  guardar); «Quitar» restauró el logo generado y la reversión
+  persistió tras recargar. Con el rechazo del `.txt` (23:20), la vía
+  del logo queda ejecutada en vivo. Sin verificar: SVG con script
+  (sanitización/CSP), CSV contactos, adjuntos chat. Prueba 12 sigue
+  **parcial**.
+- **Cuenta de equipo creada:** «Prueba seguridad»
+  (`prueba-seguridad@example.com`) con rol automático **«Miembro»**,
+  sin selector de rol; Víctor «Propietario». Contraseña temporal
+  generada por el panel, no reproducida. **Hallazgo: sin opción de
+  eliminar/desactivar en la interfaz** — no es desechable desde el
+  panel; borrar/desactivar desde backend o rotar su contraseña al
+  terminar. No dar cuentas de equipo hasta verificar permisos.
+- **Roles (8) parcial:** no se logró sesión de Miembro (vía segura
+  rellenó la cuenta propietaria; intento manual dio «Correo o
+  contraseña incorrectos.», mensaje genérico correcto). Sin verificar
+  si Miembro ve Ajustes/Equipo o secretos de WhatsApp en claro.
+- **Intentos (9) parcial:** 5 intentos fallidos no ejecutados; sin
+  conclusión sobre bloqueo/límite/CAPTCHA. Cierre en copia/sucursal
+  con `scripts/prueba-panel-segura.py`.
+- Sesión propietaria restaurada y verificada en bandeja. Detalle:
+  evidencia `20-svg-miembro-roles-2326.md` (Drive EC1836).
