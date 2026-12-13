@@ -163,3 +163,11 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 - Tras agregar `read_customers` solo a la app Ecwid «Vocero MakeUpStore» y actualizar el token del puente, «Me das mi guía» (21:36) consultó Ecwid y respondió 21:37: «No encontré pedidos recientes asociados a este número de WhatsApp». Ya no es error 401/403: la consulta funciona; ese WhatsApp no tiene pedidos asociados. Evidencia: captura celular `03-guia-consulta-sin-pedidos-2137.jpg`.
 - Respaldo implementado después (pendiente instalar ZIP y reprueba viva): si no hay pedidos por teléfono, el agente pide el número de pedido; el puente consulta ese pedido y solo da estado/guía si el teléfono de WhatsApp coincide con el del pedido (envío/facturación/cliente, últimos 10 dígitos). Si no coincide o no existe, misma respuesta sin guía y sin confirmar existencia.
 - Pruebas del respaldo: puente HTTP 15/15, puente local 21/21, Nea 9/9 (`nea-ecwid/scripts/test_ecwid_pedido.py`).
+
+## Actualización 12 dic 2026 21:41 CST — guía con pedido de prueba y corrección de formato
+
+- Se creó pedido de prueba Ecwid 12304 asociado al WhatsApp de Víctor, estado pagado/enviado, guía ficticia 9999999999999999999999, sin afectar stock real.
+- «Me das mi guía» (21:41) consultó Ecwid y devolvió la guía, pero el formato fue incorrecto: listó 3 pedidos (2 enviados y 1 cancelado) y no incluyó enlace de rastreo Estafeta. Evidencia: captura celular `04-guia-tres-pedidos-sin-enlace-2141.jpg`.
+- Corrección implementada en Nea/puente (pendiente instalar ZIP en la laptop y reprueba viva): un solo pedido enviado se responde con número de pedido, estado, guía y enlace oficial Estafeta con la guía en la URL; si hay varios pedidos enviados, el agente pregunta cuál por número de pedido sin soltar todas las guías; si ninguno está enviado, solo muestra el más reciente y su estado. El cancelado ya no se mezcla.
+- Pruebas tras la corrección: Nea 13/13, puente local 24/24, puente HTTP 16/16.
+- Estado honesto: consulta de guía Ecwid verificada en vivo con pedido de prueba; formato corregido en código y pruebas, reprueba WhatsApp pendiente tras instalar ambos ZIP.

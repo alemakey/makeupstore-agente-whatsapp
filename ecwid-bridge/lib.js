@@ -112,15 +112,27 @@ function detalleProducto(p) {
   return base;
 }
 
-// Recorta un pedido a SOLO estado y guía (endurecimiento 12 dic 2026).
-// Nunca devuelve nombre, correo, total ni productos del cliente al modelo:
-// el teléfono lo propone el modelo y no debe servir para extraer datos personales.
+// Enlace oficial de rastreo Estafeta con la guía en la URL (12 dic 2026,
+// captura 21:41: la respuesta daba guía sin enlace). Solo guía/código de
+// 10 o 22 dígitos; otro formato no se disfraza de enlace de rastreo.
+function enlaceEstafeta(guia) {
+  const digitos = String(guia || '').replace(/\D/g, '');
+  if (![10, 22].includes(digitos.length)) return '';
+  return `https://www.estafeta.com/rastrear-envio?rastreo=true&guia=${digitos}`;
+}
+
+// Recorta un pedido a SOLO número, fecha, estado, guía y enlace de rastreo
+// (endurecimiento 12 dic 2026). Nunca devuelve nombre, correo, total ni
+// productos del cliente al modelo.
 function slimOrder(o) {
+  const guia = String(o.trackingNumber || '').replace(/\D/g, '');
   return {
     numeroPedido: o.orderNumber || o.id || null,
+    fechaPedido: o.createDate || null,
     estadoPago: o.paymentStatus,
     estadoEnvio: o.fulfillmentStatus,
-    guia: o.trackingNumber || '',
+    guia,
+    enlaceRastreo: enlaceEstafeta(guia),
   };
 }
 
@@ -170,6 +182,7 @@ module.exports = {
   slimProduct,
   detalleProducto,
   slimOrder,
+  enlaceEstafeta,
   telefonoCoincidePedido,
   slimCoupon,
   cuponVigente,

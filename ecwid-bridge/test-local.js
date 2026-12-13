@@ -10,6 +10,7 @@ const {
   slimProduct,
   detalleProducto,
   slimOrder,
+  enlaceEstafeta,
   cuponVigente,
 } = require('./lib');
 
@@ -66,6 +67,9 @@ const ped = slimOrder({
   items: [{ name: 'Termo', quantity: 2, price: 115 }],
 });
 check('pedido solo estado y guía', ped.guia === '5056646184' && ped.estadoPago === 'PAID' && ped.estadoEnvio === 'SHIPPED' && !('numero' in ped) && !('total' in ped) && !('productos' in ped));
+check('pedido trae número fecha y enlace Estafeta con guía', ped.numeroPedido === 12283 && ped.fechaPedido === '2026-11-30T10:00:00Z' && ped.enlaceRastreo === 'https://www.estafeta.com/rastrear-envio?rastreo=true&guia=5056646184');
+check('enlace Estafeta guía 22 dígitos', enlaceEstafeta('9999999999999999999999').endsWith('guia=9999999999999999999999'));
+check('enlace Estafeta formato inválido vacío', enlaceEstafeta('123') === '');
 
 // cuponVigente respeta expiración y habilitado
 check('cupón vigente sin expiración', cuponVigente({ enabled: true }) === true);

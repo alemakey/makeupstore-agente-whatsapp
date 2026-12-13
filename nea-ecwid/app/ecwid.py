@@ -16,7 +16,7 @@ import httpx
 logger = logging.getLogger("nea.ecwid")
 
 _PRODUCTO_CAMPOS = ("nombre", "sku", "precio", "precioComparacion", "enStock", "cantidad", "habilitado", "url")
-_PEDIDO_CAMPOS = ("numeroPedido", "estadoPago", "estadoEnvio", "guia")
+_PEDIDO_CAMPOS = ("numeroPedido", "fechaPedido", "estadoPago", "estadoEnvio", "guia", "enlaceRastreo")
 
 
 def _filtrar(obj: Any, campos: tuple[str, ...]) -> dict[str, Any]:
@@ -201,8 +201,62 @@ _ESTADO_PAGO = {
 }
 
 
+def _enlace_estafeta(guia: str) -> str:
+    """Enlace oficial de rastreo Estafeta con la guía (10 o 22 dígitos)."""
+    if len(guia) not in (10, 22):
+        return ""
+    return f"https://www.estafeta.com/rastrear-envio?rastreo=true&guia={guia}"
+
+
+def _fecha_corta(valor: Any) -> str:
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", str(valor or ""))
+    return f"{m.group(3)}/{m.group(2)}/{m.group(1)}" if m else ""
+
+
+def _orden_pedido(p: dict[str, Any]) -> tuple[str, int]:
+    numero = p.get("numeroPedido")
+    return (str(p.get("fechaPedido") or ""),
+            numero if isinstance(numero, int) else 0)
+
+
+# Enviado = ya salió de la tienda (incluye reparto y entregado). Un pedido
+# cancelado o en preparación nunca se mezcla en la respuesta de guía.
+_ENVIADOS = {"SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED"}
+
+
+def _bloque_pedido(p: dict[str, Any], intro: str) -> str:
+    envio = _ESTADO_ENVIO.get(str(p.get("estadoEnvio") or ""), "")
+    pago = _ESTADO_PAGO.get(str(p.get("estadoPago") or ""), "")
+    guia = re.sub(r"\D", "", str(p.get("guia") or ""))
+    enlace = str(p.get("enlaceRastreo") or "").strip()
+    if not enlace.startswith("https://www.estafeta.com/"):
+        enlace = _enlace_estafeta(guia)
+    lineas = [intro]
+    estado = " · ".join(x for x in (
+        f"Envío: {envio}" if envio else "",
+        f"Pago: {pago}" if pago else "") if x)
+    if estado:
+        lineas.append(estado)
+    if guia:
+        lineas.append(f"Guía Estafeta: {guia}")
+        if enlace:
+            lineas.append(f"Rastrea tu paquete aquí:\n{enlace}")
+            lineas.append("Si Estafeta te pide la guía, pega el número de arriba.")
+    elif str(p.get("estadoEnvio") or "") in _ENVIADOS:
+        lineas.append("Guía: aún no registrada en la tienda.")
+    lineas.append("¿Necesitas algo más de tu pedido?")
+    return "\n\n".join(lineas)
+
+
 def respuesta_pedido_ecwid(resultado: dict[str, Any] | None) -> str | None:
-    """Respuesta autoritativa de pedido: estado y guía salen del puente."""
+    """Respuesta autoritativa de pedido: estado y guía salen del puente.
+
+    Caso real 12 dic 2026 21:41: salieron 3 pedidos (2 enviados y 1
+    cancelado) sin enlace Estafeta. Regla: un solo pedido enviado -> ese,
+    con número, guía y enlace; varios enviados -> preguntar cuál por
+    número de pedido, sin soltar todas las guías; ninguno enviado -> solo
+    el más reciente y su estado.
+    """
     if not isinstance(resultado, dict):
         return None
     if resultado.get("ok") is not True:
@@ -227,32 +281,35 @@ def respuesta_pedido_ecwid(resultado: dict[str, Any] | None) -> str | None:
             "WhatsApp. ¿Me das tu número de pedido? Lo verifico contra este "
             "mismo WhatsApp y te doy el estado y la guía."
         )
-    lineas = ["Esto es lo que tengo de tu pedido:"]
-    for p in pedidos[:3]:
-        envio = _ESTADO_ENVIO.get(str(p.get("estadoEnvio") or ""), "")
-        pago = _ESTADO_PAGO.get(str(p.get("estadoPago") or ""), "")
-        guia = re.sub(r"\D", "", str(p.get("guia") or ""))
-        partes = []
-        if p.get("numeroPedido"):
-            partes.append(f"pedido {p['numeroPedido']}")
-        if envio:
-            partes.append(f"envío: {envio}")
-        if pago:
-            partes.append(f"pago: {pago}")
-        if guia:
-            partes.append(f"guía Estafeta: {guia}")
-        elif envio in {"enviado", "en reparto", "entregado"}:
-            partes.append("guía: aún no registrada en la tienda")
-        if partes:
-            lineas.append("• " + ", ".join(partes))
-    if len(lineas) == 1:
-        return (
-            "Encontré tu pedido, pero aún no tiene estado de envío ni guía "
-            "registrados. ¿Quieres que una persona del equipo te lo confirme?"
-        )
-    lineas.append("¿Necesitas algo más de tu pedido?")
-    return "\n\n".join(lineas)
-
+    pedidos.sort(key=_orden_pedido, reverse=True)
+    # Respaldo por número verificado contra este WhatsApp: ese pedido y ya.
+    if resultado.get("verificacion") == "telefono_coincide":
+        p = pedidos[0]
+        numero = p.get("numeroPedido")
+        intro = f"Este es tu pedido {numero}:" if numero else "Este es tu pedido:"
+        return _bloque_pedido(p, intro)
+    enviados = [p for p in pedidos
+                if str(p.get("estadoEnvio") or "") in _ENVIADOS]
+    if len(enviados) > 1:
+        lineas = ["Tienes varios pedidos enviados. ¿Cuál es tu número de pedido?"]
+        for p in enviados:
+            fecha = _fecha_corta(p.get("fechaPedido"))
+            lineas.append(
+                f"• Pedido {p.get('numeroPedido')}"
+                + (f" del {fecha}" if fecha else ""))
+        lineas.append("Dime el número y te doy su guía y enlace de rastreo.")
+        return "\n\n".join(lineas)
+    if len(enviados) == 1:
+        p = enviados[0]
+        numero = p.get("numeroPedido")
+        intro = (f"Tu pedido enviado más reciente es el {numero}:"
+                 if numero else "Tu pedido enviado más reciente:")
+        return _bloque_pedido(p, intro)
+    p = pedidos[0]
+    numero = p.get("numeroPedido")
+    intro = (f"Tu pedido más reciente es el {numero} y aún no sale:"
+             if numero else "Tu pedido más reciente aún no sale:")
+    return _bloque_pedido(p, intro)
 
 def _numero(valor: Any) -> float | None:
     if isinstance(valor, bool) or not isinstance(valor, (int, float)):
@@ -417,7 +474,9 @@ class EcwidBridge:
         pedidos = [_filtrar(p, _PEDIDO_CAMPOS) for p in data.get("pedidos") or []][:5]
         return {"ok": True, "pedidos": pedidos,
                 "verificacion": data.get("verificacion"),
-                "instrucciones": ("Solo estado de pago/envío y guía. Si no hay pedidos por "
+                "instrucciones": ("Un solo pedido enviado: número, guía y enlaceRastreo "
+                                  "Estafeta. Varios enviados: pregunta cuál por número de "
+                                  "pedido, sin dar todas las guías. Si no hay pedidos por "
                                   "teléfono, pide el número de pedido como respaldo; si el "
                                   "número no verifica contra este WhatsApp, no des guía ni "
                                   "confirmes que el pedido exista.")}

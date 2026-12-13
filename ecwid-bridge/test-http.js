@@ -112,6 +112,9 @@ async function pedir(base, ruta, clave) {
     check('pedido -> 200 con estado y guía',
       r.status === 200 && r.body.pedidos[0].estadoEnvio === 'SHIPPED' &&
       r.body.pedidos[0].guia === '1234567890123456789012');
+    check('pedido trae enlace Estafeta con guía',
+      r.body.pedidos[0].enlaceRastreo === 'https://www.estafeta.com/rastrear-envio?rastreo=true&guia=1234567890123456789012' &&
+      r.body.pedidos[0].numeroPedido === 12283);
     check('pedido sin nombre ni correo ni total ni productos',
       !texto.includes('Cliente Secreto') && !texto.includes('secreto@example.com') &&
       !texto.includes('2397') && !texto.includes('Termo') && !('cliente' in r.body));

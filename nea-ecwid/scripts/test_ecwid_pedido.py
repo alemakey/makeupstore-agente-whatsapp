@@ -36,6 +36,44 @@ casos = [
          {"ok": True, "verificacion": "telefono_coincide", "pedidos": [
              {"numeroPedido": 12303, "estadoPago": "PAID",
               "estadoEnvio": "SHIPPED", "guia": "4355909746781780798160"}]})),
+    # Caso real 21:41: 2 enviados + 1 cancelado -> pregunta cuál, sin guías.
+    ("varios enviados pregunta cuál sin guías",
+     (lambda r: "número de pedido" in r and "12304" in r and "12290" in r
+      and "9999999999999999999999" not in r
+      and "8055903084575703390385" not in r and "cancelado" not in r)(
+         respuesta_pedido_ecwid({"ok": True, "pedidos": [
+             {"numeroPedido": 12304, "fechaPedido": "2026-12-12T21:40:00Z",
+              "estadoPago": "PAID", "estadoEnvio": "SHIPPED",
+              "guia": "9999999999999999999999"},
+             {"numeroPedido": 12290, "fechaPedido": "2026-12-05T10:00:00Z",
+              "estadoPago": "PAID", "estadoEnvio": "SHIPPED",
+              "guia": "8055903084575703390385"},
+             {"numeroPedido": 12280, "fechaPedido": "2026-12-01T10:00:00Z",
+              "estadoPago": "CANCELLED", "estadoEnvio": "WILL_NOT_DELIVER",
+              "guia": ""}]}))),
+    ("un enviado da número guía y enlace Estafeta",
+     (lambda r: "12304" in r and "9999999999999999999999" in r
+      and "https://www.estafeta.com/rastrear-envio?rastreo=true&guia=9999999999999999999999" in r
+      and "cancelado" not in r)(
+         respuesta_pedido_ecwid({"ok": True, "pedidos": [
+             {"numeroPedido": 12304, "fechaPedido": "2026-12-12T21:40:00Z",
+              "estadoPago": "PAID", "estadoEnvio": "SHIPPED",
+              "guia": "9999999999999999999999"},
+             {"numeroPedido": 12280, "fechaPedido": "2026-12-01T10:00:00Z",
+              "estadoPago": "CANCELLED", "estadoEnvio": "WILL_NOT_DELIVER",
+              "guia": ""}]}))),
+    ("sin enviados solo el más reciente",
+     (lambda r: "12305" in r and "12280" not in r and "estafeta.com" not in r)(
+         respuesta_pedido_ecwid({"ok": True, "pedidos": [
+             {"numeroPedido": 12280, "fechaPedido": "2026-12-01T10:00:00Z",
+              "estadoPago": "CANCELLED", "estadoEnvio": "WILL_NOT_DELIVER",
+              "guia": ""},
+             {"numeroPedido": 12305, "fechaPedido": "2026-12-12T10:00:00Z",
+              "estadoPago": "PAID", "estadoEnvio": "PROCESSING",
+              "guia": ""}]}))),
+    ("pelón tras preguntar cuál",
+     numero_pedido_desde("12304", [
+         "Tienes varios pedidos enviados. ¿Cuál es tu número de pedido?"]) == "12304"),
 ]
 for nombre, ok in casos:
     print(("ok - " if ok else "FALLO: ") + nombre)
