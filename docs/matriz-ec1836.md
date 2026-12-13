@@ -4,7 +4,7 @@ Estándar: EC1836 (F21-COOPYD-01, versión 08). El estándar agrupa criterios en
 
 Convención: 🟡 evidencia parcial verificable; ❌ sin evidencia suficiente; ⏳ pendiente honesto. Ninguna fila se marca completa solo por redactar un anexo.
 
-Producción oficial declarada: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, número +52 1 33 4942 9617 registrado ahí. Sucursal `C:\Windows\System32\vocero` 2.12.2: respaldo apagado/no producción. Reprueba WhatsApp agendas $45/$45 con enlaces y guía real tras ZIP pulidos: pendiente al corte.
+Producción oficial declarada: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, número +52 1 33 4942 9617 registrado ahí. Sucursal `C:\Windows\System32\vocero` 2.12.2: respaldo apagado/no producción. Agendas verificadas 21:18; guía no consultada/handoff, causa por verificar.
 
 | # | Elemento / producto | Estado | Evidencia en repo | Lo que falta |
 |---|---|---|---|---|
@@ -13,7 +13,7 @@ Producción oficial declarada: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, 
 | 3 | E5829 P3 Propuesta | 🟡 | README; `docs/cierre-documental-ec1836-2026-12-12.md` presupuesto/calendarización y LFPDPPP/ciberseguridad; diagrama histórico Ollama | Diagrama actualizado Groq/Nea/Ecwid; validar presupuesto contra propuesta autorizada |
 | 4 | E5829 P4 Propuesta autorizada | ❌ | Drive 1.4 enlazado | Modificaciones y VoBo firmado con fecha exacta visibles; firma pendiente |
 | 5 | E5830 P1 Entorno de desarrollo | 🟡 | Estructura, `ecwid-bridge/package.json`, `nea-ecwid/requirements.txt`, `.env.example`, manual instalación, historial GitHub | Consolidar instalación producción laptop en un solo runbook vigente; evidencia separación credenciales sin mostrar secretos |
-| 6 | E5830 P2 Solución con IA | 🟡 | `ecwid-bridge/`, fork `nea-ecwid/`, respuestas deterministas, Laboratorio 71, WhatsApp real 12 dic | Reprueba agendas/guía; interfaz es panel Vocero; respaldo automatizado, roles/cifrado completos y operación clientes pendientes |
+| 6 | E5830 P2 Solución con IA | 🟡 | `ecwid-bridge/`, fork `nea-ecwid/`, respuestas deterministas, Laboratorio 71, WhatsApp real 12 dic | Guía real pendiente; interfaz es panel Vocero; respaldo automatizado, roles/cifrado completos y operación clientes pendientes |
 | 7 | E5830 P3 Reporte de pruebas | 🟡 | `docs/informe-pruebas.md`; `ecwid-bridge/test-local.js`; `ecwid-bridge/test-http.js`; cierre documental con casos/resultados y contingencia | Seguridad 1–14, C-09, contingencia probada, calidad IA medida; no citar conteos Nea no incluidos |
 | 8 | E5830 P4 Documentación técnica | 🟡 | README, DISENO puente, cierre documental endpoints/errores y parámetros/prompts reales | Diagrama actualizado; temperatura no fijada en código; verificar prompts panel vs repo tras cada cambio |
 | 9 | E5831 Desempeño capacitación | ❌ | Manuales y plantilla en `docs/plantillas-acta-capacitacion-ec1836.md` | Sesión real con asistentes, casos reales, errores/soporte y validación |
@@ -36,10 +36,18 @@ Ver `docs/plantillas-acta-capacitacion-ec1836.md`: acta y capacitación con dato
 ## Pendientes que no se cierran redactando
 
 - Firmas responsable en 1.4, 3.4 y 4.4.
-- Reprueba WhatsApp agendas $45/$45 con enlaces y guía real.
+- Guía real Ecwid: verificar logs/permisos `read_customers` y reprueba.
 - Capacitación real y desempeño observable.
 - Operación medida E5832 y retroalimentación.
 - Respaldo automatizado y restauración C-09 probada.
 - Dominio fijo/certificado o VPS 24 h.
 - Rotar token Ecwid expuesto en capturas tras estabilizar demo.
 - Regenerar diagramas etapa Ollama.
+
+
+## Prueba viva 12 dic 2026 21:18 CST
+
+- «¿Qué agendas tiene?» respondió correctamente desde Ecwid: Agenda flores 2027 $45, quedan 10, con enlace; Agenda Broche 2027 $45, quedan 7, con enlace. Evidencia: captura celular `01-agendas-ecwid-correctas-2118.jpg`.
+- «Me das mi guía» no pudo consultar el pedido; el agente no inventó guía/estado, ofreció confirmación humana y, ante «Si», pasó a una persona del equipo. Evidencia: `02-guia-no-consultada-handoff-2118.jpg`.
+- Diagnóstico guía, sin afirmar causa: la frase exacta corresponde en código a `ok != True` de `consultar_pedido_ecwid`, no a «sin pedidos». Causas compatibles: puente `/v1/order` devolvió error/503, Ecwid rechazó `/customers` o `/orders`, o faltó teléfono válido de conversación. Hipótesis principal a verificar en logs: la app Ecwid Vocero quedó solo con `read_orders` + `read_catalog`, pero el puente busca primero `/customers?phone=...`, que requiere `read_customers`; sin ese permiso Ecwid puede rechazar la consulta aunque catálogo/pedidos sí funcionen. Verificar logs Nea/puente y permisos app antes de corregir; no tocar otras apps/tokens.
+- Estado: producto/precio/stock/enlace Ecwid verificado en vivo. Guía real sigue pendiente; handoff seguro verificado.

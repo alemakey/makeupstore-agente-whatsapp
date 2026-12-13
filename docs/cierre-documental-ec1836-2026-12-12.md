@@ -1,6 +1,6 @@
 # Cierre documental EC1836 — 12 dic 2026 noche
 
-Alcance: cerrar documentalmente lo redactable con evidencia real. No convierte pendientes operativos en hechos. Producción oficial: laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, Groq `qwen/qwen3.8-27b`, puente Ecwid desplegado. Sucursal 2.12.2: respaldo apagado/no producción. Reprueba agendas/guía tras ZIP pulidos: pendiente.
+Alcance: cerrar documentalmente lo redactable con evidencia real. No convierte pendientes operativos en hechos. Producción oficial: laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, Groq `qwen/qwen3.8-27b`, puente Ecwid desplegado. Sucursal 2.12.2: respaldo apagado/no producción. Agendas verificadas 21:18; guía pendiente.
 
 ## 1. Presupuesto y calendarización (E5829 P3)
 
@@ -159,8 +159,16 @@ Casos en archivo contra Ecwid simulado: sin clave 401; clave mala 401; con clave
 | 12 dic 18:58 | Agendas precio | Inventó $98/$100/$105/$118 sin enlace; Ecwid real $45 stock 10/7; logs cero búsqueda: falla documentada |
 | 12 dic 19:06 | “Que agendas tiene” | Búsqueda Ecwid corrió 200; Groq 429 OTPM pausó IA: falla documentada |
 | 12 dic 19:10 | “Que agendas tiene” / “Si” | Respondió no encontró `agendas agendas`: falla singular/plural documentada |
-| Pendiente | Reprueba tras ZIP pulidos: agendas y guía | Esperado agendas $45/$45 con enlaces y guía/estado reales o no encontrado; aún sin evidencia |
+| 12 dic 21:18 | Agendas y guía tras ZIP pulidos | Agendas $45/$45 stock 10/7 enlaces correctos; guía no consultada, handoff sin inventar |
 
 ### Pendientes de prueba
 
 Seguridad 1–14, C-09 respaldo/restauración, contingencia simulada completa, calidad IA con muestra medida, latencia/disponibilidad/error/costo E5832, capacitación observable.
+
+
+## Prueba viva 12 dic 2026 21:18 CST
+
+- «¿Qué agendas tiene?» respondió correctamente desde Ecwid: Agenda flores 2027 $45, quedan 10, con enlace; Agenda Broche 2027 $45, quedan 7, con enlace. Evidencia: captura celular `01-agendas-ecwid-correctas-2118.jpg`.
+- «Me das mi guía» no pudo consultar el pedido; el agente no inventó guía/estado, ofreció confirmación humana y, ante «Si», pasó a una persona del equipo. Evidencia: `02-guia-no-consultada-handoff-2118.jpg`.
+- Diagnóstico guía, sin afirmar causa: la frase exacta corresponde en código a `ok != True` de `consultar_pedido_ecwid`, no a «sin pedidos». Causas compatibles: puente `/v1/order` devolvió error/503, Ecwid rechazó `/customers` o `/orders`, o faltó teléfono válido de conversación. Hipótesis principal a verificar en logs: la app Ecwid Vocero quedó solo con `read_orders` + `read_catalog`, pero el puente busca primero `/customers?phone=...`, que requiere `read_customers`; sin ese permiso Ecwid puede rechazar la consulta aunque catálogo/pedidos sí funcionen. Verificar logs Nea/puente y permisos app antes de corregir; no tocar otras apps/tokens.
+- Estado: producto/precio/stock/enlace Ecwid verificado en vivo. Guía real sigue pendiente; handoff seguro verificado.

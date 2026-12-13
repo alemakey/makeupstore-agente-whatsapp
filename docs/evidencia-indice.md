@@ -13,8 +13,16 @@ Producción oficial: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.1
 | 12 dic 18:58 | Agendas inventadas $98/$100/$105/$118 sin enlace; Ecwid real $45 stock 10/7 | Foto WhatsApp; API Ecwid |
 | 12 dic 19:06 | Búsqueda obligatoria corrió, Groq 429 OTPM, IA pausada | Captura bandeja; logs |
 | 12 dic 19:10 | `agendas agendas` sin resultados | Captura 56; logs |
-| Pendiente | Reprueba agendas $45/$45 con enlaces y guía real tras ZIP pulidos | Sin evidencia todavía; no afirmar |
+| 12 dic 21:18 | Agendas $45 stock 10/7 con enlaces; guía no consultada y handoff | Capturas celular 01/02 evidencia 21:18 |
 
 Drive paquete EC1836: https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2 (17 archivos, IDs conservados).
 Diagramas Archify: históricos etapa Ollama, pendientes de regenerar.
 Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después de estabilizar demo.
+
+
+## Prueba viva 12 dic 2026 21:18 CST
+
+- «¿Qué agendas tiene?» respondió correctamente desde Ecwid: Agenda flores 2027 $45, quedan 10, con enlace; Agenda Broche 2027 $45, quedan 7, con enlace. Evidencia: captura celular `01-agendas-ecwid-correctas-2118.jpg`.
+- «Me das mi guía» no pudo consultar el pedido; el agente no inventó guía/estado, ofreció confirmación humana y, ante «Si», pasó a una persona del equipo. Evidencia: `02-guia-no-consultada-handoff-2118.jpg`.
+- Diagnóstico guía, sin afirmar causa: la frase exacta corresponde en código a `ok != True` de `consultar_pedido_ecwid`, no a «sin pedidos». Causas compatibles: puente `/v1/order` devolvió error/503, Ecwid rechazó `/customers` o `/orders`, o faltó teléfono válido de conversación. Hipótesis principal a verificar en logs: la app Ecwid Vocero quedó solo con `read_orders` + `read_catalog`, pero el puente busca primero `/customers?phone=...`, que requiere `read_customers`; sin ese permiso Ecwid puede rechazar la consulta aunque catálogo/pedidos sí funcionen. Verificar logs Nea/puente y permisos app antes de corregir; no tocar otras apps/tokens.
+- Estado: producto/precio/stock/enlace Ecwid verificado en vivo. Guía real sigue pendiente; handoff seguro verificado.

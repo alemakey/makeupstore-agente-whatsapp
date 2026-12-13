@@ -140,7 +140,7 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 - **Laboratorio Score 71** (instalación limpia 2.14.1, 12 dic).
 - WhatsApp real 18:13 contestó en inglés sin Ecwid; respuestas español verificadas 18:21/18:39.
 - Puente Ecwid desplegado, catálogo cargó 18:52. Errores documentados: provider Groq, agendas inventadas $98-$118 sin búsqueda, 429 OTPM, `agendas agendas` sin resultados.
-- Pendiente: reprueba agendas $45/$45 con enlaces y guía real tras ZIP pulidos. No afirmar éxito.
+- 21:18 agendas correctas; guía no consultada, handoff seguro.
 - Pruebas puente en repo: `ecwid-bridge/test-local.js` y `test-http.js` (ejecutables con `npm test`). Conteos Nea no incluidos en repo no se citan.
 
 
@@ -148,4 +148,12 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 - Matriz EC1836 en `docs/matriz-ec1836.md`; cierre documental en `docs/cierre-documental-ec1836-2026-12-12.md`.
 - Casos puente verificables en archivos: `test-local.js` contiene 21 checks y `test-http.js` 10 checks; ejecución registrada 12 dic: 21 y 10 pasaron. No se citan conteos Nea no incluidos en repo.
 - Contingencia Groq 429/túnel/Ecwid documentada; simulacro completo, seguridad 1–14 y C-09 pendientes.
-- Reprueba WhatsApp agendas $45/$45 con enlaces y guía real sigue pendiente.
+- Guía real sigue pendiente; agendas verificadas.
+
+
+## Prueba viva 12 dic 2026 21:18 CST
+
+- «¿Qué agendas tiene?» respondió correctamente desde Ecwid: Agenda flores 2027 $45, quedan 10, con enlace; Agenda Broche 2027 $45, quedan 7, con enlace. Evidencia: captura celular `01-agendas-ecwid-correctas-2118.jpg`.
+- «Me das mi guía» no pudo consultar el pedido; el agente no inventó guía/estado, ofreció confirmación humana y, ante «Si», pasó a una persona del equipo. Evidencia: `02-guia-no-consultada-handoff-2118.jpg`.
+- Diagnóstico guía, sin afirmar causa: la frase exacta corresponde en código a `ok != True` de `consultar_pedido_ecwid`, no a «sin pedidos». Causas compatibles: puente `/v1/order` devolvió error/503, Ecwid rechazó `/customers` o `/orders`, o faltó teléfono válido de conversación. Hipótesis principal a verificar en logs: la app Ecwid Vocero quedó solo con `read_orders` + `read_catalog`, pero el puente busca primero `/customers?phone=...`, que requiere `read_customers`; sin ese permiso Ecwid puede rechazar la consulta aunque catálogo/pedidos sí funcionen. Verificar logs Nea/puente y permisos app antes de corregir; no tocar otras apps/tokens.
+- Estado: producto/precio/stock/enlace Ecwid verificado en vivo. Guía real sigue pendiente; handoff seguro verificado.
