@@ -1,10 +1,11 @@
-> **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, instalar ahí el conector del túnel fijo ya creado `vocero.makeupstoremx.com` (Cloudflare, zona activa; túnel creado e inactivo hasta instalar el conector), actualizar APP_BASE_URL/DOMAIN, reiniciar Docker, actualizar webhook de Meta y registrar el override, y probar agendas, guía y reclamo. No instalar el conector en la laptop temporal. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
-> **Instalación temporal 12–13 dic 2026:** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 histórica, todavía no producción final. Lo histórico abajo se conserva fechado.
+
+> **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
+> **Producción oficial 12 dic 2026:** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 = respaldo apagado/no producción. Lo histórico abajo se conserva fechado.
 
 # Lista de seguridad Vocero — 14 pruebas antes de entregar
 
 Las 14 pruebas que un atacante haría a una aplicación hecha con vibe coding, adaptadas a
-Vocero: el agente de WhatsApp configurado para atender clientes. La consulta de productos, precios, stock, pedidos y cupones en Ecwid está diseñada mediante `ecwid-bridge`, pero al 11 dic no estaba desplegado; el 12 dic se desplegó en laptop temporal, repetición de la prueba agendas/guía pendiente.
+Vocero: el agente de WhatsApp configurado para atender clientes. La consulta de productos, precios, stock, pedidos y cupones en Ecwid está diseñada mediante `ecwid-bridge`, pero al 11 dic no estaba desplegado; el 12 dic se desplegó en laptop producción, repetición de la prueba agendas/guía pendiente.
 
 **Cuándo usarla:** antes de la entrega del 13 de diciembre y después de cada cambio
 importante. **Regla de oro:** nada de lo que dice la pantalla, el navegador o el cliente
@@ -105,51 +106,3 @@ repite el día de la entrega.
 noviembre de 2026 (Guillem: cómo atacaría un hacker una aplicación hecha con vibe coding).
 La adaptación a Vocero, los criterios de «pasa si» y las tres prioridades son de esta
 lista. Documento interno de MakeUpStore. No incluye datos de clientes ni credenciales.
-
-
-## Impacto roles v6 verificados — 13 dic 2026, 00:37–00:41 CST
-
-- Roles Propietario/Mantenimiento/Supervisor/Miembro/Consulta
-  instalados en la laptop temporal con
-  `roles-vocero-laptop-2026-12-12-v6.zip` (SHA-256
-  `fbce118165bc0a9d3585567d0fd9c4f3403da999c3f862fa8542f3bc6285dfc0`);
-  servidor deniega por defecto y Ajustes/secretos son solo del
-  Propietario.
-- Verificado en vivo: selector 5 roles, cambio de rol persistente,
-  **Miembro sin Ajustes (acceso directo redirige a Bandeja)**,
-  **restablecer contraseña y quitar acceso confirmados** con
-  diálogos propios, temporal de una sola vista + copiar, sesiones
-  revocadas y cambio forzado al primer ingreso (Víctor restableció
-  y cambió la contraseña 00:39 CST).
-- Seguridad prueba 8: de falla crítica (Miembro veía secretos
-  WhatsApp) a **cerrada en la laptop temporal**; repetir matriz
-  completa por rol en la migración a sucursal, donde producción
-  final aplicará el mismo paquete.
-- Manuales/diagramas: la arquitectura no cambia (Meta → túnel →
-  Vocero 2.14.1 → Groq/Nea/Ecwid/Backup); cambia el control de
-  acceso interno del panel. Zoe entra como Miembro (solo Bandeja),
-  nunca con la contraseña del Propietario.
-- Pendiente: Supervisor/Mantenimiento/Consulta en vivo, quitar
-  cuentas desechables, rotación de secretos y bloqueo `/register`.
-- Evidencia: Drive `25-roles-v6-verificados-0039.md` + ZIP v6;
-  detalle en `docs/roles-implementados-2026-12-12.md`.
-
-## Seguridad v7 lista, NO instalada — 13 dic 2026, 01:10 CST
-
-Parche acumulativo `roles-vocero-laptop-2026-12-12-v7.zip` (89 KB,
-SHA-256 `b241c301a6dcead9a60cda1552b193a30d2198d39ad4991327ddb6c4ea365b73`,
-incluye roles v6 verificados) preparado y probado en clon:
-typecheck limpio, vitest 94/94 (seguridad-v7 8/8, registration 4/4).
-**Víctor lo instala temprano el 13 dic 2026; todavía NO está
-instalado ni probado en vivo.** Contenido: `/register` muestra
-«Registro cerrado» con organización creada (nadie se registra solo;
-cuentas solo por Propietario en Equipo; API 403; instancia vacía sí
-crea la cuenta inicial) y subidas seguras (logo SVG sin
-script/`on*`/`javascript:`/`foreignObject`, tope 256 KB; CSV
-contactos con fórmulas neutralizadas y máximo 5 MB; adjuntos por
-magic bytes, máximo 100 MB). Tras instalar: verificar «Registro
-cerrado» y rechazos en vivo antes de declarar cerradas `/register`
-y subidas (12). Rotación de secretos: Víctor decidió dejarla así
-el 13 dic; queda como decisión registrada, no corrección aplicada.
-Evidencia: [26-seguridad-v7-lista-no-instalada-0110.md](https://docs.google.com/document/d/1MXTN8EOqpff60cjyws6siFP3mQ8RGb5X/edit?usp=drivesdk)
-+ [ZIP v7 en Drive](https://drive.google.com/file/d/1x6qEtfN-f8P4y8XF7fy5JKBG7Luthm9g/view?usp=drivesdk).

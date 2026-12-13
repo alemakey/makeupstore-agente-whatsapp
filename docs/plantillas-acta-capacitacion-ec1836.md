@@ -1,6 +1,6 @@
 # Plantillas acta y capacitación EC1836 — MakeUpStore
 
-> **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, instalar ahí el conector del túnel fijo ya creado `vocero.makeupstoremx.com` (Cloudflare, zona activa; túnel creado e inactivo hasta instalar el conector), actualizar APP_BASE_URL/DOMAIN, reiniciar Docker, actualizar webhook de Meta y registrar el override, y probar agendas, guía y reclamo. No instalar el conector en la laptop temporal. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
+> **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
 
 Datos reales conocidos al 12 dic 2026. Campos de sesión, asistentes, acuses y firmas en blanco hasta que ocurran. No firmar por nadie.
 
@@ -19,15 +19,15 @@ Datos reales conocidos al 12 dic 2026. Campos de sesión, asistentes, acuses y f
 
 | Entregable | Estatus honesto |
 |---|---|
-| Vocero 2.14.1 instalado laptop temporal, agente Asistente de MakeUpStore | Instalado/configurado; repetición de la prueba agendas/guía pendiente |
-| Meta WhatsApp registrado, override túnel rápido | Registrado 12 dic; conector del túnel fijo en sucursal pendiente |
+| Vocero 2.14.1 instalado laptop producción, agente Asistente de MakeUpStore | Instalado/configurado; repetición de la prueba agendas/guía pendiente |
+| Meta WhatsApp registrado, override túnel rápido | Registrado 12 dic; túnel fijo/VPS pendiente |
 | Groq `qwen/qwen3.8-27b` conectado | Conectado; errores 400/429 documentados y corregidos en código |
 | Puente Ecwid solo lectura | Desplegado, catálogo cargó; token expuesto en capturas pendiente rotar |
 | Fork Nea Ecwid | Código en repo con atribución MIT/modificación; instalación ZIP pulidos y repetición de la prueba pendientes de confirmar |
 | Manuales usuario/instalación, matriz, índice evidencia, cierre documental | En repo/Drive según enlaces |
 | Capacitación equipo | Pendiente sesión real |
 | Respaldo automatizado/restauración C-09 | Pendiente probar |
-| Conector del túnel fijo en sucursal | Pendiente |
+| Dominio fijo/certificado o VPS 24 h | Pendiente |
 | Operación medida E5832 | Pendiente |
 
 ### Acuse credenciales y documentación
@@ -114,31 +114,3 @@ Dudas resueltas: _______________________________________________________________
 Pendientes: ____________________________________________________________________  
 Firma capacitador: ______________________________  Fecha: ______________  
 Firma responsable MiPyME: ______________________________  Fecha: ______________
-
-
-## Impacto roles v6 verificados — 13 dic 2026, 00:37–00:41 CST
-
-- Roles Propietario/Mantenimiento/Supervisor/Miembro/Consulta
-  instalados en la laptop temporal con
-  `roles-vocero-laptop-2026-12-12-v6.zip` (SHA-256
-  `fbce118165bc0a9d3585567d0fd9c4f3403da999c3f862fa8542f3bc6285dfc0`);
-  servidor deniega por defecto y Ajustes/secretos son solo del
-  Propietario.
-- Verificado en vivo: selector 5 roles, cambio de rol persistente,
-  **Miembro sin Ajustes (acceso directo redirige a Bandeja)**,
-  **restablecer contraseña y quitar acceso confirmados** con
-  diálogos propios, temporal de una sola vista + copiar, sesiones
-  revocadas y cambio forzado al primer ingreso (Víctor restableció
-  y cambió la contraseña 00:39 CST).
-- Seguridad prueba 8: de falla crítica (Miembro veía secretos
-  WhatsApp) a **cerrada en la laptop temporal**; repetir matriz
-  completa por rol en la migración a sucursal, donde producción
-  final aplicará el mismo paquete.
-- Manuales/diagramas: la arquitectura no cambia (Meta → túnel →
-  Vocero 2.14.1 → Groq/Nea/Ecwid/Backup); cambia el control de
-  acceso interno del panel. Zoe entra como Miembro (solo Bandeja),
-  nunca con la contraseña del Propietario.
-- Pendiente: Supervisor/Mantenimiento/Consulta en vivo, quitar
-  cuentas desechables, rotación de secretos y bloqueo `/register`.
-- Evidencia: Drive `25-roles-v6-verificados-0039.md` + ZIP v6;
-  detalle en `docs/roles-implementados-2026-12-12.md`.

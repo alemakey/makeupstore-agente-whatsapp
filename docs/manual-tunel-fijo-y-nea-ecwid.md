@@ -1,6 +1,6 @@
 # Manual túnel fijo Vocero + Nea Ecwid
 
-> **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, instalar ahí el conector del túnel fijo ya creado `vocero.makeupstoremx.com` (Cloudflare, zona activa; túnel creado e inactivo hasta instalar el conector), actualizar APP_BASE_URL/DOMAIN, reiniciar Docker, actualizar webhook de Meta y registrar el override, y probar agendas, guía y reclamo. No instalar el conector en la laptop temporal. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
+> **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
 
 
 ## 1. Actualizar Nea Ecwid
@@ -45,45 +45,42 @@ Prueba WhatsApp agendas 2027: debe dar flores $45 quedan 10 y broche $45 quedan 
 
 Prueba guía WhatsApp: «¿Cuál es la guía de mi pedido?» desde un número con pedido reciente. Logs: GET /v1/order en ecwid-bridge. Desde número sin pedido debe decir que no encontró pedidos de ese WhatsApp, sin inventar.
 
-## 2. Dominio aparte
-Compra dominio barato solo Vocero, no tocar makeupstoremx.com ni correo HostGator. Agrega dominio a Cloudflare, cambia nameservers solo dominio nuevo en registrador, espera activo.
+## 2. Estado verificado (13 dic 2026, 09:47 CST)
+Túnel fijo **activo**: `vocero.makeupstoremx.com` (Cloudflare, zona de Valeria;
+tienda Ecwid y correo intactos). Conector corriendo en la laptop temporal como
+contenedor Docker `cloudflare/cloudflared` (comando copiado de Cloudflare
+Zero Trust → Networks → Tunnels → `vocero` → Overview, opción Docker; el token
+nunca va en chat ni capturas). No cerrar esa PowerShell ni Docker Desktop.
+Al trasladar a sucursal/VPS: detener el conector de la laptop e instalarlo en
+el equipo final; nunca dos conectores del mismo túnel a la vez.
 
-## 3. Túnel con nombre
-Cloudflare Zero Trust > Networks > Tunnels > Create tunnel > Cloudflared > nombre vocero-makeupstore. Instala conector Windows con comando que da Cloudflare. Public hostname: vocero.tudominio.com -> HTTPS https://localhost:443, No TLS Verify activado, HTTP Host Header localhost si opción aparece.
+## 3. Ruta publicada en Cloudflare
+`vocero.makeupstoremx.com` → `https://host.docker.internal:443`, HTTP Host
+Header `localhost`, Origin Server Name/SNI `localhost`, **Disable TLS
+verification** activado. Dentro del contenedor `localhost` sería el propio
+contenedor (error 1033/502); `host.docker.internal` apunta a la laptop, donde
+Caddy escucha en el 443 como `localhost`.
 
-## 4. Vocero
-En C:\vocero-pruebas\.env cambia APP_BASE_URL=https://vocero.tudominio.com y DOMAIN=vocero.tudominio.com si existe. PowerShell docker compose up -d. Entra panel dominio fijo.
+## 4. Vocero (.env)
+`APP_BASE_URL=https://vocero.makeupstoremx.com` y **`DOMAIN=localhost`** (no
+cambiarlo al dominio fijo: Caddy intentaría certificado ACME detrás del túnel
+y el panel da 502, verificado el 13 dic). Luego:
+`docker compose up -d --force-recreate caddy app`. Panel:
+https://vocero.makeupstoremx.com/login.
 
 ## 5. Meta
-Vocero WhatsApp Registrar en Meta. Si respeta override viejo, Explorador Graph API POST /1251991209669039/subscribed_apps override_callback_uri=https://vocero.tudominio.com/api/webhooks/wa/TOKEN_WEBHOOK, verify_token mismo token. Verifica GET subscribed_apps.
+Ya registrado el 13 dic: Vocero → Ajustes → WhatsApp → **Registrar en Meta**
+confirmó «Webhook registrado en Meta». Número +52 1 33 4942 9617 conectado,
+agente encendido, Nea en línea, despacho activo y respuesta de WhatsApp
+verificada. No se toca nada en Facebook. Solo repetir el registro si cambia
+el equipo/webhook o Meta deja de entregar (primero verificar en Developers
+que el número esté conectado a la app: WhatsApp → API Setup).
 
-## 6. Pruebas
-WhatsApp agendas, guía pedido, bandeja, logs puente. Hibernar corta conexión; al despertar servicio cloudflared reconecta mismo hostname, sin registrar override otra vez si servicio arranca.
-
-
-## Impacto roles v6 verificados — 13 dic 2026, 00:37–00:41 CST
-
-- Roles Propietario/Mantenimiento/Supervisor/Miembro/Consulta
-  instalados en la laptop temporal con
-  `roles-vocero-laptop-2026-12-12-v6.zip` (SHA-256
-  `fbce118165bc0a9d3585567d0fd9c4f3403da999c3f862fa8542f3bc6285dfc0`);
-  servidor deniega por defecto y Ajustes/secretos son solo del
-  Propietario.
-- Verificado en vivo: selector 5 roles, cambio de rol persistente,
-  **Miembro sin Ajustes (acceso directo redirige a Bandeja)**,
-  **restablecer contraseña y quitar acceso confirmados** con
-  diálogos propios, temporal de una sola vista + copiar, sesiones
-  revocadas y cambio forzado al primer ingreso (Víctor restableció
-  y cambió la contraseña 00:39 CST).
-- Seguridad prueba 8: de falla crítica (Miembro veía secretos
-  WhatsApp) a **cerrada en la laptop temporal**; repetir matriz
-  completa por rol en la migración a sucursal, donde producción
-  final aplicará el mismo paquete.
-- Manuales/diagramas: la arquitectura no cambia (Meta → túnel →
-  Vocero 2.14.1 → Groq/Nea/Ecwid/Backup); cambia el control de
-  acceso interno del panel. Zoe entra como Miembro (solo Bandeja),
-  nunca con la contraseña del Propietario.
-- Pendiente: Supervisor/Mantenimiento/Consulta en vivo, quitar
-  cuentas desechables, rotación de secretos y bloqueo `/register`.
-- Evidencia: Drive `25-roles-v6-verificados-0039.md` + ZIP v6;
-  detalle en `docs/roles-implementados-2026-12-12.md`.
+## 6. Pruebas y cada mañana
+WhatsApp «¿Qué agendas tiene?» (precio/stock/enlace Ecwid reales), guía solo
+del pedido enviado más reciente, reclamo con contexto. Cada mañana: Docker
+Desktop → `cd C:\vocero-pruebas; docker compose up -d` → verificar contenedor
+`cloudflared` con `docker ps --filter ancestor=cloudflare/cloudflared` →
+panel fijo, agente/Nea/despacho y entregas de Meta al día. Detalle en
+`MANUAL-ARRANQUE-DIARIO-VOCERO.md`. Errores: 1033 = conector detenido;
+502 = Docker/Vocero apagado, origen mal apuntado o `DOMAIN` cambiado.

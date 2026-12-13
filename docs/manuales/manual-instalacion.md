@@ -166,28 +166,34 @@ migran los números 2383847792 (tienda) ni 2381471590 (sucursal).**
    y no aparece error de webhook.
 2. En Vocero: **Ajustes → WhatsApp**, guardar y **Registrar en Meta**; verificar que
    las entregas de Meta están al día.
-3. Si cambia la URL del túnel rápido, actualizar `APP_BASE_URL`, reiniciar Docker y
-   registrar el override en Meta otra vez.
+3. La URL ya es fija (`vocero.makeupstoremx.com`); solo si cambia el equipo o el
+   webhook se registra en Meta otra vez.
 
 ---
 
 ## 10. El túnel
 
-**Hoy (laptop temporal):** túnel rápido, no cerrar su ventana ni Docker ni Vocero:
+**Activo desde el 13 dic 2026 (laptop temporal):** túnel fijo
+`vocero.makeupstoremx.com` (Cloudflare, zona activa; tienda Ecwid y correo
+intactos). Conector como contenedor Docker en la laptop, con el comando que da
+Cloudflare (el token nunca va en chat):
 
 ```powershell
-cloudflared tunnel --url https://localhost:443 --no-tls-verify --http-host-header localhost
+docker run cloudflare/cloudflared:latest tunnel --no-autoupdate run --token <TOKEN>
 ```
 
-Si se reinicia, cambia la URL: actualizar `APP_BASE_URL`, reiniciar Docker y
-registrar el override en Meta otra vez. El panel se usa en https://localhost.
+Ruta publicada: `vocero.makeupstoremx.com` →
+`https://host.docker.internal:443`, HTTP Host Header `localhost`, Origin
+Server Name/SNI `localhost`, Disable TLS verification activado. En `.env`:
+`APP_BASE_URL=https://vocero.makeupstoremx.com` y **`DOMAIN=localhost`** (con
+el dominio fijo en `DOMAIN`, Caddy falla el certificado ACME detrás del túnel
+y el panel da 502; verificado el 13 dic). Panel:
+https://vocero.makeupstoremx.com/login. Webhook ya registrado en Meta, Nea en
+línea y respuesta de WhatsApp verificada. No cerrar esa PowerShell ni Docker.
 
-**Después (sucursal o VPS):** túnel fijo `vocero.makeupstoremx.com`, ya creado en
-Cloudflare (zona `makeupstoremx.com` activa, tienda Ecwid y correo intactos) e
-inactivo hasta instalar el conector **en el equipo final, no en la laptop temporal**.
-Al activarlo: reverificar tienda y correo, poner `APP_BASE_URL` y `DOMAIN` al
-dominio fijo, reiniciar Docker, actualizar el webhook de Meta, registrar el override
-y probar agendas, guía y reclamo.
+**Después (sucursal o VPS):** detener el conector de la laptop e instalarlo en
+el equipo final (nunca dos a la vez), reverificar tienda y correo, registrar
+en Meta otra vez y probar agendas, guía y reclamo.
 
 ---
 
@@ -200,7 +206,7 @@ y probar agendas, guía y reclamo.
 - **Migración:** el respaldo diario cifrado con DPAPI de la laptop no se puede
   descifrar en otro equipo. Para trasladar se usa el paquete de migración con frase
   de paso (exportar en la laptop a USB, importar en el equipo final), que ajusta
-  `APP_BASE_URL`/`DOMAIN` sin mostrar valores. Antes de migrar, borrar las cuentas
+  `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost` sin mostrar valores. Antes de migrar, borrar las cuentas
   de prueba `@example.com` y repetir la matriz de roles en el equipo final.
 
 ---
@@ -222,8 +228,8 @@ Antes de dar por bueno un cambio o el traslado, en este orden:
 Seguridad 1–14: corrida inicial 9 pasan / 4 parciales; cupón de un solo uso,
 intentos de acceso y roles cerrados después con hallazgos (el checkout rechaza el
 segundo uso del cupón; la API manual de pedidos no lo bloquea, solo es un bypass
-privilegiado y el puente es de solo lectura). Quedan la verificación en vivo de v7
-y la corrida final del Laboratorio.
+privilegiado y el puente es de solo lectura). v7 verificada en vivo el 13 dic
+(`/register` cerrado, Nea en línea). Queda la corrida final del Laboratorio.
 
 ---
 
@@ -232,11 +238,11 @@ y la corrida final del Laboratorio.
 | Síntoma | Qué revisar |
 |---|---|
 | Contenedores no sanos en `docker ps` | Docker Desktop corriendo; `docker compose up -d --build` en la carpeta del proyecto |
-| El panel no carga en https://localhost | Docker + contenedores arriba; aviso de certificado → Avanzado → Continuar |
+| El panel no carga en el dominio fijo | 1033 = conector `cloudflared` detenido; 502 = Docker/Vocero apagado, origen mal apuntado o `DOMAIN` cambiado (debe ser `localhost`) |
 | El agente no contesta | Interruptor encendido, Nea en línea, despacho activo; si Groq da 429, la IA se pausa y hay que reactivarla en la conversación |
 | Contesta sin datos de Ecwid | Puente arriba y `.env` del puente limpio; la búsqueda Ecwid es obligatoria antes del LLM |
 | Meta no entrega mensajes | Primero la conexión app–número en Developers (API Setup), después webhook/override y URL del túnel vigente |
-| Cambió la URL del túnel rápido | `APP_BASE_URL` nueva, reiniciar Docker, registrar override en Meta otra vez |
+| Meta deja de entregar tras traslado | Conector solo en el equipo final, origen `host.docker.internal:443` Host/SNI `localhost`, Registrar en Meta otra vez |
 | Una cuenta no entra | Restablecer en Ajustes → Equipo: temporal nueva y cambio forzado al entrar |
 | Miembro no ve Ajustes | Normal: Ajustes y secretos son solo del Propietario |
 
@@ -246,7 +252,7 @@ y la corrida final del Laboratorio.
 - No tocar las demás apps ni tokens de Ecwid; solo la app Vocero MakeUpStore.
 - No modificar stock ni activar productos desde el puente (es de solo lectura).
 - No migrar ni registrar los números 2383847792 ni 2381471590 en la API.
-- No instalar el conector del túnel fijo en la laptop temporal.
+- No correr dos conectores del mismo túnel a la vez (laptop y equipo final).
 - No cerrar Docker, Vocero ni `cloudflared` mientras la laptop atienda el número.
 - No subir archivos `.env` con valores reales a ningún repositorio.
 

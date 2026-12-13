@@ -1,6 +1,6 @@
 
-> **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, instalar ahí el conector del túnel fijo ya creado `vocero.makeupstoremx.com` (Cloudflare, zona activa; túnel creado e inactivo hasta instalar el conector), actualizar APP_BASE_URL/DOMAIN, reiniciar Docker, actualizar webhook de Meta y registrar el override, y probar agendas, guía y reclamo. No instalar el conector en la laptop temporal. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
-> **Instalación temporal 12–13 dic 2026:** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 histórica, todavía no producción final. Lo histórico abajo se conserva fechado.
+> **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
+> **Producción oficial 12 dic 2026:** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 = respaldo apagado/no producción. Lo histórico abajo se conserva fechado.
 
 # Instalación local de Vocero — PC del negocio
 
@@ -119,19 +119,17 @@ maestro ENCENDIDO**.
    whatsapp_business_management). El token lo aprueba Victor en Business Suite y se pega en
    Vocero. **El token solo se muestra una vez: se pega directo en Vocero, nunca por chat.**
 3. Meta necesita llegar a la PC por internet para el webhook: se usa un túnel, porque la PC
-   no tiene dirección pública fija. **Túnel rápido (actual):** `cloudflared tunnel --url
-   https://localhost:443 --no-tls-verify --http-host-header localhost` (el
-   `--http-host-header localhost` es necesario: Caddy solo responde a `localhost`; sin él
-   la página llega en blanco). La URL cambia en cada reinicio de cloudflared; el webhook
-   registrado en Meta apunta a esa URL.
+   no tiene dirección pública fija. **Túnel fijo (activo desde el 13 dic 2026):**
+   `vocero.makeupstoremx.com` → `https://host.docker.internal:443`, Host/SNI
+   `localhost`, noTLSVerify, conector Docker en la laptop. `APP_BASE_URL` al
+   dominio fijo y `DOMAIN=localhost`. El túnel rápido anterior quedó histórico.
 4. El webhook se registra en Meta (Developers → app MakeUpStore → WhatsApp → Configuración)
    con la URL del túnel + el token de verificación de Vocero, y se suscribe el campo
-   `messages`. El panel de Vocero se sigue usando en https://localhost (el login por el
-   túnel puede fallar; el túnel es solo para que Meta entregue los mensajes).
-5. **Túnel con nombre (pendiente):** dominio nuevo y barato comprado en Cloudflare Registrar,
-   dirección fija `vocero.<dominio-nuevo>`, webhook actualizado una sola vez. Ver
-   `arranque-un-clic/tunel-con-nombre.md`. **makeupstoremx.com NO se toca** (sigue en
-   HostGator).
+   `messages`. El panel se usa en https://vocero.makeupstoremx.com.
+5. **Túnel fijo (hecho el 13 dic 2026):** `vocero.makeupstoremx.com` en la zona
+   Cloudflare de Valeria (tienda Ecwid y correo intactos), webhook registrado en
+   Meta y respuesta verificada. Al trasladar a sucursal/VPS se mueve el conector
+   (nunca dos a la vez) y se registra en Meta otra vez.
 6. Probar por separado: (a) que el mensaje llegue a la bandeja y (b) que el agente publique una respuesta. Al 11 dic 2026 (a) está verificado y (b) sigue pendiente por Nea. Los datos reales del catálogo además requieren desplegar el puente Ecwid.
 
 **Hecho (2 dic):** token aprobado por Victor 15:47 y pegado en Vocero 16:35 ("Token válido
@@ -178,7 +176,7 @@ Ver `docs/informe-pruebas.md`.
 - Corregir la publicación de respuestas en Nea y repetir la prueba real completa.
 - Pruebas del Laboratorio C-01–C-10, seguridad 1–14 y respaldo/restauración C-09.
 - Desplegar y verificar `ecwid-bridge/`; hoy no está desplegado.
-- Túnel fijo `vocero.makeupstoremx.com` creado; instalar conector solo en sucursal final.
+- Túnel fijo por DNS o VPS con URL fija: mejora posterior pendiente.
 - Registro como Meta Tech Provider: APLAZADO por Victor hasta después de la entrega del 13 dic.
 
 ## Progreso
@@ -209,31 +207,3 @@ Ver `docs/informe-pruebas.md`.
   repo público ✓.
 - **10 dic:** se registró una decisión histórica de Fase 2; al 11 dic el VPS y el proveedor definitivo siguen pendientes de confirmar.
 - **Pendiente al 11 dic:** corregir la publicación de respuestas en Nea · Laboratorio C-01–C-10 · desplegar/verificar puente Ecwid · seguridad 1–14 · C-09 · capacitación/acta · entrega 13 dic 11:59.
-
-
-## Impacto roles v6 verificados — 13 dic 2026, 00:37–00:41 CST
-
-- Roles Propietario/Mantenimiento/Supervisor/Miembro/Consulta
-  instalados en la laptop temporal con
-  `roles-vocero-laptop-2026-12-12-v6.zip` (SHA-256
-  `fbce118165bc0a9d3585567d0fd9c4f3403da999c3f862fa8542f3bc6285dfc0`);
-  servidor deniega por defecto y Ajustes/secretos son solo del
-  Propietario.
-- Verificado en vivo: selector 5 roles, cambio de rol persistente,
-  **Miembro sin Ajustes (acceso directo redirige a Bandeja)**,
-  **restablecer contraseña y quitar acceso confirmados** con
-  diálogos propios, temporal de una sola vista + copiar, sesiones
-  revocadas y cambio forzado al primer ingreso (Víctor restableció
-  y cambió la contraseña 00:39 CST).
-- Seguridad prueba 8: de falla crítica (Miembro veía secretos
-  WhatsApp) a **cerrada en la laptop temporal**; repetir matriz
-  completa por rol en la migración a sucursal, donde producción
-  final aplicará el mismo paquete.
-- Manuales/diagramas: la arquitectura no cambia (Meta → túnel →
-  Vocero 2.14.1 → Groq/Nea/Ecwid/Backup); cambia el control de
-  acceso interno del panel. Zoe entra como Miembro (solo Bandeja),
-  nunca con la contraseña del Propietario.
-- Pendiente: Supervisor/Mantenimiento/Consulta en vivo, quitar
-  cuentas desechables, rotación de secretos y bloqueo `/register`.
-- Evidencia: Drive `25-roles-v6-verificados-0039.md` + ZIP v6;
-  detalle en `docs/roles-implementados-2026-12-12.md`.

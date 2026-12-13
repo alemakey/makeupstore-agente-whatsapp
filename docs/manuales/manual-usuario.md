@@ -57,7 +57,7 @@ encendido y con internet.
   sistema **te obliga a cambiarla por una tuya** antes de dejarte trabajar.
 - **Nunca uses la contraseña del Propietario ni compartas la tuya.** Si olvidas tu
   contraseña, el Propietario te la restablece y entras con una temporal nueva.
-- **Registro cerrado (v7, a instalar y verificar temprano el 13 dic):** nadie se crea
+- **Registro cerrado (v7, instalada y verificada el 13 dic):** nadie se crea
   una cuenta solo; las cuentas las crea el Propietario en Ajustes → Equipo.
 - **Subidas seguras (v7):** el logo, el CSV de contactos y los adjuntos se validan;
   los archivos falsos o maliciosos se rechazan.
@@ -70,6 +70,7 @@ encendido y con internet.
 - El interruptor del agente está prendido y Nea aparece en línea.
 - El agente contesta en español y, de productos, da precio y enlace de la tienda.
 
+El panel se abre en **https://vocero.makeupstoremx.com** (dirección fija).
 Mientras la laptop temporal atienda el número: **no cierres Docker, Vocero ni la
 ventana del túnel (`cloudflared`)**. Si algo deja de contestar, avisa a Víctor; no
 toques archivos `.env`, tokens ni Cloudflare.

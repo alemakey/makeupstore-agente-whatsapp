@@ -8,3 +8,5 @@ Láminas de capacitación para Zoe (15 láminas), preparadas para la sesión de 
 - MD5 PDF: `80f4f4b0903c5431b8b04077633c3ba1` (Drive = local verificado)
 
 Los binarios PPTX/PDF no se versionan en este repo (el conector solo sube texto UTF-8); la copia verificable es Drive.
+
+- Actualización 13 dic 2026: panel fijo https://vocero.makeupstoremx.com activo, webhook registrado en Meta, Nea en línea; lámina 5 actualizada con la dirección fija.
