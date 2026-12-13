@@ -73,9 +73,9 @@ Entregables oficiales en Google Drive (pública, cualquiera con el enlace puede 
 | 2.1 Entorno de desarrollo | Estructura, `ecwid-bridge/package.json`, `docs/manuales/manual-instalacion.md`, `.env.example` | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1_JNFxT2fsEyKRXkkeJMSzzVi991cd-6J/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.2 Solución funcionando | Panel, agente, WhatsApp, capturas en `capturas/` | 🟡 Parcial: Nea publica respuestas reales en laptop 2.14.1 (12 dic); falta seguridad 1–14 en panel/en vivo (copia corrida) y operación medida | [Ver en Drive](https://docs.google.com/document/d/1NkKST7BRm46NFXb_6GVA6Cu8DcT3Azy2/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.3 Informe de pruebas | `docs/informe-pruebas.md` | ⏳ Parcial (resultados reales + pendientes sin inventar) | [Ver en Drive](https://docs.google.com/document/d/13V3VRVRwySapueAX9PDKZkSKwgSUqPXR/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 2.4 Documentación técnica | Esta sección + `docs/instalacion-local.md` + diagrama histórico de arquitectura (etapa Ollama) | ⏳ Parcial: parámetros del modelo pendientes de verificar; diagrama pendiente de regenerar con Groq y el estado actual de Nea | [Ver en Drive](https://docs.google.com/document/d/13KjfSyRq-vYSZ6RQ-HH44fxAbg-EItyr/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 2.4 Documentación técnica | Esta sección + `docs/instalacion-local.md` + diagrama vigente de arquitectura 13 dic | ⏳ Parcial: diagramas vigentes insertados; Laboratorio final pendiente | [Ver en Drive](https://docs.google.com/document/d/13KjfSyRq-vYSZ6RQ-HH44fxAbg-EItyr/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.1 Puesta en producción | Instalación en la PC, capturas en `capturas/` | 🟡 Parcial: respuesta real y C-09 verificados; falta seguridad 1–14 en panel/en vivo (copia corrida) | [Ver en Drive](https://docs.google.com/document/d/1imFzod_FEqOlnk24gKDkKzZZS51w5oOg/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 3.2 Documentación de implementación | Esta sección + diagrama histórico de infraestructura (etapa Ollama) + respaldo | ⏳ Parcial: diagrama pendiente de regenerar con Groq y el estado actual de Nea | [Ver en Drive](https://docs.google.com/document/d/1tTSwT_XwP-5jPGD-ok7gpGCSwQALs06v/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 3.2 Documentación de implementación | Esta sección + diagrama vigente de infraestructura 13 dic + respaldo | ⏳ Parcial: diagrama vigente insertado; migración a equipo final pendiente | [Ver en Drive](https://docs.google.com/document/d/1tTSwT_XwP-5jPGD-ok7gpGCSwQALs06v/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.3 Capacitación | Manuales en `docs/manuales/` (usuario, instalación y arranque diario) | 🟡 Zoe capacitada el 13 dic 2026 por Víctor; faltan datos de sesión en el reporte y firmas 3.4/4.4 | [Reporte](https://docs.google.com/document/d/1_Ka9GeX4GxJrjEJ7Y7v1jKajsxxsd_ap/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) · [Láminas](https://docs.google.com/presentation/d/1fim4Htht7uF2X-hTRqr8kYBiP9QP1p8z/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.4 Acta final | Formato en el paquete oficial, sin firmar | ⏳ Pendiente | [Ver en Drive](https://docs.google.com/document/d/1lvsrVW7bIAchIDm6Nj3Ajmhq_j5kKv75/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 4.1 Informe de rendimiento | Requiere operación real | ⏳ Pendiente | [Ver en Drive](https://docs.google.com/spreadsheets/d/1dHDorF7W5Yn3EpujWpcBsP3UCB_cFElK/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
@@ -133,7 +133,7 @@ Caddy (80/443) → Vocero app (Next.js, :3000 interno)
 │   ├── instalar-acceso-directo.md
 │   ├── tunel-con-nombre.md       (runbook del túnel con nombre)
 │   └── si-se-reinicia-la-pc.md   (nota para el personal)
-├── diagramas/                    (diagramas Archify históricos etapa Ollama + diagramas Gemini actualizados 12 dic 2026 (arquitectura/flujo/datos, insertados en Drive 1.3/2.4/3.2))
+├── diagramas/                    (diagramas vigentes 13 dic 2026 (01–06, insertados en 1.3/2.4/3.2/láminas/manuales y en Drive; PNG binarios no suben por el conector de texto) + Archify históricos etapa Ollama)
 │   ├── diagrama-1-3-mejorado.html/.png/.svg
 │   ├── diagrama-arquitectura-sistema.html/.png/.svg
 │   └── diagrama-infraestructura-produccion.html/.png/.svg
@@ -170,9 +170,9 @@ Caddy (80/443) → Vocero app (Next.js, :3000 interno)
 
 Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (propuesta) y 1.4 (propuesta autorizada) existen en el paquete oficial de la acreditación, no en este repositorio. **La propuesta 1.4 está firmada por Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna el 12 de diciembre de 2026.** PDF firmado verificable en Drive, cualquiera con el enlace lector (MD5 `e110b71164a0db01cdd40cc36a051a20`): https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk No está en GitHub porque la subida por conector solo admite archivos UTF-8, no PDF binarios. Se resumen aquí solo como contexto: la MiPyME es MakeUpStore México (mayoreo desde 1 pieza, Tehuacán, Puebla); la solución propuesta es un agente de WhatsApp a la medida para atender clientes y, consultar catálogo, precios, existencias y guía con el puente Ecwid desplegado. Al 12 dic el agente contestó WhatsApp real; agendas Ecwid correctas 21:18; guía solo último pedido 22:03; reclamo con contexto 22:04. Producción final: sucursal o VPS (migración pendiente); la laptop actual es temporal de demostración/certificación. Desviaciones frente a 1.4: [`docs/desviaciones-frente-a-1-4-2026-12-13.md`](docs/desviaciones-frente-a-1-4-2026-12-13.md).
 
-**Diagrama histórico de la propuesta (producto 1.3, etapa Ollama; pendiente de regenerar con Groq y el estado actual de Nea):**
+**Diagrama vigente de la propuesta (producto 1.3, 13 dic 2026):** túnel fijo, laptop temporal Vocero 2.14.1 v7, Ecwid solo lectura antes del LLM, Nea/Groq externo. Insertado en el 1.3 de Drive; PNG en Drive (el conector de GitHub solo sube texto UTF-8):
 
-![Diagrama histórico de la propuesta — agente de WhatsApp para MakeUpStore (EC1836 1.3; etapa Ollama, pendiente de regenerar)](diagramas/diagrama-1-3-mejorado.png)
+![Diagrama vigente 1.3 — arquitectura Vocero 2.14.1 v7](https://drive.google.com/uc?id=1YfT_3SuAKabNllX5KDAasfj7I9-WueJw)
 
 ---
 
@@ -242,11 +242,11 @@ Detalle completo en [`docs/informe-pruebas.md`](docs/informe-pruebas.md). Resume
 
 ## 2.4 — Documentación técnica ⏳ PARCIAL
 
-**Arquitectura vigente:** cliente WhatsApp → API de Meta → túnel Cloudflare → Caddy → Vocero app → Nea → Groq `qwen/qwen3.8-27b`; Vocero app → PostgreSQL. El flujo Nea → `ecwid-bridge` → API de Ecwid está **desplegado y verificado en vivo en laptop producción 12 dic**. Ollama `gemma3:4b` corresponde a la etapa anterior.
+**Arquitectura vigente:** cliente WhatsApp → API de Meta → túnel Cloudflare → Caddy → Vocero app → Nea → Groq `qwen/qwen3.8-27b`; Vocero app → PostgreSQL. El flujo Nea → `ecwid-bridge` → API de Ecwid está **desplegado y verificado en vivo en la laptop temporal el 12 dic**. Ollama `gemma3:4b` corresponde a la etapa anterior.
 
-> Los tres diagramas Archify enlazados en este repo (1.3, arquitectura 2.4 e infraestructura 3.2) son **históricos de la etapa con Ollama** y están **pendientes de regenerar con Groq y el estado actual de Nea** antes de presentarlos como arquitectura vigente.
+> Los diagramas Archify de `diagramas/` son **históricos de la etapa con Ollama**. Los vigentes (13 dic 2026) están insertados en 1.3/2.4/3.2/láminas/manuales y como PNG en Drive.
 
-![Diagrama histórico de arquitectura del sistema — Vocero + Ollama + Ecwid (EC1836 2.4; pendiente de actualizar)](diagramas/diagrama-arquitectura-sistema.png)
+![Diagrama vigente 2.4 — arquitectura del sistema Vocero 2.14.1 v7](https://drive.google.com/uc?id=1bHo32xiAHUKXQ34M-Gh1ZdDGJEIFkq5X)
 
 **Endpoints diseñados del puente Ecwid** (base interna prevista `http://ecwid-bridge:8787`, todos GET, JSON; detalle en `ecwid-bridge/DISENO.md`). **El puente está desplegado en la laptop temporal (12 dic) y estos endpoints operan en la red interna:**
 
@@ -299,9 +299,9 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 
 ## 3.2 — Documentación de implementación ⏳ Parcial
 
-![Diagrama histórico de infraestructura — PC de sucursal y Fase 2 VPS (EC1836 3.2; pendiente de actualizar a Groq y al estado de Nea)](diagramas/diagrama-infraestructura-produccion.png)
+![Diagrama vigente 3.2 — infraestructura Vocero 2.14.1 v7, laptop temporal y migración posterior](https://drive.google.com/uc?id=14qEKK7wWIMYXpeCa2E-f-4DP0uqKvGlk)
 
-- **Diagrama histórico de infraestructura (etapa Ollama; pendiente de regenerar con Groq y el estado actual de Nea):** arriba (también en `diagramas/diagrama-infraestructura-produccion.png`).
+- **Diagrama vigente de infraestructura (13 dic 2026):** arriba, insertado en el 3.2 de Drive; Groq como servicio externo, migración a sucursal/VPS posterior.
 - **Pasos ejecutados y resultados:** `docs/instalacion-local.md` (sección Progreso), `docs/ESTADO-2026-12-10.md` y `docs/informe-pruebas.md`.
 - **Roles y accesos:** panel de Vocero (cuenta del negocio, contraseña solo en la PC); cuenta de Meta (portafolio Make Up Store, de Valeria; app MakeUpStore de Victor); Cloudflare (cuenta de Valeria); Ecwid (panel de la tienda). **Las credenciales no se registran en este repo** (ver «Seguridad»); el acuse de entrega de accesos es parte del acta (3.4).
 - **Dominio, certificado y redirecciones (E5831):** el usuario final entra a `https://vocero.makeupstoremx.com`; el **certificado público TLS lo emite y gestiona Cloudflare en el borde** para ese dominio, y el túnel Cloudflare va cifrado hasta el conector `cloudflared` en la laptop. Solo el salto interno contenedor→host va a `https://host.docker.internal:443` con Host/SNI `localhost` y `noTLSVerify`, contra el certificado interno de Caddy para `localhost`. Por eso `DOMAIN=localhost`: es el nombre interno del origen, **no** el dominio ni el certificado que ve el usuario final (con el dominio fijo en `DOMAIN`, Caddy intentaba ACME detrás del túnel y daba 502, verificado 13 dic 2026). Zona `makeupstoremx.com` en Cloudflare, tienda Ecwid y correo intactos.
