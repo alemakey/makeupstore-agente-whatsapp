@@ -35,3 +35,64 @@ puente HTTP 16/16, Nea pedido 13/13, Nea correcciones 28/28.
 **Pendiente para cerrar 1–14 completo:** repetir 1/8/9/12 en el panel Vocero
 de la laptop (cuenta de prueba), 7 contra Ecwid real con cupón de prueba,
 10 en WhatsApp en vivo, y rotar token Ecwid + secretos `.env` expuestos (13).
+---
+
+# Seguridad panel Vocero — prueba no destructiva (12 dic 2026, 22:59–23:02 CST)
+
+**Alcance:** panel Vocero producción laptop (túnel rápido vigente), sesión
+propietaria de Víctor. No se creó ninguna cuenta, no se subió ningún archivo
+real, no se envió nada a clientes ni se cambió configuración. Acceso
+restaurado y verificado en bandeja al terminar.
+
+## 1. Acceso sin sesión — OK en rutas protegidas, con hallazgo
+
+- Sin sesión, acceso directo a `/inbox`, `/agent`, `/contacts`,
+  `/settings/team`, `/settings/whatsapp` y enlace directo a una conversación:
+  todos redirigieron a `/login` sin mostrar datos. **PASA.**
+- **HALLAZGO:** `/login` ofrece «Crear la cuenta inicial» y `/register` es
+  accesible sin sesión aunque ya existen organización y propietario. El
+  formulario dice que el primer registro crea organización y cuenta
+  propietaria (contraseña mínima 10). No se envió el formulario: **no
+  verificado** si el servidor rechaza un segundo registro inicial.
+  Prioridad: deshabilitar/ocultar `/register` tras instalación y comprobar
+  rechazo en servidor en entorno de prueba.
+- `/login` sin recuperación de contraseña ni segundo factor visibles.
+
+## 2. Subida de archivo — PARCIAL (solo restricciones declaradas)
+
+- Marca/logo: PNG, SVG, ICO, JPEG, WebP hasta 256 KB. SVG admitido exige
+  verificar sanitización/cabeceras (XSS si no se limpia): no probado.
+- Contactos: importación solo CSV nombre/teléfono, botón deshabilitado sin
+  archivo; sin límite de tamaño declarado. Validación servidor, tamaño
+  máximo e inyección de fórmulas CSV: sin verificar.
+- Adjunto chat: imagen/video/audio/documento, sin tipos ni tamaño visibles.
+  No se seleccionó ni envió nada.
+- Agente: sin control de subida de documentos, solo texto.
+
+## 3. Roles — PARCIAL (superficie, sin crear miembro)
+
+- Equipo: 1 miembro, Víctor, «Propietario». Alta pide nombre, correo y
+  contraseña temporal ≥10, **sin selector de rol**; sin acciones de
+  editar/desactivar/eliminar/restablecer visibles. Sin sección de
+  Seguridad, segundo factor ni sesiones activas.
+- **HALLAZGO SENSIBLE:** Ajustes > WhatsApp, con sesión propietaria, muestra
+  en claro la URL secreta del webhook y su verify token (valores no
+  reproducidos aquí), con botones de copiar; la página advierte tratarlos
+  como contraseña e indica que no hay App Secret configurado. Crítico
+  confirmar si un miembro no propietario puede entrar a Ajustes: no
+  verificado (no se creó cuenta de prueba).
+
+## Prioridades
+
+1. Cerrar `/register` tras arranque y verificar rechazo en servidor.
+2. Confirmar permisos de miembros frente a Ajustes/secretos WhatsApp;
+   selector de rol y baja/desactivación de miembros.
+3. Sanitizar SVG; límites/validación servidor para CSV y adjuntos.
+4. Segundo factor, recuperación de contraseña y gestión de sesiones.
+
+**Estado checklist:** prueba 1 panel pasa en rutas protegidas con hallazgo
+`/register`; 8/9/12 siguen parciales (roles/subida sin ejecutar en vivo;
+9 límite de intentos no probado en panel). Corrección XSS puente
+(`lib.js` stripHtml) instalada en laptop 12 dic 23:01 CST, contenedor
+iniciado. Pendientes: cupón Ecwid real (7), WhatsApp en vivo (10),
+rotación token Ecwid y secretos `.env` expuestos (13).
