@@ -1,0 +1,19 @@
+# Override lap Vocero: puente Ecwid + Nea fork con herramientas Ecwid.
+# Reemplaza el override anterior (incluye AMBOS servicios, no se pierde el puente).
+services:
+  ecwid-bridge:
+    build: ./ecwid-bridge
+    container_name: vocero-ecwid-bridge-1
+    restart: unless-stopped
+    env_file:
+      - ./ecwid-bridge/.env
+    environment:
+      - ECWID_STORE_ID=34042488
+  nea:
+    build: ./nea-ecwid
+    image: makeupstore/nea-ecwid:local
+    environment:
+      ECWID_BRIDGE_URL: http://ecwid-bridge:8787
+      BRIDGE_API_KEY: ${BRIDGE_API_KEY:?Falta BRIDGE_API_KEY en C:\vocero-pruebas\.env}
+    depends_on:
+      - ecwid-bridge

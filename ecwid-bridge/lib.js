@@ -25,15 +25,42 @@ function stripHtml(html) {
     .trim();
 }
 
+// Singular aproximado en español: agendas->agenda, flores->flor, luces->luz.
+function raizPalabra(palabra) {
+  const w = String(palabra || '');
+  if (w.length > 4 && w.endsWith('ces')) return w.slice(0, -3) + 'z';
+  if (w.length > 4 && /(les|res|nes|des)$/.test(w)) return w.slice(0, -2);
+  if (w.length > 3 && w.endsWith('s')) return w.slice(0, -1);
+  return w;
+}
+
+// Consulta canónica: singular y sin duplicados («agendas agendas» -> [agenda]).
+// Caso real 12 dic 2026: /v1/search corrió, Nea respondió sin LLM, pero cero
+// resultados porque el catálogo dice «Agenda ...» en singular.
+function normalizarConsulta(texto) {
+  const vistas = new Set();
+  const palabras = [];
+  for (const w of normalize(texto).split(/\s+/).filter(Boolean)) {
+    const raiz = raizPalabra(w);
+    if (raiz && !vistas.has(raiz)) { vistas.add(raiz); palabras.push(raiz); }
+  }
+  return palabras;
+}
+
 // Puntaje de un producto frente a las palabras buscadas.
 // 1000 = SKU exacto · 100 = todas las palabras en el nombre · 50 = alguna palabra · 0 = nada.
-function scoreProduct(producto, palabras) {
-  const nombre = producto.nombreNorm || '';
+function scoreProduct(producto, palabrasCrudas) {
+  const palabras = normalizarConsulta((palabrasCrudas || []).join(' '));
+  if (!palabras.length) return 0;
+  const nombre = normalize(producto.nombreNorm || producto.nombre || '');
+  const destino = nombre.split(/\s+/).filter(Boolean).map(raizPalabra);
   const sku = normalize(producto.sku || '');
   const consulta = palabras.join(' ');
   if (sku && (sku === consulta || sku === palabras.join(''))) return 1000;
-  if (palabras.every((w) => nombre.includes(w))) return 100;
-  if (palabras.some((w) => nombre.includes(w))) return 50;
+  // Parcial por prefijo: agenda/agen encuentra Agenda; agenda 2027 exige ambas.
+  const coincide = (w) => destino.some((d) => d.startsWith(w) || (d.length >= 3 && w.startsWith(d)));
+  if (palabras.every(coincide)) return 100;
+  if (palabras.some(coincide)) return 50;
   return 0;
 }
 
@@ -85,20 +112,14 @@ function detalleProducto(p) {
   return base;
 }
 
-// Recorta un pedido de Ecwid a solo lo que el agente necesita para dar seguimiento.
+// Recorta un pedido a SOLO estado y guía (endurecimiento 12 dic 2026).
+// Nunca devuelve nombre, correo, total ni productos del cliente al modelo:
+// el teléfono lo propone el modelo y no debe servir para extraer datos personales.
 function slimOrder(o) {
   return {
-    numero: o.orderNumber,
-    fecha: o.createDate,
-    total: o.total,
     estadoPago: o.paymentStatus,
     estadoEnvio: o.fulfillmentStatus,
     guia: o.trackingNumber || '',
-    productos: (o.items || []).map((i) => ({
-      nombre: i.name,
-      cantidad: i.quantity,
-      precio: i.price,
-    })),
   };
 }
 
@@ -122,6 +143,8 @@ function cuponVigente(c) {
 
 module.exports = {
   normalize,
+  raizPalabra,
+  normalizarConsulta,
   stripHtml,
   scoreProduct,
   phoneVariants,

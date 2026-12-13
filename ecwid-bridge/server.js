@@ -6,8 +6,10 @@
 'use strict';
 
 const http = require('node:http');
+const crypto = require('node:crypto');
 const {
   normalize,
+  normalizarConsulta,
   scoreProduct,
   phoneVariants,
   slimProduct,
@@ -28,8 +30,22 @@ if (!TOKEN) {
   console.error('FALTA ECWID_TOKEN. Crea ecwid-bridge/.env con el token (ver README.md).');
   process.exit(1);
 }
+// Endurecimiento (12 dic 2026): la clave interna es OBLIGATORIA.
+// Sin BRIDGE_API_KEY el puente no arranca; nunca sirve /v1/* sin clave.
+if (!BRIDGE_KEY || BRIDGE_KEY.length < 16) {
+  console.error('FALTA BRIDGE_API_KEY (mínimo 16 caracteres). El puente no arranca sin clave interna.');
+  process.exit(1);
+}
 
-const BASE = `https://app.ecwid.com/api/v3/${STORE_ID}`;
+function claveValida(recibida) {
+  const a = Buffer.from(String(recibida || ''));
+  const b = Buffer.from(BRIDGE_KEY);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+// ECWID_BASE_URL solo existe para pruebas HTTP locales con un Ecwid simulado;
+// en producción no se define y se usa la API oficial.
+const BASE = process.env.ECWID_BASE_URL || `https://app.ecwid.com/api/v3/${STORE_ID}`;
 
 // ---------- cliente Ecwid (solo GET) ----------
 async function ecwid(path) {
@@ -101,6 +117,11 @@ async function obtenerDetalle(id) {
   const cached = detalleCache.get(id);
   if (cached && ahora - cached.at < 60 * 1000) return cached.data;
   const p = await ecwid(`/products/${id}`);
+  if (!p || p.enabled !== true) {
+    const err = new Error('producto_no_encontrado');
+    err.status = 404;
+    throw err;
+  }
   const data = detalleProducto(p);
   detalleCache.set(id, { data, at: ahora });
   return data;
@@ -116,12 +137,10 @@ async function pedidosPorTelefono(telefono) {
     const lista = (pedidos.items || [])
       .slice()
       .sort((a, b) => new Date(b.createDate) - new Date(a.createDate));
-    return {
-      cliente: { id: cliente.id, nombre: cliente.name || '', email: cliente.email || '' },
-      pedidos: lista.map(slimOrder),
-    };
+    // Solo estado y guía: sin nombre, correo ni id del cliente.
+    return { pedidos: lista.map(slimOrder) };
   }
-  return { cliente: null, pedidos: [] };
+  return { pedidos: [] };
 }
 
 // ---------- límite de peticiones (protección simple) ----------
@@ -172,8 +191,8 @@ const server = http.createServer(async (req, res) => {
 
     if (!ruta.startsWith('/v1/')) return responder(res, 404, { ok: false, error: 'ruta_no_existe' });
 
-    // Clave interna: si BRIDGE_API_KEY está configurada, se exige en /v1/*.
-    if (BRIDGE_KEY && req.headers['x-bridge-key'] !== BRIDGE_KEY) {
+    // Clave interna obligatoria en todo /v1/* (el arranque ya exige BRIDGE_API_KEY).
+    if (!claveValida(req.headers['x-bridge-key'])) {
       return responder(res, 401, { ok: false, error: 'no_autorizado' });
     }
     if (!limiteOk()) return responder(res, 429, { ok: false, error: 'demasiadas_peticiones' });
@@ -182,7 +201,7 @@ const server = http.createServer(async (req, res) => {
     if (ruta === '/v1/search') {
       const q = url.searchParams.get('q') || '';
       const limit = Math.min(Math.max(Number(url.searchParams.get('limit') || 8), 1), 20);
-      const palabras = normalize(q).split(/\s+/).filter(Boolean);
+      const palabras = normalizarConsulta(q);
       if (!palabras.length) return responder(res, 400, { ok: false, error: 'falta_q' });
       const cat = await obtenerCatalogo();
       const scored = [];
@@ -193,7 +212,7 @@ const server = http.createServer(async (req, res) => {
       scored.sort((a, b) => b.s - a.s);
       return responder(res, 200, {
         ok: true,
-        consulta: q,
+        consulta: palabras.join(' '),
         resultados: scored.slice(0, limit).map((x) => x.p),
       });
     }
@@ -209,7 +228,7 @@ const server = http.createServer(async (req, res) => {
     const mSku = ruta.match(/^\/v1\/product\/sku\/([A-Za-z0-9\-_]+)$/);
     if (mSku) {
       const data = await ecwid(`/products?sku=${encodeURIComponent(mSku[1])}`);
-      const p = (data.items || [])[0];
+      const p = (data.items || []).find((x) => x && x.enabled === true);
       if (!p) return responder(res, 404, { ok: false, error: 'producto_no_encontrado' });
       return responder(res, 200, { ok: true, producto: detalleProducto(p) });
     }
@@ -241,6 +260,9 @@ const server = http.createServer(async (req, res) => {
 
     return responder(res, 404, { ok: false, error: 'ruta_no_existe' });
   } catch (e) {
+    if (e && e.status === 404) {
+      return responder(res, 404, { ok: false, error: 'producto_no_encontrado' });
+    }
     // 401/403 de Ecwid = token inválido o sin permisos: no se imprime el token, solo el aviso.
     if (e && (e.status === 401 || e.status === 403)) {
       console.error('Ecwid devolvió 401/403: revisa el token y los permisos (solo lectura).');
@@ -254,7 +276,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
+if (require.main === module) server.listen(PORT, () => {
   console.log(`ecwid-bridge escuchando en puerto ${PORT} (tienda ${STORE_ID})`);
   // Calienta el catálogo en segundo plano para que la primera búsqueda sea rápida.
   refrescarCatalogo().catch((e) => {
@@ -263,3 +285,5 @@ server.listen(PORT, () => {
 });
 
 process.on('SIGTERM', () => server.close(() => process.exit(0)));
+
+module.exports = { server };

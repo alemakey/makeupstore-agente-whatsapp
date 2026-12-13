@@ -1,0 +1,35 @@
+# Contexto auditoría Claude — EC1836 / Vocero MakeUpStore
+Fecha: 12 de diciembre de 2026, tarde (corte ~19:31 CST). Entrega EC1836: 13 dic 2026 11:59. Solo hechos verificados; no afirmar éxito no probado. Paquete subido a Drive 19:30-19:31 CST conservando IDs/enlaces; 17/17 verificados por tamaño y MD5 contra local.
+
+## Qué cambió hoy (12 dic tarde)
+- Instalación limpia en otra laptop (HP EliteBook 850 G5, solo C:): Vocero 2.14.1 en C:\vocero-pruebas, 4 contenedores healthy, Groq «Otro compatible» qwen/qwen3.8-27b conexión correcta, agente Asistente de MakeUpStore encendido, Laboratorio Score 71.
+- Meta registrado/verificado 18:11: número +52 1 33 4942 9617, WABA 1251991209669039, Phone ID 739881572531384, app 2643576359451450, portafolio de Valeria. Token sistema sin caducidad aprobado por Valeria; acceso total a WABA asignado; suscripción manual con override al túnel rápido nuevo, success true, GET subscribed_apps verificado.
+- WhatsApp real 18:13: contestó, pero en inglés y afirmando agendas sin consultar Ecwid. Regla español de México guardada; respuestas posteriores en español verificadas en bandeja (18:21 Estafeta, revisado 18:39).
+- Puente Ecwid endurecido desplegado en la laptop: app nueva «Vocero MakeUpStore» solo lectura (read_orders, read_catalog), sin tocar demás apps/tokens; BRIDGE_API_KEY obligatoria; /v1/order solo estado+guía sin datos cliente; desactivados 404. Catálogo cargó 18:52 sin 403.
+- Fork Nea con herramientas: buscar_producto_ecwid y consultar_pedido_ecwid (teléfono de la conversación, nunca del modelo). Panel Vocero no trae sección Herramientas; por eso fork.
+- Error provider: primera prueba agendas 18:52 pausó IA. Causa: Nea mandaba extra_body.provider estilo OpenRouter; Groq 400 «property 'provider' is unsupported». Corregido: reintento sin provider y sin reasoning, apagado pegajoso. Tests locales 41/41.
+- Agendas inventadas 18:58: agente dio $98/$100/$105/$118 sin enlace. Logs: cero GET /v1/search; modelo ignoró tool_choice auto. Ecwid real verificado por API: Agenda flores 2027 $45 stock 10, Agenda Broche 2027 $45 stock 7, ambas activas con enlace.
+- Corrección: búsqueda Ecwid obligatoria antes del LLM, respuesta autoritativa nombre/precio/stock/enlace solo activos con stock; guía obligatoria implementada igual. Tests locales: ecwid 13/13, regresiones 50/50 y 26/26. Guía sin prueba real WhatsApp.
+- 19:06: búsqueda obligatoria sí corrió (GET /v1/search?q=agendas 200), pero Groq 429 OTPM límite 1000 solicitado 1320 al redactar; IA pausada, sin respuesta. Corrección en curso: respuesta directa desde puente sin LLM + cap max_tokens; pendiente de prueba real. NO afirmar respuesta Ecwid correcta por WhatsApp todavía.
+- Túnel: sigue rápido Cloudflare; URL cambia al reiniciar/hibernar y hay que registrar override otra vez. Manual túnel fijo escrito (dominio aparte en Cloudflare, no tocar DNS HostGator de makeupstoremx.com ni correo): MANUAL-TUNEL-FIJO-Y-NEA-ECWID.md. Sin implementar.
+- Seguridad: token Ecwid de la app Vocero expuesto en capturas 18:29, 18:49 y 18:50; rotar tras estabilizar, actualizando solo ecwid-bridge/.env, sin tocar otras apps. No reproducir token.
+- Firma 1.4: sin confirmar, sin firma visible en corregido ni respaldo; fecha exacta pendiente.
+- Sucursal histórica 2.12.2 sigue sin publicar respuestas; operación con clientes no inicia; E5832 sin operación medida.
+
+## Estado paquete EC1836
+- 13 documentos locales actualizados 12 dic tarde con nota de estado completa (1.1, 1.3, 2.1, 2.2, 2.3, 2.4, 3.1, 3.2, 3.3, 3.4, 4.2, 4.3, 4.4) en paquete-entrega-oficial-actualizado-2026-12-03; frases vencidas «reprueba pendiente» y «puente no desplegado» corregidas en tablas. Respaldo previo en hidden_files/respaldo-paquete-antes-actualizacion-2026-12-12-tarde.
+- 1.2 y 1.4 sin nota nueva (1.4 espera firma/fecha).
+- Subido a Drive 12 dic 19:30-19:31 CST por orden de Víctor, conservando IDs/enlaces; 17/17 archivos verificados tamaño+MD5. Carpeta: https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2
+- Evidencia: capturas manual 01–55, PDF bandeja/agente/regla/IA/Laboratorio 18:39, PDF error 18:52, foto WhatsApp agendas inventadas 18:58, captura error proveedor 19:06.
+- Pendientes auditoría conocidos: firma/fecha 1.4, capacitación/acta firmas, respaldo/restauración C-09 sin probar, E5832 sin datos, Docker Desktop v4.90.0 sin verificar en documentos, historial Git con correos personales, repo Nea fork sin subir, puente commit local sin push.
+
+## Preguntas para Claude
+1. ¿La nota honesta de estado en los 13 documentos ayuda o resta puntos frente a evaluador?
+2. ¿Qué falta mínimo antes de entrega 13 dic 11:59 para acercarse a 94/100 sin inventar?
+3. Riesgos de afirmar puente desplegado sin respuesta WhatsApp correcta probada.
+
+## Actualización 19:14-19:31 CST
+- Nea/puente pulidos: singular/plural y deduplicación (`agendas agendas` -> `agenda`), respuestas deterministas MakeUpStore sin LLM para envío, sucursal/horario, mayoreo, mínimo online, pago sin inventar datos, reclamos/daños sin prometer reembolso, humano y sí/no. Tests locales Nea 59/59, puente 21/21 y HTTP 10/10.
+- Vocero configurado y verificado en panel: español México, Ecwid obligatorio producto/precio/stock/enlace/guía, no inventar, datos tienda, garantía video, daño paquetería sin prometer, reclamos a persona.
+- ZIP Nea y ZIP puente entregados; prueba WhatsApp agendas $45/$45 con enlaces y guía aún pendiente tras instalar ambos ZIP en laptop. No afirmar éxito vivo.
+- Repo/manual/contexto revisados sin tokens reales; solo placeholders. Repo local con cambios sin commit/push en puente e instrucciones; Nea fork en ZIP, no en GitHub.

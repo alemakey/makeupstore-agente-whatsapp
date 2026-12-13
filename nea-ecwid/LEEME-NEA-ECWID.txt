@@ -1,0 +1,91 @@
+NEA CON HERRAMIENTAS ECWID — lap Vocero (C:\vocero-pruebas)
+
+Ya hecho antes: puente ecwid-bridge corriendo con token Ecwid solo lectura
+en ecwid-bridge\.env y BRIDGE_API_KEY larga en ese mismo archivo.
+
+1. Extraer este ZIP en C:\vocero-pruebas
+   Quedan: nea-ecwid\ y docker-compose.override.yml (nuevo, incluye puente + Nea).
+   Si pide reemplazar docker-compose.override.yml: Sí.
+
+2. Abrir C:\vocero-pruebas\.env y agregar UNA línea con la MISMA clave
+   BRIDGE_API_KEY que ya está en ecwid-bridge\.env:
+   BRIDGE_API_KEY=<la misma clave del puente>
+   Guardar. No pegar esa clave en chat ni capturas.
+
+3. PowerShell:
+   cd C:\vocero-pruebas
+   docker compose up -d --build nea ecwid-bridge
+   docker compose ps
+   docker compose logs nea --tail 50
+
+4. Verificar: nea y ecwid-bridge en Up/healthy. Panel Vocero Agente:
+   Nea en línea.
+
+5. Prueba WhatsApp al número del agente:
+   "Hola, ¿tienen agendas 2027 y cuánto cuestan?"
+   Debe responder en español con precio/existencia de Ecwid, sin inventar.
+   Luego: "¿Cuál es la guía de mi pedido?"
+   Debe dar solo estado y guía de esa conversación.
+
+Rollback: borrar nea-ecwid\ y restaurar override anterior solo-puente,
+luego docker compose up -d nea (vuelve imagen oficial).
+
+ACTUALIZACION 12 dic 2026 — error Groq 400 "property 'provider' is unsupported":
+app/llm.py ya no reintenta con `provider`: ante ese rechazo lo apaga entero
+y reintenta sin el (ruta CRM y directa, tambien nota de voz). Si ya tenias
+esto instalado, basta reemplazar nea-ecwid\app\llm.py y reconstruir solo nea:
+   docker compose up -d --build nea
+
+
+ACTUALIZACION 12 dic 2026 — agendas inventadas sin consultar Ecwid:
+El modelo no llamo GET /v1/search e invento $98/$100/$105/$118.
+Ahora buscar_producto_ecwid corre ANTES del LLM cuando el mensaje pregunta
+producto/precio/stock/disponibilidad (tambien un "si" tras esa consulta).
+Solo salen productos activos, enStock, cantidad > 0 y con enlace; la
+respuesta final de precios/stock/enlaces es autoritativa desde Ecwid.
+Si Ecwid viene vacio o falla, no inventa y ofrece confirmar con el equipo.
+Si ya tenias esto instalado, reemplaza estos 3 archivos desde el ZIP nuevo:
+   nea-ecwid\app\ecwid.py
+   nea-ecwid\app\tools.py
+   nea-ecwid\app\turn.py
+y reconstruye solo Nea:
+   cd C:\vocero-pruebas
+   docker compose up -d --build nea
+   docker compose ps
+   docker compose logs nea ecwid-bridge --tail 80
+Prueba: "¿Tienen agendas 2027 y cuánto cuestan?"
+Esperado con datos verificados 12 dic: Agenda flores 2027 $45 (quedan 10)
+y Agenda Broche 2027 $45 (quedan 7), cada una con su enlace Ecwid.
+En logs debe verse GET /v1/search en ecwid-bridge.
+
+ACTUALIZACION 12 dic 2026 (noche) — guia obligatoria + catalogo sincronizado:
+- Pedido/guia: si el cliente pregunta por SU pedido, guia o rastreo,
+  consultar_pedido_ecwid corre ANTES del LLM con el telefono de la
+  conversacion (nunca uno que diga el modelo) y la respuesta de estado/guia
+  es autoritativa en espanol. Vacio o fallo: no inventa guia, ofrece equipo.
+- Catalogo/RAG ligero: el puente ya sincroniza el catalogo activo completo
+  en memoria (cache 15 min, CACHE_MINUTOS) y busca en local; precio/stock/
+  enlace salen de esa copia fresca y la guia se consulta en vivo a Ecwid.
+  No hace falta base vectorial para 359 productos activos.
+- Reglas: espanol siempre en respuestas Ecwid; sin inventar precio, stock,
+  enlace ni guia; solo activos con stock y enlace.
+Pruebas tras actualizar:
+  1) "¿Tienen agendas 2027 y cuánto cuestan?" -> $45/$45 con enlaces,
+     logs GET /v1/search.
+  2) "¿Cuál es la guía de mi pedido?" -> estado + guia reales del numero
+     que escribe, logs GET /v1/order. Sin pedido: lo dice, no inventa.
+
+
+ACTUALIZACION 12 dic 2026 noche — Groq 429 OTPM:
+La busqueda Ecwid si corrio (GET /v1/search 200) pero Groq rechazo la
+llamada al LLM: 429 output tokens per minute, limit 1000, requested 1320,
+y la IA se pauso sin contestar.
+Ahora: si la herramienta Ecwid obligatoria (producto o guia) resuelve,
+la respuesta autoritativa sale SIN llamar al LLM. Y las llamadas al LLM
+con Groq llevan max_tokens=800 (directo desde el inicio; detras del CRM,
+ante el 429 OTPM se pone pegajoso y reintenta sin gastar reintentos).
+Reemplaza tambien: nea-ecwid\app\llm.py (ademas de ecwid/tools/turn).
+
+Corrección 12 dic 2026 noche: «agendas agendas» se normaliza a «agenda» (singular, sin duplicados, coincidencia parcial) en Nea y puente; antes /v1/search corría y Nea respondía sin LLM, pero cero resultados.
+
+MakeUpStore determinista: envío, sucursal/horarios, mayoreo, mínimo online, pago, recoger, reclamos sin prometer, humano y sí/no seguimiento; errores dictado lave/embio/orario/malloreo/gia/rembolso. Producto/guía siguen Ecwid en vivo.

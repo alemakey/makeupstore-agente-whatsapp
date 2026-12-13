@@ -4,6 +4,7 @@
 
 const {
   normalize,
+  normalizarConsulta,
   scoreProduct,
   phoneVariants,
   slimProduct,
@@ -33,6 +34,12 @@ check('SKU exacto = 1000', scoreProduct(prod, ['09120']) === 1000);
 check('todas las palabras = 100', scoreProduct(prod, ['cortina', 'luz']) === 100);
 check('alguna palabra = 50', scoreProduct(prod, ['cortina', 'zapatos']) === 50);
 check('sin coincidencia = 0', scoreProduct(prod, ['zapatos']) === 0);
+// Regresión 12 dic 2026: «agendas agendas» no encontraba «Agenda flores 2027»
+const agenda = slimProduct({ id: 2, sku: '09150', name: 'Agenda flores 2027 color se envía surtido', price: 45, quantity: 10, inStock: true, enabled: true, url: 'https://makeupstoremx.com/products/agenda' });
+check('consulta deduplica y singulariza', normalizarConsulta('agendas agendas').join(' ') === 'agenda');
+check('agendas agendas encuentra Agenda singular', scoreProduct(agenda, ['agendas', 'agendas']) === 100);
+check('agendas 2027 encuentra Agenda 2027', scoreProduct(agenda, ['agendas', '2027']) === 100);
+check('parcial agen encuentra Agenda', scoreProduct(agenda, ['agen']) === 100);
 check('slimProduct marca enStock', prod.enStock === true && prod.precio === 55);
 
 // phoneVariants genera las formas para buscar al cliente
@@ -58,7 +65,7 @@ const ped = slimOrder({
   paymentStatus: 'PAID', fulfillmentStatus: 'SHIPPED', trackingNumber: '5056646184',
   items: [{ name: 'Termo', quantity: 2, price: 115 }],
 });
-check('pedido recortado', ped.numero === 12283 && ped.guia === '5056646184' && ped.productos[0].cantidad === 2);
+check('pedido solo estado y guía', ped.guia === '5056646184' && ped.estadoPago === 'PAID' && ped.estadoEnvio === 'SHIPPED' && !('numero' in ped) && !('total' in ped) && !('productos' in ped));
 
 // cuponVigente respeta expiración y habilitado
 check('cupón vigente sin expiración', cuponVigente({ enabled: true }) === true);
