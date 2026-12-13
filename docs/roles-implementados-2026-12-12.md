@@ -1,8 +1,7 @@
 # Roles implementados en paquete laptop — 12 dic 2026, 23:53 CST
 
 Parche de roles sobre Vocero 2.14.1 oficial, implementado en clon y
-empaquetado para la laptop temporal. **No aplicado en producción**
-hasta correr el instalador en la laptop y pasar la aceptación.
+empaquetado para la laptop temporal. **Histórico 23:53:** no aplicado entonces; v6 aplicado y verificado en laptop temporal el 13 dic 00:37–00:41 CST.
 
 ## Roles
 

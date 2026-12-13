@@ -15,12 +15,12 @@ Fecha: 12 de diciembre de 2026, tarde (corte ~19:31 CST). Entrega EC1836: 13 dic
 - 19:06: búsqueda obligatoria sí corrió (GET /v1/search?q=agendas 200), pero Groq 429 OTPM límite 1000 solicitado 1320 al redactar; IA pausada, sin respuesta. Corrección en curso: respuesta directa desde puente sin LLM + cap max_tokens; pendiente de prueba real. NO afirmar respuesta Ecwid correcta por WhatsApp todavía.
 - Túnel: sigue rápido Cloudflare; URL cambia al reiniciar/hibernar y hay que registrar override otra vez. Manual túnel fijo escrito (dominio aparte en Cloudflare, no tocar DNS HostGator de makeupstoremx.com ni correo): MANUAL-TUNEL-FIJO-Y-NEA-ECWID.md. Sin implementar.
 - Seguridad: token Ecwid de la app Vocero expuesto en capturas 18:29, 18:49 y 18:50; rotar tras estabilizar, actualizando solo ecwid-bridge/.env, sin tocar otras apps. No reproducir token.
-- Firma 1.4: sin confirmar, sin firma visible en corregido ni respaldo; fecha exacta pendiente.
+- Firma 1.4 (corte histórico tarde): sin confirmar entonces; firmada después el 12 dic por Valeria y Víctor, PDF en Drive.
 - Sucursal histórica 2.12.2 sigue sin publicar respuestas; operación con clientes no inicia; E5832 sin operación medida.
 
 ## Estado paquete EC1836
 - 13 documentos locales actualizados 12 dic tarde con nota de estado completa (1.1, 1.3, 2.1, 2.2, 2.3, 2.4, 3.1, 3.2, 3.3, 3.4, 4.2, 4.3, 4.4) en paquete-entrega-oficial-actualizado-2026-12-03; frases vencidas «repetición de la prueba pendiente» y «puente no desplegado» corregidas en tablas. Respaldo previo en hidden_files/respaldo-paquete-antes-actualizacion-2026-12-12-tarde.
-- 1.2 y 1.4 sin nota nueva (1.4 espera firma/fecha).
+- 1.2 y 1.4 sin nota nueva (1.4 firmada después, 12 dic).
 - Subido a Drive 12 dic 19:30-19:31 CST por orden de Víctor, conservando IDs/enlaces; 17/17 archivos verificados tamaño+MD5. Carpeta: https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2
 - Evidencia: capturas manual 01–55, PDF bandeja/agente/regla/IA/Laboratorio 18:39, PDF error 18:52, foto WhatsApp agendas inventadas 18:58, captura error proveedor 19:06.
 - Pendientes auditoría conocidos: firma/fecha 1.4, capacitación/acta firmas, respaldo/restauración C-09 sin probar, E5832 sin datos, Docker Desktop sin verificar en documentos, historial Git con correos personales, Nea fork y puente subidos a GitHub 12 dic 19:34.
@@ -37,18 +37,18 @@ Fecha: 12 de diciembre de 2026, tarde (corte ~19:31 CST). Entrega EC1836: 13 dic
 - Repo/manual/contexto revisados sin tokens reales; solo placeholders. Repo subido a GitHub; correcciones auditoría Claude aplicadas después (README producción laptop, atribución fork, evidencia).
 
 ## Correcciones auditoría Claude aplicadas
-- README estado verdadero 12 dic, producción oficial laptop HP C:\vocero-pruebas 2.14.1, sucursal 2.12.2 respaldo apagado.
+- README estado verdadero 12 dic, instalación temporal en laptop HP C:\vocero-pruebas 2.14.1, sucursal 2.12.2 histórica, no producción final.
 - Atribución fork Nea MIT Kevin + modificación Víctor.
 - Conteos pruebas no en repo retirados; puente pruebas en repo.
 - Índice evidencia/Laboratorio preliminar 71 (Groq; no final C-01 a C-10), IA vs determinista, diagramas históricos, token rotar después.
 
 ## Actualización auditoría 12 dic 2026 22:22 CST — estado verificado
 
-- Producción oficial: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 respaldo apagado/no producción.
+- Instalación temporal: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 histórica, no producción final.
 - Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
 - Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), producción no tocada. Tareas diario 20:30 y prueba domingos 21:00 Ready.
-- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, seguridad 1–14 completa, copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
+- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, conector del túnel fijo en sucursal, seguridad restante (`/register`, subidas completas, rotación), copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
 
 
 ## Impacto roles v6 verificados — 13 dic 2026, 00:37–00:41 CST

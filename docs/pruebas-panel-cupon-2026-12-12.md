@@ -107,7 +107,7 @@ que la cierra. Sin secretos ni código de cupón en este documento.
   eliminar/desactivar en la interfaz** — no es desechable desde el
   panel; borrar/desactivar desde backend o rotar su contraseña al
   terminar. No dar cuentas de equipo hasta verificar permisos.
-- **Roles (8) parcial:** no se logró sesión de Miembro (vía segura
+- **Roles (8), histórico de esa ronda: parcial entonces:** no se logró sesión de Miembro (vía segura
   rellenó la cuenta propietaria; intento manual dio «Correo o
   contraseña incorrectos.», mensaje genérico correcto). Sin verificar
   si Miembro ve Ajustes/Equipo o secretos de WhatsApp en claro.
@@ -133,7 +133,7 @@ que la cierra. Sin secretos ni código de cupón en este documento.
   revisar). Un formulario prueba4 se preparó sin crear y se descartó:
   no existe. La contraseña de prueba3 quedó expuesta en chat (valor
   no reproducido en ningún documento): cuenta comprometida, a borrar.
-- **Roles (8) e intentos (9) siguen parciales:** nunca hubo sesión de
+- **Roles (8) e intentos (9), histórico de esa ronda: seguían parciales entonces:** nunca hubo sesión de
   Miembro; sin verificar si Miembro ve Ajustes/Equipo o secretos de
   WhatsApp en claro; 5 intentos controlados sin ejecutar. El mensaje
   de error genérico es correcto.

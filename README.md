@@ -11,14 +11,14 @@
 ![Ecwid](https://img.shields.io/badge/Ecwid-API-ff5a5f?style=for-the-badge)
 ![EC1836 CONOCER](https://img.shields.io/badge/EC1836-CONOCER-8B0000?style=for-the-badge)
 
-> Agente WhatsApp MakeUpStore. **Producción oficial 12 dic 2026: laptop HP EliteBook 850 G5, C:\vocero-pruebas, Vocero 2.14.1, número +52 1 33 4942 9617 registrado ahí, Groq qwen/qwen3.8-27b, puente Ecwid desplegado.** Contestó WhatsApp real 12 dic 18:13 en inglés sin Ecwid y después en español verificado 18:21/18:39. Sucursal C:\Windows\System32\vocero 2.12.2 = respaldo apagado/no producción. Agendas Ecwid correctas verificadas 21:18; guía solo último pedido enviado verificada 22:03 y reclamo con contexto 22:04.
+> Agente WhatsApp MakeUpStore. **Instalación temporal 12–13 dic 2026: laptop HP EliteBook 850 G5, C:\vocero-pruebas, Vocero 2.14.1, número +52 1 33 4942 9617 registrado ahí, Groq qwen/qwen3.8-27b, puente Ecwid desplegado.** Contestó WhatsApp real 12 dic 18:13 en inglés sin Ecwid y después en español verificado 18:21/18:39. Sucursal C:\Windows\System32\vocero 2.12.2 = histórica, no producción final. Agendas Ecwid correctas verificadas 21:18; guía solo último pedido enviado verificada 22:03 y reclamo con contexto 22:04.
 >
 > Proyecto para la certificación **EC1836** «Creación de soluciones tecnológicas con Inteligencia Artificial en la modernización digital de la MiPyME» (CONOCER).
 
 **Consultor:** Víctor Alfonso Martínez Reyna — Consultor de IA ·
 **MiPyME:** MakeUpStore México ·
 **Fecha de este documento:** 12 de diciembre de 2026 ·
-**Versión producción oficial:** Vocero 2.14.1, fork Nea Ecwid (base Nea 2.0.2), Groq `qwen/qwen3.8-27b`; sucursal 2.12.2 respaldo apagado ·
+**Versión instalación temporal:** Vocero 2.14.1, fork Nea Ecwid (base Nea 2.0.2), Groq `qwen/qwen3.8-27b`; sucursal 2.12.2 histórica, no producción final ·
 **Repositorio:** público, https://github.com/alemakey/makeupstore-agente-whatsapp
 
 ---
@@ -27,7 +27,7 @@
 
 | Parte | Estado |
 |---|---|
-| Producción oficial: laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, número registrado ahí | ✅ Hecho 12 dic |
+| Instalación temporal: laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, número registrado ahí | ✅ Hecho 12 dic |
 | Proveedor de IA vigente: Groq `qwen/qwen3.8-27b`, conexión probada correcta y guardada como Activa | ✅ Conectado; **no prueba que el agente conteste** |
 | Proveedor anterior: Ollama local `gemma3:4b` | Histórico; ya no es el proveedor vigente |
 | Agente configurado (Asistente de MakeUpStore, instrucciones, saludo, base de conocimiento) | ✅ Hecho |
@@ -37,9 +37,9 @@
 | **Respuesta real del agente por WhatsApp** | ✅ Contestó 12 dic 18:13 y en español después; agendas Ecwid correctas 21:18; guía solo último pedido 22:03; reclamo con contexto 22:04 |
 | Puente Ecwid | ✅ Desplegado en laptop, catálogo cargó 18:52; pruebas en repo `ecwid-bridge/test-local.js` + `test-http.js` |
 | Laboratorio | Corrida preliminar Score 71 en instalación limpia 2.14.1 con Groq (12 dic); no es resultado final C-01 a C-10 |
-| Pruebas de seguridad 1–14 | 🟡 Copia 12 dic 22:55: 9 pasan, 4 parciales, 13 repo ok/rotación pendiente |
+| Pruebas de seguridad 1–14 | 🟡 9 pasan en copia; cupón 7, roles 8 e intentos 9 cerrados después con hallazgos; parciales: `/register`, subidas completas y rotación |
 | Respaldo/restauración C-09 | ✅ Verificado 12 dic 22:21, 52 tablas |
-| Túnel con nombre / VPS 24 h | ⏳ Pendiente |
+| Túnel fijo `vocero.makeupstoremx.com` creado e inactivo; conector pendiente en sucursal | 🟡 |
 | Operación real de semanas (rendimiento, retroalimentación, optimización, cierre) | ⏳ Pendiente (Elemento 4) |
 
 > **Estado honesto:** sucursal 2.12.2 nunca publicó respuestas (11 dic). En laptop 2.14.1 sí hubo respuestas reales 12 dic, con errores documentados (inglés/agendas inventadas/provider/429/agendas agendas). La respuesta Ecwid de agendas con enlaces quedó verificada 21:18; a las 21:37 la guía ya consultó Ecwid y no encontró pedidos de ese WhatsApp.
@@ -48,7 +48,7 @@
 
 - **Modelo IA (Groq qwen/qwen3.8-27b):** conversación general no cubierta por reglas, con instrucciones español de México/no inventar.
 - **Código determinista sin LLM:** producto/precio/stock/enlace y guía/rastreo salen de Ecwid en vivo vía puente (búsqueda obligatoria antes del LLM, respuesta autoritativa); envío, sucursal/horario, mayoreo, mínimo online, pago sin inventar datos, reclamos/daños sin prometer reembolso, humano y sí/no usan plantillas verificadas. Motivo: no inventar precios, stock, enlaces ni guías.
-- **Diagramas:** los 3 Archify son históricos etapa Ollama, pendientes de regenerar; no son arquitectura vigente.
+- **Diagramas:** los 3 Archify son históricos etapa Ollama; los vigentes Gemini 12 dic están insertados en Drive 1.3/2.4/3.2.
 - **Token Ecwid:** expuesto en capturas 12 dic 18:29/18:49/18:50 (no en repo); rotar después de estabilizar demo actualizando solo `ecwid-bridge/.env`.
 - **Evidencia:** índice en [`docs/evidencia-indice.md`](docs/evidencia-indice.md).
 - **Matriz EC1836:** [`docs/matriz-ec1836.md`](docs/matriz-ec1836.md). **Cierre documental:** [`docs/cierre-documental-ec1836-2026-12-12.md`](docs/cierre-documental-ec1836-2026-12-12.md). **Plantillas acta/capacitación:** [`docs/plantillas-acta-capacitacion-ec1836.md`](docs/plantillas-acta-capacitacion-ec1836.md).
@@ -68,11 +68,11 @@ Entregables oficiales en Google Drive (pública, cualquiera con el enlace puede 
 | 1.3 Propuesta | Diagramas actualizados Gemini 12 dic 2026 insertados en anexo 1.3/2.4/3.2 (Drive); ver `docs/diagramas-gemini-2026-12-12.md` | ✅ Diagramas actualizados | [Ver en Drive](https://docs.google.com/document/d/1RsFkqea72tNalm0BJfV70AFt6VMIweFw/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 1.4 Propuesta autorizada | PDF firmado en Drive (no en GitHub: el conector de subida solo admite UTF-8, no binarios; cualquiera con el enlace puede verlo) | ✅ Firmada por Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026 | [PDF firmado](https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk) · [DOCX](https://docs.google.com/document/d/1yTsyd19SUBWbXNg_lpOoYv7LQlROR_sh/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.1 Entorno de desarrollo | Estructura, `ecwid-bridge/package.json`, `docs/manuales/manual-instalacion.md`, `.env.example` | ✅ Hecho | [Ver en Drive](https://docs.google.com/document/d/1_JNFxT2fsEyKRXkkeJMSzzVi991cd-6J/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 2.2 Solución funcionando | Panel, agente, WhatsApp, capturas en `capturas/` | 🟡 Parcial: Nea publica respuestas reales en laptop 2.14.1 (12 dic); falta seguridad 1–14 en panel/en vivo (copia corrida) y operación medida | [Ver en Drive](https://docs.google.com/document/d/1NkKST7BRm46NFXb_6GVA6Cu8DcT3Azy2/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 2.2 Solución funcionando | Panel, agente, WhatsApp, capturas en `capturas/` | 🟡 Parcial: Nea publica respuestas reales en laptop 2.14.1 (12 dic); falta seguridad restante: `/register`, subidas completas y rotación y operación medida | [Ver en Drive](https://docs.google.com/document/d/1NkKST7BRm46NFXb_6GVA6Cu8DcT3Azy2/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.3 Informe de pruebas | `docs/informe-pruebas.md` | ⏳ Parcial (resultados reales + pendientes sin inventar) | [Ver en Drive](https://docs.google.com/document/d/13V3VRVRwySapueAX9PDKZkSKwgSUqPXR/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 2.4 Documentación técnica | Esta sección + `docs/instalacion-local.md` + diagrama histórico de arquitectura (etapa Ollama) | ⏳ Parcial: parámetros del modelo pendientes de verificar; diagrama pendiente de regenerar con Groq y el estado actual de Nea | [Ver en Drive](https://docs.google.com/document/d/13KjfSyRq-vYSZ6RQ-HH44fxAbg-EItyr/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 3.1 Puesta en producción | Instalación en la PC, capturas en `capturas/` | 🟡 Parcial: respuesta real y C-09 verificados; falta seguridad 1–14 en panel/en vivo (copia corrida) | [Ver en Drive](https://docs.google.com/document/d/1imFzod_FEqOlnk24gKDkKzZZS51w5oOg/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 3.2 Documentación de implementación | Esta sección + diagrama histórico de infraestructura (etapa Ollama) + respaldo | ⏳ Parcial: diagrama pendiente de regenerar con Groq y el estado actual de Nea | [Ver en Drive](https://docs.google.com/document/d/1tTSwT_XwP-5jPGD-ok7gpGCSwQALs06v/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 2.4 Documentación técnica | Esta sección + `docs/instalacion-local.md` + diagramas Gemini actualizados 12 dic (Drive 2.4) | ⏳ Parcial: parámetros del modelo pendientes de verificar; diagramas vigentes insertados; falta validarlos contra instrumento ECE/OC | [Ver en Drive](https://docs.google.com/document/d/13KjfSyRq-vYSZ6RQ-HH44fxAbg-EItyr/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 3.1 Puesta en producción | Instalación en la PC, capturas en `capturas/` | 🟡 Parcial: respuesta real y C-09 verificados; falta seguridad restante: `/register`, subidas completas y rotación | [Ver en Drive](https://docs.google.com/document/d/1imFzod_FEqOlnk24gKDkKzZZS51w5oOg/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 3.2 Documentación de implementación | Esta sección + diagramas Gemini actualizados 12 dic (Drive 3.2) + respaldo | ⏳ Parcial: diagramas vigentes insertados; falta validarlos contra instrumento ECE/OC | [Ver en Drive](https://docs.google.com/document/d/1tTSwT_XwP-5jPGD-ok7gpGCSwQALs06v/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.3 Capacitación | Manuales en `docs/manuales/` | ⏳ Materiales listos, sesión por hacer | [Reporte](https://docs.google.com/document/d/1_Ka9GeX4GxJrjEJ7Y7v1jKajsxxsd_ap/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) · [Láminas](https://docs.google.com/presentation/d/1fim4Htht7uF2X-hTRqr8kYBiP9QP1p8z/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.4 Acta final | Formato en el paquete oficial, sin firmar | ⏳ Pendiente | [Ver en Drive](https://docs.google.com/document/d/1lvsrVW7bIAchIDm6Nj3Ajmhq_j5kKv75/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 4.1 Informe de rendimiento | Requiere operación real | ⏳ Pendiente | [Ver en Drive](https://docs.google.com/spreadsheets/d/1dHDorF7W5Yn3EpujWpcBsP3UCB_cFElK/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
@@ -88,7 +88,7 @@ Entregables oficiales en Google Drive (pública, cualquiera con el enlace puede 
 Cliente por WhatsApp (+52 1 33 4942 9617)
         │  API oficial de WhatsApp (Meta)
         ▼
-Túnel Cloudflare (rápido ahora; VPS con URL fija en Fase 2)
+Túnel Cloudflare (rápido en laptop temporal; fijo creado, conector pendiente en sucursal)
         ▼
 Caddy (80/443) → Vocero app (Next.js, :3000 interno)
         │                 │
@@ -99,15 +99,15 @@ Caddy (80/443) → Vocero app (Next.js, :3000 interno)
         │                 Groq — qwen/qwen3.8-27b (antes Ollama gemma3:4b)
         │                       Nea fork Ecwid: búsqueda/guía obligatorias antes del LLM
         │
-        └─ ecwid-bridge (Node.js, :8787) — desplegado en laptop producción
+        └─ ecwid-bridge (Node.js, :8787) — desplegado en laptop temporal
                                 │  GET a la API de Ecwid (solo lectura)
                                 ▼
                          Ecwid — tienda 34042488 (productos, precios, stock, pedidos, cupones)
 ```
 
-- **Fase 1 (actual):** producción oficial laptop HP `C:\vocero-pruebas` Vocero 2.14.1. Sucursal `C:\Windows\System32\vocero` 2.12.2 = respaldo apagado/no producción.
-- **Fase 2:** agente 24 h en un VPS, pendiente. No se afirma un proveedor definitivo para esa fase en este documento.
-- **PC producción:** HP EliteBook 850 G5, i5-8350U, 8 GB RAM, solo C:. **Respaldo apagado:** DESKTOP-6PKPM9L sucursal.
+- **Fase 1 (actual):** instalación temporal en laptop HP `C:\vocero-pruebas` Vocero 2.14.1. Sucursal `C:\Windows\System32\vocero` 2.12.2 histórica, todavía no producción final.
+- **Producción final:** local en sucursal; migración y conector del túnel fijo pendientes. VPS diferido, no es la producción final decidida.
+- **PC temporal:** HP EliteBook 850 G5, i5-8350U, 8 GB RAM, solo C:. **Respaldo apagado:** DESKTOP-6PKPM9L sucursal.
 
 ---
 
@@ -164,11 +164,11 @@ Caddy (80/443) → Vocero app (Next.js, :3000 interno)
 
 ## Elemento 1 — Diagnóstico y propuesta (contexto, fuera de este repo)
 
-Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (propuesta) y 1.4 (propuesta autorizada) existen en el paquete oficial de la acreditación, no en este repositorio. **La propuesta 1.4 está firmada por Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna el 12 de diciembre de 2026.** PDF firmado verificable en Drive, cualquiera con el enlace lector (MD5 `e110b71164a0db01cdd40cc36a051a20`): https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk No está en GitHub porque la subida por conector solo admite archivos UTF-8, no PDF binarios. Se resumen aquí solo como contexto: la MiPyME es MakeUpStore México (mayoreo desde 1 pieza, Tehuacán, Puebla); la solución propuesta es un agente de WhatsApp a la medida para atender clientes y, consultar catálogo, precios, existencias y guía con el puente Ecwid desplegado. Al 12 dic el agente contestó WhatsApp real; agendas Ecwid correctas 21:18; guía solo último pedido 22:03; reclamo con contexto 22:04. Fase 2 VPS 24 h pendiente.
+Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (propuesta) y 1.4 (propuesta autorizada) existen en el paquete oficial de la acreditación, no en este repositorio. **La propuesta 1.4 está firmada por Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna el 12 de diciembre de 2026.** PDF firmado verificable en Drive, cualquiera con el enlace lector (MD5 `e110b71164a0db01cdd40cc36a051a20`): https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk No está en GitHub porque la subida por conector solo admite archivos UTF-8, no PDF binarios. Se resumen aquí solo como contexto: la MiPyME es MakeUpStore México (mayoreo desde 1 pieza, Tehuacán, Puebla); la solución propuesta es un agente de WhatsApp a la medida para atender clientes y, consultar catálogo, precios, existencias y guía con el puente Ecwid desplegado. Al 12 dic el agente contestó WhatsApp real; agendas Ecwid correctas 21:18; guía solo último pedido 22:03; reclamo con contexto 22:04. Producción final local en sucursal pendiente de migración; VPS diferido.
 
-**Diagrama histórico de la propuesta (producto 1.3, etapa Ollama; pendiente de regenerar con Groq y el estado actual de Nea):**
+**Diagrama histórico Archify de la propuesta (producto 1.3, etapa Ollama; vigente Gemini insertado en Drive 1.3):**
 
-![Diagrama histórico de la propuesta — agente de WhatsApp para MakeUpStore (EC1836 1.3; etapa Ollama, pendiente de regenerar)](diagramas/diagrama-1-3-mejorado.png)
+![Diagrama histórico de la propuesta — agente de WhatsApp para MakeUpStore (EC1836 1.3; etapa Ollama, histórico; vigente en Drive)](diagramas/diagrama-1-3-mejorado.png)
 
 ---
 
@@ -176,21 +176,21 @@ Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (p
 
 **Evidencia en este repo:** la estructura de carpetas (`ecwid-bridge/`, `arranque-un-clic/`, `docs/`, `diagramas/`, `capturas/`), el archivo de dependencias del puente (`ecwid-bridge/package.json`, sin dependencias, Node ≥ 20), las instrucciones de instalación, configuración y ejecución en este README y en `docs/manuales/manual-instalacion.md`, y la plantilla de variables de entorno (`ecwid-bridge/.env.example`, sin valores reales).
 
-**Stack producción oficial:** Docker Desktop + Vocero 2.14.1 (laptop HP, `C:\vocero-pruebas`) + fork Nea Ecwid + PostgreSQL 16 + Caddy + túnel Cloudflare rápido. Sucursal 2.12.2 = respaldo apagado. Proveedor de IA vigente: Groq `qwen/qwen3.8-27b`; Ollama `gemma3:4b` fue el proveedor anterior. `ecwid-bridge` (Node.js) está construido y probado localmente, desplegado en laptop producción 12 dic. Repositorio de la solución: este repo (código propio: puente y scripts) más el repo público de Vocero, que se clona (no se copia aquí).
+**Stack instalación temporal:** Docker Desktop + Vocero 2.14.1 (laptop HP, `C:\vocero-pruebas`) + fork Nea Ecwid + PostgreSQL 16 + Caddy + túnel Cloudflare rápido. Sucursal 2.12.2 = histórica, no producción final. Proveedor de IA vigente: Groq `qwen/qwen3.8-27b`; Ollama `gemma3:4b` fue el proveedor anterior. `ecwid-bridge` (Node.js) está construido y probado localmente, desplegado en laptop temporal 12 dic. Repositorio de la solución: este repo (código propio: puente y scripts) más el repo público de Vocero, que se clona (no se copia aquí).
 
 **Variables de entorno y credenciales:** separadas del código. El `.env` de Vocero vive solo en la PC (`C:\Windows\System32\vocero\.env`, secretos generados con `pnpm init-env`, nunca mostrados). Las credenciales del puente desplegado viven solo en la laptop (`ecwid-bridge/.env`). En este repo solo hay plantillas `.env.example`, sin valores reales.
 
 **Historial de cambios:** este repo lleva control de versiones con Git (ver `git log`). Cambios principales: 28 nov 2026, instalación base (Docker, Ollama, `gemma3:4b`, imagen Vocero 2.7.0); 2 dic 2026, actualización a Vocero 2.12.2, IA conectada, agente configurado, WhatsApp conectado, puente Ecwid construido, arranque en un clic preparado; 9–10 dic 2026, agente corregido (de el agente anterior a Asistente de MakeUpStore), bandeja limpia, webhook re-verificado, app conectada a la WABA en Developers, repo público, diagramas Archify y capturas agregadas; 11 dic 2026, suscripción manual exitosa en sucursal sin publicación de Nea; 12 dic, producción laptop 2.14.1 con respuestas reales, Ecwid en vivo, guía/contexto y C-09 verificados.
 
-**Pendiente en 2.1:** regenerar los tres diagramas históricos (etapa Ollama) con Groq y el estado actual de Nea, y actualizar el script de arranque al proveedor vigente.
+**Pendiente en 2.1:** actualizar el script de arranque al proveedor vigente.
 
 ---
 
 ## 2.2 — Solución funcionando ⏳ PARCIAL
 
-**Alcance configurado del agente:** atender clientes por WhatsApp en español, con mensajes cortos; informar horario, dirección y formas de pago; escalar a una persona cuando el cliente lo pida, cuando sea una queja o una devolución, o cuando no tenga el dato. La consulta de productos, precios, existencias, pedidos y cupones en Ecwid depende del puente `ecwid-bridge`, que está **desplegado en laptop producción 12 dic** y consultado en vivo (agendas 21:18, guía 22:03). Producto/precio/stock/enlace y guía salen de Ecwid por código determinista antes del LLM; si Ecwid no devuelve dato, el agente no lo inventa y pasa a humano o pide el número de pedido.
+**Alcance configurado del agente:** atender clientes por WhatsApp en español, con mensajes cortos; informar horario, dirección y formas de pago; escalar a una persona cuando el cliente lo pida, cuando sea una queja o una devolución, o cuando no tenga el dato. La consulta de productos, precios, existencias, pedidos y cupones en Ecwid depende del puente `ecwid-bridge`, que está **desplegado en laptop temporal 12 dic** y consultado en vivo (agendas 21:18, guía 22:03). Producto/precio/stock/enlace y guía salen de Ecwid por código determinista antes del LLM; si Ecwid no devuelve dato, el agente no lo inventa y pasa a humano o pide el número de pedido.
 
-**Backend producción:** Vocero 2.14.1 en laptop HP `C:\vocero-pruebas` (app, Postgres, Caddy, fork Nea Ecwid, puente Ecwid). Sucursal 2.12.2 = respaldo apagado. Base PostgreSQL 16 (`vocero`).
+**Backend producción:** Vocero 2.14.1 en laptop HP `C:\vocero-pruebas` (app, Postgres, Caddy, fork Nea Ecwid, puente Ecwid). Sucursal 2.12.2 = histórica, no producción final. Base PostgreSQL 16 (`vocero`).
 
 **Integración con IA vigente:** Groq, modelo `qwen/qwen3.8-27b`, conexión probada correcta y guardada como Activa el 11 dic 2026. Antes se usó Ollama local con `gemma3:4b` (prueba histórica «Conexión correcta (3618 ms)» el 2 dic 2026). **La conexión del proveedor no equivale a una respuesta publicada:** Nea recibe los turnos y en sucursal no publicó; en laptop sí contestó 12 dic.
 
@@ -208,7 +208,7 @@ Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (p
 
 ![Comportamiento del agente — tono, saludo y base de conocimiento (captura del 9 dic 2026)](capturas/captura-1-agente-comportamiento-v2.jpg)
 
-**Pendiente en 2.2:** Laboratorio final C-01 a C-10 (Score 71 = corrida preliminar con Groq, no resultado final); seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55); operación medida. Respaldo/restauración C-09 verificados 12 dic. Parámetros: `max_tokens=800` en código; temperatura no fijada en código, no se inventa (ver 2.4).
+**Pendiente en 2.2:** Laboratorio final C-01 a C-10 (Score 71 = corrida preliminar con Groq, no resultado final); seguridad restante: bloqueo `/register`, subidas completas y rotación de secretos (roles 8, intentos 9 y cupón 7 cerrados con hallazgos); operación medida. Respaldo/restauración C-09 verificados 12 dic. Parámetros: `max_tokens=800` en código; temperatura no fijada en código, no se inventa (ver 2.4).
 
 ---
 
@@ -228,23 +228,23 @@ Detalle completo en [`docs/informe-pruebas.md`](docs/informe-pruebas.md). Resume
 **Pendiente (sin ejecutar, sin inventar resultados):**
 - **Histórico superado:** el 11 dic en sucursal 2.12.2 Nea no publicó; el 12 dic en laptop 2.14.1 sí publicó respuestas reales (ver arriba). No es el estado vigente.
 - Evaluación del Laboratorio C-01 a C-10: **sin resultado final registrado**. Hubo corrida preliminar Score 71 en instalación limpia 2.14.1 con Groq `qwen/qwen3.8-27b` (12 dic), que no sustituye la evaluación final C-01 a C-10; la corrida anterior con Ollama `gemma3:4b` tampoco es resultado final. El score 83 del 4 dic era del agente anterior (el agente anterior); no se usa como resultado del agente actual.
-- Pruebas de seguridad 1–14: ejecutadas en copia 12 dic 22:55, 9 pasan/4 parciales/13 repo ok con rotación pendiente (`docs/seguridad-1-14-resultados-2026-12-12.md`).
+- Pruebas de seguridad 1–14: 9 pasan en copia; cupón 7, roles 8 e intentos 9 cerrados después con hallazgos; parciales `/register`, subidas completas y rotación (`docs/seguridad-1-14-resultados-2026-12-12.md`).
 - Respaldo/restauración C-09: verificado 12 dic 22:21, 52 tablas.
 - Plan de contingencia ante interrupción del servicio (qué pasa si se cae la PC, el túnel o Ecwid — la base está en `arranque-un-clic/si-se-reinicia-la-pc.md`, falta probarlo).
 
-**Para completar 2.3 hace falta:** Laboratorio final C-01 a C-10, seguridad 1–14 en panel/en vivo (copia corrida), contingencia probada más allá de C-09 y calidad IA medida, sin inventar resultados.
+**Para completar 2.3 hace falta:** Laboratorio final C-01 a C-10, seguridad restante: `/register`, subidas completas y rotación, contingencia probada más allá de C-09 y calidad IA medida, sin inventar resultados.
 
 ---
 
 ## 2.4 — Documentación técnica ⏳ PARCIAL
 
-**Arquitectura vigente:** cliente WhatsApp → API de Meta → túnel Cloudflare → Caddy → Vocero app → Nea → Groq `qwen/qwen3.8-27b`; Vocero app → PostgreSQL. El flujo Nea → `ecwid-bridge` → API de Ecwid está **desplegado y verificado en vivo en laptop producción 12 dic**. Ollama `gemma3:4b` corresponde a la etapa anterior.
+**Arquitectura vigente:** cliente WhatsApp → API de Meta → túnel Cloudflare → Caddy → Vocero app → Nea → Groq `qwen/qwen3.8-27b`; Vocero app → PostgreSQL. El flujo Nea → `ecwid-bridge` → API de Ecwid está **desplegado y verificado en vivo en laptop temporal 12 dic**. Ollama `gemma3:4b` corresponde a la etapa anterior.
 
 > Los tres diagramas Archify enlazados en este repo (1.3, arquitectura 2.4 e infraestructura 3.2) son **históricos de la etapa con Ollama** y están **pendientes de regenerar con Groq y el estado actual de Nea** antes de presentarlos como arquitectura vigente.
 
-![Diagrama histórico de arquitectura del sistema — Vocero + Ollama + Ecwid (EC1836 2.4; pendiente de actualizar)](diagramas/diagrama-arquitectura-sistema.png)
+![Diagrama histórico de arquitectura del sistema — Vocero + Ollama + Ecwid (EC1836 2.4; histórico; vigente en Drive)](diagramas/diagrama-arquitectura-sistema.png)
 
-**Endpoints diseñados del puente Ecwid** (base interna prevista `http://ecwid-bridge:8787`, todos GET, JSON; detalle en `ecwid-bridge/DISENO.md`). **El puente está desplegado en laptop producción (12 dic) y estos endpoints operan en la red interna:**
+**Endpoints diseñados del puente Ecwid** (base interna prevista `http://ecwid-bridge:8787`, todos GET, JSON; detalle en `ecwid-bridge/DISENO.md`). **El puente está desplegado en laptop temporal (12 dic) y estos endpoints operan en la red interna:**
 
 | Endpoint | Uso | Respuesta / error |
 |---|---|---|
@@ -262,12 +262,12 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 
 **Decisiones técnicas (con justificación):**
 - Etapa inicial con modelo local `gemma3:4b` mediante Ollama: se eligió por las limitaciones de la PC (A10, 16 GB). El 11 dic 2026 el proveedor configurado cambió a Groq `qwen/qwen3.8-27b`; agendas Ecwid correctas 21:18; guía solo último pedido 22:03; reclamo con contexto 22:04.
-- Despliegue local Fase 1 (Docker en la PC) en vez de nube: la sucursal opera 10:00–20:00 y el agente atiende en ese horario; la nube queda para la Fase 2 (24 h).
+- Despliegue local Fase 1 (Docker en la PC) en vez de nube: la sucursal opera 10:00–20:00 y el agente atiende en ese horario; producción final local en sucursal; VPS diferido.
 - Proveedor «Otro compatible con OpenAI»: se usó primero para Ollama local y después para conectar Groq sin tocar el código de Vocero.
 - Puente aparte en vez de modificar Vocero: Vocero no trae Ecwid; no se toca su código (se actualiza desde el repo público) y el puente se puede quitar sin afectar nada.
-- Túnel rápido por ahora (la URL cambia en cada reinicio): el túnel con nombre con dominio nuevo quedó aplazado; la Fase 2 (VPS con URL fija) lo sustituye.
+- Túnel rápido por ahora (la URL cambia en cada reinicio): el túnel con nombre con dominio nuevo quedó aplazado; el túnel fijo `vocero.makeupstoremx.com`, ya creado, se activa con el conector en sucursal.
 - Búsqueda del puente en local (paginando el catálogo): el parámetro `keyword` de Ecwid no filtra (verificado); el puente filtra por nombre en local.
-- **Fase 2 / VPS 24 h:** pendiente. No se registra aquí un proveedor definitivo ni un VPS ya contratado.
+- **Producción final local en sucursal:** migración pendiente; túnel fijo creado e inactivo hasta instalar conector ahí. VPS diferido.
 
 **Configuración de IA vigente:** Groq, modelo `qwen/qwen3.8-27b`, conexión probada correcta y guardada como Activa el 11 dic 2026. Configuración histórica anterior: Ollama local `gemma3:4b`, proveedor «Otro compatible con OpenAI», Base URL `http://host.docker.internal:11434/v1`. Prompts: instrucciones del agente, reglas de escalado y saludo en `docs/instrucciones-agente.md`. **Parámetros:** `max_tokens=800`, timeout 45 s y reintentos en código; temperatura no fijada en código, no se registra valor supuesto.
 
@@ -277,7 +277,7 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 
 ## 3.1 — Puesta en producción ⏳ PARCIAL
 
-**Solución en producción oficial:** Vocero 2.14.1 en laptop HP `C:\vocero-pruebas`, agente encendido, WhatsApp +52 1 33 4942 9617, respuestas reales y Ecwid en vivo verificados 12 dic. Sucursal 2.12.2 = respaldo apagado (ahí Nea no publicó el 11 dic). Parcial por seguridad 1–14 en panel/en vivo (copia corrida), túnel fijo/VPS y operación medida, no por falta de respuesta.
+**Solución en instalación temporal:** Vocero 2.14.1 en laptop HP `C:\vocero-pruebas`, agente encendido, WhatsApp +52 1 33 4942 9617, respuestas reales y Ecwid en vivo verificados 12 dic. Sucursal 2.12.2 = histórica, no producción final (ahí Nea no publicó el 11 dic). Parcial por seguridad restante: `/register`, subidas completas y rotación, conector del túnel fijo en sucursal y operación medida, no por falta de respuesta.
 
 **Evidencia (webhook verificado en Meta):**
 
@@ -287,7 +287,7 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 
 **Base de datos de producción:** PostgreSQL local en Docker. **Respaldo automatizado diario 20:30 y restauración C-09 verificados 12 dic 22:21 (52 tablas);** pendiente copia externa semanal.
 
-**Medidas de seguridad en producción:** panel con contraseña propia; tokens solo en la PC (variables de entorno); puente sin puerto publicado; aviso de privacidad de la tienda con el tratamiento por IA. **Pendiente:** seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55, ver 2.3), túnel fijo/VPS, copia externa backup y rotación de secretos expuestos. Respaldo/restauración C-09 verificado.
+**Medidas de seguridad en producción:** panel con contraseña propia; tokens solo en la PC (variables de entorno); puente sin puerto publicado; aviso de privacidad de la tienda con el tratamiento por IA. **Pendiente:** seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55, ver 2.3), conector del túnel fijo en sucursal, copia externa backup y rotación de secretos expuestos. Respaldo/restauración C-09 verificado.
 
 **Pendiente de Meta (sin resolver):** alerta «Método de pago no vinculado o no apto en 2 de tus cuentas» en API Setup. No bloqueó las respuestas reales verificadas el 12 dic; sigue sin agregarse método de pago. No se agregó ningún método de pago.
 
@@ -295,14 +295,14 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 
 ## 3.2 — Documentación de implementación ⏳ Parcial
 
-![Diagrama histórico de infraestructura — PC de sucursal y Fase 2 VPS (EC1836 3.2; pendiente de actualizar a Groq y al estado de Nea)](diagramas/diagrama-infraestructura-produccion.png)
+![Diagrama histórico de infraestructura — PC de sucursal histórica (EC1836 3.2; histórico; vigente en Drive)](diagramas/diagrama-infraestructura-produccion.png)
 
-- **Diagrama histórico de infraestructura (etapa Ollama; pendiente de regenerar con Groq y el estado actual de Nea):** arriba (también en `diagramas/diagrama-infraestructura-produccion.png`).
+- **Diagrama histórico Archify de infraestructura (etapa Ollama; vigente Gemini insertado en Drive 3.2):** arriba (también en `diagramas/diagrama-infraestructura-produccion.png`).
 - **Pasos ejecutados y resultados:** `docs/instalacion-local.md` (sección Progreso), `docs/ESTADO-2026-12-10.md` y `docs/informe-pruebas.md`.
 - **Roles y accesos:** panel de Vocero (cuenta del negocio, contraseña solo en la PC); cuenta de Meta (portafolio Make Up Store, de Valeria; app MakeUpStore de Victor); Cloudflare (cuenta de Valeria); Ecwid (panel de la tienda). **Las credenciales no se registran en este repo** (ver «Seguridad»); el acuse de entrega de accesos es parte del acta (3.4).
-- **Dominio, certificado y redirecciones:** dominio de la tienda `makeupstoremx.com` en HostGator, sin cambios. El túnel usa dominio aparte (túnel rápido por ahora; VPS con URL fija en Fase 2). Certificado: autofirmado local para https://localhost (aviso esperado en el navegador). Sin redirecciones aplicadas por este proyecto.
+- **Dominio, certificado y redirecciones:** dominio `makeupstoremx.com` con DNS en Cloudflare activo; tienda Ecwid y correo verificados. Túnel fijo `vocero.makeupstoremx.com` creado e inactivo hasta conector en sucursal. Certificado: autofirmado local para https://localhost (aviso esperado en el navegador). Sin redirecciones aplicadas por este proyecto.
 - **Respaldo y restauración de la base de datos:** procedimiento manual en `docs/manuales/manual-instalacion.md`, §15 (verificado 12 dic 22:21, 52 tablas).
-- **Pendiente en 3.2:** regenerar el diagrama histórico (etapa Ollama) con Groq/Nea actual; dominio fijo/VPS. Respaldo y restauración ya probados (C-09, 12 dic 22:21).
+- **Pendiente en 3.2:** conector del túnel fijo en sucursal. Respaldo y restauración ya probados (C-09, 12 dic 22:21).
 
 ---
 
@@ -342,7 +342,7 @@ No existe todavía: requiere aplicar instrumentos de satisfacción a los usuario
 
 ## 4.3 — Plan de optimización ⏳ PENDIENTE (requiere 4.1 y 4.2)
 
-No existe todavía: se elabora con los datos de rendimiento y retroalimentación. Mejoras ya previstas (sin estimar hasta medir): pasar el agente a VPS (Fase 2, 24 h, proveedor por confirmar); ajustes de prompts y calibración del modelo según la calidad observada; estrategia de actualización ante cambios de modelos, tecnologías y normatividad.
+No existe todavía: se elabora con los datos de rendimiento y retroalimentación. Mejoras ya previstas (sin estimar hasta medir): completar migración local a sucursal y conector del túnel fijo; VPS solo alternativa diferida; ajustes de prompts y calibración del modelo según la calidad observada; estrategia de actualización ante cambios de modelos, tecnologías y normatividad.
 
 ## 4.4 — Informe de cierre ⏳ PENDIENTE (requiere operación real y acta)
 
@@ -399,11 +399,11 @@ Desarrollado por **Víctor Alfonso Martínez Reyna** — Consultor de IA, como p
 
 ## Actualización auditoría 12 dic 2026 22:22 CST — estado verificado
 
-- Producción oficial: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 respaldo apagado/no producción.
+- Instalación temporal: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 histórica, no producción final.
 - Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
 - Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), producción no tocada. Tareas diario 20:30 y prueba domingos 21:00 Ready.
-- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55), copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
+- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, conector del túnel fijo en sucursal, seguridad restante: bloqueo `/register`, subidas completas y rotación de secretos (roles 8, intentos 9 y cupón 7 cerrados con hallazgos), copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
 
 ## Evidencia verificable en Drive (12 dic 2026 noche)
 

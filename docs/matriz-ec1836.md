@@ -6,21 +6,21 @@ Estándar: EC1836 (F21-COOPYD-01, versión 08). El estándar agrupa criterios en
 
 Convención: 🟡 evidencia parcial verificable; ❌ sin evidencia suficiente; ⏳ pendiente honesto. Ninguna fila se marca completa solo por redactar un anexo.
 
-Producción oficial declarada: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, número +52 1 33 4942 9617 registrado ahí. Sucursal `C:\Windows\System32\vocero` 2.12.2: respaldo apagado/no producción. Agendas 21:18, guía solo último pedido 22:03 y reclamo con contexto 22:04 verificados; firma 1.4 y C-09 verificados.
+Instalación temporal declarada: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, número +52 1 33 4942 9617 registrado ahí. Sucursal `C:\Windows\System32\vocero` 2.12.2: histórica, no producción final. Agendas 21:18, guía solo último pedido 22:03 y reclamo con contexto 22:04 verificados; firma 1.4 y C-09 verificados.
 
 | # | Elemento / producto | Estado | Evidencia en repo | Lo que falta |
 |---|---|---|---|---|
 | 1 | E5829 P1 Diagnóstico de oportunidades | 🟡 | README contexto MakeUpStore; paquete Drive 1.1 enlazado | Resumen sesión día/hora/lugar/asistentes/acuerdos y experiencias previas deben verificarse en 1.1; no están completos en repo |
 | 2 | E5829 P2 Diagnóstico de madurez | 🟡 | Paquete Drive 1.2 enlazado desde README | Documento vive fuera del repo; falta copia/extracto verificable en repo |
-| 3 | E5829 P3 Propuesta | 🟡 | README; `docs/cierre-documental-ec1836-2026-12-12.md` presupuesto/calendarización y LFPDPPP/ciberseguridad; diagrama histórico Ollama | Diagrama actualizado Groq/Nea/Ecwid; validar presupuesto contra propuesta autorizada |
+| 3 | E5829 P3 Propuesta | 🟡 | README; `docs/cierre-documental-ec1836-2026-12-12.md` presupuesto/calendarización y LFPDPPP/ciberseguridad; diagramas Gemini actualizados 12 dic en Drive 1.3 | validar presupuesto contra propuesta autorizada |
 | 4 | E5829 P4 Propuesta autorizada | 🟡 | 1.4 firmada Valeria/Víctor 12 dic en Drive | Validar contra instrumento ECE/OC |
-| 5 | E5830 P1 Entorno de desarrollo | 🟡 | Estructura, `ecwid-bridge/package.json`, `nea-ecwid/requirements.txt`, `.env.example`, manual instalación, historial GitHub | Consolidar instalación producción laptop en un solo runbook vigente; evidencia separación credenciales sin mostrar secretos |
-| 6 | E5830 P2 Solución con IA | 🟡 | `ecwid-bridge/`, fork `nea-ecwid/`, respuestas deterministas, Laboratorio preliminar 71 (Groq; no final C-01 a C-10), WhatsApp real 12 dic | Roles/cifrado completos y operación con clientes pendientes (guía/contexto ya verificados) |
-| 7 | E5830 P3 Reporte de pruebas | 🟡 | `docs/informe-pruebas.md`; `ecwid-bridge/test-local.js`; `ecwid-bridge/test-http.js`; cierre documental con casos/resultados y contingencia | Seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55), contingencia probada (C-09 verificado), calidad IA medida; no citar conteos Nea no incluidos |
-| 8 | E5830 P4 Documentación técnica | 🟡 | README, DISENO puente, cierre documental endpoints/errores y parámetros/prompts reales | Diagrama actualizado; temperatura no fijada en código; verificar prompts panel vs repo tras cada cambio |
+| 5 | E5830 P1 Entorno de desarrollo | 🟡 | Estructura, `ecwid-bridge/package.json`, `nea-ecwid/requirements.txt`, `.env.example`, manual instalación, historial GitHub | Consolidar runbook vigente de migración a sucursal; evidencia separación credenciales sin mostrar secretos |
+| 6 | E5830 P2 Solución con IA | 🟡 | `ecwid-bridge/`, fork `nea-ecwid/`, respuestas deterministas, Laboratorio preliminar 71 (Groq; no final C-01 a C-10), WhatsApp real 12 dic | Repetir matriz completa de roles en sucursal; cifrado/rotación y operación medida pendientes |
+| 7 | E5830 P3 Reporte de pruebas | 🟡 | `docs/informe-pruebas.md`; `ecwid-bridge/test-local.js`; `ecwid-bridge/test-http.js`; cierre documental con casos/resultados y contingencia | Seguridad restante `/register`/subidas/rotación; contingencia C-09 verificada; calidad IA medida; no citar conteos Nea no incluidos |
+| 8 | E5830 P4 Documentación técnica | 🟡 | README, DISENO puente, cierre documental endpoints/errores y parámetros/prompts reales | temperatura no fijada en código; verificar prompts panel vs repo tras cada cambio |
 | 9 | E5831 Desempeño capacitación | ❌ | Manuales y plantilla en `docs/plantillas-acta-capacitacion-ec1836.md` | Sesión real con asistentes, casos reales, errores/soporte y validación |
-| 10 | E5831 P1 Solución en producción | 🟡 | Producción laptop declarada, Meta registrado, respuestas reales, puente desplegado | Monitoreo tokens/costo, dominio fijo/VPS |
-| 11 | E5831 P2 Documentación implementación | 🟡 | Índice evidencia, registro Meta, manual túnel fijo, cierre documental contingencia | Diagrama infraestructura actualizado, roles/accesos sin credenciales, dominio/certificado fijo (restauración C-09 ya probada 22:21) |
+| 10 | E5831 P1 Solución en producción | 🟡 | Instalación temporal laptop, Meta registrado, respuestas reales, puente desplegado | Monitoreo tokens/costo, conector del túnel fijo en sucursal |
+| 11 | E5831 P2 Documentación implementación | 🟡 | Índice evidencia, registro Meta, manual túnel fijo, cierre documental contingencia | matriz de roles en sucursal sin credenciales y conector/webhook final (restauración C-09 ya probada 22:21) |
 | 12 | E5831 P3 Reporte capacitación | 🟡 | Plantilla con campos reales y firmas/asistentes en blanco | Sesión, asistentes, fecha, duración, materiales entregados y evidencia |
 | 13 | E5831 P4 Acta final | 🟡 | Plantilla acta con entregables/estatus y firmas en blanco | Acuse credenciales/documentación, compromisos/SLA acordados y firmas |
 | 14 | E5832 P1 Rendimiento | ❌ | Umbrales 99.5%, <10 s, <2% en README | Métricas medidas, periodo, herramientas, calidad/costo IA |
@@ -42,7 +42,7 @@ Ver `docs/plantillas-acta-capacitacion-ec1836.md`: acta y capacitación con dato
 - Capacitación real y desempeño observable.
 - Operación medida E5832 y retroalimentación.
 - Copia externa semanal backup; C-09 verificado 22:21.
-- Dominio fijo/certificado o VPS 24 h.
+- Conector del túnel fijo en sucursal.
 - Rotar token Ecwid expuesto en capturas tras estabilizar demo.
 - Diagramas regenerados en Gemini 12 dic 2026 e insertados en 1.3/2.4/3.2 (Drive); ver docs/diagramas-gemini-2026-12-12.md.
 
@@ -66,15 +66,15 @@ Ver `docs/plantillas-acta-capacitacion-ec1836.md`: acta y capacitación con dato
 - **Contexto reclamo (22:04):** «Mi pedido llegó abierto» usó el pedido 12304 del contexto, pidió fotos/video y pasó a humano, sin pedir número ni dar horario. Evidencia Drive: https://drive.google.com/file/d/1P1wQ7X5erYbtr3DQFU6E15KnFiwFo_Iu/view?usp=drivesdk
 - **Firma 1.4:** PDF firmado por Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, fecha 12 de diciembre de 2026. La tinta de iOS venía blanca y triplicada por capas; copia corregida con una firma visible por persona subida a Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk — original iOS conservado en evidencia local.
 - **Respaldo real (22:19):** `vocero-backup-20261212-221952` en `Documentos\VoceroBackups`: base cifrada `vocero-db.dump.enc` 176,952 bytes, `config.zip.enc` 6,072, código sin secretos 216,185, manifiesto 974. Tareas programadas Ready: respaldo diario 20:30 y prueba restauración domingos 21:00.
-- **Prueba restauración OK (22:21:48 CST):** respaldo descifrado, HMAC verificado, dump con 104 entradas TABLE, `pg_restore` sin errores en base temporal, **52 tablas restauradas (drizzle:1, nea:7, public:44)**, producción no tocada, duración 6 s, `Resultado: OK`. Evidencia Drive: https://drive.google.com/file/d/1pIr9i109yjCtgHxxNs-O7_rEj_m2Htsj/view?usp=drivesdk C-09 pasa de implementado a **verificado en la laptop de producción**. Pendiente operativo: copia externa semanal de `Documentos\VoceroBackups` y rotación de secretos expuestos.
+- **Prueba restauración OK (22:21:48 CST):** respaldo descifrado, HMAC verificado, dump con 104 entradas TABLE, `pg_restore` sin errores en base temporal, **52 tablas restauradas (drizzle:1, nea:7, public:44)**, producción no tocada, duración 6 s, `Resultado: OK`. Evidencia Drive: https://drive.google.com/file/d/1pIr9i109yjCtgHxxNs-O7_rEj_m2Htsj/view?usp=drivesdk C-09 pasa de implementado a **verificado en la laptop temporal**. Pendiente operativo: copia externa semanal de `Documentos\VoceroBackups` y rotación de secretos expuestos.
 
 ## Actualización auditoría 12 dic 2026 22:22 CST — estado verificado
 
-- Producción oficial: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 respaldo apagado/no producción.
+- Instalación temporal: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 histórica, no producción final.
 - Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
 - Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), producción no tocada. Tareas diario 20:30 y prueba domingos 21:00 Ready.
-- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55), copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
+- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, conector del túnel fijo en sucursal, seguridad restante: bloqueo `/register`, subidas completas y rotación de secretos (roles 8, intentos 9 y cupón 7 cerrados con hallazgos), copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
 
 ## Evidencia Drive verificada
 

@@ -2,7 +2,7 @@
 
 > **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, instalar ahí el conector del túnel fijo ya creado `vocero.makeupstoremx.com` (Cloudflare, zona activa; túnel creado e inactivo hasta instalar el conector), actualizar APP_BASE_URL/DOMAIN, reiniciar Docker, actualizar webhook de Meta y registrar el override, y probar agendas, guía y reclamo. No instalar el conector en la laptop temporal. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
 
-Alcance: cerrar documentalmente lo redactable con evidencia real. No convierte pendientes operativos en hechos. Producción oficial: laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, Groq `qwen/qwen3.8-27b`, puente Ecwid desplegado. Sucursal 2.12.2: respaldo apagado/no producción. Agendas verificadas 21:18; guía pendiente.
+Alcance: cerrar documentalmente lo redactable con evidencia real. No convierte pendientes operativos en hechos. Instalación temporal: laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, Groq `qwen/qwen3.8-27b`, puente Ecwid desplegado. Sucursal 2.12.2: histórica, no producción final. Agendas verificadas 21:18; guía pendiente.
 
 ## 1. Presupuesto y calendarización (E5829 P3)
 
@@ -25,8 +25,8 @@ Calendarización real/prevista:
 
 | Fecha | Hito | Estado |
 |---|---|---|
-| Nov–3 dic 2026 | Diagnóstico, propuesta y paquete inicial | Hecho documental; firma 1.4 pendiente confirmar |
-| 2 dic 2026 | Instalación histórica sucursal 2.12.2 | Histórico/respaldo apagado |
+| Nov–3 dic 2026 | Diagnóstico, propuesta y paquete inicial | Hecho documental; firma 1.4 firmada 12 dic |
+| 2 dic 2026 | Instalación histórica sucursal 2.12.2 | Histórico/histórica, no producción final |
 | 10 dic 2026 | Demo puntos 1–3 | Realizada; retroalimentación/grabación no verificadas en repo |
 | 11 dic 2026 17:28 | Suscripción manual Meta, mensajes llegan a sucursal | Hecho; Nea sucursal no publicó |
 | 12 dic 2026 tarde | Instalación limpia laptop 2.14.1, Laboratorio preliminar 71 (Groq; no final C-01 a C-10), Meta registrado 18:11, WhatsApp real 18:13 | Hecho con errores documentados |
@@ -35,7 +35,7 @@ Calendarización real/prevista:
 | 13 dic 2026 11:59 | Entrega proyecto EC1836 | Pendiente al corte |
 | 14–21 dic 2026 | Prevalidación | Previsto |
 | 4–15 ene 2027 | Evaluación oficial | Previsto |
-| Después de estabilizar | Rotar token Ecwid, túnel fijo/VPS, capacitación, respaldo/restauración, medición E5832 | Pendiente con responsable/fecha por acordar |
+| Después de estabilizar | Rotar token Ecwid, conector del túnel fijo en sucursal, capacitación, respaldo/restauración, medición E5832 | Pendiente con responsable/fecha por acordar |
 
 ## 2. LFPDPPP, ciberseguridad y gobernanza IA
 
@@ -74,7 +74,7 @@ Calendarización real/prevista:
 ### LFPDPPP / consentimiento / ARCO — pendiente de verificar documentalmente
 
 - Debe verificarse que el aviso de privacidad vigente de MakeUpStore nombre tratamiento por agente IA, encargados/proveedores necesarios (Meta, Groq, Ecwid, Cloudflare si aplica), finalidades, transferencias, retención y medio ARCO. El repo no contiene el texto completo del aviso; no se afirma cumplimiento cerrado.
-- Consentimiento/autorización de la responsable para diagnóstico/operación debe constar firmado; firma 1.4 pendiente.
+- Consentimiento/autorización de la responsable para diagnóstico/operación debe constar firmado; firma 1.4 firmada 12 dic.
 - Retención/borrado de conversaciones, respaldos y logs: pendiente definir plazo, responsable y procedimiento ARCO/borrado.
 - ISO/IEC 42001 como referencia: gobernanza, transparencia de IA, gestión riesgos, supervisión humana, registro incidentes y mejora. Evidencia actual: matriz, índice evidencia, incidentes 11–12 dic, handoff humano. Falta política/roles/retención aprobados por responsable.
 
@@ -187,15 +187,15 @@ Seguridad 1–14, contingencia simulada completa, calidad IA con muestra medida,
 - **Contexto reclamo (22:04):** «Mi pedido llegó abierto» usó el pedido 12304 del contexto, pidió fotos/video y pasó a humano, sin pedir número ni dar horario. Evidencia: `09-reclamo-contexto-2204.jpg`.
 - **Firma 1.4:** PDF firmado por Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, fecha 12 de diciembre de 2026. La tinta de iOS venía blanca y triplicada por capas; copia corregida con una firma visible por persona subida a Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk — original iOS conservado en evidencia local.
 - **Respaldo real (22:19):** `vocero-backup-20261212-221952` en `Documentos\VoceroBackups`: base cifrada `vocero-db.dump.enc` 176,952 bytes, `config.zip.enc` 6,072, código sin secretos 216,185, manifiesto 974. Tareas programadas Ready: respaldo diario 20:30 y prueba restauración domingos 21:00.
-- **Prueba restauración OK (22:21:48 CST):** respaldo descifrado, HMAC verificado, dump con 104 entradas TABLE, `pg_restore` sin errores en base temporal, **52 tablas restauradas (drizzle:1, nea:7, public:44)**, producción no tocada, duración 6 s, `Resultado: OK`. Evidencia: `12-respaldo-restauracion-ok-2221.png`. C-09 pasa de implementado a **verificado en la laptop de producción**. Pendiente operativo: copia externa semanal de `Documentos\VoceroBackups` y rotación de secretos expuestos.
+- **Prueba restauración OK (22:21:48 CST):** respaldo descifrado, HMAC verificado, dump con 104 entradas TABLE, `pg_restore` sin errores en base temporal, **52 tablas restauradas (drizzle:1, nea:7, public:44)**, producción no tocada, duración 6 s, `Resultado: OK`. Evidencia: `12-respaldo-restauracion-ok-2221.png`. C-09 pasa de implementado a **verificado en la laptop temporal**. Pendiente operativo: copia externa semanal de `Documentos\VoceroBackups` y rotación de secretos expuestos.
 
 ## Actualización auditoría 12 dic 2026 22:22 CST — estado verificado
 
-- Producción oficial: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 respaldo apagado/no producción.
+- Instalación temporal: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 histórica, no producción final.
 - Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
 - Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), producción no tocada. Tareas diario 20:30 y prueba domingos 21:00 Ready.
-- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, diagramas Groq/Nea, seguridad 1–14 completa, copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
+- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, conector del túnel fijo en sucursal, seguridad restante (`/register`, subidas completas, rotación), copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
 
 
 ## Impacto roles v6 verificados — 13 dic 2026, 00:37–00:41 CST
