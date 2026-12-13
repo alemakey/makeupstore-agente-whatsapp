@@ -146,3 +146,13 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
   sucursal el 13 dic con matriz de aceptación por rol.
 - Detalle: `docs/diseno-roles-vocero-2026-12-12.md`; evidencia Drive
   `23-diseno-roles-2342.md`.
+
+## Roles implementados en paquete laptop (12 dic 2026, 23:53 CST)
+
+- Parche sobre Vocero 2.14.1: Propietario/Mantenimiento/Supervisor/
+  Miembro/Consulta, denegar por defecto en servidor, secretos solo
+  Propietario, selector de rol y baja/reset en Equipo.
+- Clon: typecheck limpio, 1773/1773 pruebas unitarias (12 nuevas).
+- **No aplicado en producción** hasta instalar en laptop y pasar
+  aceptación por rol. Detalle: `docs/roles-implementados-2026-12-12.md`;
+  evidencia Drive `24-roles-implementados-2353.md` + ZIP paquete.
