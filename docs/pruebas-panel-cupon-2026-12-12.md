@@ -74,3 +74,19 @@ publicarse.
 
 Ninguna prueba se da por pasada completa sin captura/log de la corrida
 que la cierra. Sin secretos ni código de cupón en este documento.
+
+## 5. Cupón consumido — checkout rechaza, API manual lo salta (23:21–23:22)
+
+- Pedido prueba **12305**: «PRUEBA - cupón un solo uso» $100 MXN,
+  `couponDiscount: 1`, total $99 MXN, `PAID`/`WILL_NOT_DELIVER`, nota
+  «No surtir ni cobrar». Sin dinero real.
+- Cupón quedó **`USEDUP`**; el **checkout de cliente rechaza**
+  reutilizarlo. En la vía del cliente el límite `SINGLE` se cumple.
+- Pedido prueba **12306**: creado por vía manual/API con el descuento
+  ya aplicado; Ecwid lo aceptó (total $99 MXN) y `orderCount` subió a
+  **2**. **Bypass solo privilegiado**: requiere acceso de
+  administración/API; un cliente no puede explotarlo. El puente de
+  Vocero es solo lectura (POST → 405) y no puede usarlo.
+- Prueba 7: **cerrada con hallazgo**. Nada que desactivar (cupón
+  `USEDUP`); 12305/12306 quedan de prueba, no surtir ni cobrar.
+  Código del cupón omitido, como siempre.

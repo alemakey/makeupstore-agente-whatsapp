@@ -81,3 +81,9 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
 - `/register` abierto también con sesión propietaria; correo inválido marcado, sin captcha visible, formulario no enviado. Mitigación Caddy/Cloudflare lista, pendiente aplicar en sucursal.
 - Roles (8) e intentos (9): parciales; 1 propietario, sin cuenta de prueba, sin intentos contra cuenta real.
 - Cupón Ecwid de prueba un solo uso (`SINGLE`, 1%, vigencia corta) **creado por panel**; código omitido en docs a propósito. Sin pago todavía: bloqueo de segundo uso no probado. Detalle: `docs/pruebas-panel-cupon-2026-12-12.md`.
+
+## Actualización 12 dic 2026 23:22 CST — cupón consumido (prueba 7 cerrada)
+
+- Pedido prueba 12305 ($100, descuento cupón $1, total $99 MXN, no surtir ni cobrar) consumió el cupón `SINGLE`; quedó `USEDUP` y el checkout rechaza reutilizarlo.
+- Pedido prueba 12306 por vía manual/API también salió con descuento ($99, `orderCount: 2`): bypass solo privilegiado de administración/API, no explotable por clientes. Puente Vocero solo lectura no puede usarlo.
+- Prueba 7 cerrada con hallazgo. Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §5. Código del cupón omitido.

@@ -129,7 +129,7 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 
 1. Corregir la publicación de respuestas en Nea y repetir la prueba real completa (ver §2) con captura de llegada y respuesta.
 2. Repetir y completar la evaluación del Laboratorio C-01 a C-10 con Groq `qwen/qwen3.8-27b` cuando Nea publique respuestas (la corrida registrada fue con `gemma3:4b`) y registrar cada resultado con su evidencia. Definiciones C-01 a C-10 unificadas con el producto 2.3 del paquete EC1836.
-3. Repetir seguridad 1/8/9/12 en panel Vocero, 7 con cupón Ecwid real, 10 en WhatsApp en vivo y rotar secretos expuestos (copia ya corrida 12 dic 22:55).
+3. Repetir seguridad 1/8/9/12 en panel Vocero, 10 en WhatsApp en vivo y rotar secretos expuestos (copia ya corrida 12 dic 22:55; prueba 7 cerrada 23:22: cupón `USEDUP`, checkout rechaza, bypass solo API manual, pedidos prueba 12305/12306).
 4. Probar plan contingencia completo; C-09 verificado.
 5. Anotar en cada resultado: fecha, responsable y versión evaluada.
 

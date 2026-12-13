@@ -113,3 +113,19 @@ simulado: 403/429/remoto rechazado), matrices de prueba roles/subidas y
 pasos exactos de cupón (7) y rotación (13) sin secretos. Siguen
 parciales hasta ejecutar en PC con captura/log; cupón requiere pedido
 real pagado de prueba o queda parcial honesto.
+
+---
+
+# Actualización prueba 7 — cupón consumido (12 dic 2026, 23:21–23:22 CST)
+
+Cupón de prueba `SINGLE` 1% consumido con pedido prueba **12305**
+($100 MXN, `couponDiscount: 1`, total $99, `PAID`/`WILL_NOT_DELIVER`,
+sin dinero real). Estado del cupón: **`USEDUP`** y el **checkout de
+cliente rechaza** reutilizarlo: el límite se cumple en la vía del
+cliente. Hallazgo: el pedido prueba **12306**, creado por vía
+manual/API con el descuento ya aplicado, fue aceptado (total $99,
+`orderCount: 2`): la creación manual de pedidos salta el límite.
+Bypass solo con acceso privilegiado de administración/API, no
+explotable por clientes; el puente Vocero solo lectura (POST → 405) no
+puede usarlo. Prueba 7 **cerrada con hallazgo**. Detalle:
+`docs/pruebas-panel-cupon-2026-12-12.md` §5. Código omitido.
