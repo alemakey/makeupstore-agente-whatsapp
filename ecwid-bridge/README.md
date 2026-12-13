@@ -1,3 +1,5 @@
+> **Producción oficial 12 dic 2026:** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 = respaldo apagado/no producción. Lo histórico abajo se conserva fechado.
+
 # Despliegue del puente Ecwid en la PC del negocio — paso a paso
 
 **Requisito previo:** el token de Ecwid de solo lectura (ver
@@ -6,7 +8,7 @@
 PowerShell donde está el proyecto Vocero (`C:\Windows\System32\vocero`).
 **Tiempo estimado:** 15–20 minutos (la primera construcción de la imagen tarda unos minutos).
 
-> **Estado al 11 dic 2026:** este procedimiento todavía no se ha ejecutado para desplegar el puente en producción. El código está probado localmente (17/17), pero el agente hoy no consulta Ecwid en vivo.
+> **Estado al 11 dic 2026:** este procedimiento todavía no se ha ejecutado para desplegar el puente en producción. El código está probado localmente (pruebas en repo), pero el agente hoy no consulta Ecwid en vivo.
 
 > Nada de esto toca Vocero, su base de datos, el agente ni el número de WhatsApp. Solo se
 > agrega un servicio nuevo al lado. Si algo sale mal, se quita el servicio y todo queda

@@ -1,9 +1,11 @@
+> **Producción oficial 12 dic 2026:** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 = respaldo apagado/no producción. Lo histórico abajo se conserva fechado.
+
 # Manual de Instalación — Agente de WhatsApp de MakeUpStore
 
 **Para:** quien despliega o reinstala el agente · **Versión del sistema:** Vocero 2.12.2 ·
 **Última actualización:** 11 de diciembre de 2026
 
-> **Estado vigente al 11 dic 2026:** el proveedor configurado es Groq `qwen/qwen3.8-27b` (conexión probada y guardada como Activa). Ollama `gemma3:4b` y las secciones 4 y 6 describen la instalación histórica anterior. Los mensajes llegan a Vocero, pero Nea todavía no publica la respuesta del agente. El puente Ecwid está construido y probado localmente (17/17), pero no desplegado.
+> **Estado vigente al 11 dic 2026:** el proveedor configurado es Groq `qwen/qwen3.8-27b` (conexión probada y guardada como Activa). Ollama `gemma3:4b` y las secciones 4 y 6 describen la instalación histórica anterior. Los mensajes llegan a Vocero, pero Nea todavía no publica la respuesta del agente. El puente Ecwid está construido y probado localmente (pruebas en repo), pero no desplegado.
 
 Este manual describe cómo dejar funcionando el agente de WhatsApp de MakeUpStore en la PC
 de la sucursal, desde cero. Si la instalación ya está hecha, usa este manual solo para

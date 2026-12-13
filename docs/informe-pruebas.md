@@ -3,7 +3,7 @@
 **Proyecto:** Agente de WhatsApp de MakeUpStore (Vocero 2.12.2 + Nea 2.0.2)
 **Versiones evaluadas:** etapa histórica Ollama `gemma3:4b`; proveedor vigente al 11 dic 2026 Groq `qwen/qwen3.8-27b`; PostgreSQL 16
 **Responsable:** Víctor Alfonso Martínez Reyna
-**Fecha de este documento:** 11 de diciembre de 2026
+**Fecha de este documento:** 12 de diciembre de 2026
 **Estado:** PARCIAL — resultados reales registrados abajo; lo pendiente está marcado como pendiente, sin inventar resultados.
 
 > Regla de este informe: cada resultado lleva fecha, responsable y versión evaluada. Lo que no se ha ejecutado se marca PENDIENTE y no se llena.
@@ -134,3 +134,11 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 3. Correr las 14 pruebas de seguridad y registrar evidencia por prueba.
 4. Probar el plan de contingencia y la restauración C-09.
 5. Anotar en cada resultado: fecha, responsable y versión evaluada.
+
+## Actualización 12 dic 2026 — producción laptop
+- Instalación limpia HP `C:\vocero-pruebas`, Vocero 2.14.1, contenedores healthy, Groq conexión correcta.
+- **Laboratorio Score 71** (instalación limpia 2.14.1, 12 dic).
+- WhatsApp real 18:13 contestó en inglés sin Ecwid; respuestas español verificadas 18:21/18:39.
+- Puente Ecwid desplegado, catálogo cargó 18:52. Errores documentados: provider Groq, agendas inventadas $98-$118 sin búsqueda, 429 OTPM, `agendas agendas` sin resultados.
+- Pendiente: reprueba agendas $45/$45 con enlaces y guía real tras ZIP pulidos. No afirmar éxito.
+- Pruebas puente en repo: `ecwid-bridge/test-local.js` y `test-http.js` (ejecutables con `npm test`). Conteos Nea no incluidos en repo no se citan.

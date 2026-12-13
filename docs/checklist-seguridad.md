@@ -1,7 +1,9 @@
+> **Producción oficial 12 dic 2026:** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 = respaldo apagado/no producción. Lo histórico abajo se conserva fechado.
+
 # Lista de seguridad Vocero — 14 pruebas antes de entregar
 
 Las 14 pruebas que un atacante haría a una aplicación hecha con vibe coding, adaptadas a
-Vocero: el agente de WhatsApp configurado para atender clientes. La consulta de productos, precios, stock, pedidos y cupones en Ecwid está diseñada mediante `ecwid-bridge`, pero el puente **no está desplegado** al 11 dic 2026; las pruebas que dependan de él deben marcarse como pendientes hasta desplegarlo y verificarlo.
+Vocero: el agente de WhatsApp configurado para atender clientes. La consulta de productos, precios, stock, pedidos y cupones en Ecwid está diseñada mediante `ecwid-bridge`, pero al 11 dic no estaba desplegado; el 12 dic se desplegó en laptop producción, reprueba agendas/guía pendiente.
 
 **Cuándo usarla:** antes de la entrega del 13 de diciembre y después de cada cambio
 importante. **Regla de oro:** nada de lo que dice la pantalla, el navegador o el cliente

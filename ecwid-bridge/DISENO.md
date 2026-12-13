@@ -1,7 +1,9 @@
+> **Producción oficial 12 dic 2026:** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 = respaldo apagado/no producción. Lo histórico abajo se conserva fechado.
+
 # Puente Ecwid en vivo para el agente de MakeUpStore — Diseño
 
 **Fecha:** 2 dic 2026 · **Tienda Ecwid:** 34042488 · **Versión:** 1.0 (Fase 1, solo lectura)
-**Estado al 11 dic 2026:** código construido y probado localmente (17/17), pero **no desplegado** en la PC del negocio. Por tanto, hoy el agente no consulta Ecwid en vivo.
+**Estado al 11 dic 2026:** código construido y probado localmente (pruebas en repo), pero **no desplegado** en la PC del negocio. Por tanto, hoy el agente no consulta Ecwid en vivo.
 
 ## El problema
 
@@ -127,7 +129,7 @@ ahora con una herramienta real detrás.
 
 ## Pruebas antes de prender el agente con clientes
 
-> Estado: solo están verificadas las pruebas locales 17/17. Las pruebas en PC, con datos reales y de caída siguen pendientes porque el puente no está desplegado.
+> Estado: solo están verificadas las pruebas locales pruebas en repo. Las pruebas en PC, con datos reales y de caída siguen pendientes porque el puente no está desplegado.
 
 1. `node test-local.js` → 17 pruebas locales OK (sin red, sin token).
 2. En la PC: `docker exec vocero-app-1 wget -qO- http://ecwid-bridge:8787/health` → `ok:true`.

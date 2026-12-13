@@ -7,9 +7,9 @@ Fecha: 12 de diciembre de 2026, tarde (corte ~19:31 CST). Entrega EC1836: 13 dic
 - WhatsApp real 18:13: contestó, pero en inglés y afirmando agendas sin consultar Ecwid. Regla español de México guardada; respuestas posteriores en español verificadas en bandeja (18:21 Estafeta, revisado 18:39).
 - Puente Ecwid endurecido desplegado en la laptop: app nueva «Vocero MakeUpStore» solo lectura (read_orders, read_catalog), sin tocar demás apps/tokens; BRIDGE_API_KEY obligatoria; /v1/order solo estado+guía sin datos cliente; desactivados 404. Catálogo cargó 18:52 sin 403.
 - Fork Nea con herramientas: buscar_producto_ecwid y consultar_pedido_ecwid (teléfono de la conversación, nunca del modelo). Panel Vocero no trae sección Herramientas; por eso fork.
-- Error provider: primera prueba agendas 18:52 pausó IA. Causa: Nea mandaba extra_body.provider estilo OpenRouter; Groq 400 «property 'provider' is unsupported». Corregido: reintento sin provider y sin reasoning, apagado pegajoso. Tests locales 41/41.
+- Error provider: primera prueba agendas 18:52 pausó IA. Causa: Nea mandaba extra_body.provider estilo OpenRouter; Groq 400 «property 'provider' is unsupported». Corregido: reintento sin provider y sin reasoning, apagado pegajoso. Pruebas verificables en repo: puente `test-local.js`/`test-http.js`; conteos Nea locales no incluidos en repo, no se citan como evidencia.
 - Agendas inventadas 18:58: agente dio $98/$100/$105/$118 sin enlace. Logs: cero GET /v1/search; modelo ignoró tool_choice auto. Ecwid real verificado por API: Agenda flores 2027 $45 stock 10, Agenda Broche 2027 $45 stock 7, ambas activas con enlace.
-- Corrección: búsqueda Ecwid obligatoria antes del LLM, respuesta autoritativa nombre/precio/stock/enlace solo activos con stock; guía obligatoria implementada igual. Tests locales: ecwid 13/13, regresiones 50/50 y 26/26. Guía sin prueba real WhatsApp.
+- Corrección: búsqueda Ecwid obligatoria antes del LLM, respuesta autoritativa nombre/precio/stock/enlace solo activos con stock; guía obligatoria implementada igual. Pruebas verificables en repo: puente `test-local.js`/`test-http.js`; conteos Nea locales no incluidos en repo, no se citan como evidencia. Guía sin prueba real WhatsApp.
 - 19:06: búsqueda obligatoria sí corrió (GET /v1/search?q=agendas 200), pero Groq 429 OTPM límite 1000 solicitado 1320 al redactar; IA pausada, sin respuesta. Corrección en curso: respuesta directa desde puente sin LLM + cap max_tokens; pendiente de prueba real. NO afirmar respuesta Ecwid correcta por WhatsApp todavía.
 - Túnel: sigue rápido Cloudflare; URL cambia al reiniciar/hibernar y hay que registrar override otra vez. Manual túnel fijo escrito (dominio aparte en Cloudflare, no tocar DNS HostGator de makeupstoremx.com ni correo): MANUAL-TUNEL-FIJO-Y-NEA-ECWID.md. Sin implementar.
 - Seguridad: token Ecwid de la app Vocero expuesto en capturas 18:29, 18:49 y 18:50; rotar tras estabilizar, actualizando solo ecwid-bridge/.env, sin tocar otras apps. No reproducir token.
@@ -21,7 +21,7 @@ Fecha: 12 de diciembre de 2026, tarde (corte ~19:31 CST). Entrega EC1836: 13 dic
 - 1.2 y 1.4 sin nota nueva (1.4 espera firma/fecha).
 - Subido a Drive 12 dic 19:30-19:31 CST por orden de Víctor, conservando IDs/enlaces; 17/17 archivos verificados tamaño+MD5. Carpeta: https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2
 - Evidencia: capturas manual 01–55, PDF bandeja/agente/regla/IA/Laboratorio 18:39, PDF error 18:52, foto WhatsApp agendas inventadas 18:58, captura error proveedor 19:06.
-- Pendientes auditoría conocidos: firma/fecha 1.4, capacitación/acta firmas, respaldo/restauración C-09 sin probar, E5832 sin datos, Docker Desktop v4.90.0 sin verificar en documentos, historial Git con correos personales, repo Nea fork sin subir, puente commit local sin push.
+- Pendientes auditoría conocidos: firma/fecha 1.4, capacitación/acta firmas, respaldo/restauración C-09 sin probar, E5832 sin datos, Docker Desktop v4.90.0 sin verificar en documentos, historial Git con correos personales, Nea fork y puente subidos a GitHub 12 dic 19:34.
 
 ## Preguntas para Claude
 1. ¿La nota honesta de estado en los 13 documentos ayuda o resta puntos frente a evaluador?
@@ -29,7 +29,13 @@ Fecha: 12 de diciembre de 2026, tarde (corte ~19:31 CST). Entrega EC1836: 13 dic
 3. Riesgos de afirmar puente desplegado sin respuesta WhatsApp correcta probada.
 
 ## Actualización 19:14-19:31 CST
-- Nea/puente pulidos: singular/plural y deduplicación (`agendas agendas` -> `agenda`), respuestas deterministas MakeUpStore sin LLM para envío, sucursal/horario, mayoreo, mínimo online, pago sin inventar datos, reclamos/daños sin prometer reembolso, humano y sí/no. Tests locales Nea 59/59, puente 21/21 y HTTP 10/10.
+- Nea/puente pulidos: singular/plural y deduplicación (`agendas agendas` -> `agenda`), respuestas deterministas MakeUpStore sin LLM para envío, sucursal/horario, mayoreo, mínimo online, pago sin inventar datos, reclamos/daños sin prometer reembolso, humano y sí/no. Pruebas verificables en repo: puente `test-local.js`/`test-http.js`; conteos Nea locales no incluidos en repo, no se citan como evidencia.
 - Vocero configurado y verificado en panel: español México, Ecwid obligatorio producto/precio/stock/enlace/guía, no inventar, datos tienda, garantía video, daño paquetería sin prometer, reclamos a persona.
 - ZIP Nea y ZIP puente entregados; prueba WhatsApp agendas $45/$45 con enlaces y guía aún pendiente tras instalar ambos ZIP en laptop. No afirmar éxito vivo.
-- Repo/manual/contexto revisados sin tokens reales; solo placeholders. Repo local con cambios sin commit/push en puente e instrucciones; Nea fork en ZIP, no en GitHub.
+- Repo/manual/contexto revisados sin tokens reales; solo placeholders. Repo subido a GitHub; correcciones auditoría Claude aplicadas después (README producción laptop, atribución fork, evidencia).
+
+## Correcciones auditoría Claude aplicadas
+- README estado verdadero 12 dic, producción oficial laptop HP C:\vocero-pruebas 2.14.1, sucursal 2.12.2 respaldo apagado.
+- Atribución fork Nea MIT Kevin + modificación Víctor.
+- Conteos pruebas no en repo retirados; puente pruebas en repo.
+- Índice evidencia/Laboratorio 71, IA vs determinista, diagramas históricos, token rotar después.

@@ -1,3 +1,5 @@
+> **Producción oficial 12 dic 2026:** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 = respaldo apagado/no producción. Lo histórico abajo se conserva fechado.
+
 # Instalación local de Vocero — PC del negocio
 
 > **Actualización 11 dic 2026:** esta guía conserva el procedimiento histórico con Ollama `gemma3:4b`. El proveedor configurado actualmente es Groq `qwen/qwen3.8-27b` (conexión probada y guardada como Activa). Los mensajes llegan a la bandeja, pero Nea todavía no publica respuestas reales. El puente Ecwid no está desplegado.
