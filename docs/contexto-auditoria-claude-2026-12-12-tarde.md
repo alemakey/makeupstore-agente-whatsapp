@@ -39,3 +39,11 @@ Fecha: 12 de diciembre de 2026, tarde (corte ~19:31 CST). Entrega EC1836: 13 dic
 - Atribución fork Nea MIT Kevin + modificación Víctor.
 - Conteos pruebas no en repo retirados; puente pruebas en repo.
 - Índice evidencia/Laboratorio 71, IA vs determinista, diagramas históricos, token rotar después.
+
+## Actualización auditoría 12 dic 2026 22:22 CST — estado verificado
+
+- Producción oficial: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 respaldo apagado/no producción.
+- Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
+- Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
+- Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), producción no tocada. Tareas diario 20:30 y prueba domingos 21:00 Ready.
+- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, diagramas Groq/Nea, seguridad 1–14 completa, copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.

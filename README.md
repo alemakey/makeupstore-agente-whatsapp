@@ -36,7 +36,7 @@
 | Puente Ecwid | ✅ Desplegado en laptop, catálogo cargó 18:52; pruebas en repo `ecwid-bridge/test-local.js` + `test-http.js` |
 | Laboratorio | Score 71 en instalación limpia 2.14.1 (12 dic); ver `docs/evidencia-indice.md` |
 | Pruebas de seguridad 1–14 | ⏳ Pendientes |
-| Respaldo/restauración C-09 | ⏳ Sin probar |
+| Respaldo/restauración C-09 | ✅ Verificado 12 dic 22:21, 52 tablas |
 | Túnel con nombre / VPS 24 h | ⏳ Pendiente |
 | Operación real de semanas (rendimiento, retroalimentación, optimización, cierre) | ⏳ Pendiente (Elemento 4) |
 
@@ -69,7 +69,7 @@ Entregables oficiales en Google Drive (pública, cualquiera con el enlace puede 
 | 2.2 Solución funcionando | Panel, agente, WhatsApp, capturas en `capturas/` | ⏳ Parcial: mensajes llegan; falta que Nea publique la respuesta | [Ver en Drive](https://docs.google.com/document/d/1NkKST7BRm46NFXb_6GVA6Cu8DcT3Azy2/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.3 Informe de pruebas | `docs/informe-pruebas.md` | ⏳ Parcial (resultados reales + pendientes sin inventar) | [Ver en Drive](https://docs.google.com/document/d/13V3VRVRwySapueAX9PDKZkSKwgSUqPXR/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 2.4 Documentación técnica | Esta sección + `docs/instalacion-local.md` + diagrama histórico de arquitectura (etapa Ollama) | ⏳ Parcial: parámetros del modelo pendientes de verificar; diagrama pendiente de regenerar con Groq y el estado actual de Nea | [Ver en Drive](https://docs.google.com/document/d/13KjfSyRq-vYSZ6RQ-HH44fxAbg-EItyr/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
-| 3.1 Puesta en producción | Instalación en la PC, capturas en `capturas/` | ⏳ Parcial: falta respuesta real, C-09 y seguridad 1–14 | [Ver en Drive](https://docs.google.com/document/d/1imFzod_FEqOlnk24gKDkKzZZS51w5oOg/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
+| 3.1 Puesta en producción | Instalación en la PC, capturas en `capturas/` | 🟡 Parcial: respuesta real y C-09 verificados; falta seguridad 1–14 | [Ver en Drive](https://docs.google.com/document/d/1imFzod_FEqOlnk24gKDkKzZZS51w5oOg/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.2 Documentación de implementación | Esta sección + diagrama histórico de infraestructura (etapa Ollama) + respaldo | ⏳ Parcial: diagrama pendiente de regenerar con Groq y el estado actual de Nea | [Ver en Drive](https://docs.google.com/document/d/1tTSwT_XwP-5jPGD-ok7gpGCSwQALs06v/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.3 Capacitación | Manuales en `docs/manuales/` | ⏳ Materiales listos, sesión por hacer | [Reporte](https://docs.google.com/document/d/1_Ka9GeX4GxJrjEJ7Y7v1jKajsxxsd_ap/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) · [Láminas](https://docs.google.com/presentation/d/1fim4Htht7uF2X-hTRqr8kYBiP9QP1p8z/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
 | 3.4 Acta final | Formato en el paquete oficial, sin firmar | ⏳ Pendiente | [Ver en Drive](https://docs.google.com/document/d/1lvsrVW7bIAchIDm6Nj3Ajmhq_j5kKv75/edit?usp=drivesdk&ouid=112661634479108763961&rtpof=true&sd=true) |
@@ -194,7 +194,7 @@ Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (p
 
 **Interfaz:** panel web de Vocero en https://localhost (bandeja, agente, ajustes). Se usa desde la PC de la sucursal.
 
-**Base de datos y respaldos:** PostgreSQL local en contenedor Docker. **Pendiente:** procedimiento de respaldo automatizado configurado y probado (restauración C-09). Hoy el respaldo es manual (ver `docs/manuales/manual-instalacion.md`, §15); el procedimiento automático se documenta en 3.2 cuando quede configurado.
+**Base de datos y respaldos:** PostgreSQL local en contenedor Docker. **Verificado 12 dic:** respaldo automatizado diario 20:30 y restauración C-09 OK 22:21 (52 tablas). Pendiente copia externa semanal.
 
 **Seguridad aplicada y pendiente:** tokens fuera del código (variables de entorno en la PC); el puente Ecwid es de solo lectura (solo GET) y no publica puerto (solo red interna de Docker). **Pendiente de endurecer antes de desplegarlo:** la cabecera `X-Bridge-Key` debe ser obligatoria en la configuración real y debe revisarse el riesgo de consultar pedidos por un teléfono controlado por el modelo. El panel usa contraseña propia y certificado local; la base de conocimiento del agente no incluye datos personales de clientes. Protección de datos personales: el aviso de privacidad de la tienda ya incluye el tratamiento por el agente de IA (LFPDPPP).
 
@@ -206,7 +206,7 @@ Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (p
 
 ![Comportamiento del agente — tono, saludo y base de conocimiento (captura del 9 dic 2026)](capturas/captura-1-agente-comportamiento-v2.jpg)
 
-**Pendiente en 2.2:** que Nea publique una respuesta real por WhatsApp; repetir con Groq `qwen/qwen3.8-27b` y registrar el Laboratorio C-01 a C-10 (la corrida registrada fue con `gemma3:4b`); respaldo automatizado y restauración C-09 probada; parámetros del modelo (temperatura y máximo de tokens) **pendientes de verificar en la configuración real**, sin valores inventados (ver 2.4).
+**Pendiente en 2.2:** que Nea publique una respuesta real por WhatsApp; repetir con Groq `qwen/qwen3.8-27b` y registrar el Laboratorio C-01 a C-10 (la corrida registrada fue con `gemma3:4b`); respaldo automatizado y restauración C-09 verificados 12 dic; parámetros del modelo (temperatura y máximo de tokens) **pendientes de verificar en la configuración real**, sin valores inventados (ver 2.4).
 
 ---
 
@@ -227,10 +227,10 @@ Detalle completo en [`docs/informe-pruebas.md`](docs/informe-pruebas.md). Resume
 - **Prueba real de punta a punta: INCOMPLETA.** El 9 dic 2026 ~23:27 el mensaje no llegó al panel. El 11 dic 2026, tras la suscripción manual exitosa de las 17:28, los mensajes sí llegaron a la bandeja y la IA quedó en «Respondiendo»; sin embargo, **Nea recibió los turnos y no publicó ninguna respuesta**. El mismo resultado se observó con Ollama, Gemini, OpenRouter y Groq. Por tanto, la llegada está verificada, pero la respuesta real sigue pendiente.
 - Evaluación del Laboratorio C-01 a C-10: **sin resultado final registrado**. La corrida registrada se hizo con Ollama `gemma3:4b` y debe repetirse con el proveedor vigente, Groq `qwen/qwen3.8-27b`, cuando Nea publique respuestas. El score 83 del 4 dic era del agente anterior (el agente anterior); no se usa como resultado del agente actual.
 - Pruebas de seguridad 1–14 (con evidencia por prueba): sin ejecutar.
-- Respaldo/restauración C-09: sin probar.
+- Respaldo/restauración C-09: verificado 12 dic 22:21, 52 tablas.
 - Plan de contingencia ante interrupción del servicio (qué pasa si se cae la PC, el túnel o Ecwid — la base está en `arranque-un-clic/si-se-reinicia-la-pc.md`, falta probarlo).
 
-**Para completar 2.3 hace falta:** diagnosticar y corregir la publicación de respuestas en Nea; repetir la prueba real y registrar fecha, responsable, versión evaluada (Vocero 2.12.2 + Nea 2.0.2 + proveedor/modelo vigente) y evidencia; repetir/completar C-01 a C-10 con Groq cuando Nea publique respuestas (la corrida registrada fue con `gemma3:4b`), seguridad 1–14, C-09 y contingencia sin inventar resultados.
+**Para completar 2.3 hace falta:** diagnosticar y corregir la publicación de respuestas en Nea; repetir la prueba real y registrar fecha, responsable, versión evaluada (Vocero 2.12.2 + Nea 2.0.2 + proveedor/modelo vigente) y evidencia; repetir/completar C-01 a C-10 con Groq cuando Nea publique respuestas (la corrida registrada fue con `gemma3:4b`), seguridad 1–14 y contingencia (C-09 verificado) sin inventar resultados.
 
 ---
 
@@ -285,7 +285,7 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 
 **Base de datos de producción:** PostgreSQL local en Docker. **Pendiente:** respaldos automatizados configurados (ver 2.2 y §15 del manual de instalación).
 
-**Medidas de seguridad en producción:** panel con contraseña propia; tokens solo en la PC (variables de entorno); puente sin puerto publicado; aviso de privacidad de la tienda con el tratamiento por IA. **Pendiente:** diagnosticar Nea y lograr una respuesta real; pruebas de seguridad 1–14 (ver 2.3); respaldo/restauración C-09.
+**Medidas de seguridad en producción:** panel con contraseña propia; tokens solo en la PC (variables de entorno); puente sin puerto publicado; aviso de privacidad de la tienda con el tratamiento por IA. **Pendiente:** diagnosticar Nea y lograr una respuesta real; pruebas de seguridad 1–14 (ver 2.3); respaldo/restauración C-09 verificado.
 
 **Pendiente de Meta (sin resolver):** alerta «Método de pago no vinculado o no apto en 2 de tus cuentas» en API Setup. No está verificado si bloquea la respuesta del agente dentro de una conversación iniciada por el usuario; la prueba real lo dirá. No se agregó ningún método de pago.
 
@@ -299,7 +299,7 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 - **Pasos ejecutados y resultados:** `docs/instalacion-local.md` (sección Progreso), `docs/ESTADO-2026-12-10.md` y `docs/informe-pruebas.md`.
 - **Roles y accesos:** panel de Vocero (cuenta del negocio, contraseña solo en la PC); cuenta de Meta (portafolio Make Up Store, de Valeria; app MakeUpStore de Victor); Cloudflare (cuenta de Valeria); Ecwid (panel de la tienda). **Las credenciales no se registran en este repo** (ver «Seguridad»); el acuse de entrega de accesos es parte del acta (3.4).
 - **Dominio, certificado y redirecciones:** dominio de la tienda `makeupstoremx.com` en HostGator, sin cambios. El túnel usa dominio aparte (túnel rápido por ahora; VPS con URL fija en Fase 2). Certificado: autofirmado local para https://localhost (aviso esperado en el navegador). Sin redirecciones aplicadas por este proyecto.
-- **Respaldo y restauración de la base de datos:** procedimiento manual en `docs/manuales/manual-instalacion.md`, §15 (aún sin probar; la restauración C-09 es parte de 3.1/2.3).
+- **Respaldo y restauración de la base de datos:** procedimiento manual en `docs/manuales/manual-instalacion.md`, §15 (verificado 12 dic 22:21, 52 tablas).
 - **Pendiente en 3.2:** regenerar el diagrama histórico de infraestructura (etapa Ollama) con Groq y el estado actual de Nea; procedimiento de respaldo y restauración probado; evidencia de los pasos de despliegue del puente y de la Fase 2 (VPS) cuando se ejecuten.
 
 ---
@@ -394,3 +394,11 @@ Desarrollado por **Víctor Alfonso Martínez Reyna** — Consultor de IA, como p
 - Tras agregar `read_customers` solo a la app Ecwid «Vocero MakeUpStore» y actualizar el token del puente, «Me das mi guía» (21:36) consultó Ecwid y respondió 21:37: «No encontré pedidos recientes asociados a este número de WhatsApp». Ya no es error 401/403: la consulta funciona; ese WhatsApp no tiene pedidos asociados. Evidencia: captura celular `03-guia-consulta-sin-pedidos-2137.jpg`.
 - Respaldo implementado después (pendiente instalar ZIP y reprueba viva): si no hay pedidos por teléfono, el agente pide el número de pedido; el puente consulta ese pedido y solo da estado/guía si el teléfono de WhatsApp coincide con el del pedido (envío/facturación/cliente, últimos 10 dígitos). Si no coincide o no existe, misma respuesta sin guía y sin confirmar existencia.
 - Pruebas del respaldo: puente HTTP 15/15, puente local 21/21, Nea 9/9 (`nea-ecwid/scripts/test_ecwid_pedido.py`).
+
+## Actualización auditoría 12 dic 2026 22:22 CST — estado verificado
+
+- Producción oficial: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 respaldo apagado/no producción.
+- Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
+- Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
+- Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), producción no tocada. Tareas diario 20:30 y prueba domingos 21:00 Ready.
+- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, diagramas Groq/Nea, seguridad 1–14 completa, copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
