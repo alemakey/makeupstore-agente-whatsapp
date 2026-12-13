@@ -74,3 +74,10 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
 - Capturas 08/09/12 en Drive, cualquiera con enlace lector, MD5 = local: https://drive.google.com/file/d/1gosOH9nhzGIXbImWCaPPGRywEr52F8ZZ/view?usp=drivesdk · https://drive.google.com/file/d/1P1wQ7X5erYbtr3DQFU6E15KnFiwFo_Iu/view?usp=drivesdk · https://drive.google.com/file/d/1pIr9i109yjCtgHxxNs-O7_rEj_m2Htsj/view?usp=drivesdk
 - Laboratorio Score 71 = corrida preliminar con Groq en instalación limpia 2.14.1; no es resultado final C-01 a C-10.
 - Diagramas Archify = históricos etapa Ollama, pendientes de regenerar con Groq/Nea actual; no representan arquitectura vigente.
+
+## Actualización 12 dic 2026 23:20 CST — pruebas panel y cupón
+
+- Subida `.txt` inerte en Ajustes > Marca: **rechazada** (tipos logo PNG/SVG/ICO/JPEG/WebP ≤256 KB). Prueba 12 parcial con rechazo en vivo; SVG/CSV/adjunto sin verificar.
+- `/register` abierto también con sesión propietaria; correo inválido marcado, sin captcha visible, formulario no enviado. Mitigación Caddy/Cloudflare lista, pendiente aplicar en sucursal.
+- Roles (8) e intentos (9): parciales; 1 propietario, sin cuenta de prueba, sin intentos contra cuenta real.
+- Cupón Ecwid de prueba un solo uso (`SINGLE`, 1%, vigencia corta) **creado por panel**; código omitido en docs a propósito. Sin pago todavía: bloqueo de segundo uso no probado. Detalle: `docs/pruebas-panel-cupon-2026-12-12.md`.
