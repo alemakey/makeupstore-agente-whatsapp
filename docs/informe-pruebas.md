@@ -106,7 +106,7 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 | C-06 | Paso a persona (escalado con historial) | PENDIENTE | — |
 | C-07 | Integración con el modelo de IA (respuesta coherente, sin inventar) | PENDIENTE | — |
 | C-08 | Integración con Ecwid (precio y existencia reales de la API) | PENDIENTE | Requiere puente desplegado |
-| C-09 | Respaldo y restauración de la base de datos | PENDIENTE | — |
+| C-09 | Respaldo y restauración de la base de datos | OK 12 dic 22:21 | Respaldo 22:19 cifrado; restauración temporal 52 tablas (drizzle:1, nea:7, public:44), Resultado: OK |
 | C-10 | Respuesta ante saturación (respaldo y aviso) | PENDIENTE | — |
 
 ---
@@ -132,7 +132,7 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 1. Corregir la publicación de respuestas en Nea y repetir la prueba real completa (ver §2) con captura de llegada y respuesta.
 2. Repetir y completar la evaluación del Laboratorio C-01 a C-10 con Groq `qwen/qwen3.8-27b` cuando Nea publique respuestas (la corrida registrada fue con `gemma3:4b`) y registrar cada resultado con su evidencia. Definiciones C-01 a C-10 unificadas con el producto 2.3 del paquete EC1836.
 3. Correr las 14 pruebas de seguridad y registrar evidencia por prueba.
-4. Probar el plan de contingencia y la restauración C-09.
+4. Probar plan contingencia completo; C-09 verificado.
 5. Anotar en cada resultado: fecha, responsable y versión evaluada.
 
 ## Actualización 12 dic 2026 — producción laptop
@@ -147,7 +147,7 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 ## Actualización matriz/cierre documental 12 dic noche
 - Matriz EC1836 en `docs/matriz-ec1836.md`; cierre documental en `docs/cierre-documental-ec1836-2026-12-12.md`.
 - Casos puente verificables en archivos: `test-local.js` contiene 21 checks y `test-http.js` 10 checks; ejecución registrada 12 dic: 21 y 10 pasaron. No se citan conteos Nea no incluidos en repo.
-- Contingencia Groq 429/túnel/Ecwid documentada; simulacro completo, seguridad 1–14 y C-09 pendientes.
+- Contingencia Groq 429/túnel/Ecwid documentada; simulacro completo y seguridad 1–14 pendientes; C-09 verificado.
 - Guía real sigue pendiente; agendas verificadas.
 
 
@@ -171,3 +171,19 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 - Corrección implementada en Nea/puente (pendiente instalar ZIP en la laptop y reprueba viva): un solo pedido enviado se responde con número de pedido, estado, guía y enlace oficial Estafeta con la guía en la URL; si hay varios pedidos enviados, el agente pregunta cuál por número de pedido sin soltar todas las guías; si ninguno está enviado, solo muestra el más reciente y su estado. El cancelado ya no se mezcla.
 - Pruebas tras la corrección: Nea 13/13, puente local 24/24, puente HTTP 16/16.
 - Estado honesto: consulta de guía Ecwid verificada en vivo con pedido de prueba; formato corregido en código y pruebas, reprueba WhatsApp pendiente tras instalar ambos ZIP.
+
+## Actualización 12 dic 2026 22:03–22:21 CST — guía/contexto, firma 1.4 y respaldo C-09 verificado
+
+- **Guía solo último pedido (22:03):** «Me das mi guía» respondió solo el pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta, sin lista. Evidencia: `08-guia-solo-ultimo-2203.jpg`.
+- **Contexto reclamo (22:04):** «Mi pedido llegó abierto» usó el pedido 12304 del contexto, pidió fotos/video y pasó a humano, sin pedir número ni dar horario. Evidencia: `09-reclamo-contexto-2204.jpg`.
+- **Firma 1.4:** PDF firmado por Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, fecha 12 de diciembre de 2026. La tinta de iOS venía blanca y triplicada por capas; copia corregida con una firma visible por persona subida a Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk — original iOS conservado en evidencia local.
+- **Respaldo real (22:19):** `vocero-backup-20261212-221952` en `Documentos\VoceroBackups`: base cifrada `vocero-db.dump.enc` 176,952 bytes, `config.zip.enc` 6,072, código sin secretos 216,185, manifiesto 974. Tareas programadas Ready: respaldo diario 20:30 y prueba restauración domingos 21:00.
+- **Prueba restauración OK (22:21:48 CST):** respaldo descifrado, HMAC verificado, dump con 104 entradas TABLE, `pg_restore` sin errores en base temporal, **52 tablas restauradas (drizzle:1, nea:7, public:44)**, producción no tocada, duración 6 s, `Resultado: OK`. Evidencia: `12-respaldo-restauracion-ok-2221.png`. C-09 pasa de implementado a **verificado en la laptop de producción**. Pendiente operativo: copia externa semanal de `Documentos\VoceroBackups` y rotación de secretos expuestos.
+
+## Actualización auditoría 12 dic 2026 22:22 CST — estado verificado
+
+- Producción oficial: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 respaldo apagado/no producción.
+- Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
+- Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
+- Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), producción no tocada. Tareas diario 20:30 y prueba domingos 21:00 Ready.
+- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, diagramas Groq/Nea, seguridad 1–14 completa, copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
