@@ -1,6 +1,6 @@
-# Índice de evidencia — 12 dic 2026
+# Índice de evidencia — actualizado 13 dic 2026 (entrega de evidencias 17 ene 2027, 23:59; sesiones 18 dic 2026, 8 y 15 ene 2027)
 
-> **Estado oficial único — 13 dic 2026, 10:15 CST (corrección auditoría Claude):**
+> **Estado oficial único — 13 dic 2026, 10:15 CST (corrección auditoría):**
 > **Prueba 8 (roles): CERRADA EN LA LAPTOP TEMPORAL** con v6 el 13 dic 2026
 > 00:37–00:41 CST (responsable: Víctor; Miembro sin Ajustes, URL directa
 > redirige a Bandeja, restablecer con temporal + cambio forzado y quitar
@@ -15,9 +15,9 @@
 > «inactivo» es histórica y está supersedida.
 
 
-> **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
+> **Actualización 13 de diciembre de 2026 (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
 
-Producción oficial: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, número +52 1 33 4942 9617 registrado ahí. Sucursal `C:\Windows\System32\vocero` 2.12.2: respaldo apagado/no producción.
+Equipo temporal actual (demostración/certificación, no producción final): laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, número +52 1 33 4942 9617 registrado ahí. Sucursal `C:\Windows\System32\vocero` 2.12.2: instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS, migración pendiente).
 
 | Fecha/hora CST | Evidencia | Dónde |
 |---|---|---|
@@ -31,10 +31,14 @@ Producción oficial: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.1
 | 12 dic 19:06 | Búsqueda obligatoria corrió, Groq 429 OTPM, IA pausada | Captura bandeja; logs |
 | 12 dic 19:10 | `agendas agendas` sin resultados | Captura 56; logs |
 | 12 dic 21:18 | Agendas $45 stock 10/7 con enlaces; guía no consultada y handoff | Capturas celular 01/02 evidencia 21:18 |
+| 13 dic 00:37–00:41 | Prueba 8 cerrada en laptop temporal con v6 | `docs/seguridad-1-14-resultados-2026-12-12.md` |
+| 13 dic ~09:47 | Túnel fijo `vocero.makeupstoremx.com` activo en laptop temporal (conector Docker, `DOMAIN=localhost`, certificado Cloudflare en el borde); webhook registrado en Meta, respuesta WhatsApp verificada | `docs/manual-tunel-fijo-y-nea-ecwid.md`; `docs/manuales/MANUAL-ARRANQUE-DIARIO-VOCERO.md`; `diagramas/diagrama-arranque-tunel-fijo.png` |
+| 13 dic 09:53–09:58 | v7 instalada por Víctor; «Registro cerrado» verificado en vivo | `docs/roles-implementados-2026-12-12.md` |
+| 13 dic | Zoe capacitada por Víctor (faltan datos de sesión y firmas 3.4/4.4) | `docs/laminas-capacitacion-2026-12-13.md`; manuales en `docs/manuales/` |
 
 Drive paquete EC1836: https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2 (17 archivos, IDs conservados).
 Diagramas Archify: históricos etapa Ollama, pendientes de regenerar.
-Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después de estabilizar demo.
+Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo. Decisión de Víctor: dejarlo así; no se lista como pendiente ni se ejecuta rotación.
 
 
 ## Prueba viva 12 dic 2026 21:18 CST
@@ -71,15 +75,15 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
 - **Contexto reclamo (22:04):** «Mi pedido llegó abierto» usó el pedido 12304 del contexto, pidió fotos/video y pasó a humano, sin pedir número ni dar horario. Evidencia Drive: https://drive.google.com/file/d/1P1wQ7X5erYbtr3DQFU6E15KnFiwFo_Iu/view?usp=drivesdk
 - **Firma 1.4:** PDF firmado por Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, fecha 12 de diciembre de 2026. La tinta de iOS venía blanca y triplicada por capas; copia corregida con una firma visible por persona subida a Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk — original iOS conservado en evidencia local.
 - **Respaldo real (22:19):** `vocero-backup-20261212-221952` en `Documentos\VoceroBackups`: base cifrada `vocero-db.dump.enc` 176,952 bytes, `config.zip.enc` 6,072, código sin secretos 216,185, manifiesto 974. Tareas programadas Ready: respaldo diario 20:30 y prueba restauración domingos 21:00.
-- **Prueba restauración OK (22:21:48 CST):** respaldo descifrado, HMAC verificado, dump con 104 entradas TABLE, `pg_restore` sin errores en base temporal, **52 tablas restauradas (drizzle:1, nea:7, public:44)**, producción no tocada, duración 6 s, `Resultado: OK`. Evidencia Drive: https://drive.google.com/file/d/1pIr9i109yjCtgHxxNs-O7_rEj_m2Htsj/view?usp=drivesdk C-09 pasa de implementado a **verificado en la laptop de producción**. Pendiente operativo: copia externa semanal de `Documentos\VoceroBackups` y rotación de secretos expuestos.
+- **Prueba restauración OK (22:21:48 CST):** respaldo descifrado, HMAC verificado, dump con 104 entradas TABLE, `pg_restore` sin errores en base temporal, **52 tablas restauradas (drizzle:1, nea:7, public:44)**, sistema en operación no tocado, duración 6 s, `Resultado: OK`. Evidencia Drive: https://drive.google.com/file/d/1pIr9i109yjCtgHxxNs-O7_rEj_m2Htsj/view?usp=drivesdk C-09 pasa de implementado a **verificado en la laptop temporal**. Pendiente operativo: copia externa semanal de `Documentos\VoceroBackups` y rotación de secretos expuestos.
 
 ## Actualización auditoría 12 dic 2026 22:22 CST — estado verificado
 
-- Producción oficial: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 respaldo apagado/no producción.
+- Equipo temporal actual (demostración/certificación, no producción final): laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS).
 - Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
 - Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
-- Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), producción no tocada. Tareas diario 20:30 y prueba domingos 21:00 Ready.
-- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55), copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
+- Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), sistema en operación no tocado. Tareas diario 20:30 y prueba domingos 21:00 Ready.
+- Pendientes honestos: datos de la sesión de capacitación de Zoe (hecha el 13 dic 2026) en el reporte 3.3, firmas 3.4/4.4, operación medida E5832, retroalimentación, migración a sucursal/VPS, seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55), copia externa backup, instrumento 37 ítems ECE/OC.
 
 
 ## Verificación auditoría 12 dic 22:33 CST
@@ -93,7 +97,7 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
 ## Actualización 12 dic 2026 23:20 CST — pruebas panel y cupón
 
 - Subida `.txt` inerte en Ajustes > Marca: **rechazada** (tipos logo PNG/SVG/ICO/JPEG/WebP ≤256 KB). Prueba 12 parcial con rechazo en vivo; SVG/CSV/adjunto sin verificar.
-- `/register` abierto también con sesión propietaria; correo inválido marcado, sin captcha visible, formulario no enviado. Mitigación Caddy/Cloudflare lista, pendiente aplicar en sucursal.
+- `/register` abierto también con sesión propietaria (histórico 12 dic, supersedido: v7 instalada, «Registro cerrado» verificado 13 dic 09:53–09:58 CST); correo inválido marcado, sin captcha visible, formulario no enviado.
 - Roles (8) e intentos (9), histórico de esa ronda (supersedido, ver estado oficial): parciales entonces; 1 propietario, sin cuenta de prueba, sin intentos contra cuenta real.
 - Cupón Ecwid de prueba un solo uso (`SINGLE`, 1%, vigencia corta) **creado por panel**; código omitido en docs a propósito. Sin pago todavía: bloqueo de segundo uso no probado. Detalle: `docs/pruebas-panel-cupon-2026-12-12.md`.
 
@@ -127,7 +131,7 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
   contraseña incorrectos.»). Valor expuesto en chat, no reproducido.
 - Roles (8) e intentos (9), histórico de esa ronda (supersedido): seguían parciales entonces: sin sesión de Miembro,
   permisos/secretos sin verificar, 5 intentos sin ejecutar.
-- **Riesgo Zoe:** capacitación 13 dic y CRM en vacaciones sin acceso
+- **Riesgo Zoe (histórico 12 dic, supersedido: Zoe capacitada el 13 dic 2026; cuenta Miembro con contraseña manual):** capacitación 13 dic y CRM en vacaciones sin acceso
   propio garantizado; no compartir contraseña del Propietario.
   Prueba manual mañana antes de capacitar/firmar: avisar antes de
   crear, copiar del aviso, login en incógnito, verificar permisos;
@@ -148,17 +152,16 @@ Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo; rotar después d
 - Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §8; evidencia
   Drive `22-roles-critico-intentos-2339.md`.
 
-## Diseño de roles (12 dic 2026, 23:42 CST) — NO aplicado
+## Diseño de roles (12 dic 2026, 23:42 CST) — no aplicado entonces (histórico; aplicado con v6/v7 el 13 dic, prueba 8 cerrada en laptop temporal)
 
 - Roles definidos: Propietario, Mantenimiento (sin secretos),
-  Supervisor, Miembro (Zoe, solo bandeja) y Consulta (lectura
+  Supervisor, Miembro (Zoe, Bandeja, Pipeline y Contactos) y Consulta (lectura
   enmascarada). Denegar por defecto en servidor; secretos solo a
   Propietario con reautenticación y auditoría.
 - Paquete de 7 archivos (matriz, plantillas RBAC, migración SQL
   parametrizada, plan sucursal, matriz de aceptación) en Drive como
   `roles-vocero-2026-12-12.zip`; el código del panel no vive en este
-  repo, así que **nada está aplicado**: se aplica en el fork/clon de
-  sucursal el 13 dic con matriz de aceptación por rol.
+  repo, así que **nada estaba aplicado entonces** (histórico): se aplicó con v6/v7 en la laptop temporal el 13 dic; repetir matriz Supervisor/Mantenimiento/Consulta en el equipo final.
 - Detalle: `docs/diseno-roles-vocero-2026-12-12.md`; evidencia Drive
   `23-diseno-roles-2342.md`.
 

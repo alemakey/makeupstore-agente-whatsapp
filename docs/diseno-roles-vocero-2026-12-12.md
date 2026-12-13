@@ -66,7 +66,7 @@ plantillas → parche en staging → migración en transacción (Propietario se
 conserva, lo demás baja a Miembro) → borrar las 4 cuentas de prueba →
 matriz de aceptación por rol → cuenta de Zoe Miembro con contraseña
 manual y login inmediato antes de capacitar → corte/aceptación WhatsApp →
-rotación de secretos. Reversa: si rompe antes del corte, la laptop sigue
+cierre. Reversa: si rompe antes del corte, la laptop sigue
 atendiendo y se restaura respaldo; si rompe después, reversa de webhook a
 la laptop.
 

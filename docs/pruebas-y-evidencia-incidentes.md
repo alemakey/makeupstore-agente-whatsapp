@@ -1,10 +1,10 @@
-# Pruebas y evidencia — incidentes, resoluciones y problema abierto
+# Pruebas y evidencia — incidentes del 11 dic 2026 (histórico, supersedido el 13 dic: puente desplegado, Nea responde, túnel fijo activo)
 
-> **Nota auditoría Claude (13 dic 2026):** el conteo histórico y el estado «no desplegado» de este documento son de su fecha de su fecha y están supersedidos: el puente Ecwid quedó desplegado y el CI vigente corre **24/24 locales + 16/16 HTTP**; ver [informe de pruebas](informe-pruebas.md).
+> **Nota auditoría (13 dic 2026):** el conteo histórico de pruebas del puente y el estado «no desplegado» de este documento son de su fecha y están supersedidos: el puente Ecwid quedó desplegado y el CI vigente corre **24/24 locales + 16/16 HTTP**; ver [informe de pruebas](informe-pruebas.md).
 
-**Proyecto:** Agente de WhatsApp de MakeUpStore (Vocero 2.12.2 + Nea 2.0.2)  
+**Proyecto:** Agente de WhatsApp de MakeUpStore (Vocero 2.14.1 vigente + Nea 2.0.2; 2.12.2 etapa histórica)  
 **Actualización:** 11 de diciembre de 2026, noche  
-**Entrega EC1836:** 13 de diciembre de 2026, 11:59
+**Entrega de evidencias EC1836:** 17 de enero de 2027, 23:59 (sesiones extraordinarias: 18 dic 2026, 8 y 15 ene 2027). Este documento es el registro histórico del 11 dic 2026; el estado vigente está en `README.md` y `docs/matriz-ec1836.md`.
 
 Este documento registra la cadena verificada de problemas reales, qué evidencia los confirmó, cómo se resolvió cada uno y qué sigue abierto. No contiene tokens, claves ni contraseñas.
 
@@ -77,7 +77,7 @@ La opción `--http-host-header localhost` es obligatoria porque Caddy solo respo
 
 - La URL del túnel rápido cambia si cloudflared se reinicia.
 - Si cambia, hay que actualizar el `override_callback_uri` y verificar nuevamente la entrega.
-- El túnel fijo por DNS queda como mejora posterior.
+- El túnel fijo por DNS quedaba como mejora posterior (histórico 11 dic; activo desde el 13 dic 2026 ~09:47 CST).
 
 ### Evidencia de red del 11 dic 2026
 
@@ -108,7 +108,7 @@ APP_BASE_URL=https://localhost
 ### Estado y mejora pendiente
 
 - No se presenta el acceso por túnel como resuelto.
-- Mejora posterior: túnel fijo por DNS y cambio coordinado de `APP_BASE_URL`.
+- Mejora posterior entonces: túnel fijo por DNS y cambio coordinado de `APP_BASE_URL` (hecho el 13 dic 2026: túnel fijo activo, `APP_BASE_URL` al dominio fijo, `DOMAIN=localhost`).
 - Mejora posterior: agregar reseteo de contraseña al panel.
 
 ---
@@ -133,7 +133,7 @@ Cambiar de proveedor no resolvió la publicación de respuestas. El patrón com�
 
 ---
 
-## 5. Nea no publica la respuesta — problema abierto
+## 5. Nea no publica la respuesta — problema abierto entonces (histórico 11 dic; resuelto el 12 dic, Nea responde)
 
 ### Evidencia
 

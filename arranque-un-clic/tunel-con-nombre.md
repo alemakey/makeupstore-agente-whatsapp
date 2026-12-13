@@ -1,4 +1,6 @@
-# Túnel con nombre para Vocero (dirección fija, sin cambiar nada de la tienda)
+# Túnel con nombre para Vocero (runbook histórico, supersedido el 13 dic 2026)
+
+> **Histórico, no seguir:** el túnel fijo vigente es `vocero.makeupstoremx.com`, activo desde el 13 dic 2026 ~09:47 CST en la laptop temporal (conector `cloudflared` en contenedor Docker, ruta `https://host.docker.internal:443` Host/SNI `localhost` noTLSVerify, `APP_BASE_URL` al dominio fijo, `DOMAIN=localhost`, certificado público de Cloudflare en el borde, webhook registrado en Meta). No se compró dominio nuevo. Este runbook se conserva como registro de la propuesta anterior.
 
 **Para:** Victor · **PC:** la de la sucursal (DESKTOP-6PKPM9L) · **Tiempo:** ~30 minutos, una sola vez
 **Resultado:** el agente queda en una dirección fija, por ejemplo `https://vocero.makeupstore.com`, que **nunca cambia**. El webhook de Meta se actualiza **una sola vez** y jamás se vuelve a tocar.
@@ -13,7 +15,7 @@ En vez de usar el dominio de la tienda (`makeupstoremx.com`), se compra un **dom
 - **Cuenta de Cloudflare:** la de Valeria (`[correo personal retirado]`), donde ya está la zona de `makeupstoremx.com`. La compra se hace desde esa cuenta.
 - **Costo:** un `.com` en Cloudflare Registrar cuesta ~**$10.46 USD al año** (precio de costo, el mismo cada año al renovar; la privacidad WHOIS es gratis). Se paga con tarjeta al comprar el dominio. No hay que comprar nada más.
 - **En la PC:** `cloudflared` ya está instalado (versión 2026.11.2). Todo se hace en PowerShell, en la misma ventana de Vocero (`C:\Windows\System32\vocero`).
-- **Estado:** el túnel fijo por DNS es una mejora posterior. Mientras se use túnel rápido, su URL cambia si cloudflared se reinicia y hay que actualizar el override.
+- **Estado (histórico, supersedido):** al escribirse, el túnel fijo era una mejora posterior y se usaba túnel rápido. Vigente desde el 13 dic 2026: túnel fijo activo, dirección que no cambia.
 
 ## Paso 0 — Comprar el dominio nuevo en Cloudflare
 

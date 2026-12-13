@@ -3,12 +3,16 @@
 **Para:** el personal de la sucursal · **Última actualización:** 13 de diciembre de 2026
 
 > **Estado vigente al 13 dic 2026:** el agente **ya contesta en WhatsApp real** en la
-> laptop temporal de demostración (Vocero 2.14.1, Groq `qwen/qwen3.8-27b`), con el
-> puente Ecwid desplegado. Probado el 12 dic: agendas con precio, existencia y enlace
-> reales de Ecwid; guía solo del pedido enviado más reciente, con enlace de Estafeta; y
-> reclamos que conservan el contexto y pasan a una persona sin prometer reembolso.
-> Después de la entrega el sistema se traslada a la sucursal (o a VPS si es posible);
-> tu cuenta y tu rol se conservan.
+> laptop temporal de demostración (Vocero 2.14.1 con **v7 instalada**, Groq
+> `qwen/qwen3.8-27b`), con el puente Ecwid desplegado y el **túnel fijo
+> `vocero.makeupstoremx.com` activo desde ~09:47 CST** (webhook registrado en Meta,
+> Nea en línea). **«Registro cerrado» verificado en vivo 09:53–09:58 CST:** las
+> cuentas de equipo se crean solo desde Ajustes → Equipo, con contraseña manual.
+> Zoe fue capacitada hoy, 13 dic 2026. Probado el 12 dic: agendas con precio,
+> existencia y enlace reales de Ecwid; guía solo del pedido enviado más reciente, con
+> enlace de Estafeta; y reclamos que conservan el contexto y pasan a una persona sin
+> prometer reembolso. Después el sistema se traslada a la sucursal (o a VPS si es
+> posible); tu cuenta y tu rol se conservan.
 
 Este manual explica cómo usar el agente de WhatsApp de la tienda. No necesitas saber de
 computadoras: solo sigue los pasos.
@@ -46,6 +50,10 @@ con mensajes cortos.
 horarios especiales anunciados. El agente atiende mientras el equipo donde corre esté
 encendido y con internet.
 
+**Cómo viaja un mensaje** (diagrama vigente, 13 de diciembre de 2026):
+
+![Diagrama de flujo de mensajes: cliente WhatsApp, Meta, túnel fijo vocero.makeupstoremx.com, Vocero, puente Ecwid de solo lectura antes del LLM, Nea/Groq y respuesta al cliente](../../diagramas/04-diagrama-3.3-flujo-mensajes-laminas-2026-12-13.png)
+
 ---
 
 ## 2. Tu cuenta y tu rol
@@ -57,8 +65,9 @@ encendido y con internet.
   sistema **te obliga a cambiarla por una tuya** antes de dejarte trabajar.
 - **Nunca uses la contraseña del Propietario ni compartas la tuya.** Si olvidas tu
   contraseña, el Propietario te la restablece y entras con una temporal nueva.
-- **Registro cerrado (v7, instalada y verificada el 13 dic):** nadie se crea
-  una cuenta solo; las cuentas las crea el Propietario en Ajustes → Equipo.
+- **Registro cerrado (v7, instalada y verificada el 13 dic 09:53–09:58 CST):**
+  nadie se crea una cuenta solo; las cuentas las crea el Propietario en
+  Ajustes → Equipo, con **contraseña manual** (no autogenerada).
 - **Subidas seguras (v7):** el logo, el CSV de contactos y los adjuntos se validan;
   los archivos falsos o maliciosos se rechazan.
 
@@ -115,15 +124,18 @@ Haz esto, en orden, **una sola cosa a la vez**:
 1. **¿Está abierto Docker Desktop?** Busca el icono de la ballena en la bandeja del
    sistema (junto al reloj, abajo a la derecha). Si no está, ábrelo desde el menú
    Inicio y espera 2 minutos.
-2. **Si sigue sin cargar, avisa a Víctor** antes de reiniciar nada: en la laptop
-   temporal, reiniciar cambia la dirección del túnel y hay que registrarla otra vez.
+2. **La dirección es fija** (`https://vocero.makeupstoremx.com`): reiniciar el
+   equipo **no la cambia** y no hay que registrar una dirección nueva. Si el panel
+   sigue sin cargar, avisa a Víctor antes de reiniciar nada más.
 3. **No toques** contenedores, archivos `.env`, tokens ni Cloudflare.
 
 ### Si se va la luz o se reinicia el equipo
 
 1. Prende el equipo e inicia sesión en Windows (sin iniciar sesión, nada arranca).
 2. Espera 2–3 minutos y abre el panel: si carga la bandeja, ya quedó.
-3. Avisa a Víctor para que verifique el túnel y el registro en Meta.
+3. Sigue el arranque diario de la sección 9 (Docker Desktop → contenedores →
+   contenedor `cloudflared` → panel fijo). Solo se vuelve a registrar en Meta si
+   cambió el equipo/webhook o Meta deja de entregar.
 
 Los mensajes de WhatsApp que llegaron mientras el equipo estaba apagado no se pierden:
 vuelven a llegar cuando todo ya está arriba.
@@ -160,11 +172,40 @@ Si algo de esto hace falta, avisa a Víctor y él lo hace.
 
 ---
 
-## Capturas de referencia
+## 9. Arranque diario (cada mañana)
 
-- Agendas Ecwid correctas (12 dic 21:18): `01-agendas-ecwid-correctas-2118.jpg`.
+Resumen; el procedimiento completo está en el [manual de arranque diario](MANUAL-ARRANQUE-DIARIO-VOCERO.md)
+(documento acompañante en esta misma carpeta; no va incrustado en este
+archivo), con el [diagrama de arranque y túnel fijo](../../diagramas/diagrama-arranque-tunel-fijo.png):
+
+1. Enciende la laptop, inicia sesión en Windows y verifica internet.
+2. Abre **Docker Desktop** y espera a que el motor esté corriendo.
+3. En PowerShell: `cd C:\vocero-pruebas` y `docker compose up -d`.
+4. Verifica el conector del túnel fijo con `docker ps` (contenedor
+   `cloudflare/cloudflared`; **no es un servicio de Windows**). No cierres esa
+   PowerShell ni Docker Desktop mientras atienda el número.
+5. Abre https://vocero.makeupstoremx.com/login y verifica: Bandeja, agente
+   encendido, Nea en línea, despacho activo y entregas de Meta al día.
+
+Fallas frecuentes: **1033** = conector `cloudflared` detenido; **502** =
+Docker/Vocero apagado u origen mal apuntado. En ambos casos avisa a Víctor; el
+personal no toca Cloudflare, `.env` ni tokens.
+
+---
+
+## Capturas de referencia (no incrustadas)
+
+Las capturas **no están incrustadas** en este manual (ni en su versión `.docx`):
+se citan por nombre para localizarlas en la carpeta de evidencias que se entregue
+junto al manual.
+
+- Instalación paso a paso: capturas numeradas **01–56** en la carpeta local
+  `manual-instalacion-capturas/` (fuera de `docs/manuales/`; no forman parte de
+  este archivo).
+- Agendas Ecwid correctas (12 dic 21:18): citada como
+  `01-agendas-ecwid-correctas-2118.jpg`; en la carpeta local de capturas la
+  equivalente es `52-whatsapp-agendas-ecwid.jpg`.
 - Guía solo último pedido (12 dic 22:03): `08-guia-solo-ultimo-2203.jpg`
   (Drive https://drive.google.com/file/d/1gosOH9nhzGIXbImWCaPPGRywEr52F8ZZ/view?usp=drivesdk).
 - Reclamo con contexto (12 dic 22:04): `09-reclamo-contexto-2204.jpg`
   (Drive https://drive.google.com/file/d/1P1wQ7X5erYbtr3DQFU6E15KnFiwFo_Iu/view?usp=drivesdk).
-- Instalación completa: capturas numeradas 01–56 en `manual-instalacion-capturas/`.

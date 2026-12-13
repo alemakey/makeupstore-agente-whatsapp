@@ -1,8 +1,8 @@
 # Plantillas acta y capacitación EC1836 — MakeUpStore
 
-> **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
+> **Actualización 13 de diciembre de 2026 (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
 
-Datos reales conocidos al 12 dic 2026. Campos de sesión, asistentes, acuses y firmas en blanco hasta que ocurran. No firmar por nadie.
+Datos reales conocidos al 13 dic 2026. Zoe fue capacitada el 13 dic 2026 por Víctor; los campos de datos de sesión, acuses y firmas quedan en blanco hasta volcarlos/firmarlos. No firmar por nadie.
 
 ## A. Plantilla acta final / entrega (E5831 P4)
 
@@ -10,8 +10,8 @@ Datos reales conocidos al 12 dic 2026. Campos de sesión, asistentes, acuses y f
 **MiPyME:** MakeUpStore México, Calle 5 Norte 112 C, Col. Centro, Tehuacán, Puebla  
 **Responsable MiPyME:** Valeria Mendiola Cortes  
 **Consultor:** Víctor Alfonso Martínez Reyna  
-**Producción declarada:** laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, número +52 1 33 4942 9617  
-**Respaldo apagado/no producción:** sucursal `C:\Windows\System32\vocero`, Vocero 2.12.2  
+**Equipo temporal actual (demostración/certificación, no producción final):** laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada, número +52 1 33 4942 9617. Producción final: sucursal o VPS (migración pendiente)  
+**Instalación vieja de sucursal (2.12.2, no vigente; vigente 2.14.1):** sucursal `C:\Windows\System32\vocero`, Vocero 2.12.2  
 **Fecha acta:** ____________________  
 **Lugar:** ____________________
 
@@ -19,15 +19,15 @@ Datos reales conocidos al 12 dic 2026. Campos de sesión, asistentes, acuses y f
 
 | Entregable | Estatus honesto |
 |---|---|
-| Vocero 2.14.1 instalado laptop producción, agente Asistente de MakeUpStore | Instalado/configurado; repetición de la prueba agendas/guía pendiente |
-| Meta WhatsApp registrado, override túnel rápido | Registrado 12 dic; túnel fijo/VPS pendiente |
+| Vocero 2.14.1 con v7 instalada en laptop temporal de demostración/certificación, agente Asistente de MakeUpStore | Instalado/configurado; «Registro cerrado» verificado 13 dic 09:53–09:58 CST; agendas/guía/reclamo verificados 12 dic |
+| Meta WhatsApp registrado, túnel fijo `vocero.makeupstoremx.com` | Activo desde el 13 dic 2026 ~09:47 CST en la laptop temporal; webhook registrado en Meta; migración a sucursal/VPS pendiente |
 | Groq `qwen/qwen3.8-27b` conectado | Conectado; errores 400/429 documentados y corregidos en código |
-| Puente Ecwid solo lectura | Desplegado, catálogo cargó; token expuesto en capturas pendiente rotar |
+| Puente Ecwid solo lectura | Desplegado en solo lectura, catálogo cargó |
 | Fork Nea Ecwid | Código en repo con atribución MIT/modificación; instalación ZIP pulidos y repetición de la prueba pendientes de confirmar |
 | Manuales usuario/instalación, matriz, índice evidencia, cierre documental | En repo/Drive según enlaces |
-| Capacitación equipo | Pendiente sesión real |
-| Respaldo automatizado/restauración C-09 | Pendiente probar |
-| Dominio fijo/certificado o VPS 24 h | Pendiente |
+| Capacitación equipo | Zoe capacitada el 13 dic 2026 por Víctor; faltan datos de sesión en 3.3 y firmas 3.4/4.4 |
+| Respaldo automatizado/restauración C-09 | Verificado 12 dic 22:21, 52 tablas; copia externa semanal pendiente |
+| Dominio fijo/certificado | Activo: `vocero.makeupstoremx.com` con certificado público de Cloudflare en el borde (`DOMAIN=localhost` es solo el origen interno); VPS/sucursal 24 h pendiente de migración |
 | Operación medida E5832 | Pendiente |
 
 ### Acuse credenciales y documentación
@@ -38,7 +38,6 @@ Se entregan accesos/documentación por canal acordado, sin escribir contraseñas
 - Meta Business/WhatsApp: responsable ____________________  Entregado: ☐ Sí  ☐ No  Fecha/hora: ____________
 - Ecwid app Vocero solo lectura: responsable ____________________  Entregado: ☐ Sí  ☐ No  Fecha/hora: ____________
 - Manuales/documentación: ____________________  Entregado: ☐ Sí  ☐ No  Fecha/hora: ____________
-- Procedimiento rotación token Ecwid: ☐ Explicado  ☐ Pendiente
 
 ### Mantenimiento y niveles de servicio por acordar
 

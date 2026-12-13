@@ -9,7 +9,7 @@ empaquetado para la laptop temporal. **Histórico 23:53:** no aplicado entonces;
 - **Mantenimiento:** estado y probar conexión guardada (`/maintenance`);
   sin secretos, sin Bandeja, no desconecta ni crea cuentas.
 - **Supervisor:** Bandeja, Agente, Laboratorio y Resultados; sin Ajustes.
-- **Miembro (Zoe):** Bandeja y Contactos en lectura; sin
+- **Miembro (Zoe):** Bandeja, Pipeline y Contactos; sin
   Ajustes/Agente/Marca.
 - **Consulta:** solo lectura; no responde ni descarga adjuntos.
 - Legado `admin` = Supervisor.
@@ -65,7 +65,7 @@ empaquetado para la laptop temporal. **Histórico 23:53:** no aplicado entonces;
   revisar registros del contenedor `app`.
 - Borrar las 4 cuentas de prueba `@example.com` con el SQL incluido,
   con respaldo previo, y verificar Equipo con captura.
-- Histórico de esa noche: rotación y bloqueo `/register` pendientes entonces; `/register` cerrado con v7 (verificado 13 dic 09:53–09:58 CST), rotación dejada así por decisión de Víctor.
+- Histórico de esa noche: bloqueo `/register` pendiente entonces; cerrado con v7 (verificado 13 dic 09:53–09:58 CST).
 
 
 ## Actualización v6 verificada — 13 dic 2026, 00:37–00:41 CST
@@ -87,7 +87,7 @@ empaquetado para la laptop temporal. **Histórico 23:53:** no aplicado entonces;
   [informe de pruebas](informe-pruebas.md) e
   [índice de evidencia](evidencia-indice.md).
 - Pendiente: Supervisor/Mantenimiento/Consulta en vivo, cuentas
-  desechables por quitar, rotación de secretos (decisión de Víctor: dejarla así). Bloqueo `/register`: cerrado con v7, «Registro cerrado» verificado 13 dic 09:53–09:58 CST.
+  desechables por quitar. Bloqueo `/register`: cerrado con v7, «Registro cerrado» verificado 13 dic 09:53–09:58 CST.
 
 ## Seguridad v7 — lista 13 dic 2026 01:10 CST, instalada y verificada 13 dic 09:53–09:58 CST
 

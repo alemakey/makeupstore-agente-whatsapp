@@ -1,19 +1,19 @@
 
-> **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
-> **Producción oficial 12 dic 2026:** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 = respaldo apagado/no producción. Lo histórico abajo se conserva fechado.
+> **Actualización 13 de diciembre de 2026 (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
+> **Equipo temporal actual (demostración/certificación, 12–13 dic 2026):** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 = instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS, migración pendiente). Lo histórico abajo se conserva fechado.
 
 # Puente Ecwid en vivo para el agente de MakeUpStore — Diseño
 
 **Fecha:** 2 dic 2026 · **Tienda Ecwid:** 34042488 · **Versión:** 1.0 (Fase 1, solo lectura)
-**Estado al 11 dic 2026:** código construido y probado localmente (pruebas en repo), pero **no desplegado** en la PC del negocio. Por tanto, hoy el agente no consulta Ecwid en vivo.
+**Estado vigente (13 dic 2026):** puente **desplegado en solo lectura** en la laptop temporal, Nea responde y el agente consulta Ecwid en vivo (producto/precio/stock/enlace y guía por código determinista antes del LLM). Pruebas en repo: 24/24 locales + 16/16 HTTP. El estado al 11 dic (construido, no desplegado) es histórico.
 
 ## El problema
 
-El agente de WhatsApp (Vocero 2.12.2; proveedor vigente Groq `qwen/qwen3.8-27b`, antes Ollama `gemma3:4b`) hoy solo tiene datos **fijos** en su base
+El agente de WhatsApp (Vocero 2.14.1 vigente, 2.12.2 etapa histórica; proveedor vigente Groq `qwen/qwen3.8-27b`, antes Ollama `gemma3:4b`) hoy solo tiene datos **fijos** en su base
 de conocimiento: dirección, horarios, políticas. Cuando un cliente pregunta "¿cuánto cuesta X?"
 o "¿tienen en existencia?", el agente no tiene de dónde sacar el dato real y puede inventarlo.
 La regla del proyecto es: **todo lo vivo (precio, stock, pedidos, promos) se consulta en Ecwid
-en el momento cuando el puente esté desplegado y verificado. Hoy esa garantía no está operando** porque el puente no está desplegado.
+en el momento, con el puente desplegado y verificado (desde el 12 dic 2026). Esa garantía está operando.**
 
 ## La solución: un puente pequeño, aparte de Vocero
 
@@ -131,7 +131,7 @@ ahora con una herramienta real detrás.
 
 ## Pruebas antes de prender el agente con clientes
 
-> Estado: solo están verificadas las pruebas locales pruebas en repo. Las pruebas en PC, con datos reales y de caída siguen pendientes porque el puente no está desplegado.
+> Estado vigente: puente desplegado en solo lectura; pruebas en repo 24/24 locales + 16/16 HTTP, agendas/guía/reclamo verificados en vivo el 12 dic. Repetir tras la migración a sucursal/VPS.
 
 1. `node test-local.js` → 17 pruebas locales OK (sin red, sin token).
 2. En la PC: `docker exec vocero-app-1 wget -qO- http://ecwid-bridge:8787/health` → `ok:true`.

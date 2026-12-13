@@ -1,6 +1,6 @@
 # Estado del túnel — 9 de diciembre de 2026
 
-> **Documento histórico de su fecha.** El estado vigente al 11 dic 2026 está en `README.md` y `docs/pruebas-y-evidencia-incidentes.md`: mensajes llegando, Groq `qwen/qwen3.8-27b` conectado y respuesta de Nea todavía pendiente. Las URL de túnel rápido citadas aquí son históricas/obsoletas, no vigentes.
+> **Documento histórico de su fecha.** El estado vigente al 13 dic 2026 está en `README.md` y `docs/matriz-ec1836.md`: túnel fijo activo, puente Ecwid desplegado en solo lectura, Nea responde (Groq `qwen/qwen3.8-27b`), v7 instalada y Zoe capacitada; entrega de evidencias 17 ene 2027 23:59. Las URL de túnel rápido citadas aquí son históricas/obsoletas, no vigentes.
 
 ## Túnel rápido (histórico al 9 dic 2026)
 

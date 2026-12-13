@@ -4,18 +4,27 @@
 Vocero 2.14.1 · **Última actualización:** 13 de diciembre de 2026
 
 > **Estado vigente al 13 dic 2026:** el agente **ya contesta en WhatsApp real** en la
-> laptop HP temporal de demostración (`C:\vocero-pruebas`, Vocero 2.14.1, Groq
-> `qwen/qwen3.8-27b`, Nea y puente Ecwid desplegados), atendiendo el número
-> +52 1 33 4942 9617 por túnel rápido. Probado el 12 dic: agendas con precio,
-> existencia y enlace reales de Ecwid; guía solo del pedido enviado más reciente con
-> enlace de Estafeta; reclamo con contexto que pasa a una persona. Roles v6
-> verificados en la laptop. **v7 (registro cerrado y subidas seguras) está lista y se
-> instala temprano el 13 dic; falta verificarla en vivo tras instalar.** Después de
-> la entrega el sistema se traslada a la sucursal — instalación limpia 2.14.1 en
-> `C:\vocero`, importar el respaldo, conector del túnel fijo
-> `vocero.makeupstoremx.com` ya creado en Cloudflare — o a VPS si es posible. La
-> instalación vieja de sucursal (2.12.2, `C:\Windows\System32\vocero`) queda de
-> reversa y **no** es la producción final; la laptop tampoco.
+> laptop HP temporal de demostración (`C:\vocero-pruebas`, Vocero 2.14.1 con
+> **v7 instalada**, Groq `qwen/qwen3.8-27b`, Nea y puente Ecwid desplegados),
+> atendiendo el número +52 1 33 4942 9617 por el **túnel fijo
+> `vocero.makeupstoremx.com`, activo desde ~09:47 CST**: conector `cloudflared`
+> en contenedor Docker (no cerrar esa PowerShell; cada mañana se verifica con
+> `docker ps`, no es un servicio de Windows), ruta
+> `https://host.docker.internal:443` con Host/SNI `localhost` y `noTLSVerify`,
+> `APP_BASE_URL=https://vocero.makeupstoremx.com` y `DOMAIN=localhost`
+> (certificado público de Cloudflare en el borde; `DOMAIN` con el dominio fijo
+> da 502 por ACME), webhook registrado en Meta y Nea en línea. **«Registro
+> cerrado» (v7) verificado en vivo 09:53–09:58 CST**; cuentas de equipo solo
+> desde Ajustes → Equipo, con contraseña manual. La prueba 8 de roles quedó
+> cerrada con v6 en la laptop temporal y se repite en el equipo final. Zoe fue
+> capacitada hoy, 13 dic 2026. Probado el 12 dic: agendas con precio, existencia
+> y enlace reales de Ecwid; guía solo del pedido enviado más reciente con enlace
+> de Estafeta; reclamo con contexto que pasa a una persona. Después el sistema
+> se traslada a la sucursal — instalación limpia 2.14.1 en `C:\vocero`, importar
+> el respaldo y mover el conector del túnel fijo (nunca dos a la vez) — o a VPS
+> si es posible. La instalación vieja de sucursal (2.12.2,
+> `C:\Windows\System32\vocero`) queda de reversa y **no** es la producción
+> final; la laptop tampoco.
 
 Este manual describe cómo dejar funcionando el agente desde cero y cómo mantenerlo.
 Si la instalación ya está hecha, úsalo solo para reinstalar o verificar cada parte.
@@ -65,8 +74,8 @@ También: acceso a Meta del negocio (app y WABA de MakeUpStore) y la app Ecwid
 
 ## 4. Vocero: instalar y levantar
 
-Vocero es de código abierto (MIT), repo https://github.com/kevinrivm/vocero-crm,
-autor Kevin Belier. **Versión vigente: 2.14.1.**
+**Versión vigente: 2.14.1, con v7 instalada** (registro cerrado y subidas
+seguras, verificada en vivo el 13 dic 09:53–09:58 CST).
 
 1. Clonar/instalar en la carpeta destino (`C:\vocero-pruebas` en la laptop temporal;
    `C:\vocero` en la instalación limpia de sucursal).
@@ -84,26 +93,31 @@ autor Kevin Belier. **Versión vigente: 2.14.1.**
 
 ---
 
-## 5. Roles y cuentas de equipo (v6 verificado; v7 a instalar)
+## 5. Roles y cuentas de equipo (v6 verificado; v7 instalada y verificada el 13 dic)
 
 Roles: **Propietario** (todo, incluidos secretos, equipo y roles), **Mantenimiento**
 (estado y probar conexión guardada, sin secretos ni Bandeja), **Supervisor** (Bandeja,
-Agente, Laboratorio y Resultados, sin Ajustes), **Miembro** (Bandeja y Contactos,
-pensado para Zoe/personal) y **Consulta** (solo lectura). El servidor deniega por
+Agente, Laboratorio y Resultados, sin Ajustes), **Miembro** (Bandeja, Pipeline y
+Contactos, pensado para Zoe/personal) y **Consulta** (solo lectura). El servidor deniega por
 defecto: Ajustes y secretos son solo del Propietario, también por URL directa.
 
-- Crear cuentas en **Ajustes → Equipo** con su rol. Avisar antes a quien va a copiar
-  la contraseña temporal: se muestra una sola vez (v6 trae botón «Copiar contraseña»).
+- Crear cuentas solo en **Ajustes → Equipo** con su rol y **contraseña manual**
+  (las autogeneradas no inician sesión; verificado el 13 dic). Avisar antes a
+  quien va a copiar la contraseña temporal: se muestra una sola vez.
 - **Restablecer contraseña:** se da una temporal que sí entra y, al primer ingreso, el
   sistema obliga a poner una contraseña nueva. Quitar acceso y cambiar rol funcionan
   (verificado en la laptop el 13 dic). No se puede quitar al único Propietario.
-- Zoe entra como **Miembro** con su temporal y cambio forzado; nunca con la
-  contraseña del Propietario.
-- **v7, instalar temprano el 13 dic y verificar en vivo:** con la organización ya
-  creada, `/register` muestra «Registro cerrado» y el alta por API responde 403;
-  subidas seguras — logo SVG sin script ni referencias externas (tope 256 KB), CSV
-  de contactos sin fórmulas (tope 5 MB) y adjuntos validados por contenido real.
-  Una instancia vacía sí puede crear la cuenta inicial.
+- Zoe entra como **Miembro** (Bandeja, Pipeline y Contactos) con su temporal y
+  cambio forzado; nunca con la contraseña del Propietario. Zoe fue capacitada
+  el 13 dic 2026.
+- **v7 instalada y verificada en vivo el 13 dic (09:53–09:58 CST):** con la
+  organización ya creada, `/register` muestra **«Registro cerrado»** y el alta
+  por API responde 403; subidas seguras — logo SVG sin script ni referencias
+  externas (tope 256 KB), CSV de contactos sin fórmulas (tope 5 MB) y adjuntos
+  validados por contenido real. Una instancia vacía sí puede crear la cuenta
+  inicial. La prueba 8 de roles quedó cerrada con v6 en la laptop temporal;
+  repetirla, junto con la matriz Supervisor/Mantenimiento/Consulta, en el
+  equipo final.
 
 ---
 
@@ -137,7 +151,7 @@ defecto: Ajustes y secretos son solo del Propietario, también por URL directa.
 
 ## 8. Puente Ecwid (desplegado, solo lectura)
 
-App Ecwid **Vocero MakeUpStore** en la tienda 34042488, permisos de solo lectura
+App Ecwid **Vocero MakeUpStore** de la tienda, permisos de solo lectura
 `read_orders`, `read_catalog`, `read_customers`. Sin escritura. **Las demás apps y
 tokens de Ecwid no se tocan.**
 
@@ -156,9 +170,10 @@ tokens de Ecwid no se tocan.**
 
 ## 9. Conexión de WhatsApp (Meta)
 
-**Número del agente: +52 1 33 4942 9617** (WABA 1251991209669039, Phone Number ID
-739881572531384, app MakeUpStore 2643576359451450, portafolio de Valeria). **No se
-migran los números 2383847792 (tienda) ni 2381471590 (sucursal).**
+**Número del agente: +52 1 33 4942 9617** (en el portafolio de Valeria; los
+identificadores internos de Meta se consultan en Developers, no se copian en
+este manual). **No se migran los números 2383847792 (tienda) ni 2381471590
+(sucursal).**
 
 1. El token del usuario del sistema no caduca; se pega directo en Vocero, nunca por
    chat ni captura. Primero verificar en Developers que el número esté conectado a
@@ -258,17 +273,47 @@ privilegiado y el puente es de solo lectura). v7 verificada en vivo el 13 dic
 
 ---
 
-## Capturas e índice de evidencia
+## 15. Arranque diario (cada mañana)
+
+Resumen; el procedimiento completo está en el [manual de arranque diario](MANUAL-ARRANQUE-DIARIO-VOCERO.md)
+(documento acompañante en esta misma carpeta; no va incrustado en este
+archivo), con el [diagrama de arranque y túnel fijo](../../diagramas/diagrama-arranque-tunel-fijo.png)
+(corregido el 13 de diciembre de 2026):
+
+![Diagrama de arranque y túnel fijo: Docker, conector cloudflared en contenedor, vocero.makeupstoremx.com, laptop temporal Vocero 2.14.1 v7 y verificación](../../diagramas/diagrama-arranque-tunel-fijo.png)
+
+1. Iniciar sesión en Windows y verificar internet.
+2. Abrir **Docker Desktop** y esperar a que el motor esté corriendo.
+3. En PowerShell: `cd C:\vocero-pruebas` (equipo final: su carpeta) y
+   `docker compose up -d`.
+4. Verificar el contenedor del conector con `docker ps` (filtro
+   `ancestor=cloudflare/cloudflared`). Es un contenedor Docker, **no un servicio
+   de Windows**; no cerrar esa PowerShell mientras atienda el número. Si no
+   corre, relanzar el comando Docker de Cloudflare con `--token <TOKEN>`.
+5. Abrir https://vocero.makeupstoremx.com/login y verificar Bandeja, agente
+   encendido, Nea en línea, despacho activo y entregas de Meta al día.
+
+Fallas: **1033** = conector `cloudflared` detenido; **502** = Docker/Vocero
+apagado, origen mal apuntado o `DOMAIN` cambiado (debe ser `localhost`).
+
+---
+
+## Capturas e índice de evidencia (no incrustadas)
+
+Las capturas **no están incrustadas** en este manual (ni en su versión `.docx`):
+se citan por nombre y viven en las carpetas indicadas, fuera de
+`docs/manuales/`.
 
 - Instalación paso a paso: capturas numeradas **01–56** en la carpeta local
   `manual-instalacion-capturas/` (01–36 instalación, 37–51 puente/Nea/errores,
-  52 agendas Ecwid, 53–56 errores/correcciones).
-- Agendas Ecwid correctas: `01-agendas-ecwid-correctas-2118.jpg`.
+  52 agendas Ecwid `52-whatsapp-agendas-ecwid.jpg`, 53–56 errores/correcciones).
+- Agendas Ecwid correctas: citada como `01-agendas-ecwid-correctas-2118.jpg`;
+  en la carpeta local es `52-whatsapp-agendas-ecwid.jpg`.
 - Guía solo último pedido: `08-guia-solo-ultimo-2203.jpg`
   (Drive https://drive.google.com/file/d/1gosOH9nhzGIXbImWCaPPGRywEr52F8ZZ/view?usp=drivesdk).
 - Reclamo con contexto: `09-reclamo-contexto-2204.jpg`
   (Drive https://drive.google.com/file/d/1P1wQ7X5erYbtr3DQFU6E15KnFiwFo_Iu/view?usp=drivesdk).
-- Respaldo/restauración OK: `12-respaldo-restauracion-ok-2221.png`
-  (Drive https://drive.google.com/file/d/1pIr9i109yjCtgHxxNs-O7_rEj_m2Htsj/view?usp=drivesdk).
-- Diagramas vigentes (arquitectura/flujo/datos) en los documentos 1.3, 2.4 y 3.2 de
-  Drive; los diagramas Archify del repo son históricos de la etapa Ollama.
+- Respaldo/restauración OK: `12-respaldo-restauracion-ok-2221.png` (en el repo,
+  `docs/evidencia/`; Drive https://drive.google.com/file/d/1pIr9i109yjCtgHxxNs-O7_rEj_m2Htsj/view?usp=drivesdk).
+- Diagrama de arranque y túnel fijo (corregido el 13 de diciembre de 2026, incrustado en la sección 15): [`diagramas/diagrama-arranque-tunel-fijo.png`](../../diagramas/diagrama-arranque-tunel-fijo.png)
+  (en el repo, junto al [manual de arranque diario](MANUAL-ARRANQUE-DIARIO-VOCERO.md)).

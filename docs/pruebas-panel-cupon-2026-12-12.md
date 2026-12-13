@@ -1,7 +1,6 @@
 # Pruebas panel y cupón — ejecución en vivo (12 dic 2026, 23:19–23:21 CST)
 
-**Alcance:** panel Vocero en la laptop temporal de hoy (Vocero 2.14.1,
-túnel rápido vigente) y panel Ecwid de la tienda MakeUpStore. Sin enviar
+**Alcance:** panel Vocero en la laptop temporal (Vocero 2.14.1; esa noche túnel rápido, desde el 13 dic ~09:47 CST túnel fijo activo) y panel Ecwid de la tienda MakeUpStore. Sin enviar
 nada a clientes, sin crear cuentas permanentes y sin pagar pedidos falsos.
 El código del cupón de prueba **no se reproduce en este documento** ni en
 ningún documento del repo/Drive: es un código utilizable y no debe
@@ -137,7 +136,7 @@ que la cierra. Sin secretos ni código de cupón en este documento.
   Miembro; sin verificar si Miembro ve Ajustes/Equipo o secretos de
   WhatsApp en claro; 5 intentos controlados sin ejecutar. El mensaje
   de error genérico es correcto.
-- **Riesgo Zoe:** capacitación 13 dic temprano y CRM a su cargo en
+- **Riesgo Zoe (histórico 12 dic, supersedido: Zoe capacitada el 13 dic 2026; cuenta Miembro con contraseña manual):** capacitación 13 dic temprano y CRM a su cargo en
   vacaciones, pero hoy no se le puede garantizar cuenta propia que
   entre. No compartir la contraseña del Propietario (acceso total +
   secretos en claro, sin trazabilidad). Capacitar supervisado hasta
@@ -191,7 +190,7 @@ que la cierra. Sin secretos ni código de cupón en este documento.
   `deleteCount: 1` cada uno y GET posterior **404 ORDER_NOT_FOUND**
   en los tres. Sin dinero real ni stock afectado.
 - Pendiente: borrar las 4 cuentas de prueba desde backend en la
-  migración a sucursal; restringir Miembro en servidor; rotación de
+  migración a sucursal/VPS; restringir Miembro en servidor;
   secretos; bloqueo `/register`. Detalle: evidencia
   `22-roles-critico-intentos-2339.md` (Drive EC1836).
 
@@ -215,9 +214,9 @@ que la cierra. Sin secretos ni código de cupón en este documento.
   final aplicará el mismo paquete.
 - Manuales/diagramas: la arquitectura no cambia (Meta → túnel →
   Vocero 2.14.1 → Groq/Nea/Ecwid/Backup); cambia el control de
-  acceso interno del panel. Zoe entra como Miembro (solo Bandeja),
+  acceso interno del panel. Zoe entra como Miembro (Bandeja, Pipeline y Contactos),
   nunca con la contraseña del Propietario.
 - Pendiente: Supervisor/Mantenimiento/Consulta en vivo, quitar
-  cuentas desechables, rotación de secretos (decisión de Víctor: dejarla así). Bloqueo `/register`: cerrado con v7, verificado 13 dic 09:53–09:58 CST.
+  cuentas desechables por quitar. Bloqueo `/register`: cerrado con v7, verificado 13 dic 09:53–09:58 CST.
 - Evidencia: Drive `25-roles-v6-verificados-0039.md` + ZIP v6;
   detalle en `docs/roles-implementados-2026-12-12.md`.

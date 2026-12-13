@@ -1,10 +1,10 @@
 
-> **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
-> **Producción oficial 12 dic 2026:** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 = respaldo apagado/no producción. Lo histórico abajo se conserva fechado.
+> **Actualización 13 de diciembre de 2026 (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
+> **Equipo temporal actual (demostración/certificación, 12–13 dic 2026):** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 = instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS, migración pendiente). Lo histórico abajo se conserva fechado.
 
 # Instalación local de Vocero — PC del negocio
 
-> **Actualización 11 dic 2026:** esta guía conserva el procedimiento histórico con Ollama `gemma3:4b`. El proveedor configurado actualmente es Groq `qwen/qwen3.8-27b` (conexión probada y guardada como Activa). Los mensajes llegan a la bandeja, pero Nea todavía no publica respuestas reales. El puente Ecwid no está desplegado.
+> **Actualización 13 dic 2026:** esta guía conserva el procedimiento histórico con Ollama `gemma3:4b`. El proveedor vigente es Groq `qwen/qwen3.8-27b`, Nea responde, el puente Ecwid está desplegado en solo lectura y el túnel fijo `vocero.makeupstoremx.com` está activo desde el 13 dic ~09:47 CST en la laptop temporal (v7 instalada, «Registro cerrado» verificado 09:53–09:58 CST; Zoe capacitada el 13 dic).
 
 **Objetivo:** agente de WhatsApp para la sucursal (10:00–20:00). La instalación inicial usó modelo local; el proveedor vigente se indica en la actualización superior.
 **PC:** DESKTOP-6PKPM9L, AMD A10-7860K, 16 GB RAM DDR3, SSD 112 GB.
@@ -145,7 +145,7 @@ Developers (WhatsApp > API Setup, solo la cuenta 1251991209669039; Facebook conf
 **Hecho (9 dic 23:14–23:17):** webhook re-verificado en Meta con el túnel nuevo
 `https://<túnel-rápido-histórico>.trycloudflare.com` (URL histórica/obsoleta) (campo `messages` suscrito, v27.0).
 **Prueba real FALLIDA (9 dic ~23:27):** el mensaje a 33 4942 9617 no llegó (bandeja en 0;
-Meta sin intentos de entrega). Actualización 11 dic: los mensajes ya llegan, pero Nea no publica la respuesta; ver `docs/pruebas-y-evidencia-incidentes.md`.
+Meta sin intentos de entrega). Actualización 11 dic (histórico, supersedido: Nea responde desde el 12 dic y el puente Ecwid está desplegado en solo lectura): los mensajes ya llegaban, pero Nea no publicaba la respuesta entonces; ver `docs/pruebas-y-evidencia-incidentes.md`.
 Ver `docs/informe-pruebas.md`.
 
 ## Paso 6 — Pruebas antes de prenderlo con clientes
@@ -175,9 +175,9 @@ Ver `docs/informe-pruebas.md`.
   33 4942 9617.**
 - Corregir la publicación de respuestas en Nea y repetir la prueba real completa.
 - Pruebas del Laboratorio C-01–C-10, seguridad 1–14 y respaldo/restauración C-09.
-- Desplegar y verificar `ecwid-bridge/`; hoy no está desplegado.
-- Túnel fijo por DNS o VPS con URL fija: mejora posterior pendiente.
-- Registro como Meta Tech Provider: APLAZADO por Victor hasta después de la entrega del 13 dic.
+- `ecwid-bridge/` desplegado y verificado en solo lectura (12–13 dic 2026); repetir agendas/guía/reclamo tras la migración a sucursal/VPS.
+- Túnel fijo activo desde el 13 dic 2026 ~09:47 CST (`vocero.makeupstoremx.com`); pendiente solo la migración a sucursal/VPS moviendo el conector.
+- Registro como Meta Tech Provider: APLAZADO por Victor hasta después de la entrega de evidencias del 17 ene 2027.
 
 ## Progreso
 
@@ -206,4 +206,4 @@ Ver `docs/informe-pruebas.md`.
 - **10 dic 00:11–00:15:** app MakeUpStore conectada a la WABA en Developers (API Setup) ✓ ·
   repo público ✓.
 - **10 dic:** se registró una decisión histórica de Fase 2; al 11 dic el VPS y el proveedor definitivo siguen pendientes de confirmar.
-- **Pendiente al 11 dic:** corregir la publicación de respuestas en Nea · Laboratorio C-01–C-10 · desplegar/verificar puente Ecwid · seguridad 1–14 · C-09 · capacitación/acta · entrega 13 dic 11:59.
+- **Pendiente al 11 dic (histórico, supersedido el 13 dic):** corregir la publicación de respuestas en Nea · Laboratorio C-01–C-10 · desplegar/verificar puente Ecwid · seguridad 1–14 · C-09 · capacitación/acta · entrega que entonces se esperaba el 13 dic 11:59. Estado vigente: Nea responde, puente Ecwid desplegado en solo lectura, C-09 verificado, Zoe capacitada el 13 dic (faltan datos de sesión y firmas 3.4/4.4) y entrega de evidencias el **17 ene 2027, 23:59** (sesiones 18 dic 2026, 8 y 15 ene 2027).

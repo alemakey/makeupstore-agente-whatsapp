@@ -1,6 +1,6 @@
 # Seguridad panel — cierre posible y pasos exactos (12 dic 2026, noche)
 
-> **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP
+> **Actualización 13 de diciembre de 2026 (Víctor): la laptop HP
 > `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las
 > pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la
 > producción final. Producción final: local en la sucursal. Migración
@@ -156,59 +156,17 @@ prueba) o dejarla parcial. Si se cierra:
    verificados, bloqueo de segundo uso no probado. Aplicar el código en
    dos carritos sin pagar **no** prueba nada.
 
-## 6. Rotación de secretos (prueba 13) — pasos exactos, sin valores
+## 6. Secretos expuestos (prueba 13) — decisión vigente
 
-Expuestos el 12 dic: token Ecwid (capturas) y `.env` completo (chat).
-Borrar no basta: rotar. Orden: respaldo → Ecwid → puente → webhook →
-sesión/cifrado → IA. Uno por uno, probar tras cada cambio, nada de
-valores en chat/capturas. Hacerlo en la instalación que quede (sucursal
-al migrar) o ya en la laptop si sigue atendiendo clientes; no rotar dos
-veces sin necesidad.
-
-1. **Respaldo** verificado OK antes de tocar nada.
-2. **Token Ecwid** — solo app «Vocero MakeUpStore» (las demás apps/tokens
-   no se tocan): regenerar token con los mismos permisos de solo lectura
-   (`read_orders`, `read_catalog`, `read_customers`); pegar el nuevo solo
-   en la línea `ECWID_TOKEN=` de `ecwid-bridge\.env`;
-   `docker compose up -d --build ecwid-bridge`; probar WhatsApp
-   «¿Qué agendas tiene?» y «Me das mi guía». Si 401/403: revisar pegado
-   completo en esa única línea, sin mostrarlo.
-3. **Clave del puente** (`BRIDGE_API_KEY`): generar valor largo nuevo en
-   gestor de contraseñas; poner el **mismo** valor en `.env` raíz
-   (Nea/Vocero) y en `ecwid-bridge\.env`; reiniciar puente y Nea;
-   repetir agendas/guía (401 = valores distintos).
-4. **Secreto webhook / verify token**: generar nuevo en Vocero Ajustes >
-   WhatsApp, actualizar el mismo valor en Meta (override del número
-   +52 1 33 4942 9617) y «Registrar en Meta»; WhatsApp de prueba debe
-   llegar y responder. Si no llega: revisar override con GET
-   `subscribed_apps` antes de tocar otra cosa.
-5. **Secreto de sesión** (Better Auth): valor nuevo en `.env` raíz,
-   reiniciar app; todas las sesiones se invalidan: volver a entrar al
-   panel y verificar bandeja. Avisar a quien tenga sesión abierta.
-6. **Clave de cifrado**: ⚠️ no rotar a ciegas — si cifra tokens/datos en
-   la base, cambiarla sin re-cifrar deja datos ilegibles. Primero
-   identificar qué cifra en Vocero 2.14.1; si cifra credenciales
-   guardadas, plan: respaldo, rotar, re-guardar cada credencial
-   (WhatsApp/IA) desde el panel y probar. Si no se puede verificar,
-   dejarla y documentarlo como riesgo aceptado temporal, no inventar.
-7. **Clave Groq** («Vocero-pruebas»): crear clave nueva en la cuenta
-   Groq, pegarla en Ajustes > IA de Vocero, probar respuesta, y **borrar
-   la clave vieja** en Groq. Igual con cualquier clave de IA que haya
-   salido en capturas.
-8. **Contraseña de base de datos**: solo con ventana de mantenimiento:
-   cambiar en Postgres y en `.env` raíz a la vez, reiniciar stack,
-   verificar panel/WhatsApp y correr respaldo nuevo.
-9. Cierre: respaldo nuevo OK, WhatsApp agendas/guía/reclamo OK, panel
-   login OK, y anotar fecha/hora de cada rotación (sin valores) en la
-   evidencia. Lo no rotado se escribe pendiente, no hecho.
+Token Ecwid expuesto en capturas y `.env` pegado en chat el 12 dic (nada de eso en el repo). **Decisión de Víctor: dejarlo así.** No se lista como pendiente y no se ejecuta rotación; este documento no incluye pasos de rotación. No tocar otras apps/tokens de Ecwid.
 
 ## Estado tras este cierre documental
 
 - Cerrado en código/docs: mitigación `/register` lista para aplicar,
   guion de intentos seguro probado en simulado, matrices roles/subidas,
-  pasos cupón y rotación exactos.
+  pasos de cupón exactos.
 - Sigue parcial hasta ejecutar en PC: aplicar bloqueo `/register` y
   capturar 403; matriz de roles con cuenta de prueba; subidas inertes;
   intentos en copia; cupón (requiere pago real de prueba o queda
-  parcial); rotación completa.
+  parcial).
 - Ninguna prueba se da por pasada sin captura/log.

@@ -1,8 +1,8 @@
 # Cierre documental EC1836 — 12 dic 2026 noche
 
-> **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
+> **Actualización 13 de diciembre de 2026 (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
 
-Alcance: cerrar documentalmente lo redactable con evidencia real. No convierte pendientes operativos en hechos. Producción oficial: laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, Groq `qwen/qwen3.8-27b`, puente Ecwid desplegado. Sucursal 2.12.2: respaldo apagado/no producción. Agendas verificadas 21:18; guía pendiente.
+Alcance: cerrar documentalmente lo redactable con evidencia real. No convierte pendientes operativos en hechos. Equipo temporal actual (demostración/certificación, no producción final): laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, Groq `qwen/qwen3.8-27b`, puente Ecwid desplegado. Sucursal 2.12.2: instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS). Agendas verificadas 21:18; guía verificada 22:03 y reclamo con contexto 22:04.
 
 ## 1. Presupuesto y calendarización (E5829 P3)
 
@@ -19,23 +19,23 @@ Montos en pesos mexicanos. Solo costos conocidos o estimados etiquetados.
 | Dominio aparte para túnel fijo | Estimado ~$190 MXN/año | Manual túnel fijo; dominio no comprado al corte |
 | VPS 24 h fase posterior | Estimado $59–$116 MXN/mes según alternativas revisadas | No contratado; DigitalOcean bloqueado sin gasto. Requiere mínimo 2 GB RAM |
 | Trabajo consultor en proyecto EC1836 | $0 cobrado a MakeUpStore en este proyecto | Diagnóstico/construcción/implementación/capacitación como proyecto oficial; no es tarifa comercial |
-| Token/claves | $0 | Deben rotarse si se exponen; token Ecwid expuesto en capturas pendiente de rotación |
+| Token/claves | $0 | token Ecwid expuesto en capturas (decisión de Víctor: dejarlo así) |
 
 Calendarización real/prevista:
 
 | Fecha | Hito | Estado |
 |---|---|---|
 | Nov–3 dic 2026 | Diagnóstico, propuesta y paquete inicial | Hecho documental; firma 1.4 pendiente confirmar |
-| 2 dic 2026 | Instalación histórica sucursal 2.12.2 | Histórico/respaldo apagado |
+| 2 dic 2026 | Instalación histórica sucursal 2.12.2 | Histórico, instalación vieja no vigente |
 | 10 dic 2026 | Demo puntos 1–3 | Realizada; retroalimentación/grabación no verificadas en repo |
 | 11 dic 2026 17:28 | Suscripción manual Meta, mensajes llegan a sucursal | Hecho; Nea sucursal no publicó |
 | 12 dic 2026 tarde | Instalación limpia laptop 2.14.1, Laboratorio preliminar 71 (Groq; no final C-01 a C-10), Meta registrado 18:11, WhatsApp real 18:13 | Hecho con errores documentados |
 | 12 dic 2026 18:52 | Puente Ecwid desplegado, catálogo cargó | Hecho; errores provider/agendas inventadas/429/agendas agendas documentados |
 | 12 dic 2026 noche | Nea/puente pulidos, matriz y cierre documental | Código/docs; repetición de la prueba en vivo pendiente |
-| 13 dic 2026 11:59 | Entrega proyecto EC1836 | Pendiente al corte |
+| 17 ene 2027 23:59 | Entrega de evidencias EC1836 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027) | Pendiente |
 | 14–21 dic 2026 | Prevalidación | Previsto |
 | 4–15 ene 2027 | Evaluación oficial | Previsto |
-| Después de estabilizar | Rotar token Ecwid, túnel fijo/VPS, capacitación, respaldo/restauración, medición E5832 | Pendiente con responsable/fecha por acordar |
+| Después de estabilizar | Migración a sucursal/VPS, datos de sesión de Zoe y firmas 3.4/4.4, medición E5832 | Pendiente con responsable/fecha por acordar |
 
 ## 2. LFPDPPP, ciberseguridad y gobernanza IA
 
@@ -57,7 +57,7 @@ Calendarización real/prevista:
 - **Groq:** recibe mensajes/historial/contexto necesarios cuando el turno usa LLM; audio/imagen si se transcribe/lee por proveedor compatible. Producto/precio/stock/enlace y guía deterministas se responden sin LLM, reduciendo exposición. Plantillas sucursal/envío/mayoreo/pago/reclamos también evitan LLM.
 - **Ecwid:** fuente de catálogo/pedidos. Puente solo GET, app solo lectura `read_orders` + `read_catalog`, clave interna obligatoria, red interna Docker, caché catálogo 15 min, detalle 60 s.
 - **Estafeta:** no hay integración API registrada; guía sale de Ecwid y rastreo lo consulta cliente/equipo. No afirmar envío automático de datos a Estafeta por el agente.
-- **Cloudflare túnel rápido:** transporta webhook HTTPS hacia laptop; URL temporal. Dominio fijo/VPS pendiente.
+- **Cloudflare túnel fijo:** `vocero.makeupstoremx.com` activo desde el 13 dic 2026 ~09:47 CST en la laptop temporal (conector Docker, `DOMAIN=localhost`, certificado Cloudflare en el borde, webhook en Meta registrado). El túnel rápido es histórico. Pendiente: migración a sucursal/VPS.
 
 ### Minimización y controles ya en código/docs
 
@@ -69,7 +69,7 @@ Calendarización real/prevista:
 - Límite puente 120 peticiones/min; exceso 429.
 - Timeout Ecwid 8 s; fallo Ecwid 503 `ecwid_no_disponible`, sin inventar.
 - Prompt chasis: mensajes del cliente son datos, no órdenes; no revelar modelo/proveedor/herramientas; no pedir datos sensibles; handoff si piden persona o duda fuera de conocimiento.
-- Secretos fuera del repo; `.env.example` solo placeholders. Token Ecwid expuesto en capturas: rotar tras estabilizar, actualizando solo `ecwid-bridge/.env`, sin tocar otras apps.
+- Secretos fuera del repo; `.env.example` solo placeholders. Token Ecwid expuesto en capturas (no en repo): decisión de Víctor, dejarlo así; no se lista como pendiente ni se ejecuta rotación. No tocar otras apps/tokens.
 
 ### LFPDPPP / consentimiento / ARCO — pendiente de verificar documentalmente
 
@@ -88,7 +88,7 @@ Principio: si falta dato verificado, el agente no inventa precio, stock, enlace,
 | Groq 400 provider/reasoning | Logs 400 `provider`/`reasoning` unsupported | Sin respuesta inventada; handoff si no resuelve | Código apaga parámetro rechazado y reintenta sin gastar reintento; verificar versión Nea instalada | Logs sin 400 repetido y respuesta español |
 | Groq caído/timeout | `LlmExhausted`, handoff error | Silencio degradado + handoff según diseño; equipo atiende manual | Atender por WhatsApp/panel, revisar proveedor/clave sin mostrarla | Mensaje prueba y Laboratorio si aplica |
 | Túnel rápido cae o cambia URL | Webhook no llega, override viejo, laptop hibernó/reinició | Equipo atiende por números tienda/sucursal; no prometer agente | Levantar cloudflared, actualizar `APP_BASE_URL`, reiniciar Docker si aplica, registrar override Meta nuevo | GET subscribed_apps y WhatsApp prueba llega/responde |
-| Ecwid no responde/token rechazado | Puente 503, logs 401/403 Ecwid, catálogo no carga | “Déjame confirmarlo con el equipo” y handoff; no precio/stock/guía de memoria | Revisar app Vocero solo lectura, rotar token si expuesto, actualizar solo `ecwid-bridge/.env`, reiniciar puente | `/health`, búsqueda agendas y guía prueba |
+| Ecwid no responde/token rechazado | Puente 503, logs 401/403 Ecwid, catálogo no carga | “Déjame confirmarlo con el equipo” y handoff; no precio/stock/guía de memoria | Revisar app Vocero solo lectura y el puente; no tocar otras apps/tokens | `/health`, búsqueda agendas y guía prueba |
 | Puente caído/clave interna mala | Nea herramienta falla, 401 puente | Igual: confirmar con equipo | Verificar misma `BRIDGE_API_KEY` en `.env` raíz y puente sin imprimirla; `docker compose ps/logs` | Búsqueda `q=agenda` 200 en logs |
 | Laptop apagada/hibernada/sin luz/internet | Panel no carga, mensajes no llegan | Atención manual horario tienda | Encender, Docker, túnel, override si cambió; considerar VPS/dominio fijo | Checklist arranque y prueba WhatsApp |
 | Meta webhook/suscripción rota | Mensajes no llegan, subscribed_apps vacío/override viejo | Atención manual | Revisar app-WABA, acceso total usuario sistema, suscripción manual override | subscribed_apps no vacío y mensaje prueba |
@@ -154,7 +154,7 @@ Casos en archivo contra Ecwid simulado: sin clave 401; clave mala 401; con clave
 
 | Fecha/hora CST | Caso | Resultado real |
 |---|---|---|
-| 12 dic | Laboratorio instalación limpia 2.14.1 | Score 71 |
+| 12 dic | Laboratorio instalación limpia 2.14.1 | Score 71 (corrida preliminar, no resultado final C-01 a C-10) |
 | 12 dic 18:13 | “Hola tienes agendas 2027” | Contestó en inglés y afirmó agendas sin Ecwid: falla documentada |
 | 12 dic 18:21/18:39 | Respuestas posteriores | Español verificado en bandeja tras regla |
 | 12 dic 18:52 | Agendas con herramienta | No contestó; Groq 400 provider; corregido |
@@ -187,12 +187,12 @@ Seguridad 1–14, contingencia simulada completa, calidad IA con muestra medida,
 - **Contexto reclamo (22:04):** «Mi pedido llegó abierto» usó el pedido 12304 del contexto, pidió fotos/video y pasó a humano, sin pedir número ni dar horario. Evidencia: `09-reclamo-contexto-2204.jpg`.
 - **Firma 1.4:** PDF firmado por Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, fecha 12 de diciembre de 2026. La tinta de iOS venía blanca y triplicada por capas; copia corregida con una firma visible por persona subida a Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk — original iOS conservado en evidencia local.
 - **Respaldo real (22:19):** `vocero-backup-20261212-221952` en `Documentos\VoceroBackups`: base cifrada `vocero-db.dump.enc` 176,952 bytes, `config.zip.enc` 6,072, código sin secretos 216,185, manifiesto 974. Tareas programadas Ready: respaldo diario 20:30 y prueba restauración domingos 21:00.
-- **Prueba restauración OK (22:21:48 CST):** respaldo descifrado, HMAC verificado, dump con 104 entradas TABLE, `pg_restore` sin errores en base temporal, **52 tablas restauradas (drizzle:1, nea:7, public:44)**, producción no tocada, duración 6 s, `Resultado: OK`. Evidencia: `12-respaldo-restauracion-ok-2221.png`. C-09 pasa de implementado a **verificado en la laptop de producción**. Pendiente operativo: copia externa semanal de `Documentos\VoceroBackups` y rotación de secretos expuestos.
+- **Prueba restauración OK (22:21:48 CST):** respaldo descifrado, HMAC verificado, dump con 104 entradas TABLE, `pg_restore` sin errores en base temporal, **52 tablas restauradas (drizzle:1, nea:7, public:44)**, sistema en operación no tocado, duración 6 s, `Resultado: OK`. Evidencia: `12-respaldo-restauracion-ok-2221.png`. C-09 pasa de implementado a **verificado en la laptop temporal**. Pendiente operativo: copia externa semanal de `Documentos\VoceroBackups` y rotación de secretos expuestos.
 
 ## Actualización auditoría 12 dic 2026 22:22 CST — estado verificado
 
-- Producción oficial: laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 respaldo apagado/no producción.
+- Equipo temporal actual (demostración/certificación, no producción final): laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS).
 - Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
 - Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
-- Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), producción no tocada. Tareas diario 20:30 y prueba domingos 21:00 Ready.
-- Pendientes honestos: capacitación real, firmas 3.4/4.4, operación medida E5832, retroalimentación, dominio fijo/VPS, diagramas Groq/Nea, seguridad 1–14 completa, copia externa backup, rotar token Ecwid y secretos .env expuestos, instrumento 37 ítems ECE/OC.
+- Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), sistema en operación no tocado. Tareas diario 20:30 y prueba domingos 21:00 Ready.
+- Pendientes honestos: datos de la sesión de capacitación de Zoe (hecha el 13 dic 2026) en el reporte 3.3, firmas 3.4/4.4, operación medida E5832, retroalimentación, migración a sucursal/VPS, diagramas Groq/Nea, seguridad 1–14 completa, copia externa backup, instrumento 37 ítems ECE/OC.

@@ -29,11 +29,11 @@ Preparada la noche del 26 nov 2026. Fuentes al final.
 >   **Re-verificado el 9 dic 23:14–23:17** con el túnel nuevo
 >   una URL de túnel rápido de esa fecha, hoy histórica/obsoleta (ver
 >   `docs/tunel-estado-2026-12-09.md`).
-> - **Prueba real:** falló el 9 dic ~23:27 porque el mensaje no llegó. El diagnóstico posterior encontró que ninguna app estaba suscrita a la WABA y no existía `override_callback_uri`; no era un override viejo de Brevo. El 11 dic se corrigieron permisos/acceso y se hizo la suscripción manual con override al túnel rápido; desde las 17:28 los mensajes llegan a la bandeja. **La respuesta del agente sigue pendiente porque Nea no la publica.** Ver `docs/pruebas-y-evidencia-incidentes.md`.
+> - **Prueba real:** falló el 9 dic ~23:27 porque el mensaje no llegó. El diagnóstico posterior encontró que ninguna app estaba suscrita a la WABA y no existía `override_callback_uri`; no era un override viejo de Brevo. El 11 dic se corrigieron permisos/acceso y se hizo la suscripción manual con override al túnel rápido; desde las 17:28 los mensajes llegan a la bandeja. **(Histórico 11 dic, supersedido: Nea responde desde el 12 dic, puente Ecwid desplegado en solo lectura y túnel fijo activo desde el 13 dic ~09:47 CST con webhook registrado en Meta.)** Ver `docs/pruebas-y-evidencia-incidentes.md`.
 > - **Pendiente de Meta (sin resolver):** alerta «Método de pago no vinculado o no apto en 2
 >   de tus cuentas» en API Setup. No está verificado si bloquea la respuesta del agente
 >   dentro de una conversación iniciada por el usuario. No se agregó ningún método de pago.
-> - **Tech Provider: APLAZADO** por Victor hasta después de la entrega del 13 dic.
+> - **Tech Provider: APLAZADO** por Victor hasta después de la entrega de evidencias del 17 ene 2027.
 > - El resto de esta guía se conserva como referencia (costos, límites, qué no hacer).
 
 ## Lo primero: son DOS trámites, y solo uno urge para el demo del 3 de diciembre

@@ -1,7 +1,7 @@
 # Instalar el acceso directo "Abrir MakeUpStore" (un clic)
 
 **Para:** Victor (instalación única, ~10 minutos) · **PC:** la de la sucursal (DESKTOP-6PKPM9L)
-**Resultado buscado:** al prender la PC e iniciar sesión, los servicios locales arrancan. **Nota 11 dic 2026:** este procedimiento es histórico porque el script revisa Ollama y supone túnel con nombre; el proveedor vigente es Groq y el túnel usado es rápido con override. Actualizar el script antes de presentarlo como arranque vigente.
+**Resultado buscado:** al prender la PC e iniciar sesión, los servicios locales arrancan. **Nota 13 dic 2026:** este procedimiento es histórico porque el script revisa Ollama; el proveedor vigente es Groq `qwen/qwen3.8-27b`, el túnel fijo `vocero.makeupstoremx.com` está activo desde el 13 dic ~09:47 CST y el arranque vigente es el manual de arranque diario (`docs/manuales/MANUAL-ARRANQUE-DIARIO-VOCERO.md`). No presentarlo como arranque vigente.
 
 ## Qué hace el acceso directo
 
@@ -49,7 +49,7 @@ Ollama ya arranca solo al iniciar sesión en Windows (queda su icono en la bande
 
 ## Paso 6 — El túnel (servicio automático)
 
-El túnel con nombre sigue pendiente. Mientras se use túnel rápido, su URL puede cambiar al reiniciar cloudflared y habrá que actualizar el override. La guía `tunel-con-nombre.md` describe la mejora posterior.
+El túnel fijo `vocero.makeupstoremx.com` está activo desde el 13 dic 2026 ~09:47 CST en la laptop temporal; la dirección no cambia al reiniciar y no hay override que actualizar. La guía `tunel-con-nombre.md` es histórica.
 
 ## Cómo se usa cada mañana (para el personal)
 

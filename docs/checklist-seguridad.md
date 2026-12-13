@@ -1,13 +1,13 @@
 
-> **Corrección 12 de diciembre de 2026, 23:13 CST (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: local en la sucursal. Migración pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación actual de sucursal 2.12.2 todavía no es la producción final. Donde documentos anteriores digan «producción oficial: laptop» o «sucursal respaldo apagado/no producción», esta corrección los sustituye.**
-> **Producción oficial 12 dic 2026:** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 = respaldo apagado/no producción. Lo histórico abajo se conserva fechado.
+> **Actualización 13 de diciembre de 2026 (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
+> **Equipo temporal actual (demostración/certificación, 12–13 dic 2026):** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 = instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS, migración pendiente). Lo histórico abajo se conserva fechado.
 
 # Lista de seguridad Vocero — 14 pruebas antes de entregar
 
 Las 14 pruebas que un atacante haría a una aplicación hecha con vibe coding, adaptadas a
-Vocero: el agente de WhatsApp configurado para atender clientes. La consulta de productos, precios, stock, pedidos y cupones en Ecwid está diseñada mediante `ecwid-bridge`, pero al 11 dic no estaba desplegado; el 12 dic se desplegó en laptop producción, repetición de la prueba agendas/guía pendiente.
+Vocero: el agente de WhatsApp configurado para atender clientes. La consulta de productos, precios, stock, pedidos y cupones en Ecwid está diseñada mediante `ecwid-bridge`, pero al 11 dic no estaba desplegado; el 12 dic se desplegó en laptop producción, repetición de la prueba agendas/guía verificada 22:03 y reclamo con contexto 22:04.
 
-**Cuándo usarla:** antes de la entrega del 13 de diciembre y después de cada cambio
+**Cuándo usarla:** antes de la entrega de evidencias del 17 de enero de 2027 (23:59; sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027) y después de cada cambio
 importante. **Regla de oro:** nada de lo que dice la pantalla, el navegador o el cliente
 se da por bueno. Todo se valida en el servidor.
 
@@ -97,7 +97,7 @@ repite el día de la entrega.
 | 10 | Pasa determinista; LLM en vivo pendiente | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 | 11 | Pasa tras corrección stripHtml nombre | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 | 12 | Parcial: subida panel no ejecutada | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
-| 13 | Pasa repo; rotar secretos expuestos | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
+| 13 | Pasa repo (decisión de Víctor: dejar los secretos así) | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 | 14 | Pasa | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 
 **Fecha de la pasada:** 12 dic 2026 22:55 CST (copia con datos de prueba) **Quien la realizó:** Víctor Alfonso Martínez Reyna (ejecución asistida, script `scripts/seguridad-1-14.py`)

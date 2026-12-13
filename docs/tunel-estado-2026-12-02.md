@@ -1,6 +1,6 @@
 # Estado del túnel — 2 de diciembre de 2026
 
-> **Documento histórico de su fecha.** El estado vigente al 11 dic 2026 está en `README.md` y `docs/pruebas-y-evidencia-incidentes.md`: mensajes llegando, Groq `qwen/qwen3.8-27b` conectado y respuesta de Nea todavía pendiente. Las URL de túnel rápido citadas aquí son históricas/obsoletas, no vigentes.
+> **Documento histórico de su fecha.** El estado vigente al 13 dic 2026 está en `README.md` y `docs/matriz-ec1836.md`: túnel fijo activo, puente Ecwid desplegado en solo lectura, Nea responde (Groq `qwen/qwen3.8-27b`), v7 instalada y Zoe capacitada; entrega de evidencias 17 ene 2027 23:59. Las URL de túnel rápido citadas aquí son históricas/obsoletas, no vigentes.
 
 ## Túnel rápido (histórico al 2 dic 2026)
 
@@ -20,7 +20,7 @@
 - Un error recurrente en los registros de cloudflared («Failed to initialize DNS local
   resolver … i/o timeout») no afecta: el túnel queda registrado y sirve.
 
-## Túnel con nombre (pendiente)
+## Túnel con nombre (pendiente entonces; histórico 2 dic, supersedido: túnel fijo activo desde el 13 dic 2026 ~09:47 CST)
 
 - **Dirección fija:** `https://vocero.<dominio-nuevo>` (por ejemplo
   `vocero.makeupstore.com`). No cambia jamás, ni con reinicios.

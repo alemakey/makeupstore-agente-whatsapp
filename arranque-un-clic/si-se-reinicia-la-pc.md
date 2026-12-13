@@ -6,7 +6,7 @@
 
 **Sí, casi todo.** Así está armado:
 
-- **El túnel rápido** debe estar corriendo; si cloudflared se reinicia, su URL cambia y hay que actualizar el override. El túnel fijo por DNS sigue pendiente.
+- **El túnel fijo** (`https://vocero.makeupstoremx.com`, activo desde el 13 dic 2026) debe estar corriendo: su conector `cloudflared` corre en contenedor Docker en la laptop temporal (no cerrar esa PowerShell ni Docker Desktop). La dirección es fija: reiniciar no la cambia.
 - **Docker Desktop** debe estar corriendo. Ollama fue el proveedor anterior; el vigente es Groq.
 - **Vocero** (los 4 contenedores) lo levanta solo el acceso directo **Abrir MakeUpStore**, que está en la carpeta Inicio.
 
@@ -41,4 +41,4 @@
 
 1. Revisa que el interruptor del agente esté prendido en el panel.
 2. Revisa que la PC tenga internet.
-3. Si todo eso está bien y sigue sin contestar, avisa a Victor: puede ser el túnel, el número o Nea. Al 11 dic 2026 el problema abierto es que Nea recibe los mensajes y no publica la respuesta.
+3. Si todo eso está bien y sigue sin contestar, avisa a Victor: puede ser el túnel, el número o Nea. Nea responde desde el 12 dic 2026 (puente Ecwid desplegado en solo lectura); si no contesta, avisa a Victor.
