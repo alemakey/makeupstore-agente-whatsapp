@@ -66,7 +66,17 @@ const ped = slimOrder({
   paymentStatus: 'PAID', fulfillmentStatus: 'SHIPPED', trackingNumber: '5056646184',
   items: [{ name: 'Termo', quantity: 2, price: 115 }],
 });
-check('pedido solo estado y guía', ped.guia === '5056646184' && ped.estadoPago === 'PAID' && ped.estadoEnvio === 'SHIPPED' && !('numero' in ped) && !('total' in ped) && !('productos' in ped));
+check('pedido sin verificar: solo estado y guía, sin artículos ni total', ped.guia === '5056646184' && ped.estadoPago === 'PAID' && ped.estadoEnvio === 'SHIPPED' && !('totalPedido' in ped) && !('articulos' in ped));
+const pedVerificado = slimOrder({
+  orderNumber: 12283, total: 2397, paymentStatus: 'PAID', fulfillmentStatus: 'SHIPPED',
+  trackingNumber: '5056646184', email: 'secreto@example.com',
+  items: [{ name: 'Termo <b>1L</b>', quantity: 2, price: 115 }, { name: '', quantity: 1, price: 10 }],
+}, true);
+check('pedido verificado trae artículos cantidad/precio/subtotal y total',
+  pedVerificado.articulos.length === 1 && pedVerificado.articulos[0].nombre === 'Termo 1L' &&
+  pedVerificado.articulos[0].cantidad === 2 && pedVerificado.articulos[0].precio === 115 &&
+  pedVerificado.articulos[0].subtotal === 230 && pedVerificado.totalPedido === 2397 &&
+  !JSON.stringify(pedVerificado).includes('secreto@example.com'));
 check('pedido trae número fecha y enlace Estafeta con guía', ped.numeroPedido === 12283 && ped.fechaPedido === '2026-11-30T10:00:00Z' && ped.enlaceRastreo === 'https://www.estafeta.com/rastrear-envio?rastreo=true&guia=5056646184');
 check('enlace Estafeta guía 22 dígitos', enlaceEstafeta('9999999999999999999999').endsWith('guia=9999999999999999999999'));
 check('enlace Estafeta formato inválido vacío', enlaceEstafeta('123') === '');

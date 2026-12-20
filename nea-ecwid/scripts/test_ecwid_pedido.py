@@ -13,7 +13,7 @@ try:
 except ModuleNotFoundError:  # fuera del contenedor: solo se prueban funciones puras
     import types
     sys.modules["httpx"] = types.SimpleNamespace(AsyncClient=object)
-from app.ecwid import numero_pedido_desde, respuesta_pedido_ecwid  # noqa: E402
+from app.ecwid import consulta_pedido_obligatoria, numero_pedido_desde, respuesta_pedido_ecwid  # noqa: E402
 
 PIDE = ["No encontré pedidos recientes asociados a este número de WhatsApp. "
         "¿Me das tu número de pedido? Lo verifico contra este mismo WhatsApp "
@@ -73,6 +73,18 @@ casos = [
              {"numeroPedido": 12305, "fechaPedido": "2026-12-12T10:00:00Z",
               "estadoPago": "PAID", "estadoEnvio": "PROCESSING",
               "guia": ""}]}))),
+    ("artículos dispara consulta Ecwid",
+     consulta_pedido_obligatoria("Que pedí que artículos pedí")),
+    ("copia/correo dispara consulta Ecwid",
+     consulta_pedido_obligatoria("¿Me puedes dar copia de mi pedido o reenviarlo por correo?")),
+    ("copia WhatsApp con artículos y total; correo lo hace persona",
+     (lambda r: "2 × Termo" in r and "$115" in r and "$230" in r
+      and "Total del pedido: $2,397 MXN" in r and "copia de tu pedido" in r
+      and "una persona del equipo lo hace" in r)(
+         respuesta_pedido_ecwid({"ok": True, "verificacion": "telefono_coincide", "pedidos": [
+             {"numeroPedido": 12283, "estadoPago": "PAID", "estadoEnvio": "SHIPPED",
+              "guia": "5056646184", "totalPedido": 2397,
+              "articulos": [{"nombre": "Termo", "cantidad": 2, "precio": 115, "subtotal": 230}]}]}))),
     ("pelón tras ofrecer otro pedido",
      numero_pedido_desde("12290", [
          "¿Necesitas algo más de tu pedido? Si buscas otro, dime su número "

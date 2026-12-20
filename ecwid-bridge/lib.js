@@ -123,12 +123,14 @@ function enlaceEstafeta(guia) {
   return `https://www.estafeta.com/rastrear-envio?rastreo=true&guia=${digitos}`;
 }
 
-// Recorta un pedido a SOLO número, fecha, estado, guía y enlace de rastreo
-// (endurecimiento 12 dic 2026). Nunca devuelve nombre, correo, total ni
-// productos del cliente al modelo.
-function slimOrder(o) {
+// Recorta un pedido a número, fecha, estado, guía y enlace de rastreo.
+// 19 dic 2026 (caso VR): artículos/cantidad/precio/total SOLO cuando el
+// servidor ya verificó que el teléfono de WhatsApp coincide con el pedido
+// (incluirDetalle=true). Por defecto nunca salen; nombre/correo/dirección
+// nunca salen en ningún caso.
+function slimOrder(o, incluirDetalle = false) {
   const guia = String(o.trackingNumber || '').replace(/\D/g, '');
-  return {
+  const pedido = {
     numeroPedido: o.orderNumber || o.id || null,
     fechaPedido: o.createDate || null,
     estadoPago: o.paymentStatus,
@@ -136,6 +138,20 @@ function slimOrder(o) {
     guia,
     enlaceRastreo: enlaceEstafeta(guia),
   };
+  if (incluirDetalle) {
+    pedido.articulos = (Array.isArray(o.items) ? o.items : []).slice(0, 50).map((it) => {
+      const cantidad = Number(it && it.quantity) || 0;
+      const precio = Number(it && it.price) || 0;
+      return {
+        nombre: stripHtml((it && it.name) || ''),
+        cantidad,
+        precio,
+        subtotal: Math.round(cantidad * precio * 100) / 100,
+      };
+    }).filter((it) => it.nombre && it.cantidad > 0);
+    pedido.totalPedido = typeof o.total === 'number' ? o.total : null;
+  }
+  return pedido;
 }
 
 // Recorta un cupón a lo vigente.

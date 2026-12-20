@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquitectura de atención MakeUpStore</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --dot: #e2e8f0;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-soft: #64748b;
+      --line: #cbd5e1;
+      --line-strong: #94a3b8;
+      --line-active: #0f172a;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --shadow-active: 0 0 0 2px #0f172a, 0 10px 24px rgba(15, 23, 42, 0.10);
+
+      /* Tintes pastel casi imperceptibles por capa */
+      --layer-cliente: rgba(236, 253, 245, 0.55);
+      --layer-canal: rgba(240, 253, 250, 0.55);
+      --layer-crm: rgba(239, 246, 255, 0.55);
+      --layer-ia: rgba(245, 243, 255, 0.55);
+      --layer-datos: rgba(254, 249, 195, 0.30);
+      --layer-equipo: rgba(255, 241, 242, 0.55);
+
+      /* Acentos sutiles para etiquetas de tipo */
+      --tag-actor: #047857;
+      --tag-canal: #0f766e;
+      --tag-crm: #1d4ed8;
+      --tag-ia: #6d28d9;
+      --tag-modelo: #7c3aed;
+      --tag-datos: #a16207;
+      --tag-humano: #be123c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Encabezado */
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+      background: #ffffff;
+      position: relative;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .brand p {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      letter-spacing: 0.01em;
+    }
+
+    /* Barra de controles */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 550;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .btn-group .btn {
+      border: none;
+      border-right: 1px solid var(--line);
+      border-radius: 0;
+    }
+
+    .btn-group .btn:last-child {
+      border-right: none;
+    }
+
+    .btn:hover {
+      background: var(--surface-muted);
+      border-color: var(--line-strong);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      background: #1e293b;
+      border-color: #1e293b;
+    }
+
+    .btn-primary.playing {
+      background: #0f766e;
+      border-color: #0f766e;
+    }
+
+    .zoom-readout {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      border-right: 1px solid var(--line);
+      padding: 0 8px;
+      background: var(--surface-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Leyenda de paso activo */
+    .step-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 24px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .step-banner.visible {
+      display: flex;
+    }
+
+    .step-banner-content {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-desc strong {
+      font-weight: 650;
+    }
+
+    /* Área principal: lienzo + panel de detalle */
+    .workspace {
+      flex: 1;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+      min-height: 460px;
+    }
+
+    .canvas-viewport {
+      flex: 1;
+      overflow: auto;
+      position: relative;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 20px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: grab;
+    }
+
+    .canvas-viewport.dragging {
+      cursor: grabbing;
+    }
+
+    .diagram-stage {
+      transform-origin: center center;
+      transition: transform 0.16s ease-out;
+      display: inline-block;
+    }
+
+    svg#arch-svg {
+      display: block;
+      max-width: none;
+      height: auto;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Estilos de interactividad dentro del SVG */
+    .node-group {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .node-group rect.node-card {
+      transition: stroke 0.2s ease, stroke-width 0.2s ease, filter 0.2s ease;
+    }
+
+    .node-group:hover rect.node-card {
+      stroke: #475569;
+      stroke-width: 1.5;
+    }
+
+    .node-group.dimmed {
+      opacity: 0.24;
+    }
+
+    .node-group.active rect.node-card {
+      stroke: #0f172a;
+      stroke-width: 2;
+      filter: url(#active-shadow);
+    }
+
+    .edge-group {
+      transition: opacity 0.2s ease;
+    }
+
+    .edge-group.dimmed {
+      opacity: 0.14;
+    }
+
+    .edge-group.active path.edge-line {
+      stroke: #0f172a;
+      stroke-width: 2.2;
+    }
+
+    .edge-group.active rect.label-bg {
+      stroke: #0f172a;
+      stroke-width: 1;
+    }
+
+    .edge-group.active circle.step-dot {
+      fill: #0f172a;
+    }
+
+    .edge-group.active text.step-num {
+      fill: #ffffff;
+    }
+
+    .edge-group.animated path.edge-line {
+      stroke-dasharray: 7 5;
+      animation: dashFlow 0.7s linear infinite;
+    }
+
+    @keyframes dashFlow {
+      from {
+        stroke-dashoffset: 24;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* Panel de detalle lateral */
+    .detail-panel {
+      width: 320px;
+      max-width: 100%;
+      border-left: 1px solid var(--line);
+      background: #ffffff;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+      z-index: 10;
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .detail-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+
+    .detail-title {
+      font-size: 16px;
+      font-weight: 650;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .detail-layer {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .detail-close {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink-muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .detail-close:hover {
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .detail-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .detail-section h3 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .detail-section p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .io-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .io-list li {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--ink);
+      background: var(--surface-muted);
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    .io-list li span.io-num {
+      display: inline-block;
+      min-width: 18px;
+      height: 18px;
+      line-height: 18px;
+      text-align: center;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 650;
+      margin-right: 6px;
+    }
+
+    .detail-empty {
+      color: var(--ink-soft);
+      font-size: 13px;
+      line-height: 1.55;
+      padding: 12px 0;
+    }
+
+    .detail-hint {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      background: var(--surface-muted);
+      border: 1px dashed var(--line);
+      border-radius: 6px;
+      padding: 10px 12px;
+      line-height: 1.45;
+    }
+
+    /* Pie de página con notas exactas */
+    .app-footer {
+      border-top: 1px solid var(--line);
+      background: #ffffff;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 24px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer-note {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .footer-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--line-strong);
+      flex-shrink: 0;
+      transform: translateY(-1px);
+    }
+
+    /* Adaptación móvil */
+    @media (max-width: 980px) {
+      .workspace {
+        flex-direction: column;
+      }
+
+      .detail-panel {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid var(--line);
+        max-height: 300px;
+      }
+
+      .app-header {
+        padding: 14px 16px;
+      }
+
+      .canvas-viewport {
+        padding: 16px;
+        min-height: 380px;
+      }
+
+      .app-footer {
+        padding: 12px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Encabezado principal -->
+  <header class="app-header">
+    <div class="brand">
+      <h1>Arquitectura de atención MakeUpStore</h1>
+      <p>WhatsApp · Vocero CRM · Maki IA</p>
+    </div>
+
+    <div class="toolbar" role="toolbar" aria-label="Controles del diagrama">
+      <button id="btn-play" class="btn btn-primary" type="button">Reproducir flujo</button>
+      <button id="btn-reset" class="btn" type="button">Reiniciar</button>
+
+      <div class="btn-group" role="group" aria-label="Controles de zoom">
+        <button id="btn-zoom-out" class="btn" type="button" title="Alejar">−</button>
+        <span id="zoom-readout" class="zoom-readout">100%</span>
+        <button id="btn-zoom-in" class="btn" type="button" title="Acercar">+</button>
+        <button id="btn-zoom-fit" class="btn" type="button">Ajustar</button>
+      </div>
+
+      <button id="btn-export" class="btn" type="button">Descargar SVG</button>
+    </div>
+  </header>
+
+  <!-- Leyenda del paso activo durante la reproducción -->
+  <div id="step-banner" class="step-banner" role="status" aria-live="polite">
+    <div class="step-banner-content">
+      <span id="step-badge" class="step-badge">1</span>
+      <span id="step-desc" class="step-desc"></span>
+    </div>
+    <span id="step-progress" style="font-size: 12px; color: #64748b; font-variant-numeric: tabular-nums;">Paso 1 de 8</span>
+  </div>
+
+  <!-- Área de trabajo -->
+  <main class="workspace">
+    <div id="canvas-viewport" class="canvas-viewport">
+      <div id="diagram-stage" class="diagram-stage">
+        <svg id="arch-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 620" width="1680" height="620" role="img" aria-label="Diagrama de arquitectura de atención MakeUpStore">
+          <defs>
+            <!-- Sombra sutil para tarjetas -->
+            <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="120%">
+              <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.05" />
+            </filter>
+            <filter id="active-shadow" x="-8%" y="-8%" width="116%" height="124%">
+              <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.12" />
+            </filter>
+
+            <!-- Puntas de flecha -->
+            <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569" />
+            </marker>
+            <marker id="arrow-active" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0f172a" />
+            </marker>
+          </defs>
+
+          <!-- Fondo blanco limpio para exportación SVG -->
+          <rect x="0" y="0" width="1680" height="620" fill="#ffffff" />
+
+          <!-- Patrón de puntos sutil en exportación -->
+          <g opacity="0.55">
+            <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="1" cy="1" r="0.9" fill="#cbd5e1" />
+            </pattern>
+            <rect x="0" y="0" width="1680" height="620" fill="url(#dot-grid)" />
+          </g>
+
+          <!-- Seis capas verticales: CLIENTE | CANAL | CRM | IA | DATOS | EQUIPO -->
+          <g id="layers-group">
+            <!-- CLIENTE -->
+            <rect x="28" y="34" width="180" height="536" rx="8" fill="rgba(236, 253, 245, 0.52)" stroke="#cbd5e1" stroke-width="1" />
+            <text x="118" y="58" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.4" fill="#475569">CLIENTE</text>
+
+            <!-- CANAL -->
+            <rect x="294" y="34" width="180" height="536" rx="8" fill="rgba(240, 253, 250, 0.52)" stroke="#cbd5e1" stroke-width="1" />
+            <text x="384" y="58" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.4" fill="#475569">CANAL</text>
+
+            <!-- CRM -->
+            <rect x="564" y="34" width="180" height="536" rx="8" fill="rgba(239, 246, 255, 0.52)" stroke="#cbd5e1" stroke-width="1" />
+            <text x="654" y="58" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.4" fill="#475569">CRM</text>
+
+            <!-- IA -->
+            <rect x="920" y="34" width="180" height="536" rx="8" fill="rgba(245, 243, 255, 0.52)" stroke="#cbd5e1" stroke-width="1" />
+            <text x="1010" y="58" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.4" fill="#475569">IA</text>
+
+            <!-- DATOS -->
+            <rect x="1240" y="34" width="180" height="536" rx="8" fill="rgba(254, 249, 195, 0.28)" stroke="#cbd5e1" stroke-width="1" />
+            <text x="1330" y="58" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.4" fill="#475569">DATOS</text>
+
+            <!-- EQUIPO -->
+            <rect x="1472" y="34" width="180" height="536" rx="8" fill="rgba(255, 241, 242, 0.52)" stroke="#cbd5e1" stroke-width="1" />
+            <text x="1562" y="58" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.4" fill="#475569">EQUIPO</text>
+          </g>
+
+          <!-- Conectores ortogonales SVG -->
+          <g id="edges-group">
+            <!-- 1: Cliente -> Meta -->
+            <g class="edge-group" data-edge="1" data-from="cliente" data-to="meta">
+              <path class="edge-line" d="M 193 260 L 309 260" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)" />
+            </g>
+
+            <!-- 2: Meta -> Vocero CRM -->
+            <g class="edge-group" data-edge="2" data-from="meta" data-to="vocero">
+              <path class="edge-line" d="M 459 260 L 579 260" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)" />
+            </g>
+
+            <!-- 3: Vocero CRM -> Maki -->
+            <g class="edge-group" data-edge="3" data-from="vocero" data-to="maki">
+              <path class="edge-line" d="M 729 260 L 935 260" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)" />
+            </g>
+
+            <!-- 4: Maki <-> Groq -->
+            <g class="edge-group" data-edge="4" data-from="maki" data-to="groq">
+              <path class="edge-line" d="M 1010 312 L 1010 392" fill="none" stroke="#64748b" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+            </g>
+
+            <!-- 5: Maki <-> Ecwid -->
+            <g class="edge-group" data-edge="5" data-from="maki" data-to="ecwid">
+              <path class="edge-line" d="M 1085 260 L 1255 260" fill="none" stroke="#64748b" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+            </g>
+
+            <!-- 6: Maki -> Equipo (por encima de Ecwid) -->
+            <g class="edge-group" data-edge="6" data-from="maki" data-to="equipo">
+              <path class="edge-line" d="M 1038 208 L 1038 156 L 1534 156 L 1534 208" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)" />
+              <rect class="label-bg" x="1256" y="145" width="148" height="22" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+              <text x="1330" y="160" text-anchor="middle" font-size="10.5" font-weight="550" fill="#334155">escalamiento con contexto</text>
+              <circle class="step-dot" cx="1220" cy="156" r="10" fill="#ffffff" stroke="#475569" stroke-width="1.3" />
+              <text class="step-num" x="1220" y="159.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">6</text>
+            </g>
+
+            <!-- 7: Regreso discontinuo por abajo: Maki -> Vocero CRM -> Meta -> Cliente -->
+            <g class="edge-group" data-edge="7" data-from="maki" data-to="cliente">
+              <path class="edge-line" d="M 956 312 L 956 516 L 118 516 L 118 312" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)" />
+              <!-- Puntos de paso visuales por Vocero CRM y Meta -->
+              <circle cx="654" cy="516" r="3" fill="#94a3b8" />
+              <circle cx="384" cy="516" r="3" fill="#94a3b8" />
+              <rect class="label-bg" x="382" y="505" width="330" height="22" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+              <text x="547" y="520" text-anchor="middle" font-size="10.5" font-weight="550" fill="#334155">Maki → Vocero CRM → Meta → Cliente · respuesta / plantilla aprobada</text>
+              <circle class="step-dot" cx="892" cy="516" r="10" fill="#ffffff" stroke="#475569" stroke-width="1.3" />
+              <text class="step-num" x="892" y="519.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">7</text>
+            </g>
+
+            <!-- 8: Equipo -> Vocero CRM (ruta superior) -->
+            <g class="edge-group" data-edge="8" data-from="equipo" data-to="vocero">
+              <path class="edge-line" d="M 1562 208 L 1562 98 L 654 98 L 654 208" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)" />
+              <rect class="label-bg" x="1039" y="87" width="138" height="22" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+              <text x="1108" y="102" text-anchor="middle" font-size="10.5" font-weight="550" fill="#334155">intervención humana</text>
+              <circle class="step-dot" cx="1450" cy="98" r="10" fill="#ffffff" stroke="#475569" stroke-width="1.3" />
+              <text class="step-num" x="1450" y="101.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">8</text>
+            </g>
+          </g>
+
+          <!-- Nodos como tarjetas limpias -->
+          <g id="nodes-group">
+            <!-- CLIENTE: Cliente en WhatsApp -->
+            <g class="node-group" data-node="cliente" tabindex="0" role="button" aria-label="Cliente en WhatsApp">
+              <rect class="node-card" x="43" y="208" width="150" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)" />
+              <text x="57" y="232" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#047857">ACTOR</text>
+              <text x="57" y="256" font-size="13" font-weight="650" fill="#0f172a">Cliente en</text>
+              <text x="57" y="273" font-size="13" font-weight="650" fill="#0f172a">WhatsApp</text>
+              <text x="57" y="294" font-size="10.5" fill="#64748b">consulta · compra · rastreo</text>
+            </g>
+
+            <!-- CANAL: Meta WhatsApp Business -->
+            <g class="node-group" data-node="meta" tabindex="0" role="button" aria-label="Meta WhatsApp Business">
+              <rect class="node-card" x="309" y="208" width="150" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)" />
+              <text x="323" y="232" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#0f766e">CANAL EXTERNO</text>
+              <text x="323" y="256" font-size="13" font-weight="650" fill="#0f172a">Meta WhatsApp</text>
+              <text x="323" y="273" font-size="13" font-weight="650" fill="#0f172a">Business</text>
+              <text x="323" y="294" font-size="10.2" fill="#64748b">mensajes · plantillas aprobadas</text>
+            </g>
+
+            <!-- CRM: Vocero CRM -->
+            <g class="node-group" data-node="vocero" tabindex="0" role="button" aria-label="Vocero CRM">
+              <rect class="node-card" x="579" y="208" width="150" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)" />
+              <text x="593" y="232" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#1d4ed8">CRM</text>
+              <text x="593" y="256" font-size="13" font-weight="650" fill="#0f172a">Vocero CRM</text>
+              <text x="593" y="278" font-size="10.8" fill="#64748b">bandeja · contactos</text>
+              <text x="593" y="294" font-size="10.8" fill="#64748b">historial</text>
+            </g>
+
+            <!-- IA: Maki -->
+            <g class="node-group" data-node="maki" tabindex="0" role="button" aria-label="Maki">
+              <rect class="node-card" x="935" y="208" width="150" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)" />
+              <text x="949" y="232" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6d28d9">AGENTE IA</text>
+              <text x="949" y="256" font-size="13" font-weight="650" fill="#0f172a">Maki</text>
+              <text x="949" y="278" font-size="10.8" fill="#64748b">intención · contexto</text>
+              <text x="949" y="294" font-size="10.8" fill="#64748b">respuesta</text>
+            </g>
+
+            <!-- IA: Groq -->
+            <g class="node-group" data-node="groq" tabindex="0" role="button" aria-label="Groq">
+              <rect class="node-card" x="935" y="392" width="150" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)" />
+              <text x="949" y="416" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#7c3aed">MODELO</text>
+              <text x="949" y="440" font-size="13" font-weight="650" fill="#0f172a">Groq</text>
+              <text x="949" y="460" font-size="10.8" fill="#64748b">inferencia LLM</text>
+            </g>
+
+            <!-- DATOS: Ecwid -->
+            <g class="node-group" data-node="ecwid" tabindex="0" role="button" aria-label="Ecwid">
+              <rect class="node-card" x="1255" y="208" width="150" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)" />
+              <text x="1269" y="232" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#a16207">DATOS</text>
+              <text x="1269" y="256" font-size="13" font-weight="650" fill="#0f172a">Ecwid</text>
+              <text x="1269" y="278" font-size="10.8" fill="#64748b">catálogo · pedidos</text>
+              <text x="1269" y="294" font-size="10.8" fill="#64748b">rastreo</text>
+            </g>
+
+            <!-- EQUIPO: Equipo MakeUpStore -->
+            <g class="node-group" data-node="equipo" tabindex="0" role="button" aria-label="Equipo MakeUpStore">
+              <rect class="node-card" x="1487" y="208" width="150" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)" />
+              <text x="1501" y="232" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#be123c">HUMANO</text>
+              <text x="1501" y="256" font-size="13" font-weight="650" fill="#0f172a">Equipo</text>
+              <text x="1501" y="273" font-size="13" font-weight="650" fill="#0f172a">MakeUpStore</text>
+              <text x="1501" y="294" font-size="10.2" fill="#64748b">supervisión · casos complejos</text>
+            </g>
+          </g>
+
+          <!-- Etiquetas de conectores 1 a 5 centradas en los huecos amplios entre cajas -->
+          <g id="edge-labels-group">
+            <!-- 1 mensaje (hueco x=193..309 -> centro 251) -->
+            <g class="edge-group" data-edge="1" data-from="cliente" data-to="meta">
+              <rect class="label-bg" x="215" y="230" width="72" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+              <text x="251" y="244.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">1 mensaje</text>
+            </g>
+
+            <!-- 2 webhook (hueco x=459..579 -> centro 519) -->
+            <g class="edge-group" data-edge="2" data-from="meta" data-to="vocero">
+              <rect class="label-bg" x="481" y="230" width="76" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+              <text x="519" y="244.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">2 webhook</text>
+            </g>
+
+            <!-- 3 conversación + historial (hueco x=729..935 -> centro 832) -->
+            <g class="edge-group" data-edge="3" data-from="vocero" data-to="maki">
+              <rect class="label-bg" x="752" y="230" width="160" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+              <text x="832" y="244.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">3 conversación + historial</text>
+            </g>
+
+            <!-- 4 inferencia (hueco y=312..392 -> centro 352) -->
+            <g class="edge-group" data-edge="4" data-from="maki" data-to="groq">
+              <rect class="label-bg" x="966" y="341" width="88" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+              <text x="1010" y="355.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">4 inferencia</text>
+            </g>
+
+            <!-- 5 catálogo / pedido (hueco x=1085..1255 -> centro 1170) -->
+            <g class="edge-group" data-edge="5" data-from="maki" data-to="ecwid">
+              <rect class="label-bg" x="1108" y="230" width="124" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+              <text x="1170" y="244.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">5 catálogo / pedido</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Panel de detalle -->
+    <aside id="detail-panel" class="detail-panel" aria-live="polite">
+      <div class="detail-header">
+        <div>
+          <span class="detail-type" id="detail-type">INSPECTOR</span>
+          <h2 class="detail-title" id="detail-title">Detalle del componente</h2>
+          <p class="detail-layer" id="detail-layer">Selecciona un nodo en el diagrama</p>
+        </div>
+        <button id="detail-close" class="detail-close" type="button" title="Limpiar selección" style="display: none;">×</button>
+      </div>
+
+      <div id="detail-body">
+        <p class="detail-empty">
+          Haz clic en cualquier nodo para resaltar su función, sus entradas y sus salidas dentro de la arquitectura.
+        </p>
+        <div class="detail-hint">
+          Usa <strong>Reproducir flujo</strong> para recorrer paso a paso los 8 conectores desde el mensaje inicial hasta la intervención humana.
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Notas al pie exactas -->
+  <footer class="app-footer">
+    <span class="footer-note">
+      <span class="footer-dot"></span>
+      <span><strong>Rastreo de pedidos:</strong> Maki consulta Ecwid y comunica el estado</span>
+    </span>
+    <span class="footer-note">
+      <span class="footer-dot"></span>
+      <span><strong>Plantillas de Meta:</strong> notificaciones aprobadas fuera de la ventana de 24 h</span>
+    </span>
+  </footer>
+
+  <script>
+    (function () {
+      // Datos detallados de cada nodo
+      const NODE_DATA = {
+        cliente: {
+          type: 'ACTOR',
+          layer: 'Capa: CLIENTE',
+          title: 'Cliente en WhatsApp',
+          description: 'Persona que inicia o mantiene una conversación por WhatsApp para realizar consultas de productos, compras o rastreo de pedidos.',
+          inputs: [
+            { num: '7', text: 'Recibe la respuesta o plantilla aprobada vía Meta WhatsApp Business.' }
+          ],
+          outputs: [
+            { num: '1', text: 'Envía mensaje (consulta, compra o rastreo) hacia Meta WhatsApp Business.' }
+          ]
+        },
+        meta: {
+          type: 'CANAL EXTERNO',
+          layer: 'Capa: CANAL',
+          title: 'Meta WhatsApp Business',
+          description: 'Plataforma oficial de mensajería que enruta mensajes entrantes y salientes, además de gestionar plantillas aprobadas fuera de la ventana de 24 h.',
+          inputs: [
+            { num: '1', text: 'Recibe el mensaje enviado por el Cliente en WhatsApp.' },
+            { num: '7', text: 'Recibe la respuesta o plantilla aprobada proveniente de Vocero CRM.' }
+          ],
+          outputs: [
+            { num: '2', text: 'Envía webhook con el mensaje entrante hacia Vocero CRM.' },
+            { num: '7', text: 'Entrega la respuesta o notificación al Cliente en WhatsApp.' }
+          ]
+        },
+        vocero: {
+          type: 'CRM',
+          layer: 'Capa: CRM',
+          title: 'Vocero CRM',
+          description: 'Centro operativo de atención que unifica la bandeja de entrada, la ficha de contactos y el historial completo de cada conversación.',
+          inputs: [
+            { num: '2', text: 'Recibe webhook con el mensaje entrante desde Meta WhatsApp Business.' },
+            { num: '7', text: 'Recibe la respuesta generada por Maki para su despacho.' },
+            { num: '8', text: 'Recibe intervención humana directa del Equipo MakeUpStore.' }
+          ],
+          outputs: [
+            { num: '3', text: 'Envía conversación e historial hacia Maki.' },
+            { num: '7', text: 'Reenvía respuesta o plantilla aprobada a Meta WhatsApp Business.' }
+          ]
+        },
+        maki: {
+          type: 'AGENTE IA',
+          layer: 'Capa: IA',
+          title: 'Maki',
+          description: 'Asistente de inteligencia artificial que analiza la intención del cliente, conserva el contexto, consulta datos reales y redacta la respuesta adecuada.',
+          inputs: [
+            { num: '3', text: 'Recibe la conversación y el historial desde Vocero CRM.' },
+            { num: '4', text: 'Recibe la respuesta de inferencia generada por Groq.' },
+            { num: '5', text: 'Recibe información actualizada de catálogo y pedidos desde Ecwid.' }
+          ],
+          outputs: [
+            { num: '4', text: 'Envía el prompt con contexto a Groq para inferencia.' },
+            { num: '5', text: 'Consulta catálogo o estado de pedido en Ecwid.' },
+            { num: '6', text: 'Escala la conversación con contexto al Equipo MakeUpStore cuando se requiere.' },
+            { num: '7', text: 'Envía la respuesta final de regreso por Vocero CRM → Meta → Cliente.' }
+          ]
+        },
+        groq: {
+          type: 'MODELO',
+          layer: 'Capa: IA',
+          title: 'Groq',
+          description: 'Motor de inferencia LLM de baja latencia que procesa el prompt enviado por Maki y genera respuestas naturales y precisas.',
+          inputs: [
+            { num: '4', text: 'Recibe el prompt estructurado con el contexto desde Maki.' }
+          ],
+          outputs: [
+            { num: '4', text: 'Devuelve la inferencia generada hacia Maki.' }
+          ]
+        },
+        ecwid: {
+          type: 'DATOS',
+          layer: 'Capa: DATOS',
+          title: 'Ecwid',
+          description: 'Fuente de verdad del comercio electrónico con el catálogo de productos, disponibilidad, pedidos y estado de rastreo.',
+          inputs: [
+            { num: '5', text: 'Recibe consultas de catálogo o pedido enviadas por Maki.' }
+          ],
+          outputs: [
+            { num: '5', text: 'Devuelve datos de productos, pedidos y rastreo a Maki.' }
+          ]
+        },
+        equipo: {
+          type: 'HUMANO',
+          layer: 'Capa: EQUIPO',
+          title: 'Equipo MakeUpStore',
+          description: 'Equipo de atención humana encargado de supervisar las conversaciones y resolver casos complejos o escalados con contexto.',
+          inputs: [
+            { num: '6', text: 'Recibe escalamiento con contexto enviado por Maki.' }
+          ],
+          outputs: [
+            { num: '8', text: 'Realiza intervención humana directamente en Vocero CRM.' }
+          ]
+        }
+      };
+
+      // Pasos ordenados para "Reproducir flujo"
+      const FLOW_STEPS = [
+        { id: '1', label: 'Cliente en WhatsApp → Meta WhatsApp Business: envía mensaje.', nodes: ['cliente', 'meta'] },
+        { id: '2', label: 'Meta WhatsApp Business → Vocero CRM: webhook · mensaje entrante.', nodes: ['meta', 'vocero'] },
+        { id: '3', label: 'Vocero CRM → Maki: conversación + historial.', nodes: ['vocero', 'maki'] },
+        { id: '4', label: 'Maki ↔ Groq: inferencia: prompt / respuesta.', nodes: ['maki', 'groq'] },
+        { id: '5', label: 'Maki ↔ Ecwid: consulta catálogo / pedido.', nodes: ['maki', 'ecwid'] },
+        { id: '6', label: 'Maki → Equipo MakeUpStore: escalamiento con contexto.', nodes: ['maki', 'equipo'] },
+        { id: '7', label: 'Regreso: Maki → Vocero CRM → Meta → Cliente (respuesta / plantilla aprobada).', nodes: ['maki', 'vocero', 'meta', 'cliente'] },
+        { id: '8', label: 'Equipo MakeUpStore → Vocero CRM: intervención humana.', nodes: ['equipo', 'vocero'] }
+      ];
+
+      // Referencias DOM
+      const svg = document.getElementById('arch-svg');
+      const stage = document.getElementById('diagram-stage');
+      const viewport = document.getElementById('canvas-viewport');
+      const nodeGroups = Array.from(document.querySelectorAll('.node-group'));
+      const edgeGroups = Array.from(document.querySelectorAll('.edge-group'));
+
+      const detailType = document.getElementById('detail-type');
+      const detailTitle = document.getElementById('detail-title');
+      const detailLayer = document.getElementById('detail-layer');
+      const detailBody = document.getElementById('detail-body');
+      const detailClose = document.getElementById('detail-close');
+
+      const btnPlay = document.getElementById('btn-play');
+      const btnReset = document.getElementById('btn-reset');
+      const btnZoomIn = document.getElementById('btn-zoom-in');
+      const btnZoomOut = document.getElementById('btn-zoom-out');
+      const btnZoomFit = document.getElementById('btn-zoom-fit');
+      const zoomReadout = document.getElementById('zoom-readout');
+      const btnExport = document.getElementById('btn-export');
+
+      const stepBanner = document.getElementById('step-banner');
+      const stepBadge = document.getElementById('step-badge');
+      const stepDesc = document.getElementById('step-desc');
+      const stepProgress = document.getElementById('step-progress');
+
+      // Estado
+      let selectedNode = null;
+      let currentZoom = 1;
+      let isPlaying = false;
+      let playTimer = null;
+      let playIndex = 0;
+
+      // Renderizar detalle de un nodo
+      function renderDetail(nodeId) {
+        if (!nodeId || !NODE_DATA[nodeId]) {
+          detailType.textContent = 'INSPECTOR';
+          detailTitle.textContent = 'Detalle del componente';
+          detailLayer.textContent = 'Selecciona un nodo en el diagrama';
+          detailClose.style.display = 'none';
+          detailBody.innerHTML =
+            '<p class="detail-empty">Haz clic en cualquier nodo para resaltar su función, sus entradas y sus salidas dentro de la arquitectura.</p>' +
+            '<div class="detail-hint">Usa <strong>Reproducir flujo</strong> para recorrer paso a paso los 8 conectores desde el mensaje inicial hasta la intervención humana.</div>';
+          return;
+        }
+
+        const data = NODE_DATA[nodeId];
+        detailType.textContent = data.type;
+        detailTitle.textContent = data.title;
+        detailLayer.textContent = data.layer;
+        detailClose.style.display = 'inline-block';
+
+        const inputsHtml = data.inputs
+          .map((item) => `<li><span class="io-num">${item.num}</span>${item.text}</li>`)
+          .join('');
+        const outputsHtml = data.outputs
+          .map((item) => `<li><span class="io-num">${item.num}</span>${item.text}</li>`)
+          .join('');
+
+        detailBody.innerHTML = `
+          <div class="detail-section">
+            <h3>Función</h3>
+            <p>${data.description}</p>
+          </div>
+          <div class="detail-section" style="margin-top: 12px;">
+            <h3>Entradas</h3>
+            <ul class="io-list">${inputsHtml}</ul>
+          </div>
+          <div class="detail-section" style="margin-top: 12px;">
+            <h3>Salidas</h3>
+            <ul class="io-list">${outputsHtml}</ul>
+          </div>
+        `;
+      }
+
+      // Limpiar clases de resaltado
+      function clearHighlights() {
+        nodeGroups.forEach((n) => n.classList.remove('active', 'dimmed'));
+        edgeGroups.forEach((e) => {
+          e.classList.remove('active', 'dimmed', 'animated');
+          const line = e.querySelector('.edge-line');
+          if (line) {
+            line.setAttribute('marker-end', 'url(#arrow)');
+            if (line.hasAttribute('marker-start')) {
+              line.setAttribute('marker-start', 'url(#arrow)');
+            }
+          }
+        });
+      }
+
+      // Resaltar un nodo y sus conectores asociados
+      function selectNode(nodeId) {
+        stopPlayback();
+        selectedNode = nodeId;
+        clearHighlights();
+
+        const connectedNodes = new Set([nodeId]);
+        edgeGroups.forEach((edge) => {
+          const from = edge.dataset.from;
+          const to = edge.dataset.to;
+          const isStep7Related =
+            edge.dataset.edge === '7' &&
+            (nodeId === 'maki' || nodeId === 'vocero' || nodeId === 'meta' || nodeId === 'cliente');
+
+          if (from === nodeId || to === nodeId || isStep7Related) {
+            edge.classList.add('active');
+            connectedNodes.add(from);
+            connectedNodes.add(to);
+            if (edge.dataset.edge === '7') {
+              connectedNodes.add('maki');
+              connectedNodes.add('vocero');
+              connectedNodes.add('meta');
+              connectedNodes.add('cliente');
+            }
+            const line = edge.querySelector('.edge-line');
+            if (line) {
+              line.setAttribute('marker-end', 'url(#arrow-active)');
+              if (line.hasAttribute('marker-start')) {
+                line.setAttribute('marker-start', 'url(#arrow-active)');
+              }
+            }
+          } else {
+            edge.classList.add('dimmed');
+          }
+        });
+
+        nodeGroups.forEach((node) => {
+          const id = node.dataset.node;
+          if (id === nodeId) {
+            node.classList.add('active');
+          } else if (!connectedNodes.has(id)) {
+            node.classList.add('dimmed');
+          }
+        });
+
+        renderDetail(nodeId);
+      }
+
+      // Mostrar paso específico del flujo
+      function showStep(index) {
+        const step = FLOW_STEPS[index];
+        clearHighlights();
+
+        nodeGroups.forEach((node) => {
+          if (step.nodes.includes(node.dataset.node)) {
+            node.classList.add('active');
+          } else {
+            node.classList.add('dimmed');
+          }
+        });
+
+        edgeGroups.forEach((edge) => {
+          if (edge.dataset.edge === step.id) {
+            edge.classList.add('active', 'animated');
+            const line = edge.querySelector('.edge-line');
+            if (line) {
+              line.setAttribute('marker-end', 'url(#arrow-active)');
+              if (line.hasAttribute('marker-start')) {
+                line.setAttribute('marker-start', 'url(#arrow-active)');
+              }
+            }
+          } else {
+            edge.classList.add('dimmed');
+          }
+        });
+
+        stepBanner.classList.add('visible');
+        stepBadge.textContent = step.id;
+        stepDesc.innerHTML = `<strong>Paso ${step.id}:</strong> ${step.label}`;
+        stepProgress.textContent = `Paso ${index + 1} de ${FLOW_STEPS.length}`;
+      }
+
+      function stopPlayback() {
+        isPlaying = false;
+        if (playTimer) {
+          clearInterval(playTimer);
+          playTimer = null;
+        }
+        btnPlay.textContent = 'Reproducir flujo';
+        btnPlay.classList.remove('playing');
+        stepBanner.classList.remove('visible');
+      }
+
+      function startPlayback() {
+        if (isPlaying) {
+          stopPlayback();
+          clearHighlights();
+          return;
+        }
+        selectedNode = null;
+        renderDetail(null);
+        isPlaying = true;
+        playIndex = 0;
+        btnPlay.textContent = 'Detener flujo';
+        btnPlay.classList.add('playing');
+
+        showStep(playIndex);
+        playTimer = setInterval(() => {
+          playIndex += 1;
+          if (playIndex >= FLOW_STEPS.length) {
+            stopPlayback();
+            clearHighlights();
+            return;
+          }
+          showStep(playIndex);
+        }, 2200);
+      }
+
+      function resetAll() {
+        stopPlayback();
+        selectedNode = null;
+        clearHighlights();
+        renderDetail(null);
+        fitZoom();
+      }
+
+      // Zoom
+      function applyZoom(val) {
+        currentZoom = Math.min(2, Math.max(0.35, val));
+        stage.style.transform = `scale(${currentZoom})`;
+        zoomReadout.textContent = `${Math.round(currentZoom * 100)}%`;
+      }
+
+      function fitZoom() {
+        const vw = Math.max(240, viewport.clientWidth - 48);
+        const vh = Math.max(240, viewport.clientHeight - 48);
+        const scale = Math.min(vw / 1680, vh / 620, 1);
+        applyZoom(scale);
+      }
+
+      // Exportar SVG limpio
+      function exportSVG() {
+        const clone = svg.cloneNode(true);
+        clone.querySelectorAll('.dimmed, .active, .animated').forEach((el) => {
+          el.classList.remove('dimmed', 'active', 'animated');
+        });
+        const serializer = new XMLSerializer();
+        let source = serializer.serializeToString(clone);
+        if (!source.includes('xmlns="http://www.w3.org/2000/svg"')) {
+          source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+        }
+        const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'arquitectura-atencion-makeupstore.svg';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      // Eventos en nodos
+      nodeGroups.forEach((node) => {
+        node.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = node.dataset.node;
+          if (selectedNode === id) {
+            selectedNode = null;
+            clearHighlights();
+            renderDetail(null);
+          } else {
+            selectNode(id);
+          }
+        });
+        node.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectNode(node.dataset.node);
+          }
+        });
+      });
+
+      // Clic en el fondo para limpiar selección
+      viewport.addEventListener('click', () => {
+        if (selectedNode && !isPlaying) {
+          selectedNode = null;
+          clearHighlights();
+          renderDetail(null);
+        }
+      });
+
+      detailClose.addEventListener('click', () => {
+        selectedNode = null;
+        clearHighlights();
+        renderDetail(null);
+      });
+
+      btnPlay.addEventListener('click', startPlayback);
+      btnReset.addEventListener('click', resetAll);
+      btnZoomIn.addEventListener('click', () => applyZoom(currentZoom + 0.15));
+      btnZoomOut.addEventListener('click', () => applyZoom(currentZoom - 0.15));
+      btnZoomFit.addEventListener('click', fitZoom);
+      btnExport.addEventListener('click', exportSVG);
+
+      // Ajustar al cargar y redimensionar
+      window.addEventListener('load', fitZoom);
+      window.addEventListener('resize', fitZoom);
+    })();
+  </script>
+</body>
+</html>

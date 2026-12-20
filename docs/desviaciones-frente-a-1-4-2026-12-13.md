@@ -1,5 +1,7 @@
 # Nota de desviaciones frente a la propuesta autorizada 1.4 — 13 dic 2026
 
+> **Actualización 19 dic 2026:** la migración a sucursal se hizo el 18 dic y el sistema quedó funcionando ahí el 19 dic (Ecwid ok, 358 productos, WhatsApp verificado, followup activo). Las filas 1, 4 y 8 abajo describen el estado al 13 dic y quedan supersedidas en equipo/túnel por `estado-sucursal-2026-12-19.md`. Siguen vigentes las desviaciones de proveedor Groq, solo lectura y costo por medir; acuse de Valeria sin firmar.
+
 Esta nota consolida, en un solo lugar, las diferencias entre lo autorizado en la
 propuesta 1.4 (firmada por Valeria Mendiola Cortes y Víctor Alfonso Martínez
 Reyna el 12 de diciembre de 2026; el entregable firmado es el PDF en Drive) y

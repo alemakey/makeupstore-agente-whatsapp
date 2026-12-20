@@ -220,9 +220,9 @@ ECWID_SCHEMAS: list[dict[str, Any]] = [
         }, "required": ["consulta"]}}},
     {"type": "function", "function": {
         "name": "consultar_pedido_ecwid",
-        "description": ("Consulta el estado y la guía del pedido de ESTA conversación en Ecwid. "
+        "description": ("Consulta estado, guía y —solo si el teléfono coincide— artículos y total del pedido de ESTA conversación en Ecwid. "
                         "Sin argumentos: usa el teléfono de la conversación, nunca pidas ni aceptes otro. "
-                        "Úsala si preguntan por su pedido, envío o guía."),
+                        "Úsala si preguntan por su pedido, artículos, copia, envío o guía. La copia va por WhatsApp; reenviar por correo lo hace una persona."),
         "parameters": {"type": "object", "properties": {}}}},
 ]
 

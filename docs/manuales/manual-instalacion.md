@@ -1,5 +1,8 @@
 # Manual de Instalación y Mantenimiento — Agente de WhatsApp de MakeUpStore
 
+> **Actualización 19 de diciembre de 2026 — estado vigente en sucursal (supersede notas de migración pendiente/laptop temporal del 13 dic):** migración a la PC de sucursal realizada el **18 dic 2026** (instalación limpia en `C:\Vocero`, 52 tablas, túnel `vocero.makeupstoremx.com` cortado a sucursal, registro Meta del número del agente hecho). El **19 dic 2026** se pegó el **«Token secreto» correcto** de la aplicación Ecwid «Vocero MakeUpStore» por portapapeles local (valor no registrado en documentación ni chat); puente Ecwid sano con **358 productos en caché** y Ecwid en estado ok. Prueba real de WhatsApp ese día: **Nea contestó bien** (confirmado por Víctor). Media: volumen **escribible**, salud HTTP 200, **0 archivos viejos** (no se copiaron en la migración). Arranque automático al iniciar sesión y respaldo diario **20:30** configurados; respaldo nuevo de sucursal creado el 19 dic con **prueba de restauración OK**. Seguimiento (followup) de Nea **activo y verificado en log** («despacho + seguimiento + envíos pendientes corriendo»): **un solo empujón suave a las 4 horas** si el cliente no contesta, solo dentro de la ventana de 24 h, sin insistir más. **Pendiente, no realizado:** capacitación con Valeria Mendiola Cortes (administradora) y Patricia Morales (operadora) con fecha/hora/asistentes reales; rotación del token Ecwid expuesto en captura el 18 dic y re-pegado por el mismo procedimiento; copia externa semanal del respaldo. Detalle: `../estado-sucursal-2026-12-19.md`.
+
+
 **Para:** quien despliega, reinstala o mantiene el agente · **Versión del sistema:**
 Vocero 2.14.1 · **Última actualización:** 13 de diciembre de 2026
 
@@ -206,6 +209,8 @@ y el panel da 502; verificado el 13 dic). Panel:
 https://vocero.makeupstoremx.com/login. Webhook ya registrado en Meta, Nea en
 línea y respuesta de WhatsApp verificada. No cerrar esa PowerShell ni Docker.
 
+**Estado 13 dic 2026, 13:31 CST: migración a sucursal EN CURSO.** Víctor inició en la laptop temporal la preparación del paquete con instalación limpia v5 (SHA-256 `88ff824c6767473cec5dcb7eed2f670aa1b4f4c876bff2b901890af3e18bc1a0`); respaldo fresco verificado con `pg_restore`: **52 tablas**. Sin USB: el paquete cifrado se guarda en `Documentos\VoceroMigracion` y se transferirá por Drive o red local. Al corte de esta nota estaba comprimiendo/cifrando; la laptop sigue atendiendo. No se afirma instalación en sucursal, corte de túnel ni registro en Meta hasta tener evidencia.
+
 **Después (sucursal o VPS):** detener el conector de la laptop e instalarlo en
 el equipo final (nunca dos a la vez), reverificar tienda y correo, registrar
 en Meta otra vez y probar agendas, guía y reclamo.
@@ -220,7 +225,7 @@ en Meta otra vez y probar agendas, guía y reclamo.
 - Copia externa semanal fuera del equipo: pendiente operativo.
 - **Migración:** el respaldo diario cifrado con DPAPI de la laptop no se puede
   descifrar en otro equipo. Para trasladar se usa el paquete de migración con frase
-  de paso (exportar en la laptop a USB, importar en el equipo final), que ajusta
+  de paso (exportar en la laptop a `Documentos\VoceroMigracion` y transferir por Drive o red local —USB opcional, no requisito único—, importar en el equipo final), que ajusta
   `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost` sin mostrar valores. Antes de migrar, borrar las cuentas
   de prueba `@example.com` y repetir la matriz de roles en el equipo final.
 

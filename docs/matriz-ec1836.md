@@ -1,4 +1,9 @@
-# Matriz de cumplimiento EC1836 — actualizada 13 dic 2026
+# Matriz de cumplimiento EC1836 — actualizada 19 dic 2026
+
+> **Actualización 19 de diciembre de 2026 — estado vigente en sucursal:** migración hecha el 18 dic; el 19 dic token secreto Ecwid correcto (valor no registrado), 358 productos, WhatsApp contestó bien, media escribible con 0 archivos viejos, arranque automático + respaldo 20:30, respaldo/restauración OK y followup activo (un empujón a las 4 h, ventana 24 h). Capacitación y rotación del token siguen pendientes. Las notas de migración pendiente/laptop temporal de abajo son histórico fechado. Detalle: `estado-sucursal-2026-12-19.md`.
+
+
+> **Estado 13 dic 2026, 13:31 CST: migración a sucursal EN CURSO.** Víctor inició en la laptop temporal la preparación del paquete con instalación limpia v5 (SHA-256 `88ff824c6767473cec5dcb7eed2f670aa1b4f4c876bff2b901890af3e18bc1a0`); respaldo fresco verificado con `pg_restore`: **52 tablas**. Sin USB: el paquete cifrado se guarda en `Documentos\VoceroMigracion` y se transferirá por Drive o red local. Al corte de esta nota estaba comprimiendo/cifrando; la laptop sigue atendiendo. No se afirma instalación en sucursal, corte de túnel ni registro en Meta hasta tener evidencia.
 
 **Entrega de evidencias: 17 de enero de 2027, 23:59.** Sesiones extraordinarias de apoyo: 18 de diciembre de 2026, 8 y 15 de enero de 2027. **Desviaciones frente a la propuesta autorizada 1.4:** [`desviaciones-frente-a-1-4-2026-12-13.md`](desviaciones-frente-a-1-4-2026-12-13.md) (nota consolidada, acuse de Valeria sin firmar). **Manual de arranque diario:** [`manuales/MANUAL-ARRANQUE-DIARIO-VOCERO.md`](manuales/MANUAL-ARRANQUE-DIARIO-VOCERO.md) · **Diagrama de arranque y túnel fijo:** [`../diagramas/diagrama-arranque-tunel-fijo.png`](../diagramas/diagrama-arranque-tunel-fijo.png).
 
@@ -21,8 +26,8 @@ Equipo temporal actual (demostración/certificación, no producción final): lap
 | 7 | E5830 P3 Reporte de pruebas | 🟡 | `docs/informe-pruebas.md`; `ecwid-bridge/test-local.js`; `ecwid-bridge/test-http.js`; cierre documental con casos/resultados y contingencia | Seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55), contingencia probada (C-09 verificado), calidad IA medida; no citar conteos Nea no incluidos |
 | 8 | E5830 P4 Documentación técnica | 🟡 | README, DISENO puente, cierre documental endpoints/errores y parámetros/prompts reales | Diagrama actualizado; temperatura no fijada en código; verificar prompts panel vs repo tras cada cambio |
 | 9 | E5831 Desempeño capacitación | 🟡 | Zoe capacitada el 13 dic 2026 por Víctor; manuales (usuario, instalación, arranque diario), láminas y plantilla en `docs/plantillas-acta-capacitacion-ec1836.md` | Volcar datos reales de la sesión (horas, temas, casos, errores/soporte, validación) en 3.3 |
-| 10 | E5831 P1 Solución en producción | 🟡 | Operación en laptop temporal de demostración/certificación, túnel fijo activo 13 dic ~09:47 CST, Meta registrado, respuestas reales, puente desplegado solo lectura, v7 instalada | Migración a sucursal/VPS, monitoreo tokens/costo Groq |
-| 11 | E5831 P2 Documentación implementación | 🟡 | Índice evidencia, registro Meta, manual túnel fijo, manual de arranque diario y diagrama de arranque, cierre documental contingencia, nota de desviaciones | Diagrama infraestructura actualizado, roles/accesos sin credenciales, traslado a sucursal/VPS (túnel fijo activo 13 dic; restauración C-09 probada 22:21) |
+| 10 | E5831 P1 Solución en producción | 🟡 | Sucursal desde 18 dic 2026 (`C:\Vocero`), túnel cortado a sucursal, Meta registrado, Ecwid ok 358 productos y WhatsApp verificado 19 dic; followup activo | Capacitación Valeria/Patricia, rotación token expuesto 18 dic, copia externa, prueba reinicio, monitoreo tokens/costo Groq |
+| 11 | E5831 P2 Documentación implementación | 🟡 | Índice evidencia, registro Meta, manual túnel fijo, manual de arranque diario, diagrama de arranque, cierre documental contingencia, nota de desviaciones y `estado-sucursal-2026-12-19.md` | Diagrama infraestructura actualizado a sucursal, roles/accesos sin credenciales, repetir matriz roles en sucursal |
 | 12 | E5831 P3 Reporte capacitación | 🟡 | Sesión con Zoe hecha el 13 dic 2026; plantilla con campos reales | Datos reales de sesión (duración, temas, casos, materiales, evidencia) y firmas/asistentes |
 | 13 | E5831 P4 Acta final | 🟡 | Plantilla acta con entregables/estatus y firmas en blanco | Acuse credenciales/documentación, compromisos/SLA acordados y firmas |
 | 14 | E5832 P1 Rendimiento | ❌ | Umbrales 99.5%, <10 s, <2% en README | Métricas medidas, periodo, herramientas, calidad/costo IA |
@@ -44,7 +49,7 @@ Ver `docs/plantillas-acta-capacitacion-ec1836.md`: acta y capacitación con Zoe 
 - Datos reales de la sesión de capacitación de Zoe (hecha el 13 dic 2026) y desempeño observable documentado.
 - Operación medida E5832 y retroalimentación.
 - Copia externa semanal backup; C-09 verificado 22:21.
-- Migración a sucursal/VPS (túnel fijo ya activo en la laptop temporal desde el 13 dic ~09:47 CST; mover conector, nunca dos a la vez, y re-registrar webhook en Meta).
+- Migración a sucursal hecha el 18 dic 2026; pendientes de cierre: capacitación, rotación token, copia externa y prueba de reinicio.
 - Diagramas regenerados en Gemini 12 dic 2026 e insertados en 1.3/2.4/3.2 (Drive); ver docs/diagramas-gemini-2026-12-12.md.
 
 

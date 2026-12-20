@@ -134,16 +134,22 @@ async function pedidosPorTelefono(telefono) {
     const data = await ecwid(`/customers?phone=${encodeURIComponent(variante)}&limit=5`);
     const clientes = data.items || [];
     if (!clientes.length) continue;
-    const listas = await Promise.all(clientes.map(async (cliente) =>
-      (await ecwid(`/orders?customerId=${cliente.id}&limit=10`)).items || []));
+    const listas = await Promise.all(clientes.map(async (cliente) => ({
+      cliente,
+      pedidos: (await ecwid(`/orders?customerId=${cliente.id}&limit=10`)).items || [],
+    })));
     const vistos = new Set();
-    const lista = listas.flat().filter((o) => {
+    const lista = listas.flatMap(({ cliente, pedidos }) =>
+      pedidos.map((o) => ({ o, telefonoCliente: cliente.phone }))).filter(({ o }) => {
       const id = o.orderNumber || o.id;
       if (vistos.has(id)) return false;
       vistos.add(id); return true;
-    }).sort((a, b) => new Date(b.createDate) - new Date(a.createDate)).slice(0, 10);
-    // Solo estado y guía: sin nombre, correo ni id del cliente.
-    return { pedidos: lista.map(slimOrder) };
+    }).sort((a, b) => new Date(b.o.createDate) - new Date(a.o.createDate)).slice(0, 10);
+    // Artículos/total solo si el teléfono de WhatsApp coincide con el del
+    // pedido o la ficha; si no, solo estado/guía como antes. Sin nombre,
+    // correo ni id del cliente en ningún caso.
+    return { pedidos: lista.map(({ o, telefonoCliente }) =>
+      slimOrder(o, telefonoCoincidePedido(o, telefono, telefonoCliente))) };
   }
   return { pedidos: [] };
 }
@@ -172,7 +178,8 @@ async function pedidoPorNumero(telefono, numeroPedido) {
   if (!telefonoCoincidePedido(pedido, telefono, telefonoCliente)) {
     return { pedidos: [], verificacion: 'no_coincide' };
   }
-  return { pedidos: [slimOrder(pedido)], verificacion: 'telefono_coincide' };
+  // Teléfono ya verificado arriba: aquí sí van artículos y total.
+  return { pedidos: [slimOrder(pedido, true)], verificacion: 'telefono_coincide' };
 }
 
 // ---------- límite de peticiones (protección simple) ----------

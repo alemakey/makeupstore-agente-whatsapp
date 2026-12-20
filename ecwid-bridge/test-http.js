@@ -2,7 +2,7 @@
 //   node test-http.js
 // Verifica el endurecimiento del 12 dic 2026:
 //  1) /v1/* sin X-Bridge-Key o con clave mala -> 401
-//  2) /v1/order devuelve SOLO estado y guía (sin nombre, correo, total ni productos)
+//  2) /v1/order: artículos/total solo si el teléfono coincide; nunca nombre/correo
 //  3) producto desactivado -> 404 por ID y por SKU; activado -> 200
 'use strict';
 
@@ -68,6 +68,7 @@ const ecwidFalso = http.createServer((req, res) => {
         orderNumber: 12283, createDate: '2026-12-01T10:00:00Z', total: 2397,
         paymentStatus: 'PAID', fulfillmentStatus: 'SHIPPED',
         trackingNumber: '1234567890123456789012',
+        shippingPerson: { name: 'Cliente Secreto', phone: '2383847792' },
         items: [{ name: 'Termo', quantity: 2, price: 115 }],
       }],
     });
@@ -83,8 +84,8 @@ async function pedir(base, ruta, clave) {
 
 (async () => {
   await new Promise((r) => ecwidFalso.listen(0, '127.0.0.1', r));
-  process.env.ECWID_TOKEN = 'token-de-prueba';
-  process.env.BRIDGE_API_KEY = 'clave-interna-de-prueba-1234';
+  process.env.ECWID_TOKEN = 'token-de-prueba-local';
+  process.env.BRIDGE_API_KEY = 'clave-de-prueba-local-1234';
   process.env.ECWID_BASE_URL = `http://127.0.0.1:${ecwidFalso.address().port}`;
   const { server } = require('./server');
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -115,9 +116,12 @@ async function pedir(base, ruta, clave) {
     check('pedido trae enlace Estafeta con guía',
       r.body.pedidos[0].enlaceRastreo === 'https://www.estafeta.com/rastrear-envio?rastreo=true&guia=1234567890123456789012' &&
       r.body.pedidos[0].numeroPedido === 12283);
-    check('pedido sin nombre ni correo ni total ni productos',
+    check('pedido teléfono coincide: artículos y total, sin nombre ni correo',
       !texto.includes('Cliente Secreto') && !texto.includes('secreto@example.com') &&
-      !texto.includes('2397') && !texto.includes('Termo') && !('cliente' in r.body));
+      r.body.pedidos[0].totalPedido === 2397 &&
+      r.body.pedidos[0].articulos[0].nombre === 'Termo' &&
+      r.body.pedidos[0].articulos[0].cantidad === 2 &&
+      r.body.pedidos[0].articulos[0].subtotal === 230 && !('cliente' in r.body));
     r = await pedir(base, '/v1/order?phone=5212383847792');
     check('pedido sin clave -> 401', r.status === 401);
 
@@ -127,15 +131,16 @@ async function pedir(base, ruta, clave) {
       r.status === 200 && r.body.verificacion === 'telefono_coincide' &&
       r.body.pedidos[0].numeroPedido === 12303 &&
       r.body.pedidos[0].guia === '4355909746781780798160');
-    check('respaldo sin nombre ni total ni productos',
+    check('respaldo verificado: artículos y total, sin nombre ni correo',
       !JSON.stringify(r.body).includes('Cliente Secreto') &&
-      !JSON.stringify(r.body).includes('4844') &&
-      !JSON.stringify(r.body).includes('Termo'));
+      r.body.pedidos[0].totalPedido === 4844.5 &&
+      r.body.pedidos[0].articulos[0].nombre === 'Termo');
     r = await pedir(base, '/v1/order?phone=5212383847792&orderId=12304', clave);
-    check('respaldo teléfono NO coincide -> sin guía ni existencia',
+    check('respaldo teléfono NO coincide -> sin guía, artículos ni existencia',
       r.status === 200 && r.body.verificacion === 'no_coincide' &&
       r.body.pedidos.length === 0 &&
-      !JSON.stringify(r.body).includes('9999999999999999999999'));
+      !JSON.stringify(r.body).includes('9999999999999999999999') &&
+      !JSON.stringify(r.body).includes('articulos'));
     r = await pedir(base, '/v1/order?phone=5212383847792&orderId=99999', clave);
     check('respaldo pedido inexistente -> misma respuesta vacía',
       r.status === 200 && r.body.verificacion === 'no_coincide' && r.body.pedidos.length === 0);

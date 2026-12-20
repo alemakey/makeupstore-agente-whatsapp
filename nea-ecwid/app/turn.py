@@ -1,8 +1,9 @@
 """Orquestación del turno conversacional.
 
 Gate → contexto del CRM → LLM con tools → envío vía CRM → ficha/fase/seguimiento.
-Degradación silenciosa: cualquier fallo termina en silencio + log (y handoff
-`error` si el LLM se agotó) — jamás texto roto al lead (Constitución IV).
+Degradación: si el proveedor LLM se agota, el cliente recibe un aviso
+corto de atención humana ANTES del handoff `error` (19 dic 2026: se pausó
+sin avisar y el cliente quedó esperando sin saberlo). Jamás texto roto.
 """
 from __future__ import annotations
 
@@ -254,6 +255,12 @@ async def _handoff_de_emergencia(ctx: AppContext, identity: str, turno: _Turno) 
         )
         return
     try:
+        # Aviso antes de pausar la IA; si el CRM ya no deja enviar, sigue.
+        await ctx.crm.send_message(turno.crm_conversation_id, ACUSE_TRASPASO)
+    except Exception as exc:
+        logger.warning("aviso de emergencia no salió en %s (%s)",
+                       turno.crm_conversation_id, exc)
+    try:
         await ctx.crm.post_handoff(turno.crm_conversation_id, "error")
     except Exception as exc:
         logger.error(
@@ -268,6 +275,22 @@ async def _handoff_de_emergencia(ctx: AppContext, identity: str, turno: _Turno) 
         identity,
         turno.crm_conversation_id,
     )
+
+
+async def _avisar_y_pasar_a_humano(ctx, conv_id, crm_conv_id, turno) -> None:
+    """Aviso al cliente + handoff error, en ese orden.
+
+    El aviso va ANTES del handoff: al registrarse, la IA se pausa y el CRM
+    puede rechazar el envío (ai_paused). Best-effort: si el aviso no sale,
+    el handoff igual se registra para que una persona vea la conversación.
+    """
+    try:
+        estado = await _send_estado(ctx, conv_id, crm_conv_id, ACUSE_TRASPASO)
+        if estado == "enviado":
+            await ctx.store.add_message(conv_id, "assistant", ACUSE_TRASPASO)
+    except Exception as exc:  # el aviso nunca debe tumbar el handoff
+        logger.error("aviso de atención humana no salió en %s (%s)", crm_conv_id, exc)
+    await _safe_handoff(ctx, crm_conv_id, "error", turno)
 
 
 async def run_turn(
@@ -650,8 +673,10 @@ async def _responder(
                 "content": (
                     "RESULTADO OBLIGATORIO DE consultar_pedido_ecwid para este turno: "
                     + json.dumps(resultado_pedido, ensure_ascii=False, default=str)
-                    + "\nUsa SOLO ese estado y esa guía. Si viene vacío o con error, "
-                    "no inventes guía ni estado."
+                    + "\nUsa SOLO ese estado, guía y, si vienen, artículos/total "
+                    "verificados. Si viene vacío o con error, no inventes guía, "
+                    "estado ni artículos. La copia va por WhatsApp; reenviar por "
+                    "correo lo hace una persona, nunca prometas mandarlo tú."
                 ),
             })
         consulta_ecwid = None if runtime.handoff_reason in {"reclamo", "lead_request"} else consulta_producto_obligatoria(texto_actual, previos_usuario)
@@ -691,11 +716,11 @@ async def _responder(
             final_text = await _tool_loop(ctx, messages, runtime)
         except LlmExhausted as exc:
             logger.error(
-                "turno %s: LLM agotó reintentos (%s) — silencio + handoff error",
+                "turno %s: LLM agotó reintentos (%s) — aviso humano + handoff error",
                 identity,
                 exc,
             )
-            await _safe_handoff(ctx, crm_conv_id, "error", turno)
+            await _avisar_y_pasar_a_humano(ctx, conv.id, crm_conv_id, turno)
             await ctx.store.update_conversation(
                 conv.id, phase="cerrada", followup_due_at=None
             )
@@ -754,8 +779,8 @@ async def _responder(
         try:
             final_text = await _tool_loop(ctx, messages, runtime)
         except LlmExhausted:
-            logger.error("turno %s: el modelo se cayó al corregir — silencio + handoff error", crm_conv_id)
-            await _safe_handoff(ctx, crm_conv_id, "error", turno)
+            logger.error("turno %s: el modelo se cayó al corregir — aviso humano + handoff error", crm_conv_id)
+            await _avisar_y_pasar_a_humano(ctx, conv.id, crm_conv_id, turno)
             await ctx.store.update_conversation(conv.id, phase="cerrada", followup_due_at=None)
             return
         # Lo que el modelo hizo en la segunda pasada también cuenta: si ahí

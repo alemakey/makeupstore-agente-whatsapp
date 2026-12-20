@@ -1,4 +1,11 @@
-# Índice de evidencia — actualizado 13 dic 2026 (entrega de evidencias 17 ene 2027, 23:59; sesiones 18 dic 2026, 8 y 15 ene 2027)
+# Índice de evidencia — actualizado 20 dic 2026 (entrega de evidencias 17 ene 2027, 23:59; sesiones 18 y 25 dic 2026, 1, 8, 15, 22 y 29 ene 2027, 12:00 CDMX)
+
+> **Actualización 20 de diciembre de 2026 — estado vigente:** arranque automático falló en la primera mañana real (ruta equivocada de Docker Desktop), se corrigió (v1 probada tras reinicio ~14:30 CST; v2 con espera real del motor y bitácora `inicio-vocero.log`). Reglas de pedidos WhatsApp de Nea guardadas y verificadas en Vocero: mínimo **$500 MXN**, sin anticipo, Nea elabora → humano verifica existencia → Nea cierra y manda datos de pago solo con pedido confirmado; local Tehuacán/región a sucursal, foráneo a makeupstoremx.com o foto/cantidad con confirmación humana. Servicio de **rastreo Ecwid/Estafeta instalado en sucursal**: línea base **12 pedidos** sin avisar viejos, prueba **DRY-RUN con pedido 12312 pagado** detectada en log (sin envío; no hay conversación con esa clienta en el número del agente), activado **`notify=true`** ~15:15 CST solo para cambios nuevos. Rastreo periódico Estafeta/FedEx aún sin credenciales: hoy guía + enlace oficial al enviarse. Plantilla **`aviso_pedido_makeupstore`** (utilidad, es-MX) creada en Vocero y **en revisión Meta**. Plantillas/límites/costos/tokens documentados en `plantillas-whatsapp-limites-2026-12-20.md`. Difusión: número Vocero 33 4942 9617 agregado a publicaciones; reel caja registradora $169 MXN publicado en fan page y compartido en 5 grupos (2 publicados, 3 en aprobación); imagen del nuevo WhatsApp enviada por Gmail a Valeria Mendiola Cortes. **Pendiente:** aprobación/conexión de plantilla, credenciales Estafeta/FedEx, prueba WhatsApp real de cambio de estatus, capacitación Valeria/Patricia, rotación de secretos expuestos en captura el 18 y 20 dic (valores no registrados), copia externa del respaldo, C-01 a C-10 y medición. Detalle: `estado-sucursal-2026-12-20.md`.
+
+> **Actualización 19 de diciembre de 2026 — estado vigente en sucursal (supersede notas de migración pendiente/laptop temporal del 13 dic):** migración a la PC de sucursal realizada el **18 dic 2026** (instalación limpia en `C:\Vocero`, 52 tablas, túnel `vocero.makeupstoremx.com` cortado a sucursal, registro Meta del número del agente hecho). El **19 dic 2026** se pegó el **«Token secreto» correcto** de la aplicación Ecwid «Vocero MakeUpStore» por portapapeles local (valor no registrado en documentación ni chat); puente Ecwid sano con **358 productos en caché** y Ecwid en estado ok. Prueba real de WhatsApp ese día: **Nea contestó bien** (confirmado por Víctor). Media: volumen **escribible**, salud HTTP 200, **0 archivos viejos** (no se copiaron en la migración). Arranque automático al iniciar sesión y respaldo diario **20:30** configurados; respaldo nuevo de sucursal creado el 19 dic con **prueba de restauración OK**. Seguimiento (followup) de Nea **activo y verificado en log** («despacho + seguimiento + envíos pendientes corriendo»): **un solo empujón suave a las 4 horas** si el cliente no contesta, solo dentro de la ventana de 24 h, sin insistir más. **Pendiente, no realizado:** capacitación con Valeria Mendiola Cortes (administradora) y Patricia Morales (operadora) con fecha/hora/asistentes reales; rotación del token Ecwid expuesto en captura el 18 dic y re-pegado por el mismo procedimiento; copia externa semanal del respaldo. Detalle: `estado-sucursal-2026-12-19.md`.
+
+
+> **Estado 13 dic 2026, 13:31 CST: migración a sucursal EN CURSO.** Víctor inició en la laptop temporal la preparación del paquete con instalación limpia v5 (SHA-256 `88ff824c6767473cec5dcb7eed2f670aa1b4f4c876bff2b901890af3e18bc1a0`); respaldo fresco verificado con `pg_restore`: **52 tablas**. Sin USB: el paquete cifrado se guarda en `Documentos\VoceroMigracion` y se transferirá por Drive o red local. Al corte de esta nota estaba comprimiendo/cifrando; la laptop sigue atendiendo. No se afirma instalación en sucursal, corte de túnel ni registro en Meta hasta tener evidencia.
 
 > **Estado oficial único — 13 dic 2026, 10:15 CST (corrección auditoría):**
 > **Prueba 8 (roles): CERRADA EN LA LAPTOP TEMPORAL** con v6 el 13 dic 2026
@@ -21,6 +28,18 @@ Equipo temporal actual (demostración/certificación, no producción final): lap
 
 | Fecha/hora CST | Evidencia | Dónde |
 |---|---|---|
+| 20 dic mañana–14:35 | Arranque automático falló (ruta Docker equivocada), corrección v1 probada tras reinicio y v2 con espera real/bitácora | docs/estado-sucursal-2026-12-20.md |
+| 20 dic ~14:46 | Reglas Nea pedidos WhatsApp guardadas/verificadas: mínimo $500 MXN, sin anticipo, humano verifica existencia antes de pago, local vs foráneo foto/cantidad | docs/estado-sucursal-2026-12-20.md |
+| 20 dic ~14:45 | Reel caja registradora $169 MXN en fan page con número Vocero; compartido 5 grupos (2 publicados, 3 en aprobación) | facebook.com/reel/3209185495938010; docs/estado-sucursal-2026-12-20.md |
+| 20 dic ~14:43 | Imagen/texto nuevo WhatsApp agente IA enviados por Gmail a Valeria Mendiola Cortes | docs/estado-sucursal-2026-12-20.md |
+| 20 dic ~15:03–15:15 | Rastreo Ecwid/Estafeta instalado: línea base 12 pedidos, DRY-RUN pedido 12312 pagado detectado, notify=true activado; sin conversación con la clienta en Vocero | rastreo-pedidos/; docs/estado-sucursal-2026-12-20.md |
+| 20 dic ~15:16–15:18 | Plantilla aviso_pedido_makeupstore (utilidad, es-MX) creada en Vocero, en revisión Meta | docs/estado-sucursal-2026-12-20.md |
+| 20 dic | Plantillas, ventana 24 h, límites Meta, costos México y tokens Groq documentados con fuentes | docs/plantillas-whatsapp-limites-2026-12-20.md |---|
+| 18 dic noche | Migración a sucursal: instalación limpia C:\\Vocero, 52 tablas, túnel cortado, registro Meta, agente/Nea/despacho verificados; Ecwid 403 diferido | docs/estado-sucursal-2026-12-19.md |
+| 19 dic | Token secreto Ecwid correcto por portapapeles (valor no registrado); puente sano, Ecwid ok, 358 productos en caché | docs/estado-sucursal-2026-12-19.md |
+| 19 dic | Prueba real WhatsApp: Nea contestó bien; media escribible HTTP 200, 0 archivos viejos | docs/estado-sucursal-2026-12-19.md |
+| 19 dic | Arranque automático + respaldo diario 20:30; respaldo vocero-backup-20261219-184913 con prueba de restauración OK | docs/estado-sucursal-2026-12-19.md |
+| 19 dic | Followup activo verificado en log: un empujón a las 4 h, ventana 24 h | docs/estado-sucursal-2026-12-19.md |
 | 12 dic tarde | Instalación limpia 2.14.1, contenedores healthy, Groq conexión correcta, agente encendido | Capturas manual instalación 01–36; paquete Drive |
 | 12 dic | Laboratorio corrida preliminar Score 71 con Groq, instalación limpia 2.14.1; no resultado final C-01 a C-10 | PDF Laboratorio 18:39; Drive paquete EC1836 |
 | 12 dic 18:11 | Meta registrado/verificado, override túnel, subscribed_apps | Capturas manual; docs/contexto-auditoria |
@@ -38,7 +57,7 @@ Equipo temporal actual (demostración/certificación, no producción final): lap
 
 Drive paquete EC1836: https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2 (17 archivos, IDs conservados).
 Diagramas Archify: históricos etapa Ollama, pendientes de regenerar.
-Token Ecwid expuesto en capturas 18:29/18:49/18:50, no en repo. Decisión de Víctor: dejarlo así; no se lista como pendiente ni se ejecuta rotación.
+Token Ecwid expuesto en capturas del 12 dic (no en repo) y otro expuesto el 18 dic: la rotación del expuesto el 18 dic quedó pendiente el 19 dic; supersede la decisión anterior de no rotar.
 
 
 ## Prueba viva 12 dic 2026 21:18 CST

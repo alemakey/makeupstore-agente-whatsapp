@@ -1,8 +1,9 @@
 """Cliente mínimo del puente Ecwid (solo lectura, red interna Docker).
 
-El puente ya recorta pedidos a estado/guía; aquí se vuelve a filtrar todo lo
-que llega al LLM (defensa en profundidad): nunca nombre, correo, teléfono,
-total ni productos de un pedido, aunque el puente cambiara.
+El puente recorta pedidos y solo da artículos/total si el teléfono de
+WhatsApp coincide con el pedido; aquí se vuelve a filtrar todo lo que
+llega al LLM (defensa en profundidad): nunca nombre, correo, teléfono ni
+dirección, aunque el puente cambiara.
 """
 from __future__ import annotations
 
@@ -16,13 +17,39 @@ import httpx
 logger = logging.getLogger("nea.ecwid")
 
 _PRODUCTO_CAMPOS = ("nombre", "sku", "precio", "precioComparacion", "enStock", "cantidad", "habilitado", "url")
-_PEDIDO_CAMPOS = ("numeroPedido", "fechaPedido", "estadoPago", "estadoEnvio", "guia", "enlaceRastreo")
+_PEDIDO_CAMPOS = ("numeroPedido", "fechaPedido", "estadoPago", "estadoEnvio", "guia", "enlaceRastreo", "totalPedido")
 
 
 def _filtrar(obj: Any, campos: tuple[str, ...]) -> dict[str, Any]:
     if not isinstance(obj, dict):
         return {}
     return {c: obj[c] for c in campos if c in obj}
+
+
+def _filtrar_pedido(obj: Any) -> dict[str, Any]:
+    """Pedido del puente, re-filtrado: artículos solo nombre/cantidad/precio."""
+    pedido = _filtrar(obj, _PEDIDO_CAMPOS)
+    if not isinstance(obj, dict):
+        return pedido
+    articulos = []
+    for it in (obj.get("articulos") or [])[:50]:
+        if not isinstance(it, dict):
+            continue
+        nombre = re.sub(r"<[^>]*>", " ", str(it.get("nombre") or "")).strip()
+        cantidad, precio = it.get("cantidad"), it.get("precio")
+        if not nombre or not isinstance(cantidad, (int, float)) or cantidad <= 0:
+            continue
+        if not isinstance(precio, (int, float)) or precio < 0:
+            continue
+        articulos.append({
+            "nombre": nombre[:160], "cantidad": cantidad, "precio": precio,
+            "subtotal": round(float(cantidad) * float(precio), 2),
+        })
+    if articulos:
+        pedido["articulos"] = articulos
+    if not isinstance(pedido.get("totalPedido"), (int, float)):
+        pedido.pop("totalPedido", None)
+    return pedido
 
 
 # --- Detección determinista de consulta de producto -------------------------
@@ -156,7 +183,9 @@ _PEDIDO_FRASES = (
     "mi pedido", "mi orden", "mi compra", "mi paquete", "mi guia",
     "estado de mi", "cuando llega", "cuando me llega", "ya salio",
     "ya lo enviaron", "ya enviaron", "numero de guia", "donde va",
-    "donde esta mi", "seguimiento de mi",
+    "donde esta mi", "seguimiento de mi", "que pedi", "que articulos",
+    "articulos pedi", "copia de mi pedido", "copia del pedido",
+    "reenvia mi pedido", "reenviar mi pedido", "pedido por correo",
 )
 
 
@@ -175,9 +204,10 @@ def consulta_pedido_obligatoria(texto: str) -> bool:
         return True
     if palabras & {"guia", "gia", "rastreo", "rastre", "rastrear", "tracking"}:
         return True
-    if palabras & {"pedido", "pedidos", "orden", "paquete"} and palabras & {
+    if palabras & {"pedido", "pedidos", "orden", "paquete", "articulos", "copia"} and palabras & {
         "mi", "estado", "llego", "llega", "salio", "enviaron", "mandaron",
-        "despacharon", "donde", "cuando", "numero", "seguimiento",
+        "despacharon", "donde", "cuando", "numero", "seguimiento", "pedi",
+        "correo", "copia", "articulos",
     }:
         return True
     return False
@@ -246,6 +276,24 @@ def _bloque_pedido(p: dict[str, Any], intro: str) -> str:
             lineas.append("Si Estafeta te pide la guía, pega el número de arriba.")
     elif str(p.get("estadoEnvio") or "") in _ENVIADOS:
         lineas.append("Guía: aún no registrada en la tienda.")
+    articulos = [a for a in p.get("articulos") or [] if isinstance(a, dict)]
+    if articulos:
+        detalle = ["Artículos de tu pedido:"]
+        for a in articulos:
+            cantidad = a.get("cantidad")
+            cantidad = int(cantidad) if float(cantidad).is_integer() else cantidad
+            detalle.append(
+                f"• {cantidad} × {a.get('nombre')} — "
+                f"{_precio_texto(a.get('precio'))} c/u = {_precio_texto(a.get('subtotal'))}"
+            )
+        if isinstance(p.get("totalPedido"), (int, float)):
+            detalle.append(f"Total del pedido: {_precio_texto(p.get('totalPedido'))} MXN")
+        lineas.append("\n".join(detalle))
+        lineas.append(
+            "Esta es la copia de tu pedido aquí por WhatsApp. Si la quieres "
+            "reenviar por correo, una persona del equipo lo hace: dime y te "
+            "paso con ella."
+        )
     lineas.append(
         "¿Necesitas algo más de tu pedido? Si buscas otro, dime su número "
         "de pedido y te doy su guía."
@@ -467,12 +515,15 @@ class EcwidBridge:
             logger.warning("ecwid consultar_pedido falló: %s", type(exc).__name__)
             return {"ok": False, "error": "ecwid_no_disponible",
                     "detalle": "no pude consultar el pedido; no afirmes guía ni estado, ofrece confirmar con el equipo"}
-        pedidos = [_filtrar(p, _PEDIDO_CAMPOS) for p in data.get("pedidos") or []][:5]
+        pedidos = [_filtrar_pedido(p) for p in data.get("pedidos") or []][:5]
         return {"ok": True, "pedidos": pedidos,
                 "verificacion": data.get("verificacion"),
-                "instrucciones": ("Un solo pedido enviado: número, guía y enlaceRastreo "
+                "instrucciones": ("Un solo pedido enviado: número, guía, enlaceRastreo "
                                   "Estafeta. Varios enviados: pregunta cuál por número de "
                                   "pedido, sin dar todas las guías. Si no hay pedidos por "
                                   "teléfono, pide el número de pedido como respaldo; si el "
                                   "número no verifica contra este WhatsApp, no des guía ni "
-                                  "confirmes que el pedido exista.")}
+                                  "confirmes que el pedido exista. Artículos y total "
+                                  "solo vienen si el teléfono coincide: cópialos tal cual "
+                                  "por WhatsApp; el reenvío por correo lo hace una persona, "
+                                  "nunca prometas mandarlo tú.")}
