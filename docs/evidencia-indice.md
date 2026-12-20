@@ -22,7 +22,7 @@
 > «inactivo» es histórica y está supersedida.
 
 
-> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
+> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Yo capacité a Zoe el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
 
 Equipo temporal actual (demostración/certificación, no producción final): laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, número +52 1 33 4942 9617 registrado ahí. Sucursal `C:\Windows\System32\vocero` 2.12.2: instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS, migración pendiente).
 
@@ -54,7 +54,7 @@ Equipo temporal actual (demostración/certificación, no producción final): lap
 | 13 dic 00:37–00:41 | Prueba 8 cerrada en laptop temporal con v6 | `docs/seguridad-1-14-resultados-2026-12-12.md` |
 | 13 dic ~09:47 | Túnel fijo `vocero.makeupstoremx.com` activo en laptop temporal (conector Docker, `DOMAIN=localhost`, certificado Cloudflare en el borde); webhook registrado en Meta, respuesta WhatsApp verificada | `docs/manual-tunel-fijo-y-nea-ecwid.md`; `docs/manuales/MANUAL-ARRANQUE-DIARIO-VOCERO.md`; `diagramas/diagrama-arranque-tunel-fijo.png` |
 | 13 dic 09:53–09:58 | v7 instalada por mí; «Registro cerrado» verificado en vivo | `docs/roles-implementados-2026-12-12.md` |
-| 13 dic | Zoe capacitada por mí (faltan datos de sesión y firmas 3.4/4.4) | `docs/laminas-capacitacion-2026-12-13.md`; manuales en `docs/manuales/` |
+| 13 dic | Yo capacité a Zoe (faltan datos de sesión y firmas 3.4/4.4) | `docs/laminas-capacitacion-2026-12-13.md`; manuales en `docs/manuales/` |
 
 Drive paquete EC1836: https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2 (17 archivos, IDs conservados).
 Diagramas Archify: históricos etapa Ollama, pendientes de regenerar.
@@ -151,7 +151,7 @@ Token Ecwid expuesto en capturas del 12 dic (no en repo) y otro expuesto el 18 d
   contraseña incorrectos.»). Valor expuesto en chat, no reproducido.
 - Roles (8) e intentos (9), histórico de esa ronda (supersedido): seguían parciales entonces: sin sesión de Miembro,
   permisos/secretos sin verificar, 5 intentos sin ejecutar.
-- **Riesgo Zoe (histórico 12 dic, supersedido: Zoe capacitada el 13 dic 2026; cuenta Miembro con contraseña manual):** capacitación 13 dic y CRM en vacaciones sin acceso
+- **Riesgo Zoe (histórico 12 dic, supersedido: Yo capacité a Zoe el 13 dic 2026; cuenta Miembro con contraseña manual):** capacitación 13 dic y CRM en vacaciones sin acceso
   propio garantizado; no compartir contraseña del Propietario.
   Prueba manual mañana antes de capacitar/firmar: avisar antes de
   crear, copiar del aviso, login en incógnito, verificar permisos;

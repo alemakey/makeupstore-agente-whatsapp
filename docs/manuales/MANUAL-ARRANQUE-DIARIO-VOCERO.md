@@ -15,7 +15,7 @@
 > La dirección es fija: no se cambia la URL ni se registra una nueva al reiniciar.
 > **v7 instalada:** «Registro cerrado» verificado el 13 dic 09:53–09:58 CST;
 > cuentas de equipo solo desde Ajustes → Equipo, con contraseña manual.
-> Zoe fue capacitada hoy, 13 dic 2026. La prueba 8 de roles quedó cerrada con
+> Yo capacité a Zoe hoy, 13 dic 2026. La prueba 8 de roles quedó cerrada con
 > v6 en esta laptop temporal y se repite en el equipo final.
 
 **Diagrama de arranque y túnel fijo** (corregido el 13 de diciembre de 2026):

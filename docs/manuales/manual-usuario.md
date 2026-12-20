@@ -11,7 +11,7 @@
 > `vocero.makeupstoremx.com` activo desde ~09:47 CST** (webhook registrado en Meta,
 > Nea en línea). **«Registro cerrado» verificado en vivo 09:53–09:58 CST:** las
 > cuentas de equipo se crean solo desde Ajustes → Equipo, con contraseña manual.
-> Zoe fue capacitada hoy, 13 dic 2026. Probado el 12 dic: agendas con precio,
+> Yo capacité a Zoe hoy, 13 dic 2026. Probado el 12 dic: agendas con precio,
 > existencia y enlace reales de Ecwid; guía solo del pedido enviado más reciente, con
 > enlace de Estafeta; y reclamos que conservan el contexto y pasan a una persona sin
 > prometer reembolso. Después el sistema se traslada a la sucursal (o a VPS si es

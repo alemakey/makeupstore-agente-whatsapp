@@ -111,7 +111,7 @@ defecto: Ajustes y secretos son solo del Propietario, también por URL directa.
   sistema obliga a poner una contraseña nueva. Quitar acceso y cambiar rol funcionan
   (verificado en la laptop el 13 dic). No se puede quitar al único Propietario.
 - Zoe entra como **Miembro** (Bandeja, Pipeline y Contactos) con su temporal y
-  cambio forzado; nunca con la contraseña del Propietario. Zoe fue capacitada
+  cambio forzado; nunca con la contraseña del Propietario. Yo capacité a Zoe
   el 13 dic 2026.
 - **v7 instalada y verificada en vivo el 13 dic (09:53–09:58 CST):** con la
   organización ya creada, `/register` muestra **«Registro cerrado»** y el alta

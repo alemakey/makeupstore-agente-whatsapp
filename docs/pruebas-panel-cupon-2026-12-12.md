@@ -136,7 +136,7 @@ que la cierra. Sin secretos ni código de cupón en este documento.
   Miembro; sin verificar si Miembro ve Ajustes/Equipo o secretos de
   WhatsApp en claro; 5 intentos controlados sin ejecutar. El mensaje
   de error genérico es correcto.
-- **Riesgo Zoe (histórico 12 dic, supersedido: Zoe capacitada el 13 dic 2026; cuenta Miembro con contraseña manual):** capacitación 13 dic temprano y CRM a su cargo en
+- **Riesgo Zoe (histórico 12 dic, supersedido: Yo capacité a Zoe el 13 dic 2026; cuenta Miembro con contraseña manual):** capacitación 13 dic temprano y CRM a su cargo en
   vacaciones, pero hoy no se le puede garantizar cuenta propia que
   entre. No compartir la contraseña del Propietario (acceso total +
   secretos en claro, sin trazabilidad). Capacitar supervisado hasta
