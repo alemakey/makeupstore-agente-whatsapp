@@ -47,3 +47,15 @@ MakeUpStore es mi negocio familiar. Fui Gerente General de julio de 2019 a mayo 
 - National Institute of Standards and Technology. *Artificial Intelligence Risk Management Framework 1.0* (2023). https://www.nist.gov/itl/ai-risk-management-framework
 - Organisation for Economic Co-operation and Development. *OECD AI Principles* (2019, actualizado en 2024). https://oecd.ai/en/ai-principles
 - UNESCO. *Recommendation on the Ethics of Artificial Intelligence* (2021). https://www.unesco.org/en/artificial-intelligence/recommendation-ethics
+
+## Ubicación de mi experiencia
+
+Mi perfil va al inicio de 1.1, separado de las experiencias digitales de MakeUpStore:
+
+> Soy Víctor Alfonso Martínez Reyna, consultor de inteligencia artificial. De 2014 a 2019 fui Director de Operaciones en unidades de verificación vehicular y trabajé con sistemas de gestión de calidad bajo el esquema de acreditación EMA e ISO/IEC 17020, además de ISO 9001 e ISO 14001. De julio de 2019 a mayo de 2025 fui Gerente General de MakeUpStore México, mi negocio familiar. Estudio Ingeniería en Telemática en la UnADM y completé 41 cursos y 12 formaciones de Alura/Oracle ONE. En este proyecto implemento mi agente Maki con Vocero, Meta WhatsApp Cloud API, Groq, Ecwid y PostgreSQL en Docker. No afirmo todavía una certificación EC1836: estoy en proceso de certificación.
+
+En 1.1-E dejo solo las experiencias digitales de MakeUpStore: tienda en Ecwid, atención por WhatsApp, Facebook y Marketplace, y sin experiencia previa con un agente de IA antes de este proyecto. No registro una fecha de publicación del aviso de privacidad hasta verificar su URL pública.
+
+En 1.3 justifico mi elección así: elegí Ecwid porque ya contiene mi catálogo, precios, existencias y pedidos, y elegí Groq por su respuesta rápida para conversar en español de México; consulto Ecwid antes de responder datos comerciales para no inventar precios, existencias ni guías.
+
+Retiro de mi expediente la afirmación genérica de automatizaciones de inventario, rutas y facturación mientras no registre cliente, año y resultado verificables.
