@@ -1,4 +1,6 @@
 # Plantillas de WhatsApp y límites del agente — MakeUpStore
+> **Corrección vigente del 20 de diciembre de 2026:** Maki no hace ni ofrece apartados. La plantilla de apartado local incluida en este documento es una propuesta descartada y no debe implementarse ni presentarse como función vigente.
+
 
 **Proyecto:** agente de WhatsApp de MakeUpStore (Vocero/Nea), evidencia EC1836/FUNDES.
 **Fecha de consulta de fuentes:** 20 de diciembre de 2026.

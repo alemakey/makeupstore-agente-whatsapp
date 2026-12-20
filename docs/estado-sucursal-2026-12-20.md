@@ -1,4 +1,4 @@
-# Estado Vocero/Nea en sucursal — 20 de diciembre de 2026
+# Estado Vocero/Maki en sucursal — 20 de diciembre de 2026
 
 Estado vigente al cierre del 20 dic 2026. Complementa y actualiza
 `estado-sucursal-2026-12-19.md` (migración 18 dic, token Ecwid correcto,
