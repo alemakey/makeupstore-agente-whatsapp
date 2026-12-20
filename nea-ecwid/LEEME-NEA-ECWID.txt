@@ -1,4 +1,4 @@
-Fork modificado de Nea 2.0.2 — autor original Kevin Belier, licencia MIT (ver LICENSE). Modificaciones Víctor Alfonso Martínez Reyna 12 dic 2026: Ecwid obligatorio, deterministas MakeUpStore, provider/OTPM, singular/plural.
+Fork modificado de Nea 2.0.2 — autor original Kevin Belier, licencia MIT (ver LICENSE). Mis modificaciones, como Víctor Alfonso Martínez Reyna, 12 dic 2026: Ecwid obligatorio, deterministas MakeUpStore, provider/OTPM, singular/plural.
 
 NEA CON HERRAMIENTAS ECWID — lap Vocero (C:\vocero-pruebas)
 

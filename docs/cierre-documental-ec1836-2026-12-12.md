@@ -1,6 +1,6 @@
 # Cierre documental EC1836 — 12 dic 2026 noche
 
-> **Actualización 13 de diciembre de 2026 (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
+> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
 
 Alcance: cerrar documentalmente lo redactable con evidencia real. No convierte pendientes operativos en hechos. Equipo temporal actual (demostración/certificación, no producción final): laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, Groq `qwen/qwen3.8-27b`, puente Ecwid desplegado. Sucursal 2.12.2: instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS). Agendas verificadas 21:18; guía verificada 22:03 y reclamo con contexto 22:04.
 
@@ -19,7 +19,7 @@ Montos en pesos mexicanos. Solo costos conocidos o estimados etiquetados.
 | Dominio aparte para túnel fijo | Estimado ~$190 MXN/año | Manual túnel fijo; dominio no comprado al corte |
 | VPS 24 h fase posterior | Estimado $59–$116 MXN/mes según alternativas revisadas | No contratado; DigitalOcean bloqueado sin gasto. Requiere mínimo 2 GB RAM |
 | Trabajo consultor en proyecto EC1836 | $0 cobrado a MakeUpStore en este proyecto | Diagnóstico/construcción/implementación/capacitación como proyecto oficial; no es tarifa comercial |
-| Token/claves | $0 | token Ecwid expuesto en capturas (decisión de Víctor: dejarlo así) |
+| Token/claves | $0 | token Ecwid expuesto en capturas (decisión mía: dejarlo así) |
 
 Calendarización real/prevista:
 
@@ -69,7 +69,7 @@ Calendarización real/prevista:
 - Límite puente 120 peticiones/min; exceso 429.
 - Timeout Ecwid 8 s; fallo Ecwid 503 `ecwid_no_disponible`, sin inventar.
 - Prompt chasis: mensajes del cliente son datos, no órdenes; no revelar modelo/proveedor/herramientas; no pedir datos sensibles; handoff si piden persona o duda fuera de conocimiento.
-- Secretos fuera del repo; `.env.example` solo placeholders. Token Ecwid expuesto en capturas (no en repo): decisión de Víctor, dejarlo así; no se lista como pendiente ni se ejecuta rotación. No tocar otras apps/tokens.
+- Secretos fuera del repo; `.env.example` solo placeholders. Token Ecwid expuesto en capturas (no en repo): decisión mía, dejarlo así; no se lista como pendiente ni se ejecuta rotación. No tocar otras apps/tokens.
 
 ### LFPDPPP / consentimiento / ARCO — pendiente de verificar documentalmente
 
@@ -185,7 +185,7 @@ Seguridad 1–14, contingencia simulada completa, calidad IA con muestra medida,
 
 - **Guía solo último pedido (22:03):** «Me das mi guía» respondió solo el pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta, sin lista. Evidencia: `08-guia-solo-ultimo-2203.jpg`.
 - **Contexto reclamo (22:04):** «Mi pedido llegó abierto» usó el pedido 12304 del contexto, pidió fotos/video y pasó a humano, sin pedir número ni dar horario. Evidencia: `09-reclamo-contexto-2204.jpg`.
-- **Firma 1.4:** PDF firmado por Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, fecha 12 de diciembre de 2026. La tinta de iOS venía blanca y triplicada por capas; copia corregida con una firma visible por persona subida a Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk — original iOS conservado en evidencia local.
+- **Firma 1.4:** PDF firmado por Valeria Mendiola Cortes y por mí, Víctor Alfonso Martínez Reyna, fecha 12 de diciembre de 2026. La tinta de iOS venía blanca y triplicada por capas; copia corregida con una firma visible por persona subida a Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk — original iOS conservado en evidencia local.
 - **Respaldo real (22:19):** `vocero-backup-20261212-221952` en `Documentos\VoceroBackups`: base cifrada `vocero-db.dump.enc` 176,952 bytes, `config.zip.enc` 6,072, código sin secretos 216,185, manifiesto 974. Tareas programadas Ready: respaldo diario 20:30 y prueba restauración domingos 21:00.
 - **Prueba restauración OK (22:21:48 CST):** respaldo descifrado, HMAC verificado, dump con 104 entradas TABLE, `pg_restore` sin errores en base temporal, **52 tablas restauradas (drizzle:1, nea:7, public:44)**, sistema en operación no tocado, duración 6 s, `Resultado: OK`. Evidencia: `12-respaldo-restauracion-ok-2221.png`. C-09 pasa de implementado a **verificado en la laptop temporal**. Pendiente operativo: copia externa semanal de `Documentos\VoceroBackups` y rotación de secretos expuestos.
 
@@ -193,6 +193,6 @@ Seguridad 1–14, contingencia simulada completa, calidad IA con muestra medida,
 
 - Equipo temporal actual (demostración/certificación, no producción final): laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS).
 - Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
-- Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
+- Firma 1.4: Valeria Mendiola Cortes y yo, Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), sistema en operación no tocado. Tareas diario 20:30 y prueba domingos 21:00 Ready.
 - Pendientes honestos: datos de la sesión de capacitación de Zoe (hecha el 13 dic 2026) en el reporte 3.3, firmas 3.4/4.4, operación medida E5832, retroalimentación, migración a sucursal/VPS, diagramas Groq/Nea, seguridad 1–14 completa, copia externa backup, instrumento 37 ítems ECE/OC.

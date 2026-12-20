@@ -1,13 +1,13 @@
 
-> **Actualización 19 de diciembre de 2026 — estado vigente en sucursal (supersede notas de migración pendiente/laptop temporal del 13 dic):** migración a la PC de sucursal realizada el **18 dic 2026** (instalación limpia en `C:\Vocero`, 52 tablas, túnel `vocero.makeupstoremx.com` cortado a sucursal, registro Meta del número del agente hecho). El **19 dic 2026** se pegó el **«Token secreto» correcto** de la aplicación Ecwid «Vocero MakeUpStore» por portapapeles local (valor no registrado en documentación ni chat); puente Ecwid sano con **358 productos en caché** y Ecwid en estado ok. Prueba real de WhatsApp ese día: **Nea contestó bien** (confirmado por Víctor). Media: volumen **escribible**, salud HTTP 200, **0 archivos viejos** (no se copiaron en la migración). Arranque automático al iniciar sesión y respaldo diario **20:30** configurados; respaldo nuevo de sucursal creado el 19 dic con **prueba de restauración OK**. Seguimiento (followup) de Nea **activo y verificado en log** («despacho + seguimiento + envíos pendientes corriendo»): **un solo empujón suave a las 4 horas** si el cliente no contesta, solo dentro de la ventana de 24 h, sin insistir más. **Pendiente, no realizado:** capacitación con Valeria Mendiola Cortes (administradora) y Patricia Morales (operadora) con fecha/hora/asistentes reales; rotación del token Ecwid expuesto en captura el 18 dic y re-pegado por el mismo procedimiento; copia externa semanal del respaldo. Detalle: `estado-sucursal-2026-12-19.md`.
+> **Actualización 19 de diciembre de 2026 — estado vigente en sucursal (supersede notas de migración pendiente/laptop temporal del 13 dic):** migración a la PC de sucursal realizada el **18 dic 2026** (instalación limpia en `C:\Vocero`, 52 tablas, túnel `vocero.makeupstoremx.com` cortado a sucursal, registro Meta del número del agente hecho). El **19 dic 2026** se pegó el **«Token secreto» correcto** de la aplicación Ecwid «Vocero MakeUpStore» por portapapeles local (valor no registrado en documentación ni chat); puente Ecwid sano con **358 productos en caché** y Ecwid en estado ok. Prueba real de WhatsApp ese día: **Nea contestó bien** (confirmado por mí). Media: volumen **escribible**, salud HTTP 200, **0 archivos viejos** (no se copiaron en la migración). Arranque automático al iniciar sesión y respaldo diario **20:30** configurados; respaldo nuevo de sucursal creado el 19 dic con **prueba de restauración OK**. Seguimiento (followup) de Nea **activo y verificado en log** («despacho + seguimiento + envíos pendientes corriendo»): **un solo empujón suave a las 4 horas** si el cliente no contesta, solo dentro de la ventana de 24 h, sin insistir más. **Pendiente, no realizado:** capacitación con Valeria Mendiola Cortes (administradora) y Patricia Morales (operadora) con fecha/hora/asistentes reales; rotación del token Ecwid expuesto en captura el 18 dic y re-pegado por el mismo procedimiento; copia externa semanal del respaldo. Detalle: `estado-sucursal-2026-12-19.md`.
 
 
-> **Actualización 13 de diciembre de 2026 (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
+> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
 > **Equipo temporal actual (demostración/certificación, 12–13 dic 2026):** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 = instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS, migración pendiente). Lo histórico abajo se conserva fechado.
 
 # Instalación local de Vocero — PC del negocio
 
-> **Estado 13 dic 2026, 13:31 CST: migración a sucursal EN CURSO.** Víctor inició en la laptop temporal la preparación del paquete con instalación limpia v5 (SHA-256 `88ff824c6767473cec5dcb7eed2f670aa1b4f4c876bff2b901890af3e18bc1a0`); respaldo fresco verificado con `pg_restore`: **52 tablas**. Sin USB: el paquete cifrado se guarda en `Documentos\VoceroMigracion` y se transferirá por Drive o red local. Al corte de esta nota estaba comprimiendo/cifrando; la laptop sigue atendiendo. No se afirma instalación en sucursal, corte de túnel ni registro en Meta hasta tener evidencia.
+> **Estado 13 dic 2026, 13:31 CST: migración a sucursal EN CURSO.** Yo inicié en la laptop temporal la preparación del paquete con instalación limpia v5 (SHA-256 `88ff824c6767473cec5dcb7eed2f670aa1b4f4c876bff2b901890af3e18bc1a0`); respaldo fresco verificado con `pg_restore`: **52 tablas**. Sin USB: el paquete cifrado se guarda en `Documentos\VoceroMigracion` y se transferirá por Drive o red local. Al corte de esta nota estaba comprimiendo/cifrando; la laptop sigue atendiendo. No se afirma instalación en sucursal, corte de túnel ni registro en Meta hasta tener evidencia.
 
 > **Actualización 13 dic 2026:** esta guía conserva el procedimiento histórico con Ollama `gemma3:4b`. El proveedor vigente es Groq `qwen/qwen3.8-27b`, Nea responde, el puente Ecwid está desplegado en solo lectura y el túnel fijo `vocero.makeupstoremx.com` está activo desde el 13 dic ~09:47 CST en la laptop temporal (v7 instalada, «Registro cerrado» verificado 09:53–09:58 CST; Zoe capacitada el 13 dic).
 
@@ -55,7 +55,7 @@
 
 ## Paso 3 — Vocero (CRM) con su base de datos
 
-**Versión elegida por Victor el 2 dic: 2.12.2** (la que traen los docs oficiales), NO la 2.7.0
+**Versión elegida por mí el 2 dic: 2.12.2** (la que traen los docs oficiales), NO la 2.7.0
 que se había descargado el 28 nov. La ruta Docker es la del compose del repo; la variante
 local es la misma ruta SIN dominio: `DOMAIN=localhost`, panel en **https://localhost**,
 salud en https://localhost/api/health, login en https://localhost/login. El puerto 3000 de
@@ -77,7 +77,7 @@ El stack es de 4 servicios: **app** (Vocero), **postgres** (postgres:16-alpine, 
 `pnpm install` (437 paquetes) ✓ · `pnpm init-env` (.env creado, secretos generados, nunca
 mostrados) ✓ · `pnpm doctor` 9/9 ✓ · `docker compose up -d` 12:33, **4 contenedores sanos:
 vocero-app-1 (2.12.2), vocero-postgres-1, vocero-caddy-1, vocero-nea-1 (Nea 2.0.2)** ·
-panel abre en https://localhost · cuenta inicial creada por Victor.
+panel abre en https://localhost · cuenta inicial creada por mí.
 
 ## Paso 4 — Histórico: el agente y el modelo local anterior
 
@@ -115,13 +115,13 @@ maestro ENCENDIDO**.
 
 ## Paso 5 — WhatsApp y el túnel
 
-1. **Se usa el número EXISTENTE de MakeUpStore, +52 1 33 4942 9617** (decisión de Victor,
+1. **Se usa el número EXISTENTE de MakeUpStore, +52 1 33 4942 9617** (mi decisión,
    2 dic). Ya tiene cuenta de WhatsApp Business (WABA 1251991209669039, Phone Number ID
    739881572531384, conectado, calidad alta, cuenta aprobada, negocio verificado). NO se
    registró ningún número nuevo y NO se migran los números 2383847792 ni 2381471590.
 2. En Vocero (Ajustes → WhatsApp) se pegan WABA ID, Phone Number ID y el token de acceso
    (usuario del sistema «Makeupstore Vocero», permisos whatsapp_business_messaging +
-   whatsapp_business_management). El token lo aprueba Victor en Business Suite y se pega en
+   whatsapp_business_management). El token lo apruebo yo en Business Suite y se pega en
    Vocero. **El token solo se muestra una vez: se pega directo en Vocero, nunca por chat.**
 3. Meta necesita llegar a la PC por internet para el webhook: se usa un túnel, porque la PC
    no tiene dirección pública fija. **Túnel fijo (activo desde el 13 dic 2026):**
@@ -137,7 +137,7 @@ maestro ENCENDIDO**.
    (nunca dos a la vez) y se registra en Meta otra vez.
 6. Probar por separado: (a) que el mensaje llegue a la bandeja y (b) que el agente publique una respuesta. Al 11 dic 2026 (a) está verificado y (b) sigue pendiente por Nea. Los datos reales del catálogo además requieren desplegar el puente Ecwid.
 
-**Hecho (2 dic):** token aprobado por Victor 15:47 y pegado en Vocero 16:35 ("Token válido
+**Hecho (2 dic):** token aprobado por mí 15:47 y pegado en Vocero 16:35 ("Token válido
 para +52 1 33 4942 9617") · webhook registrado en Developers 17:16–17:18 con el túnel rápido
 `https://<túnel-rápido-histórico>.trycloudflare.com` (URL histórica/obsoleta) (Meta lo verificó sin error,
 campo `messages` suscrito, v27.0) · el botón «Registrar en Meta» de Vocero falló dos veces
@@ -146,7 +146,7 @@ solicitud de token de Valeria + avisos de propiedad de la cuenta y de la app.
 **Corrección:** la nota del 2 dic decía que la app se había conectado a la WABA el 2 dic
 17:09, pero eso no era así. **La conexión real se completó el 10 dic 00:11–00:15** en
 Developers (WhatsApp > API Setup, solo la cuenta 1251991209669039; Facebook confirmó
-«Victor Reyna se conectó a MakeUpStore»).
+«mi cuenta se conectó a MakeUpStore»).
 **Hecho (9 dic 23:14–23:17):** webhook re-verificado en Meta con el túnel nuevo
 `https://<túnel-rápido-histórico>.trycloudflare.com` (URL histórica/obsoleta) (campo `messages` suscrito, v27.0).
 **Prueba real FALLIDA (9 dic ~23:27):** el mensaje a 33 4942 9617 no llegó (bandeja en 0;
@@ -182,13 +182,13 @@ Ver `docs/informe-pruebas.md`.
 - Pruebas del Laboratorio C-01–C-10, seguridad 1–14 y respaldo/restauración C-09.
 - `ecwid-bridge/` desplegado y verificado en solo lectura (12–13 dic 2026); repetir agendas/guía/reclamo tras la migración a sucursal/VPS.
 - Túnel fijo activo desde el 13 dic 2026 ~09:47 CST (`vocero.makeupstoremx.com`); pendiente solo la migración a sucursal/VPS moviendo el conector.
-- Registro como Meta Tech Provider: APLAZADO por Victor hasta después de la entrega de evidencias del 17 ene 2027.
+- Registro como Meta Tech Provider: APLAZADO por mí hasta después de la entrega de evidencias del 17 ene 2027.
 
 ## Progreso
 
 - **28 nov:** disco 33.3 GB libres ✓ · WSL actualizado ✓ · Docker Desktop ✓ ·
   Ollama 0.40.19 + gemma3:4b descargado y probado en español ✓ · imagen Vocero 2.7.0
-  descargada ✓ (luego se actualizó a 2.12.2 por decisión de Victor).
+  descargada ✓ (luego se actualizó a 2.12.2 por mi decisión).
 - **2 dic 11:57–12:33:** repo clonado en `C:\Windows\System32\vocero` · `pnpm install` ✓ ·
   `pnpm init-env` ✓ · `pnpm doctor` 9/9 ✓ · `docker compose up -d` — **4 contenedores
   sanos, Vocero 2.12.2** ✓ · panel en https://localhost ✓ · cuenta creada ✓.

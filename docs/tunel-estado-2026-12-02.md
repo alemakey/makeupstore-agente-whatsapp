@@ -47,5 +47,5 @@
 - 17:52–17:57 dominio makeupstoremx.com agregado a Cloudflare (cuenta de Valeria, plan
   Free, 27 registros DNS verificados) y activado; nameservers asignados
   glen.ns.cloudflare.com y ullis.ns.cloudflare.com. **El cambio de nameservers en
-  HostGator quedó aplazado por Victor hasta después de la reunión del 3 dic** y ya no
+  HostGator quedó aplazado por mí hasta después de la reunión del 3 dic** y ya no
   hace falta si se compra el dominio nuevo: el túnel con nombre va por esa ruta.

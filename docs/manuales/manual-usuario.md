@@ -1,6 +1,6 @@
 # Manual de Usuario — Agente de WhatsApp de MakeUpStore
 
-> **Actualización 19 de diciembre de 2026 — estado vigente en sucursal (supersede notas de migración pendiente/laptop temporal del 13 dic):** migración a la PC de sucursal realizada el **18 dic 2026** (instalación limpia en `C:\Vocero`, 52 tablas, túnel `vocero.makeupstoremx.com` cortado a sucursal, registro Meta del número del agente hecho). El **19 dic 2026** se pegó el **«Token secreto» correcto** de la aplicación Ecwid «Vocero MakeUpStore» por portapapeles local (valor no registrado en documentación ni chat); puente Ecwid sano con **358 productos en caché** y Ecwid en estado ok. Prueba real de WhatsApp ese día: **Nea contestó bien** (confirmado por Víctor). Media: volumen **escribible**, salud HTTP 200, **0 archivos viejos** (no se copiaron en la migración). Arranque automático al iniciar sesión y respaldo diario **20:30** configurados; respaldo nuevo de sucursal creado el 19 dic con **prueba de restauración OK**. Seguimiento (followup) de Nea **activo y verificado en log** («despacho + seguimiento + envíos pendientes corriendo»): **un solo empujón suave a las 4 horas** si el cliente no contesta, solo dentro de la ventana de 24 h, sin insistir más. **Pendiente, no realizado:** capacitación con Valeria Mendiola Cortes (administradora) y Patricia Morales (operadora) con fecha/hora/asistentes reales; rotación del token Ecwid expuesto en captura el 18 dic y re-pegado por el mismo procedimiento; copia externa semanal del respaldo. Detalle: `../estado-sucursal-2026-12-19.md`.
+> **Actualización 19 de diciembre de 2026 — estado vigente en sucursal (supersede notas de migración pendiente/laptop temporal del 13 dic):** migración a la PC de sucursal realizada el **18 dic 2026** (instalación limpia en `C:\Vocero`, 52 tablas, túnel `vocero.makeupstoremx.com` cortado a sucursal, registro Meta del número del agente hecho). El **19 dic 2026** se pegó el **«Token secreto» correcto** de la aplicación Ecwid «Vocero MakeUpStore» por portapapeles local (valor no registrado en documentación ni chat); puente Ecwid sano con **358 productos en caché** y Ecwid en estado ok. Prueba real de WhatsApp ese día: **Nea contestó bien** (confirmado por mí). Media: volumen **escribible**, salud HTTP 200, **0 archivos viejos** (no se copiaron en la migración). Arranque automático al iniciar sesión y respaldo diario **20:30** configurados; respaldo nuevo de sucursal creado el 19 dic con **prueba de restauración OK**. Seguimiento (followup) de Nea **activo y verificado en log** («despacho + seguimiento + envíos pendientes corriendo»): **un solo empujón suave a las 4 horas** si el cliente no contesta, solo dentro de la ventana de 24 h, sin insistir más. **Pendiente, no realizado:** capacitación con Valeria Mendiola Cortes (administradora) y Patricia Morales (operadora) con fecha/hora/asistentes reales; rotación del token Ecwid expuesto en captura el 18 dic y re-pegado por el mismo procedimiento; copia externa semanal del respaldo. Detalle: `../estado-sucursal-2026-12-19.md`.
 
 
 **Para:** el personal de la sucursal · **Última actualización:** 13 de diciembre de 2026
@@ -84,7 +84,7 @@ encendido y con internet.
 
 El panel se abre en **https://vocero.makeupstoremx.com** (dirección fija).
 Mientras la laptop temporal atienda el número: **no cierres Docker, Vocero ni la
-ventana del túnel (`cloudflared`)**. Si algo deja de contestar, avisa a Víctor; no
+ventana del túnel (`cloudflared`)**. Si algo deja de contestar, avisa a mí; no
 toques archivos `.env`, tokens ni Cloudflare.
 
 ---
@@ -99,7 +99,7 @@ El agente pasa la conversación a un humano cuando:
 
 Cuando eso pasa, la conversación queda marcada y **tú la atiendes desde la Bandeja**,
 contestando como siempre lo haces por WhatsApp. En reclamos pide fotos/video de cómo
-recibió y abrió el paquete, y **no prometas reembolso ni cambio** hasta que Víctor lo
+recibió y abrió el paquete, y **no prometas reembolso ni cambio** hasta que yo lo
 autorice.
 
 También puedes tomar una conversación a mano desde el panel cuando veas que el cliente
@@ -115,7 +115,7 @@ necesita ayuda de una persona.
 - Si el agente no responde nada a un cliente:
   1. Revisa que el interruptor del agente esté prendido en el panel.
   2. Revisa que el equipo tenga internet (abre cualquier página en el navegador).
-  3. Si todo eso está bien y sigue sin contestar, avisa a Víctor. Puede ser el túnel,
+  3. Si todo eso está bien y sigue sin contestar, avisa a mí. Puede ser el túnel,
      el número o Nea, y eso no se arregla desde la tienda.
 
 ---
@@ -129,7 +129,7 @@ Haz esto, en orden, **una sola cosa a la vez**:
    Inicio y espera 2 minutos.
 2. **La dirección es fija** (`https://vocero.makeupstoremx.com`): reiniciar el
    equipo **no la cambia** y no hay que registrar una dirección nueva. Si el panel
-   sigue sin cargar, avisa a Víctor antes de reiniciar nada más.
+   sigue sin cargar, avisa a mí antes de reiniciar nada más.
 3. **No toques** contenedores, archivos `.env`, tokens ni Cloudflare.
 
 ### Si se va la luz o se reinicia el equipo
@@ -168,10 +168,10 @@ vuelven a llegar cuando todo ya está arriba.
 - No cambiar nada del túnel ni de Cloudflare, y no cerrar su ventana.
 - No tocar archivos `.env` ni copiar tokens o contraseñas.
 - No reinstalar Docker ni Vocero, ni cambiar el proveedor de IA.
-- No apagar el agente desde el panel sin avisar a Víctor.
+- No apagar el agente desde el panel sin avisar a mí.
 - No compartir tu contraseña del panel con nadie.
 
-Si algo de esto hace falta, avisa a Víctor y él lo hace.
+Si algo de esto hace falta, avisa a mí y él lo hace.
 
 ---
 
@@ -191,7 +191,7 @@ archivo), con el [diagrama de arranque y túnel fijo](../../diagramas/diagrama-a
    encendido, Nea en línea, despacho activo y entregas de Meta al día.
 
 Fallas frecuentes: **1033** = conector `cloudflared` detenido; **502** =
-Docker/Vocero apagado u origen mal apuntado. En ambos casos avisa a Víctor; el
+Docker/Vocero apagado u origen mal apuntado. En ambos casos avisa a mí; el
 personal no toca Cloudflare, `.env` ni tokens.
 
 ---

@@ -34,7 +34,7 @@ publicarse.
 
 ## 3. Roles (8) e intentos de login (9) — PARCIALES
 
-- Equipo sigue con 1 solo miembro: Víctor, «Propietario». Alta sin
+- Equipo sigue con 1 solo miembro: yo, «Propietario». Alta sin
   selector de rol; sin editar/desactivar/eliminar visibles.
 - **No hay cuenta de prueba**, así que no se hicieron intentos de acceso
   contra la cuenta real (no se arriesga el acceso del propietario) ni se
@@ -52,14 +52,14 @@ publicarse.
   resuelve el bloqueo de las 23:03 (la API no tenía permiso
   `create_discount_coupons`, HTTP 403; la creación fue por panel).
 - **El código no se escribe en docs, repo ni Drive.** Queda solo en
-  Ecwid, en manos de Víctor.
+  Ecwid, en manos mía.
 - No se pagó ningún pedido: el uso `SINGLE` se consume al completar/
   pagar, así que el bloqueo del segundo uso **todavía no está probado
   en vivo**. Cierre pendiente: pedido real mínimo pagado con el cupón
   → verificar `orderCount: 1` / `USEDUP` → segundo intento rechazado
   en incógnito → desactivar solo ese cupón.
 - Prueba 7 sigue **parcial**, ahora con cupón creado y listo para la
-  corrida pagada de prueba cuando Víctor lo decida.
+  corrida pagada de prueba cuando yo lo decida.
 
 ## Estado checklist tras esta corrida
 
@@ -101,7 +101,7 @@ que la cierra. Sin secretos ni código de cupón en este documento.
   **parcial**.
 - **Cuenta de equipo creada:** «Prueba seguridad»
   (`prueba-seguridad@example.com`) con rol automático **«Miembro»**,
-  sin selector de rol; Víctor «Propietario». Contraseña temporal
+  sin selector de rol; yo, «Propietario». Contraseña temporal
   generada por el panel, no reproducida. **Hallazgo: sin opción de
   eliminar/desactivar en la interfaz** — no es desechable desde el
   panel; borrar/desactivar desde backend o rotar su contraseña al
@@ -161,7 +161,7 @@ que la cierra. Sin secretos ni código de cupón en este documento.
 
 ## 8. Roles crítico, intentos y limpieza Ecwid (23:35–23:40 CST)
 
-- **Contraseña manual sí entra; la generada no:** Víctor creó
+- **Contraseña manual sí entra; la generada no:** Yo creé
   «Prueba manual» (`prueba-manual@example.com`, Miembro) escribiendo
   él la contraseña temporal y sí inició sesión como Miembro.
   Contraste §7: las generadas automáticamente fueron rechazadas.
@@ -184,7 +184,7 @@ que la cierra. Sin secretos ni código de cupón en este documento.
   (sin quinto). Umbral general no afirmado; duración/alcance por
   documentar. El límite no bloqueó al Propietario: sesión restaurada
   y verificada en bandeja.
-- **Pedidos prueba Ecwid borrados y verificados** (orden de Víctor,
+- **Pedidos prueba Ecwid borrados y verificados** (orden mía,
   API tienda 34042488, sin tocar otras apps/tokens): 12304, 12305 y
   12306, verificados antes como prueba «No surtir», DELETE 200
   `deleteCount: 1` cada uno y GET posterior **404 ORDER_NOT_FOUND**
@@ -207,9 +207,9 @@ que la cierra. Sin secretos ni código de cupón en este documento.
   **Miembro sin Ajustes (acceso directo redirige a Bandeja)**,
   **restablecer contraseña y quitar acceso confirmados** con
   diálogos propios, temporal de una sola vista + copiar, sesiones
-  revocadas y cambio forzado al primer ingreso (Víctor restableció
+  revocadas y cambio forzado al primer ingreso (Yo restablecí
   y cambió la contraseña 00:39 CST).
-- Seguridad prueba 8: **estado oficial único: CERRADA EN LA LAPTOP TEMPORAL** (v6, 13 dic 2026 00:37–00:41 CST, responsable Víctor; de la falla crítica histórica en que Miembro veía secretos WhatsApp); repetir matriz
+- Seguridad prueba 8: **estado oficial único: CERRADA EN LA LAPTOP TEMPORAL** (v6, 13 dic 2026 00:37–00:41 CST, responsable yo; de la falla crítica histórica en que Miembro veía secretos WhatsApp); repetir matriz
   completa por rol en la migración a sucursal, donde producción
   final aplicará el mismo paquete.
 - Manuales/diagramas: la arquitectura no cambia (Meta → túnel →

@@ -1,6 +1,6 @@
 # Seguridad panel — cierre posible y pasos exactos (12 dic 2026, noche)
 
-> **Actualización 13 de diciembre de 2026 (Víctor): la laptop HP
+> **Actualización mía del 13 de diciembre de 2026: la laptop HP
 > `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las
 > pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la
 > producción final. Producción final: local en la sucursal. Migración
@@ -59,7 +59,7 @@ cuenta creada; login normal sigue.
 
 ## 2. Roles (prueba 8) — estado oficial único: CERRADA EN LA LAPTOP TEMPORAL
 
-**Estado oficial único (13 dic 2026): prueba 8 CERRADA EN LA LAPTOP TEMPORAL** con v6 el 13 dic 2026 00:37–00:41 CST (responsable: Víctor; Miembro sin Ajustes, URL directa redirige a Bandeja, restablecer + cambio forzado y quitar acceso verificados; v7 instalada y «Registro cerrado» verificado 09:53–09:58 CST). Pendiente: repetir matriz completa Supervisor/Mantenimiento/Consulta y en el equipo final (sucursal/VPS). Lo que sigue es la matriz histórica de esa noche (12 dic, antes del parche), conservada como guion de repetición:
+**Estado oficial único (13 dic 2026): prueba 8 CERRADA EN LA LAPTOP TEMPORAL** con v6 el 13 dic 2026 00:37–00:41 CST (responsable: yo; Miembro sin Ajustes, URL directa redirige a Bandeja, restablecer + cambio forzado y quitar acceso verificados; v7 instalada y «Registro cerrado» verificado 09:53–09:58 CST). Pendiente: repetir matriz completa Supervisor/Mantenimiento/Consulta y en el equipo final (sucursal/VPS). Lo que sigue es la matriz histórica de esa noche (12 dic, antes del parche), conservada como guion de repetición:
 
 Estado histórico entonces: 1 propietario, alta sin selector de rol, sin baja/desactivación visibles; sin verificar si un miembro no propietario veía Ajustes > WhatsApp.
 
@@ -137,14 +137,14 @@ mejora post-entrega (hoy no visibles en `/login`).
 Estado: parcial (23:03). Token API sin `create_discount_coupons` (403);
 no hay cupón `SINGLE` activo; el uso se consume al pagar.
 
-Para cerrarla hace falta decisión de Víctor (pedido real pagado de
+Para cerrarla hace falta decisión mía (pedido real pagado de
 prueba) o dejarla parcial. Si se cierra:
 
 1. Panel Ecwid → Marketing → Cupones → crear cupón de prueba: código
    aleatorio no adivinable, 1% o monto mínimo, límite **un solo uso**
    (`SINGLE`), vigencia 1 día, nombre «PRUEBA SEGURIDAD EC1836». No
    tocar los 87 cupones existentes ni publicar el código.
-2. Pedido de prueba real mínimo pagado por Víctor con ese cupón;
+2. Pedido de prueba real mínimo pagado por mí con ese cupón;
    verificar en Ecwid `orderCount: 1` / estado `USEDUP`.
 3. Segundo intento de compra con el mismo código en incógnito: pasa si
    Ecwid lo rechaza y no descuenta. Captura del rechazo sin datos de
@@ -158,7 +158,7 @@ prueba) o dejarla parcial. Si se cierra:
 
 ## 6. Secretos expuestos (prueba 13) — decisión vigente
 
-Token Ecwid expuesto en capturas y `.env` pegado en chat el 12 dic (nada de eso en el repo). **Decisión de Víctor: dejarlo así.** No se lista como pendiente y no se ejecuta rotación; este documento no incluye pasos de rotación. No tocar otras apps/tokens de Ecwid.
+Token Ecwid expuesto en capturas y `.env` pegado en chat el 12 dic (nada de eso en el repo). **Decisión mía: dejarlo así.** No se lista como pendiente y no se ejecuta rotación; este documento no incluye pasos de rotación. No tocar otras apps/tokens de Ecwid.
 
 ## Estado tras este cierre documental
 

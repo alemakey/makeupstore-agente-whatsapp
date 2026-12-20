@@ -90,7 +90,7 @@ Se marcó el arranque como histórico porque revisa Ollama y suponía túnel con
 
 - Se retiraron los correos personales encontrados en los archivos de texto vigentes/históricos revisados.
 - **No se reescribió el historial Git.**
-- El historial anterior y el remoto público pueden seguir conteniendo esos correos. Víctor debe decidir si acepta esa exposición o autoriza una reescritura/limpieza del historial, con el impacto que eso tenga en el repo público.
+- El historial anterior y el remoto público pueden seguir conteniendo esos correos. Debo decidir si acepta esa exposición o autoriza una reescritura/limpieza del historial, con el impacto que eso tenga en el repo público.
 
 ## Pendientes marcados, sin inventar
 
@@ -105,7 +105,7 @@ Se marcó el arranque como histórico porque revisa Ollama y suponía túnel con
 - Fecha exacta y firma visible de la propuesta 1.4.
 - Túnel fijo por DNS + `APP_BASE_URL`, y reseteo de contraseña como mejoras.
 
-## Decisiones que necesita Víctor
+## Decisiones que necesita mí
 
 1. Historial Git/remoto con correos personales: aceptar exposición o autorizar limpieza/reescritura.
 2. Firma y fecha exacta de 1.4: localizar evidencia o volver a firmar.

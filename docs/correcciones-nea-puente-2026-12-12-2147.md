@@ -1,6 +1,6 @@
 # Correcciones Nea + puente Ecwid — 12 dic 2026 21:47 CST
 
-Autorización expresa de Víctor para procesar el repositorio propio e implementar todas las correcciones derivadas de preguntas de clientes y clientes nuevos.
+Autorización expresa mía para procesar el repositorio propio e implementar todas las correcciones derivadas de preguntas de clientes y clientes nuevos.
 
 ## Implementado
 - Cliente nuevo/saludo e información general en español de México.

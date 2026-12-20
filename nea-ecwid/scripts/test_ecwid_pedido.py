@@ -36,7 +36,7 @@ casos = [
          {"ok": True, "verificacion": "telefono_coincide", "pedidos": [
              {"numeroPedido": 12303, "estadoPago": "PAID",
               "estadoEnvio": "SHIPPED", "guia": "4355909746781780798160"}]})),
-    # Corrección Víctor 21:54: varios enviados -> solo el más reciente,
+    # Mi corrección 21:54: varios enviados -> solo el más reciente,
     # sin lista; otro pedido solo si el cliente da su número.
     ("varios enviados solo más reciente sin lista",
      (lambda r: "12304" in r and "12290" not in r

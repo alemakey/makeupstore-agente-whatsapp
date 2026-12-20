@@ -2,7 +2,7 @@
 > **Actualización 19 de diciembre de 2026 — estado vigente en sucursal:** migración hecha el 18 dic; el 19 dic token secreto Ecwid correcto (valor no registrado), 358 productos, WhatsApp contestó bien, media escribible con 0 archivos viejos, arranque automático + respaldo 20:30, respaldo/restauración OK y followup activo (un empujón a las 4 h, ventana 24 h). Capacitación y rotación del token siguen pendientes. Las notas de migración pendiente/laptop temporal de abajo son histórico fechado. Detalle: `estado-sucursal-2026-12-19.md`.
 
 
-> **Actualización 13 de diciembre de 2026 (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
+> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
 > **Equipo temporal actual (demostración/certificación, 12–13 dic 2026):** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 = instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS, migración pendiente). Lo histórico abajo se conserva fechado.
 
 # Lista de seguridad Vocero — 14 pruebas antes de entregar
@@ -95,17 +95,17 @@ repite el día de la entrega.
 | 5 | Pasa solo-lectura | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 | 6 | Pasa solo-lectura | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 | 7 | Parcial: conteo Ecwid en vivo pendiente | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
-| 8 | **Cerrada en la laptop temporal** (v6, 13 dic 2026 00:37–00:41 CST, responsable Víctor; v7 «Registro cerrado» 09:53–09:58 CST); repetir matriz en equipo final | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
+| 8 | **Cerrada en la laptop temporal** (v6, 13 dic 2026 00:37–00:41 CST, responsable yo; v7 «Registro cerrado» 09:53–09:58 CST); repetir matriz en equipo final | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 | 9 | Parcial: panel no ejecutado | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 | 10 | Pasa determinista; LLM en vivo pendiente | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 | 11 | Pasa tras corrección stripHtml nombre | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 | 12 | Parcial: subida panel no ejecutada | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
-| 13 | Pasa repo (decisión de Víctor: dejar los secretos así) | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
+| 13 | Pasa repo (decisión mía: dejar los secretos así) | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 | 14 | Pasa | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 
-**Fecha de la pasada:** 12 dic 2026 22:55 CST (copia con datos de prueba) **Quien la realizó:** Víctor Alfonso Martínez Reyna (ejecución asistida, script `scripts/seguridad-1-14.py`)
+**Fecha de la pasada:** 12 dic 2026 22:55 CST (copia con datos de prueba) **Quien la realizó:** Yo, Víctor Alfonso Martínez Reyna (ejecución asistida, script `scripts/seguridad-1-14.py`)
 
-**Fuente de la lista:** las 14 pruebas provienen del reel compartido por Victor el 30 de
+**Fuente de la lista:** las 14 pruebas provienen del reel compartido por mí el 30 de
 noviembre de 2026 (Guillem: cómo atacaría un hacker una aplicación hecha con vibe coding).
 La adaptación a Vocero, los criterios de «pasa si» y las tres prioridades son de esta
 lista. Documento interno de MakeUpStore. No incluye datos de clientes ni credenciales.

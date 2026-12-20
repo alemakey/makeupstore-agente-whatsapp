@@ -8,13 +8,13 @@ Sin secretos: ningún valor de token, llave o contraseña se registra aquí.
 
 ## 1. Arranque automático: falló en la mañana real y quedó corregido y probado
 
-- **20 dic 2026, mañana:** Víctor reportó «no se inicio vocero» en la PC de
+- **20 dic 2026, mañana:** Yo reporté «no se inicio vocero» en la PC de
   sucursal. Causa verificada: el `.bat` de Startup apuntaba a una ruta
   equivocada de Docker Desktop. Ruta real en sucursal:
   `%LOCALAPPDATA%\Programs\DockerDesktop\Docker Desktop.exe`.
-- Víctor abrió Docker manualmente; Docker Engine corriendo y contenedores
+- Yo abrí Docker manualmente; Docker Engine corriendo y contenedores
   de Vocero en verde.
-- Corrector v1 aplicado el 20 dic (~14:25 CST). Víctor reinició la PC y a
+- Corrector v1 aplicado el 20 dic (~14:25 CST). Yo reinicié la PC y a
   las ~14:30 CST Chrome abrió en la Bandeja de
   `https://vocero.makeupstoremx.com/inbox`: **arranque probado tras
   reinicio** (Docker → Vocero → Bandeja en Chrome).
@@ -32,7 +32,7 @@ Sin secretos: ningún valor de token, llave o contraseña se registra aquí.
 
 ## 2. Reglas de pedidos por WhatsApp de Nea (configuradas y verificadas)
 
-Definidas por Víctor el 20 dic 2026 y guardadas en Vocero, Agente de IA →
+Definidas por mí el 20 dic 2026 y guardadas en Vocero, Agente de IA →
 Comportamiento (Instrucciones y Reglas de escalado), con «Guardado ✓» y
 verificación tras recargar la página (~14:46–14:47 CST):
 
@@ -87,7 +87,7 @@ Instalación y prueba reales del 20 dic 2026:
   tracking=7200s`; **«Ecwid: 12 pedidos revisados (línea base, sin avisos
   viejos)»**; «Rastreo Estafeta: sin ESTAFETA_TRACKING_URL, solo se manda
   enlace oficial al enviarse».
-- **Prueba DRY-RUN con pedido real:** Víctor marcó como pagado el pedido
+- **Prueba DRY-RUN con pedido real:** Yo marqué como pagado el pedido
   Ecwid **12312** (Mayra Guadalupe Ramírez Cobian, $4,103 MXN) ~15:12 CST.
   El servicio detectó el cambio y generó en log el aviso en modo prueba:
   «DRY-RUN aviso 12312 … Pago: pagado. Te avisaremos por este WhatsApp
@@ -170,11 +170,11 @@ Límites honestos del rastreo hoy:
 
 ## 6. Difusión del nuevo número del agente (20 dic 2026)
 
-- Víctor ordenó agregar el número de Vocero **33 4942 9617** en las
+- Yo ordené agregar el número de Vocero **33 4942 9617** en las
   publicaciones de MakeUpStore desde el 20 dic 2026, además de sucursal
   238 147 1590 y tienda en línea 238 384 7792.
 - **Reel caja registradora de juguete rosa con accesorios, $169 MXN**
-  (precio confirmado por Víctor): publicado y verificado en vivo en la
+  (precio confirmado por mí): publicado y verificado en vivo en la
   fan page Make Up Store (como página, no perfil personal):
   https://www.facebook.com/reel/3209185495938010 — texto con emoji por
   bloque, los tres WhatsApp (incluido Vocero), dirección completa,
@@ -190,7 +190,7 @@ Límites honestos del rastreo hoy:
   precios/productos/pedidos, dirección completa) y **enviados por Gmail
   a Valeria Mendiola Cortes** con asunto «Nuevo WhatsApp MakeUpStore
   33 4942 9617», imagen adjunta y texto listo para compartir en grupos de
-  WhatsApp, tras confirmación expresa de Víctor.
+  WhatsApp, tras confirmación expresa mía.
 
 ## 7. Seguridad: exposición en captura y rotación pendiente
 

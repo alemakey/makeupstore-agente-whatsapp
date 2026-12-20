@@ -1,13 +1,13 @@
 # Informe de pruebas — Producto 2.3 (EC1836)
 
-> **Actualización 19 de diciembre de 2026 — estado vigente en sucursal (supersede notas de migración pendiente/laptop temporal del 13 dic):** migración a la PC de sucursal realizada el **18 dic 2026** (instalación limpia en `C:\Vocero`, 52 tablas, túnel `vocero.makeupstoremx.com` cortado a sucursal, registro Meta del número del agente hecho). El **19 dic 2026** se pegó el **«Token secreto» correcto** de la aplicación Ecwid «Vocero MakeUpStore» por portapapeles local (valor no registrado en documentación ni chat); puente Ecwid sano con **358 productos en caché** y Ecwid en estado ok. Prueba real de WhatsApp ese día: **Nea contestó bien** (confirmado por Víctor). Media: volumen **escribible**, salud HTTP 200, **0 archivos viejos** (no se copiaron en la migración). Arranque automático al iniciar sesión y respaldo diario **20:30** configurados; respaldo nuevo de sucursal creado el 19 dic con **prueba de restauración OK**. Seguimiento (followup) de Nea **activo y verificado en log** («despacho + seguimiento + envíos pendientes corriendo»): **un solo empujón suave a las 4 horas** si el cliente no contesta, solo dentro de la ventana de 24 h, sin insistir más. **Pendiente, no realizado:** capacitación con Valeria Mendiola Cortes (administradora) y Patricia Morales (operadora) con fecha/hora/asistentes reales; rotación del token Ecwid expuesto en captura el 18 dic y re-pegado por el mismo procedimiento; copia externa semanal del respaldo. Detalle: `estado-sucursal-2026-12-19.md`.
+> **Actualización 19 de diciembre de 2026 — estado vigente en sucursal (supersede notas de migración pendiente/laptop temporal del 13 dic):** migración a la PC de sucursal realizada el **18 dic 2026** (instalación limpia en `C:\Vocero`, 52 tablas, túnel `vocero.makeupstoremx.com` cortado a sucursal, registro Meta del número del agente hecho). El **19 dic 2026** se pegó el **«Token secreto» correcto** de la aplicación Ecwid «Vocero MakeUpStore» por portapapeles local (valor no registrado en documentación ni chat); puente Ecwid sano con **358 productos en caché** y Ecwid en estado ok. Prueba real de WhatsApp ese día: **Nea contestó bien** (confirmado por mí). Media: volumen **escribible**, salud HTTP 200, **0 archivos viejos** (no se copiaron en la migración). Arranque automático al iniciar sesión y respaldo diario **20:30** configurados; respaldo nuevo de sucursal creado el 19 dic con **prueba de restauración OK**. Seguimiento (followup) de Nea **activo y verificado en log** («despacho + seguimiento + envíos pendientes corriendo»): **un solo empujón suave a las 4 horas** si el cliente no contesta, solo dentro de la ventana de 24 h, sin insistir más. **Pendiente, no realizado:** capacitación con Valeria Mendiola Cortes (administradora) y Patricia Morales (operadora) con fecha/hora/asistentes reales; rotación del token Ecwid expuesto en captura el 18 dic y re-pegado por el mismo procedimiento; copia externa semanal del respaldo. Detalle: `estado-sucursal-2026-12-19.md`.
 
 
-> **Actualización 13 de diciembre de 2026 (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
+> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
 
 **Proyecto:** Agente de WhatsApp de MakeUpStore (Vocero 2.14.1 vigente + Nea 2.0.2; 2.12.2 etapa histórica)
 **Versiones evaluadas:** etapa histórica Ollama `gemma3:4b`; proveedor vigente al 11 dic 2026 Groq `qwen/qwen3.8-27b`; PostgreSQL 16
-**Responsable:** Víctor Alfonso Martínez Reyna
+**Responsable:** Yo, Víctor Alfonso Martínez Reyna
 **Fecha de este documento:** 12 de diciembre de 2026
 **Estado:** PARCIAL — resultados reales registrados abajo; lo pendiente está marcado como pendiente, sin inventar resultados.
 
@@ -21,15 +21,15 @@
 
 | Prueba | Fecha | Responsable | Versión | Resultado |
 |---|---|---|---|---|
-| P-01 Ollama instalado y modelo gemma3:4b descargado | 28 nov 2026 | Victor | Ollama 0.40.19 | ✅ Correcto (verificación del entorno) |
-| P-02 Modelo local responde en español | 28 nov 2026 | Victor | gemma3:4b | ✅ Correcto |
-| P-03 Docker Desktop corriendo | 28 nov 2026 | Victor | Docker | ✅ Correcto |
-| P-04 Imagen de Vocero descargada (2.7.0) | 28 nov 2026 | Victor | Vocero 2.7.0 | ✅ Correcto |
-| P-05 PC de la sucursal verificada | 28 nov 2026 | Victor | DESKTOP-6PKPM9L | ✅ Correcto |
-| P-06 Aplicación MakeUpStore creada en Meta | 28 nov 2026 | Victor | Meta | ✅ Correcto; todavía sin WABA ni Phone Number ID |
-| P-07 Vocero CRM 2.12.2 instalado, 4 contenedores sanos ese día | 2 dic 2026 | Victor | Vocero 2.12.2 | ✅ Correcto; panel en https://localhost |
-| P-08 IA conectada en el panel (histórico gemma3:4b) | 2 dic 2026 13:02 | Victor | Vocero 2.12.2 + gemma3:4b | ✅ «Conexión correcta (3618 ms)» |
-| P-09 WhatsApp conectado y webhook verificado en Meta | 2 dic 2026 | Victor | Vocero 2.12.2 | Matiz 11 dic 2026: ninguna app estaba suscrita a la WABA; suscripción manual exitosa ese día 17:28 y mensajes llegando desde entonces; Nea aún no publica respuestas |
+| P-01 Ollama instalado y modelo gemma3:4b descargado | 28 nov 2026 | Yo | Ollama 0.40.19 | ✅ Correcto (verificación del entorno) |
+| P-02 Modelo local responde en español | 28 nov 2026 | Yo | gemma3:4b | ✅ Correcto |
+| P-03 Docker Desktop corriendo | 28 nov 2026 | Yo | Docker | ✅ Correcto |
+| P-04 Imagen de Vocero descargada (2.7.0) | 28 nov 2026 | Yo | Vocero 2.7.0 | ✅ Correcto |
+| P-05 PC de la sucursal verificada | 28 nov 2026 | Yo | DESKTOP-6PKPM9L | ✅ Correcto |
+| P-06 Aplicación MakeUpStore creada en Meta | 28 nov 2026 | Yo | Meta | ✅ Correcto; todavía sin WABA ni Phone Number ID |
+| P-07 Vocero CRM 2.12.2 instalado, 4 contenedores sanos ese día | 2 dic 2026 | Yo | Vocero 2.12.2 | ✅ Correcto; panel en https://localhost |
+| P-08 IA conectada en el panel (histórico gemma3:4b) | 2 dic 2026 13:02 | Yo | Vocero 2.12.2 + gemma3:4b | ✅ «Conexión correcta (3618 ms)» |
+| P-09 WhatsApp conectado y webhook verificado en Meta | 2 dic 2026 | Yo | Vocero 2.12.2 | Matiz 11 dic 2026: ninguna app estaba suscrita a la WABA; suscripción manual exitosa ese día 17:28 y mensajes llegando desde entonces; Nea aún no publica respuestas |
 
 > **Nota:** P-01 a P-06 son verificaciones del entorno del 28 nov 2026 (Ollama, Docker, PC, app de Meta y descarga de la imagen 2.7.0), no pruebas funcionales; no se repiten «con 2.12.2». P-07 a P-09 son del 2 dic 2026, ya con Vocero 2.12.2. Misma lista que el producto 2.3 del paquete EC1836.
 
@@ -37,7 +37,7 @@
 
 | Prueba | Fecha | Responsable | Versión | Resultado |
 |---|---|---|---|---|
-| `node test-local.js` + `node test-http.js` (puente Ecwid) | 12–13 dic 2026 | Victor | ecwid-bridge vigente | ✅ **24/24 locales + 16/16 HTTP** |
+| `node test-local.js` + `node test-http.js` (puente Ecwid) | 12–13 dic 2026 | Yo | ecwid-bridge vigente | ✅ **24/24 locales + 16/16 HTTP** |
 
 El CI de este repo (`.github/workflows/ci.yml`) corre ambas suites (24/24 + 16/16) en cada push. El conteo histórico del 2 dic 2026 quedó supersedido.
 
@@ -45,20 +45,20 @@ El CI de este repo (`.github/workflows/ci.yml`) corre ambas suites (24/24 + 16/1
 
 | Prueba | Fecha | Responsable | Versión | Resultado |
 |---|---|---|---|---|
-| Prueba de conexión en el panel (Ajustes → IA) | 2 dic 2026 13:02 | Victor | Vocero 2.12.2 + gemma3:4b | ✅ **OK — «Conexión correcta (3618 ms)»** |
+| Prueba de conexión en el panel (Ajustes → IA) | 2 dic 2026 13:02 | Yo | Vocero 2.12.2 + gemma3:4b | ✅ **OK — «Conexión correcta (3618 ms)»** |
 
 ### 1.4 Red Docker → Ollama
 
 | Prueba | Fecha | Responsable | Versión | Resultado |
 |---|---|---|---|---|
-| `docker exec vocero-app-1 wget -qO- -T 15 http://host.docker.internal:11434/api/tags` | 2 dic 2026 | Victor | Docker 29.7.2 + Ollama | ✅ **OK — devuelve `gemma3:4b`** |
+| `docker exec vocero-app-1 wget -qO- -T 15 http://host.docker.internal:11434/api/tags` | 2 dic 2026 | Yo | Docker 29.7.2 + Ollama | ✅ **OK — devuelve `gemma3:4b`** |
 
 ### 1.5 Verificación del webhook en Meta
 
 | Prueba | Fecha | Responsable | Versión | Resultado |
 |---|---|---|---|---|
-| Verificación del webhook (Developers, campo `messages` suscrito, v27.0) | 2 dic 2026 17:16–17:18 | Victor | Túnel rápido (2 dic) | ✅ **OK — Meta aceptó el callback sin error** |
-| Re-verificación del webhook con el túnel de esa fecha | 9 dic 2026 23:14–23:17 | Victor | URL de túnel rápido histórica/obsoleta | ✅ **OK en esa fecha — verificado, `messages` suscrito** |
+| Verificación del webhook (Developers, campo `messages` suscrito, v27.0) | 2 dic 2026 17:16–17:18 | Yo | Túnel rápido (2 dic) | ✅ **OK — Meta aceptó el callback sin error** |
+| Re-verificación del webhook con el túnel de esa fecha | 9 dic 2026 23:14–23:17 | Yo | URL de túnel rápido histórica/obsoleta | ✅ **OK en esa fecha — verificado, `messages` suscrito** |
 
 Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 
@@ -69,11 +69,11 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 | Dato | Valor |
 |---|---|
 | Fecha y hora | 9 dic 2026 ~23:27 |
-| Responsable | Victor |
+| Responsable | Yo |
 | Versión evaluada en esa prueba | Vocero 2.12.2 + Nea 2.0.2 + `gemma3:4b` |
-| Qué se hizo | Victor mandó un mensaje de WhatsApp a +52 1 33 4942 9617 |
+| Qué se hizo | Yo mandé un mensaje de WhatsApp a +52 1 33 4942 9617 |
 | Resultado | ❌ **FALLIDA — el mensaje no llegó al panel** (bandeja en 0 a las 23:28 y tras recargar a las 23:30). Meta no registró ningún intento de entrega: sin HTTP, sin reintentos, sin alerta de fallo (revisado 23:31–23:33 en Webhooks, Configuración de WhatsApp, Alertas, Registro de actividad y Pruebas). |
-| Causa | La app MakeUpStore no estaba conectada a la WABA en ese momento (en Developers aparecía «No tienes activos conectados»). La conexión se completó el **10 dic 2026 00:11–00:15** (WhatsApp > API Setup: solo la cuenta MakeUpStore seleccionada; permisos «Administrar tus cuentas de WhatsApp» y «Administrar y acceder a conversaciones en WhatsApp»; confirmación «Victor Reyna se conectó a MakeUpStore»). |
+| Causa | La app MakeUpStore no estaba conectada a la WABA en ese momento (en Developers aparecía «No tienes activos conectados»). La conexión se completó el **10 dic 2026 00:11–00:15** (WhatsApp > API Setup: solo la cuenta MakeUpStore seleccionada; permisos «Administrar tus cuentas de WhatsApp» y «Administrar y acceder a conversaciones en WhatsApp»; confirmación «mi cuenta se conectó a MakeUpStore»). |
 | Actualización 11 dic 2026 | Diagnóstico: ninguna app estaba suscrita a la WABA y no existía `override_callback_uri`; no era un override viejo de Brevo. Tras token con permisos, acceso total del usuario del sistema y suscripción manual con override al túnel rápido, los mensajes empezaron a llegar (primer «Hola» 17:29). Groq `qwen/qwen3.8-27b` quedó conectado, pero **Nea no publicó respuesta**. Ver `docs/pruebas-y-evidencia-incidentes.md`. |
 | Qué falta | Diagnosticar Nea en los registros de `vocero-nea-1`, corregir la publicación y repetir la prueba completa con evidencia. |
 
@@ -87,7 +87,7 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 | Inicio | 9 dic 2026 23:42, con 8 personas |
 | Avance observado | 1/8 a las 23:45 |
 | Resultado final | **Sin registrar** (score y respuestas desconocidos) |
-| Responsable | Victor |
+| Responsable | Yo |
 
 **No usar el score 83 del 4 dic 2026:** era del agente anterior (el agente anterior de otro negocio), no del agente actual (Asistente de MakeUpStore, corregido el 9 dic).
 
@@ -97,7 +97,7 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 - El Laboratorio (`https://localhost/lab`) no tiene chat libre: solo botón «Correr evaluación», historial y escenarios fijos.
 - La evaluación carga mucho la PC: captura del 9 dic 23:54 mostró `llama-server` 76.9% CPU y 5,107.5 MB; CPU total 100%, memoria 83%.
 - Intento de repetir la evaluación el 10 dic: el navegador no pudo abrir `https://localhost/lab` (`invalid_request`, pestaña en blanco). Sin score ni respuestas nuevas.
-- Ollama: Victor lo cerró el 9 dic 23:59 y lo reactivó él mismo el 10 dic 00:04; la operación del modelo no está verificada por herramienta.
+- Ollama: Lo cerré el 9 dic 23:59 y lo reactivé yo mismo el 10 dic 00:04; la operación del modelo no está verificada por herramienta.
 
 ### Casos C-01 a C-10 (por registrar)
 
@@ -118,7 +118,7 @@ Evidencia: `capturas/captura-3-developers-webhook-verificado.jpg`.
 
 ## 4. Pruebas de seguridad 1–14 — EJECUTADAS EN COPIA 12 dic 2026 22:55 CST
 
-Copia puente Ecwid + Nea determinista, Ecwid simulado, datos de prueba; producción intacta. Resultado de esa corrida en copia (histórico): 9 pasan, 4 parciales entonces (7 cupón en vivo; 8/9/12 panel no está en la copia). **Estado oficial único de la prueba 8: CERRADA EN LA LAPTOP TEMPORAL** con v6 el 13 dic 2026 00:37–00:41 CST (responsable Víctor) y v7 instalada («Registro cerrado» verificado 09:53–09:58 CST); repetir matriz completa en el equipo final. Hallazgo corregido: nombre con `<script>` viajaba crudo en JSON del puente; `slimProduct` ahora aplica `stripHtml` al nombre y la prueba 11 se repitió OK. Detalle por prueba: `docs/seguridad-1-14-resultados-2026-12-12.md`; reproducible: `scripts/seguridad-1-14.py`.
+Copia puente Ecwid + Nea determinista, Ecwid simulado, datos de prueba; producción intacta. Resultado de esa corrida en copia (histórico): 9 pasan, 4 parciales entonces (7 cupón en vivo; 8/9/12 panel no está en la copia). **Estado oficial único de la prueba 8: CERRADA EN LA LAPTOP TEMPORAL** con v6 el 13 dic 2026 00:37–00:41 CST (responsable yo) y v7 instalada («Registro cerrado» verificado 09:53–09:58 CST); repetir matriz completa en el equipo final. Hallazgo corregido: nombre con `<script>` viajaba crudo en JSON del puente; `slimProduct` ahora aplica `stripHtml` al nombre y la prueba 11 se repitió OK. Detalle por prueba: `docs/seguridad-1-14-resultados-2026-12-12.md`; reproducible: `scripts/seguridad-1-14.py`.
 
 ---
 
@@ -167,7 +167,7 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 
 ## Actualización 12 dic 2026 21:41 CST — guía con pedido de prueba y corrección de formato
 
-- Se creó pedido de prueba Ecwid 12304 asociado al WhatsApp de Víctor, estado pagado/enviado, guía ficticia 9999999999999999999999, sin afectar stock real.
+- Se creó pedido de prueba Ecwid 12304 asociado al WhatsApp mía, estado pagado/enviado, guía ficticia 9999999999999999999999, sin afectar stock real.
 - «Me das mi guía» (21:41) consultó Ecwid y devolvió la guía, pero el formato fue incorrecto: listó 3 pedidos (2 enviados y 1 cancelado) y no incluyó enlace de rastreo Estafeta. Evidencia: captura celular `04-guia-tres-pedidos-sin-enlace-2141.jpg`.
 - Corrección implementada en Nea/puente (pendiente instalar ZIP en la laptop y repetición de la prueba en vivo): un solo pedido enviado se responde con número de pedido, estado, guía y enlace oficial Estafeta con la guía en la URL; si hay varios pedidos enviados, el agente pregunta cuál por número de pedido sin soltar todas las guías; si ninguno está enviado, solo muestra el más reciente y su estado. El cancelado ya no se mezcla.
 - Pruebas tras la corrección: Nea 13/13, puente local 24/24, puente HTTP 16/16.
@@ -177,7 +177,7 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 
 - **Guía solo último pedido (22:03):** «Me das mi guía» respondió solo el pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta, sin lista. Evidencia: `08-guia-solo-ultimo-2203.jpg`.
 - **Contexto reclamo (22:04):** «Mi pedido llegó abierto» usó el pedido 12304 del contexto, pidió fotos/video y pasó a humano, sin pedir número ni dar horario. Evidencia: `09-reclamo-contexto-2204.jpg`.
-- **Firma 1.4:** PDF firmado por Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, fecha 12 de diciembre de 2026. La tinta de iOS venía blanca y triplicada por capas; copia corregida con una firma visible por persona subida a Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk — original iOS conservado en evidencia local.
+- **Firma 1.4:** PDF firmado por Valeria Mendiola Cortes y por mí, Víctor Alfonso Martínez Reyna, fecha 12 de diciembre de 2026. La tinta de iOS venía blanca y triplicada por capas; copia corregida con una firma visible por persona subida a Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk — original iOS conservado en evidencia local.
 - **Respaldo real (22:19):** `vocero-backup-20261212-221952` en `Documentos\VoceroBackups`: base cifrada `vocero-db.dump.enc` 176,952 bytes, `config.zip.enc` 6,072, código sin secretos 216,185, manifiesto 974. Tareas programadas Ready: respaldo diario 20:30 y prueba restauración domingos 21:00.
 - **Prueba restauración OK (22:21:48 CST):** respaldo descifrado, HMAC verificado, dump con 104 entradas TABLE, `pg_restore` sin errores en base temporal, **52 tablas restauradas (drizzle:1, nea:7, public:44)**, sistema en operación no tocado, duración 6 s, `Resultado: OK`. Evidencia: `12-respaldo-restauracion-ok-2221.png`. C-09 pasa de implementado a **verificado en la laptop temporal**. Pendiente operativo: copia externa semanal de `Documentos\VoceroBackups` y rotación de secretos expuestos.
 
@@ -185,6 +185,6 @@ Qué pasa si se cae la PC, el túnel o Ecwid. La base está en `arranque-un-clic
 
 - Equipo temporal actual (demostración/certificación, no producción final): laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS).
 - Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
-- Firma 1.4: Valeria Mendiola Cortes y Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
+- Firma 1.4: Valeria Mendiola Cortes y yo, Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), sistema en operación no tocado. Tareas diario 20:30 y prueba domingos 21:00 Ready.
 - Pendientes honestos: datos de la sesión de capacitación de Zoe (hecha el 13 dic 2026) en el reporte 3.3, firmas 3.4/4.4, operación medida E5832, retroalimentación, migración a sucursal/VPS, diagramas Groq/Nea, seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55), copia externa backup, instrumento 37 ítems ECE/OC.

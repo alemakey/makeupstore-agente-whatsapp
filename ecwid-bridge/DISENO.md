@@ -2,7 +2,7 @@
 > **Actualización 19 de diciembre de 2026 — estado vigente en sucursal:** migración hecha el 18 dic; el 19 dic token secreto Ecwid correcto (valor no registrado), 358 productos, WhatsApp contestó bien, media escribible con 0 archivos viejos, arranque automático + respaldo 20:30, respaldo/restauración OK y followup activo (un empujón a las 4 h, ventana 24 h). Capacitación y rotación del token siguen pendientes. Las notas de migración pendiente/laptop temporal de abajo son histórico fechado. Detalle: `../docs/estado-sucursal-2026-12-19.md`.
 
 
-> **Actualización 13 de diciembre de 2026 (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
+> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
 > **Equipo temporal actual (demostración/certificación, 12–13 dic 2026):** laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, puente Ecwid desplegado. Sucursal `C:\Windows\System32\vocero` 2.12.2 = instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS, migración pendiente). Lo histórico abajo se conserva fechado.
 
 # Puente Ecwid en vivo para el agente de MakeUpStore — Diseño
@@ -101,7 +101,7 @@ ahora con una herramienta real detrás.
 ## Seguridad
 
 - **El token nunca va en el código ni en documentos.** Solo vive en el archivo
-  `ecwid-bridge/.env` en la PC del negocio, que solo tiene Victor. El servicio no arranca
+  `ecwid-bridge/.env` en la PC del negocio, que solo tengo yo. El servicio no arranca
   sin token y lo avisa en claro.
 - **Permisos mínimos:** el token es de **solo lectura** (`read_catalog`, `read_customers`,
   `read_orders`, `read_discount_coupons`, `read_store_profile`). Aunque alguien entrara al
@@ -149,7 +149,7 @@ ahora con una herramienta real detrás.
 conector-ecwid/
 ├── DISENO.md                                  (este archivo)
 ├── README.md                                  (despliegue paso a paso en la PC)
-├── como-generar-token-ecwid-solo-lectura.md   (instrucciones para Victor)
+├── como-generar-token-ecwid-solo-lectura.md   (mis instrucciones)
 └── ecwid-bridge/
     ├── server.js                              (el puente)
     ├── lib.js                                 (funciones puras + pruebas)

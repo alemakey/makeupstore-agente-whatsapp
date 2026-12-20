@@ -79,9 +79,9 @@ empaquetado para la laptop temporal. **Histórico 23:53:** no aplicado entonces;
   sesiones revocadas y cambio forzado al primer ingreso.
 - Verificado en vivo: selector 5 roles; cambio de rol persistente;
   **Miembro sin Ajustes — acceso directo redirige a Bandeja**;
-  **restablecer y quitar acceso confirmados**; Víctor restableció
+  **restablecer y quitar acceso confirmados**; Yo restablecí
   y cambió la contraseña (00:39 CST).
-- Prueba 8 (roles): **estado oficial único: CERRADA EN LA LAPTOP TEMPORAL** (v6, 13 dic 2026 00:37–00:41 CST, responsable Víctor); repetir matriz completa Supervisor/Mantenimiento/Consulta y en el equipo final (sucursal/VPS).
+- Prueba 8 (roles): **estado oficial único: CERRADA EN LA LAPTOP TEMPORAL** (v6, 13 dic 2026 00:37–00:41 CST, responsable yo); repetir matriz completa Supervisor/Mantenimiento/Consulta y en el equipo final (sucursal/VPS).
 - Evidencia roles v6: [25-roles-v6-verificados-0039.md](https://docs.google.com/document/d/11su2qjfPfkeUuzkizzs693Gfx73MtvcG/edit?usp=drivesdk) +
   [ZIP v6 en Drive](https://drive.google.com/file/d/1CHj6Tc7dBNqZiSyP4fCYzTbEJxqBLA2Q/view?usp=drivesdk); ver también
   [informe de pruebas](informe-pruebas.md) e
@@ -95,13 +95,13 @@ Parche acumulativo `roles-vocero-laptop-2026-12-12-v7.zip` (89 KB,
 SHA-256 `b241c301a6dcead9a60cda1552b193a30d2198d39ad4991327ddb6c4ea365b73`,
 incluye roles v6 verificados) preparado y probado en clon:
 typecheck limpio, vitest 94/94 (seguridad-v7 8/8, registration 4/4).
-**Víctor lo instaló el 13 dic 2026; «Registro cerrado» verificado en vivo 09:53–09:58 CST en `vocero.makeupstoremx.com/register` y Nea en línea.** Contenido: `/register` muestra
+**Yo lo instalé el 13 dic 2026; «Registro cerrado» verificado en vivo 09:53–09:58 CST en `vocero.makeupstoremx.com/register` y Nea en línea.** Contenido: `/register` muestra
 «Registro cerrado» con organización creada (nadie se registra solo;
 cuentas solo por Propietario en Equipo; API 403; instancia vacía sí
 crea la cuenta inicial) y subidas seguras (logo SVG sin
 script/`on*`/`javascript:`/`foreignObject`, tope 256 KB; CSV
 contactos con fórmulas neutralizadas y máximo 5 MB; adjuntos por
-magic bytes, máximo 100 MB). «Registro cerrado» ya verificado en vivo; los rechazos de subidas maliciosas (12) quedan probados en clon (94/94) y pendientes de repetición en vivo en el equipo final. Rotación de secretos: Víctor decidió dejarla así
+magic bytes, máximo 100 MB). «Registro cerrado» ya verificado en vivo; los rechazos de subidas maliciosas (12) quedan probados en clon (94/94) y pendientes de repetición en vivo en el equipo final. Rotación de secretos: Yo decidí dejarla así
 el 13 dic; queda como decisión registrada, no corrección aplicada.
 Evidencia: [26-seguridad-v7-lista-no-instalada-0110.md](https://docs.google.com/document/d/1MXTN8EOqpff60cjyws6siFP3mQ8RGb5X/edit?usp=drivesdk)
 + [ZIP v7 en Drive](https://drive.google.com/file/d/1x6qEtfN-f8P4y8XF7fy5JKBG7Luthm9g/view?usp=drivesdk).

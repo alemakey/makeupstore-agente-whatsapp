@@ -28,11 +28,11 @@
 ## Túnel con nombre (aplazado)
 
 - Dirección fija `https://vocero.<dominio-nuevo>` requeriría comprar un dominio nuevo y barato en Cloudflare Registrar (cuenta de Valeria, ~$10.46 USD/año un .com). **makeupstoremx.com NO se toca.**
-- **Aplazado por Victor:** la Fase 2 (VPS con URL fija, después del demo del 10 dic) sustituye el túnel con nombre. Procedimiento completo en `arranque-un-clic/tunel-con-nombre.md` por si hace falta.
+- **Aplazado por mí:** la Fase 2 (VPS con URL fija, después del demo del 10 dic) sustituye el túnel con nombre. Procedimiento completo en `arranque-un-clic/tunel-con-nombre.md` por si hace falta.
 
 ## Historial (9–10 dic 2026)
 
 - 9 dic 23:14–23:17: webhook re-verificado en Meta con el túnel nuevo.
 - 9 dic ~23:27: prueba real de WhatsApp FALLIDA (el mensaje no llegó; ver `docs/informe-pruebas.md`, §2). Causa: la app no estaba conectada a la WABA.
 - 10 dic 00:11–00:15: app MakeUpStore conectada a la WABA en Developers (API Setup). El webhook no se tocó.
-- 10 dic: estado de la PC y del túnel sin verificar (Victor ya no estaba en la sucursal). Antes del demo hay que verificar que la PC está prendida, Docker y Ollama arriba, y el túnel arriba con esta URL (o levantar uno nuevo y actualizar el webhook).
+- 10 dic: estado de la PC y del túnel sin verificar (yo ya no estaba en la sucursal). Antes del demo hay que verificar que la PC está prendida, Docker y Ollama arriba, y el túnel arriba con esta URL (o levantar uno nuevo y actualizar el webhook).

@@ -37,7 +37,7 @@ En los documentos leídos no se encontraron valores de tokens/contraseñas escri
 
 ## Git
 
-Repo con muchas modificaciones y archivos nuevos previos sin commitear; esta auditoría no hizo commit ni push y no debe mezclarse con ese trabajo sin revisión de Víctor.
+Repo con muchas modificaciones y archivos nuevos previos sin commitear; esta auditoría no hizo commit ni push y no debe mezclarse con ese trabajo sin revisión mía.
 
 ## Addendum 20 de diciembre de 2026
 

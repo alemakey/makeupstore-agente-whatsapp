@@ -15,7 +15,7 @@
 
 **Una condición:** alguien tiene que **iniciar sesión en Windows**. Si la PC se queda en la pantalla de inicio de sesión sin que nadie entre, Docker y Vocero no arrancan (el túnel sí). Por eso, al prender la PC, hay que iniciar sesión y esperar 2–3 minutos.
 
-> Si Victor quiere que ni siquiera haya que iniciar sesión, se puede activar el inicio de sesión automático de Windows. Eso lo decide él; no se configura en esta guía.
+> Si yo quiero que ni siquiera haya que iniciar sesión, se puede activar el inicio de sesión automático de Windows. Eso lo decido yo; no se configura en esta guía.
 
 ## Si se va la luz o se reinicia a mitad del día
 
@@ -31,7 +31,7 @@
 1. **¿Está abierto Docker Desktop?** Busca el icono de la ballena en la bandeja del sistema (junto al reloj, abajo a la derecha). Si no está, ábrelo desde el menú Inicio y espera 2 minutos.
 2. **Haz doble clic en Abrir MakeUpStore** (icono del escritorio) y lee lo que dice la ventana.
 3. **Si sigue sin cargar, reinicia la PC** y repite desde el paso 1.
-4. **Si después del reinicio sigue igual, avisa a Victor.** No toquen nada más.
+4. **Si después del reinicio sigue igual, avísame.** No toquen nada más.
 
 ## Lo que el personal NO debe hacer nunca
 
@@ -44,4 +44,4 @@
 
 1. Revisa que el interruptor del agente esté prendido en el panel.
 2. Revisa que la PC tenga internet.
-3. Si todo eso está bien y sigue sin contestar, avisa a Victor: puede ser el túnel, el número o Nea. Nea responde desde el 12 dic 2026 (puente Ecwid desplegado en solo lectura); si no contesta, avisa a Victor.
+3. Si todo eso está bien y sigue sin contestar, avísame: puede ser el túnel, el número o Nea. Nea responde desde el 12 dic 2026 (puente Ecwid desplegado en solo lectura); si no contesta, avísame.

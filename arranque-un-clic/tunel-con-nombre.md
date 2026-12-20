@@ -5,7 +5,7 @@
 
 > **Histórico, no seguir:** el túnel fijo vigente es `vocero.makeupstoremx.com`, activo desde el 13 dic 2026 ~09:47 CST en la laptop temporal (conector `cloudflared` en contenedor Docker, ruta `https://host.docker.internal:443` Host/SNI `localhost` noTLSVerify, `APP_BASE_URL` al dominio fijo, `DOMAIN=localhost`, certificado público de Cloudflare en el borde, webhook registrado en Meta). No se compró dominio nuevo. Este runbook se conserva como registro de la propuesta anterior.
 
-**Para:** Victor · **PC:** la de la sucursal (DESKTOP-6PKPM9L) · **Tiempo:** ~30 minutos, una sola vez
+**Para mí:** Víctor Alfonso Martínez Reyna · **PC:** la de la sucursal (DESKTOP-6PKPM9L) · **Tiempo:** ~30 minutos, una sola vez
 **Resultado:** el agente queda en una dirección fija, por ejemplo `https://vocero.makeupstore.com`, que **nunca cambia**. El webhook de Meta se actualiza **una sola vez** y jamás se vuelve a tocar.
 
 ## La idea en una frase
@@ -14,7 +14,7 @@ En vez de usar el dominio de la tienda (`makeupstoremx.com`), se compra un **dom
 
 ## Antes de empezar
 
-- **El nombre del dominio lo elige Victor.** En esta guía se escribe como `<dominio-nuevo>` (por ejemplo, `vocero-makeupstore.com`). Sustitúyelo por el nombre elegido en todos los pasos.
+- **El nombre del dominio lo elijo yo.** En esta guía se escribe como `<dominio-nuevo>` (por ejemplo, `vocero-makeupstore.com`). Sustitúyelo por el nombre elegido en todos los pasos.
 - **Cuenta de Cloudflare:** la de Valeria (`[correo personal retirado]`), donde ya está la zona de `makeupstoremx.com`. La compra se hace desde esa cuenta.
 - **Costo:** un `.com` en Cloudflare Registrar cuesta ~**$10.46 USD al año** (precio de costo, el mismo cada año al renovar; la privacidad WHOIS es gratis). Se paga con tarjeta al comprar el dominio. No hay que comprar nada más.
 - **En la PC:** `cloudflared` ya está instalado (versión 2026.11.2). Todo se hace en PowerShell, en la misma ventana de Vocero (`C:\Windows\System32\vocero`).

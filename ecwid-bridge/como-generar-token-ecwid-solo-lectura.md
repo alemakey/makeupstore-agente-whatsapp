@@ -1,6 +1,6 @@
 # Cómo generar el token de Ecwid (solo lectura) para el agente
 
-**Para:** Victor · **Tienda:** MakeUpStore (Ecwid, ID 34042488) · **Tiempo:** ~10 minutos
+**Para mí:** Víctor Alfonso Martínez Reyna · **Tienda:** MakeUpStore (Ecwid, ID 34042488) · **Tiempo:** ~10 minutos
 **Lo que se genera:** un token secreto que solo permite LEER el catálogo, los clientes, los
 pedidos y los cupones. No permite modificar nada: ni stock, ni precios, ni pedidos.
 

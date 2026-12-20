@@ -21,7 +21,7 @@ histórico en cada documento.
   Puente Ecwid recreado y sano; salud del puente: Ecwid **ok**, **358
   productos en caché**. El 403 de catálogo del 18 dic quedó resuelto.
 - **Prueba real de WhatsApp 19 dic 2026:** Nea contestó bien al mensaje de
-  prueba (confirmado por Víctor: «ya contesto bien»), consultando Ecwid.
+  prueba (confirmado por mí: «ya contesto bien»), consultando Ecwid.
 - **Media 19 dic 2026:** volumen `/data/media` corregido a escribible, salud
   HTTP 200. Archivos viejos: **0** — los adjuntos no se copiaron en el paquete
   de migración; si se necesitan, copiarlos aparte desde la laptop.

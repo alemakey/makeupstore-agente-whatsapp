@@ -305,7 +305,7 @@ def respuesta_pedido_ecwid(resultado: dict[str, Any] | None) -> str | None:
     """Respuesta autoritativa de pedido: estado y guía salen del puente.
 
     Caso real 12 dic 2026 21:41: salieron 3 pedidos (2 enviados y 1
-    cancelado) sin enlace Estafeta. Corrección Víctor 21:54: guía solo del
+    cancelado) sin enlace Estafeta. Mi corrección 21:54: guía solo del
     pedido enviado MÁS RECIENTE, sin lista. Si el cliente quiere otro,
     pide su número de pedido; ninguno enviado -> solo el más reciente.
     """

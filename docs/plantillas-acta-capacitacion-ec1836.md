@@ -2,16 +2,16 @@
 
 > **Actualización 19 dic 2026:** equipo vigente PC de sucursal `C:\Vocero` desde el 18 dic, funcionando el 19 dic. Capacitación pendiente: Valeria Mendiola Cortes (administradora) y Patricia Morales (operadora), con fecha/hora/asistentes reales; Zoe capacitada el 13 dic. No firmar por nadie. Detalle: `estado-sucursal-2026-12-19.md`.
 
-> **Actualización 13 de diciembre de 2026 (Víctor): la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
+> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Zoe fue capacitada el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
 
-Datos reales conocidos al 13 dic 2026. Zoe fue capacitada el 13 dic 2026 por Víctor; los campos de datos de sesión, acuses y firmas quedan en blanco hasta volcarlos/firmarlos. No firmar por nadie.
+Datos reales conocidos al 13 dic 2026. Zoe fue capacitada por mí el 13 dic 2026; los campos de datos de sesión, acuses y firmas quedan en blanco hasta volcarlos/firmarlos. No firmar por nadie.
 
 ## A. Plantilla acta final / entrega (E5831 P4)
 
 **Proyecto:** Agente de WhatsApp con IA para MakeUpStore México  
 **MiPyME:** MakeUpStore México, Calle 5 Norte 112 C, Col. Centro, Tehuacán, Puebla  
 **Responsable MiPyME:** Valeria Mendiola Cortes  
-**Consultor:** Víctor Alfonso Martínez Reyna  
+**Consultor:** Yo, Víctor Alfonso Martínez Reyna  
 **Equipo temporal actual (demostración/certificación, no producción final):** laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada, número +52 1 33 4942 9617. Producción final: sucursal o VPS (migración pendiente)  
 **Instalación vieja de sucursal (2.12.2, no vigente; vigente 2.14.1):** sucursal `C:\Windows\System32\vocero`, Vocero 2.12.2  
 **Fecha acta:** ____________________  
@@ -27,7 +27,7 @@ Datos reales conocidos al 13 dic 2026. Zoe fue capacitada el 13 dic 2026 por Ví
 | Puente Ecwid solo lectura | Desplegado en solo lectura, catálogo cargó |
 | Fork Nea Ecwid | Código en repo con atribución MIT/modificación; instalación ZIP pulidos y repetición de la prueba pendientes de confirmar |
 | Manuales usuario/instalación, matriz, índice evidencia, cierre documental | En repo/Drive según enlaces |
-| Capacitación equipo | Zoe capacitada el 13 dic 2026 por Víctor; faltan datos de sesión en 3.3 y firmas 3.4/4.4 |
+| Capacitación equipo | Zoe capacitada por mí el 13 dic 2026; faltan datos de sesión en 3.3 y firmas 3.4/4.4 |
 | Respaldo automatizado/restauración C-09 | Verificado 12 dic 22:21, 52 tablas; copia externa semanal pendiente |
 | Dominio fijo/certificado | Activo: `vocero.makeupstoremx.com` con certificado público de Cloudflare en el borde (`DOMAIN=localhost` es solo el origen interno); VPS/sucursal 24 h pendiente de migración |
 | Operación medida E5832 | Pendiente |
@@ -57,7 +57,7 @@ Se entregan accesos/documentación por canal acordado, sin escribir contraseñas
 Responsable MiPyME: Valeria Mendiola Cortes  
 Firma: ______________________________  Fecha: ______________
 
-Consultor: Víctor Alfonso Martínez Reyna  
+Consultor: Yo, Víctor Alfonso Martínez Reyna  
 Firma: ______________________________  Fecha: ______________
 
 Observaciones / pendientes aceptados:  
@@ -67,7 +67,7 @@ ____________________________________________________________________
 ## B. Plantilla reporte capacitación (E5831 P3 y desempeño)
 
 **Proyecto:** Agente de WhatsApp con IA para MakeUpStore México  
-**Capacitador:** Víctor Alfonso Martínez Reyna  
+**Capacitador:** Yo, Víctor Alfonso Martínez Reyna  
 **Fecha:** ____________________  **Hora inicio:** __________  **Hora fin:** __________  **Duración:** __________  
 **Lugar/medio:** ____________________  
 **Materiales entregados:** manual usuario ☐  manual instalación ☐  láminas ☐  matriz/pendientes ☐  otro: ____________
