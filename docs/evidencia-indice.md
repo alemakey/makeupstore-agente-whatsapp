@@ -2,7 +2,7 @@
 
 > **Actualización 20 de diciembre de 2026 — estado vigente:** arranque automático falló en la primera mañana real (ruta equivocada de Docker Desktop), se corrigió (v1 probada tras reinicio ~14:30 CST; v2 con espera real del motor y bitácora `inicio-vocero.log`). Reglas de pedidos WhatsApp de Maki guardadas y verificadas en Vocero: mínimo **$500 MXN**, sin anticipo, Maki elabora → humano verifica existencia → Maki cierra y manda datos de pago solo con pedido confirmado; local Tehuacán/región a sucursal, foráneo a makeupstoremx.com o foto/cantidad con confirmación humana. Servicio de **rastreo Ecwid/Estafeta instalado en sucursal**: línea base **12 pedidos** sin avisar viejos, prueba **DRY-RUN con pedido 12312 pagado** detectada en log (sin envío; no hay conversación con esa clienta en el número del agente), activado **`notify=true`** ~15:15 CST solo para cambios nuevos. Rastreo periódico Estafeta/FedEx aún sin credenciales: hoy guía + enlace oficial al enviarse. Plantilla **`aviso_pedido_makeupstore`** (utilidad, es-MX) creada en Vocero y **en revisión Meta**. Plantillas/límites/costos/tokens documentados en `plantillas-whatsapp-limites-2026-12-20.md`. Difusión: número Vocero 33 4942 9617 agregado a publicaciones; reel caja registradora $169 MXN publicado en fan page y compartido en 5 grupos (2 publicados, 3 en aprobación); imagen del nuevo WhatsApp enviada por Gmail a Valeria Mendiola Cortes. **Pendiente:** aprobación/conexión de plantilla, credenciales Estafeta/FedEx, prueba WhatsApp real de cambio de estatus, capacitación Valeria/Patricia, rotación de secretos expuestos en captura el 18 y 20 dic (valores no registrados), copia externa del respaldo, C-01 a C-10 y medición. Detalle: `estado-sucursal-2026-12-20.md`.
 
-> **Actualización 19 de diciembre de 2026 — estado vigente en sucursal (supersede notas de migración pendiente/laptop temporal del 13 dic):** migración a la PC de sucursal realizada el **18 dic 2026** (instalación limpia en `C:\Vocero`, 52 tablas, túnel `vocero.makeupstoremx.com` cortado a sucursal, registro Meta del número del agente hecho). El **19 dic 2026** se pegó el **«Token secreto» correcto** de la aplicación Ecwid «Vocero MakeUpStore» por portapapeles local (valor no registrado en documentación ni chat); puente Ecwid sano con **358 productos en caché** y Ecwid en estado ok. Prueba real de WhatsApp ese día: **Nea contestó bien** (confirmado por mí). Media: volumen **escribible**, salud HTTP 200, **0 archivos viejos** (no se copiaron en la migración). Arranque automático al iniciar sesión y respaldo diario **20:30** configurados; respaldo nuevo de sucursal creado el 19 dic con **prueba de restauración OK**. Seguimiento (followup) de Nea **activo y verificado en log** («despacho + seguimiento + envíos pendientes corriendo»): **un solo empujón suave a las 4 horas** si el cliente no contesta, solo dentro de la ventana de 24 h, sin insistir más. **Pendiente, no realizado:** capacitación con Valeria Mendiola Cortes (administradora) y Patricia Morales (operadora) con fecha/hora/asistentes reales; rotación del token Ecwid expuesto en captura el 18 dic y re-pegado por el mismo procedimiento; copia externa semanal del respaldo. Detalle: `estado-sucursal-2026-12-19.md`.
+> **Actualización 19 de diciembre de 2026 — estado vigente en sucursal (supersede notas de migración pendiente/laptop temporal del 13 dic):** migración a la PC de sucursal realizada el **18 dic 2026** (instalación limpia en `C:\Vocero`, 52 tablas, túnel `vocero.makeupstoremx.com` cortado a sucursal, registro Meta del número del agente hecho). El **19 dic 2026** se pegó el **«Token secreto» correcto** de la aplicación Ecwid «Vocero MakeUpStore» por portapapeles local (valor no registrado en documentación ni chat); puente Ecwid sano con **358 productos en caché** y Ecwid en estado ok. Prueba real de WhatsApp ese día: **Nea contestó bien** (confirmado por mí). Media: volumen **escribible**, salud HTTP 200, **0 archivos viejos** (no se copiaron en la migración). Arranque automático al iniciar sesión y respaldo diario **20:30** configurados; respaldo nuevo de sucursal creado el 19 dic con **prueba de restauración OK**. Seguimiento (followup) de Nea **activo y verificado en log** («despacho + seguimiento + envíos pendientes corriendo»): **un solo empujón suave a las 4 horas** si el cliente no contesta, solo dentro de la ventana de 24 h, sin insistir más. **Pendiente, no realizado:** capacitación con Valeria Mendiola Cortes (dueña y administradora) y Patricia Morales (encargada de sucursal; operadora en mi expediente EC1836) con fecha/hora/asistentes reales; rotación del token Ecwid expuesto en captura el 18 dic y re-pegado por el mismo procedimiento; copia externa semanal del respaldo. Detalle: `estado-sucursal-2026-12-19.md`.
 
 
 > **Estado 13 dic 2026, 13:31 CST: migración a sucursal EN CURSO.** Yo inicié en la laptop temporal la preparación del paquete con instalación limpia v5 (SHA-256 `88ff824c6767473cec5dcb7eed2f670aa1b4f4c876bff2b901890af3e18bc1a0`); respaldo fresco verificado con `pg_restore`: **52 tablas**. Sin USB: el paquete cifrado se guarda en `Documentos\VoceroMigracion` y se transferirá por Drive o red local. Al corte de esta nota estaba comprimiendo/cifrando; la laptop sigue atendiendo. No se afirma instalación en sucursal, corte de túnel ni registro en Meta hasta tener evidencia.
@@ -194,3 +194,35 @@ Token Ecwid expuesto en capturas del 12 dic (no en repo) y otro expuesto el 18 d
 - **No aplicado en producción** hasta instalar en laptop y pasar
   aceptación por rol. Detalle: `docs/roles-implementados-2026-12-12.md`;
   evidencia Drive `24-roles-implementados-2353.md` + ZIP paquete.
+
+## Hashes SHA-256 que registré el 21 de diciembre de 2026
+
+Yo registré estos hashes de mis archivos corregidos de Drive y de mi diagrama vigente para que la verificación sea comprobable archivo por archivo, en lugar de afirmar solo un conteo.
+
+| Archivo | SHA-256 |
+|---|---|
+| `00-2.4-Documentacion-tecnica.docx` | `1d81311675304457368de302f98f23c61e6b8630d950c19cded9d70af2dc1623` |
+| `01-2.3-Reporte-de-pruebas-tecnicas.docx` | `2cc9658d6179f93301626d37aefa77679fde6cfc93cfb48720efa258577158de` |
+| `02-2.2-Checklist-verificacion-de-la-solucion.docx` | `47e1627ed70f8453cc055590a9d9ba4624cb3895ab885769b1c9a7dd62aad155` |
+| `03-2.1-Entorno-de-desarrollo-configurado.docx` | `b898b1dc794ec356bb3e455cd2f1718ed72362f3c5c1eb82c3b001294e465a39` |
+| `04-13-seguridad-1-14-resultados-2255.md` | `99b5b12b4b018c173e8e75b3d5f5b9b7c73fbdb121abb516eeb9807e35d2cda7` |
+| `05-Nota-de-desviaciones-frente-a-1.4.docx` | `72fdce88df493b7b6c9bf157e8cc97a409808fcd508c2ede09c3cb26f0642a09` |
+| `06-1.4-Propuesta-autorizada.docx` | `122ed1eb42dcd155497b3ee8b4c02446edde301e0962eea9adb4ce8c556c2c8a` |
+| `07-1.3-Documento-de-propuesta.docx` | `69936d175e00e6a2e7844606dec3b4527a48559b4b6c3368f2d087dcd9e1ca5b` |
+| `08-1.2-Diagnostico-de-madurez-digital-y-herramientas-de-IA.docx` | `983d80ee093132c8f19a182712e0a7e8fa065bffc1f282f0c964c12b92ca2cfa` |
+| `09-1.1-Diagnostico-de-oportunidades-de-IA.docx` | `3d9508575b903962afdbe2f8f4e2b8634b9d3d16231e2e126d005a6438c057b8` |
+| `10-Manual-de-instalaci-n-y-mantenimiento-Vocero.docx` | `888cdd0f838d77cecfebb1b518406f6154dd90446892e6bf86a36a0da795c833` |
+| `11-3.2-Documentacion-tecnica-de-implementacion.docx` | `0a4e93ca73ee0c6726cbee7bb49d7578060cbcaadc5a94718a8c4d132c08cb6e` |
+| `12-3.1-Checklist-despliegue-en-produccion.docx` | `e37e95e13ea706ce14460d91387911df7e40c1f876de3ebb104ab71c642398a8` |
+| `13-MANUAL-ARRANQUE-DIARIO-VOCERO.md` | `32b30d188c6bf80a74e629a78e896fe6dc72ff53b87f529862739fe416d06f61` |
+| `14-MANUAL-ARRANQUE-DIARIO-VOCERO.docx` | `e8956e5bd3427267952128fc6d2164017c8d31c6ceec8c032895f101acdebc25` |
+| `15-Manual-de-usuario-Vocero.docx` | `5821701318ecacf5429fc85e41b69be37322a3f22849a8ac760a298eb76b11f3` |
+| `16-3.4-Acta-final.docx` | `875ef6aeedf641eecbb8ef485ebefb683e8fbe06e4b97e21196a0b28bad42e8d` |
+| `17-3.3-Laminas-capacitacion.pptx` | `51b62277b9bb691e51e3fe2aefe1b8aad08cdf7f551eabc34028da8d25c5fa6b` |
+| `18-3.3-Reporte-de-capacitacion.docx` | `44634eab8a0f335274bb21ffcb3bbc837905ccf485dee82754a569c2fac811f3` |
+| `19-4.4-Reporte-de-cierre-del-proyecto.docx` | `34821c43b433c2725e90e18954611762bd69ae3e3d1e4e881d7ea1c53c456b21` |
+| `20-4.3-Plan-de-optimizacion.docx` | `f5dedd19a92dd80eddda3c25896b991b6ec721f9da42c49b5046d0ebc20c811d` |
+| `21-4.2-Reporte-de-retroalimentacion.docx` | `1e77376784ef7d542f2eedca4f6ea36a87fd6d2b55eb60c35c431f3c9735ae09` |
+| `22-4.1-Reporte-de-rendimiento-tecnico.xlsx` | `0681dd297ca281b38ac64895d09a325e0c07d9c966d65d8097bf1585723a21e3` |
+| `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg` | `ec95d5ac0758b9cbb6067ffcb1df3527bf259939648a3eb51b09ee1a2e942a1f` |
+| `diagrama-arquitectura-maki-tecnico-2026-12-21.png (Drive)` | `c96dedc68487ddc3a5f17b94752ec61700f49a5832d714c8fe3b035988a92d74` |

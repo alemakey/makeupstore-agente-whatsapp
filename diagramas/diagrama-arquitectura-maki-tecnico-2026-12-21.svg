@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1280" height="860" fill="#ffffff"/>
+  <text x="640" y="48" text-anchor="middle" font-size="30" font-weight="bold" fill="#1a1a2e">Arquitectura de atención de MakeUpStore</text>
+  <text x="640" y="78" text-anchor="middle" font-size="16" fill="#555555">Maki, asistente virtual de MakeUpStore · Vocero 2.14.1 en la PC de sucursal · 21 de diciembre de 2026</text>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker>
+  </defs>
+  <!-- Cajas fila principal -->
+  <g font-size="17" fill="#1a1a2e">
+    <rect x="30" y="150" width="180" height="90" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+    <text x="120" y="188" text-anchor="middle" font-weight="bold">Cliente</text>
+    <text x="120" y="214" text-anchor="middle">WhatsApp</text>
+    <rect x="280" y="150" width="200" height="90" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+    <text x="380" y="188" text-anchor="middle" font-weight="bold">Meta</text>
+    <text x="380" y="214" text-anchor="middle">WhatsApp Cloud API</text>
+    <rect x="550" y="150" width="210" height="90" rx="10" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+    <text x="655" y="188" text-anchor="middle" font-weight="bold">Vocero 2.14.1</text>
+    <text x="655" y="214" text-anchor="middle">PC de sucursal</text>
+    <rect x="830" y="150" width="180" height="90" rx="10" fill="#fce4ec" stroke="#ad1457" stroke-width="2"/>
+    <text x="920" y="188" text-anchor="middle" font-weight="bold">Maki</text>
+    <text x="920" y="214" text-anchor="middle">agente de IA</text>
+    <rect x="1070" y="150" width="180" height="90" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+    <text x="1160" y="188" text-anchor="middle" font-weight="bold">Groq</text>
+    <text x="1160" y="214" text-anchor="middle">qwen/qwen3.8-27b</text>
+    <!-- Fila inferior -->
+    <rect x="280" y="360" width="200" height="90" rx="10" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+    <text x="380" y="398" text-anchor="middle" font-weight="bold">Equipo MakeUpStore</text>
+    <text x="380" y="424" text-anchor="middle">Valeria · Patricia · Alexis</text>
+    <rect x="550" y="360" width="210" height="90" rx="10" fill="#e8eaf6" stroke="#283593" stroke-width="2"/>
+    <text x="655" y="398" text-anchor="middle" font-weight="bold">PostgreSQL</text>
+    <text x="655" y="424" text-anchor="middle">conversaciones y estado</text>
+    <rect x="830" y="360" width="180" height="90" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+    <text x="920" y="398" text-anchor="middle" font-weight="bold">Ecwid</text>
+    <text x="920" y="424" text-anchor="middle">catálogo y pedidos</text>
+    <rect x="1070" y="360" width="180" height="90" rx="10" fill="#efebe9" stroke="#4e342e" stroke-width="2"/>
+    <text x="1160" y="398" text-anchor="middle" font-weight="bold">Estafeta</text>
+    <text x="1160" y="424" text-anchor="middle">guía y enlace oficial</text>
+  </g>
+  <!-- Flechas numeradas -->
+  <g stroke="#333333" stroke-width="2" fill="none">
+    <line x1="210" y1="195" x2="276" y2="195" marker-end="url(#flecha)"/>
+    <line x1="480" y1="195" x2="546" y2="195" marker-end="url(#flecha)"/>
+    <line x1="760" y1="195" x2="826" y2="195" marker-end="url(#flecha)"/>
+    <line x1="1010" y1="195" x2="1066" y2="195" marker-end="url(#flecha)"/>
+    <line x1="920" y1="240" x2="920" y2="356" marker-end="url(#flecha)"/>
+    <line x1="655" y1="240" x2="655" y2="356" marker-end="url(#flecha)"/>
+    <path d="M 600 240 L 600 300 L 380 300 L 380 356" marker-end="url(#flecha)"/>
+    <line x1="1010" y1="405" x2="1066" y2="405" stroke-dasharray="7,5" marker-end="url(#flecha)"/>
+  </g>
+  <g font-size="15" font-weight="bold" fill="#ffffff">
+    <circle cx="243" cy="180" r="12" fill="#333333"/><text x="243" y="186" text-anchor="middle">1</text>
+    <circle cx="513" cy="180" r="12" fill="#333333"/><text x="513" y="186" text-anchor="middle">2</text>
+    <circle cx="793" cy="180" r="12" fill="#333333"/><text x="793" y="186" text-anchor="middle">3</text>
+    <circle cx="1038" cy="180" r="12" fill="#333333"/><text x="1038" y="186" text-anchor="middle">4</text>
+    <circle cx="938" cy="300" r="12" fill="#333333"/><text x="938" y="306" text-anchor="middle">5</text>
+    <circle cx="673" cy="300" r="12" fill="#333333"/><text x="673" y="306" text-anchor="middle">6</text>
+    <circle cx="490" cy="285" r="12" fill="#333333"/><text x="490" y="291" text-anchor="middle">7</text>
+    <circle cx="1038" cy="390" r="12" fill="#333333"/><text x="1038" y="396" text-anchor="middle">8</text>
+  </g>
+  <text x="1160" y="478" text-anchor="middle" font-size="13" fill="#4e342e">Rastreo periódico pendiente</text>
+  <text x="1160" y="496" text-anchor="middle" font-size="13" fill="#4e342e">de credenciales</text>
+  <!-- Leyenda -->
+  <rect x="30" y="540" width="1220" height="290" rx="10" fill="#fafafa" stroke="#cccccc"/>
+  <text x="55" y="572" font-size="18" font-weight="bold" fill="#1a1a2e">Leyenda de pasos</text>
+  <g font-size="15.5" fill="#333333">
+    <text x="55" y="602">1. La clienta o el cliente escribe por WhatsApp al número del agente.</text>
+    <text x="55" y="630">2. Meta WhatsApp Cloud API entrega el mensaje a Vocero por el túnel fijo vocero.makeupstoremx.com.</text>
+    <text x="55" y="658">3. Vocero registra la conversación y pasa el turno a Maki.</text>
+    <text x="55" y="686">4. Maki conversa con el modelo de Groq en la nube, en español de México.</text>
+    <text x="55" y="714">5. Antes de responder datos comerciales, Maki consulta Ecwid: producto, precio, existencia y pedidos.</text>
+    <text x="55" y="742">6. Vocero guarda conversaciones y estado en PostgreSQL.</text>
+    <text x="55" y="770">7. Si Maki pausa o escala, avisa que se espera atención humana y pasa la conversación al equipo.</text>
+    <text x="55" y="798">8. Al enviarse un pedido se comparte la guía y el enlace oficial de Estafeta; el rastreo periódico está pendiente de credenciales.</text>
+  </g>
+</svg>

@@ -153,7 +153,7 @@ Límites honestos del rastreo hoy:
   throughput 80 msg/s; límite por pareja ~1/6 s; límite marketing por
   usuaria y calidad/pausa de plantillas.
 - Costos México documentados desde 1 oct 2026: marketing $0.7298 MXN,
-  utilidad/autenticación $0.1565 MXN, servicio $0.1565 MXN tras 1,000
+  utilidad/autenticación $0.1565 MXN, servicio $0.1565 MXN tras 1,000 (Meta, *Pricing on the WhatsApp Business Platform*, https://developers.facebook.com/docs/whatsapp/pricing, consultada el 21 de diciembre de 2026)
   gratis/mes/número, con ejemplos. IVA/CFDI no verificado.
 - Groq `qwen/qwen3.8-27b`: contexto 131,072, salida máx. 16,384; tabla
   pública base 10 RPM, 100 RPD, 8K TPM, 200K TPD, con advertencia de
@@ -253,8 +253,8 @@ Límites honestos del rastreo hoy:
 ## 10. Elemento 1, diagrama, PDF y Drive emparejados
 
 - Corregí el Elemento 1 en ec-builder en primera persona, con redacción profesional, acentos correctos y sin notas internas.
-- Registré como colaboradores a Valeria Mendiola Cortes, dueña; Patricia Morales, encargada de sucursal; y Alexis Mendiola Cortes, encargado de bodega y envíos.
+- Registré como colaboradores a Valeria Mendiola Cortes, dueña y administradora; Patricia Morales, encargada de sucursal (operadora en mi expediente EC1836); y Alexis Mendiola Cortes, encargado de bodega y envíos.
 - Cerré 1.1-B con la sesión del 23 de noviembre de 2026 a las 11:00 en la sucursal; 1.2-C con disposición alta al cambio; 1.3-D con el diagrama de arquitectura actualizado; y 1.3-G con costos de instalación y operación, tarifas de Meta para México y Groq según consumo de tokens.
 - El Elemento 1 quedó **20/20** y el avance interno total en **44/84**.
 - Inserté el diagrama Archify en 1.3-D, descargué el PDF completo del proyecto y subí el diagrama y el PDF como archivos nuevos a la carpeta de Drive «EC1836 - Entrega puntos 1 al 3 - MakeUpStore», sin borrar ni sustituir la propuesta firmada.
-- El diagrama vigente también quedó en este repositorio en `diagramas/diagrama-1.3-arquitectura-maki-2026-12-20.jpg`, con versiones SVG y HTML interactivo.
+- El diagrama del 20 de diciembre en `diagramas/diagrama-1.3-arquitectura-maki-2026-12-20.jpg` quedó histórico el 21 de diciembre de 2026; mi diagrama vigente es `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg`, solo «Maki», con PostgreSQL, flecha punteada a Estafeta y leyenda de pasos 1 a 8.

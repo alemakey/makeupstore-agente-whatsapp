@@ -1,9 +1,9 @@
 # Manual de Instalación y Mantenimiento — Agente de WhatsApp de MakeUpStore
 
-> **Actualización vigente mía del 20 de diciembre de 2026:** **Maki** es el nombre comercial de mi agente ante mis clientes; **Nea** es solo el nombre interno histórico del componente técnico. Maki no hace apartados. Mi seguimiento es un solo empujón suave a las 4 horas si la clienta o el cliente no contesta, solo dentro de la ventana de 24 horas, sin insistir más. Mis reglas de pedidos por WhatsApp del 20 de diciembre de 2026 son: pedido mínimo de **500 MXN**, **sin anticipo**; Maki elabora el pedido, una persona verifica la existencia y solo con el pedido confirmado Maki cierra y manda los datos de pago, nunca antes. A mi clientela local de Tehuacán y la región la derivo a la sucursal; a mi clientela no local la derivo a mi tienda en línea, makeupstoremx.com, o le pido foto de cada producto y cantidad para elaborar el pedido con confirmación humana de existencia. Mi rastreo de pedidos Ecwid/Estafeta está instalado para cambios nuevos y mi plantilla `aviso_pedido_makeupstore` sigue en revisión de Meta; no afirmo que la plantilla esté aprobada ni conectada. Cuando Maki pausa o escala a una persona, avisa a la clienta o al cliente que espera atención humana; no se queda en silencio.
+> **Actualización vigente mía del 20 de diciembre de 2026:** **Maki** es el nombre comercial de mi agente ante mis clientes; **Nea** es solo el nombre interno histórico del componente técnico y puede seguir apareciendo así en el panel interno. Maki no hace apartados. Mi seguimiento es un solo empujón suave a las 4 horas si la clienta o el cliente no contesta, solo dentro de la ventana de 24 horas, sin insistir más. Mis reglas de pedidos por WhatsApp del 20 de diciembre de 2026 son: pedido mínimo de **500 MXN**, **sin anticipo**; Maki elabora el pedido, una persona verifica la existencia y solo con el pedido confirmado Maki cierra y manda los datos de pago, nunca antes. A mi clientela local de Tehuacán y la región la derivo a la sucursal; a mi clientela no local la derivo a mi tienda en línea, makeupstoremx.com, o le pido foto de cada producto y cantidad para elaborar el pedido con confirmación humana de existencia. Mi rastreo de pedidos Ecwid/Estafeta está instalado para cambios nuevos y mi plantilla `aviso_pedido_makeupstore` sigue en revisión de Meta; no afirmo que la plantilla esté aprobada ni conectada. Cuando Maki pausa o escala a una persona, avisa a la clienta o al cliente que espera atención humana; no se queda en silencio.
 
 
-> **Actualización 19 de diciembre de 2026 — estado vigente en sucursal (supersede notas de migración pendiente/laptop temporal del 13 dic):** migración a la PC de sucursal realizada el **18 dic 2026** (instalación limpia en `C:\Vocero`, 52 tablas, túnel `vocero.makeupstoremx.com` cortado a sucursal, registro Meta del número del agente hecho). El **19 dic 2026** se pegó el **«Token secreto» correcto** de la aplicación Ecwid «Vocero MakeUpStore» por portapapeles local (valor no registrado en documentación ni chat); puente Ecwid sano con **358 productos en caché** y Ecwid en estado ok. Prueba real de WhatsApp ese día: **Nea contestó bien** (confirmado por mí). Media: volumen **escribible**, salud HTTP 200, **0 archivos viejos** (no se copiaron en la migración). Arranque automático al iniciar sesión y respaldo diario **20:30** configurados; respaldo nuevo de sucursal creado el 19 dic con **prueba de restauración OK**. Seguimiento (followup) de Nea **activo y verificado en log** («despacho + seguimiento + envíos pendientes corriendo»): **un solo empujón suave a las 4 horas** si el cliente no contesta, solo dentro de la ventana de 24 h, sin insistir más. **Pendiente, no realizado:** capacitación con Valeria Mendiola Cortes (administradora) y Patricia Morales (operadora) con fecha/hora/asistentes reales; rotación del token Ecwid expuesto en captura el 18 dic y re-pegado por el mismo procedimiento; copia externa semanal del respaldo. Detalle: `../estado-sucursal-2026-12-19.md`.
+> **Actualización 19 de diciembre de 2026 — estado vigente en sucursal (supersede notas de migración pendiente/laptop temporal del 13 dic):** migración a la PC de sucursal realizada el **18 dic 2026** (instalación limpia en `C:\Vocero`, 52 tablas, túnel `vocero.makeupstoremx.com` cortado a sucursal, registro Meta del número del agente hecho). El **19 dic 2026** se pegó el **«Token secreto» correcto** de la aplicación Ecwid «Vocero MakeUpStore» por portapapeles local (valor no registrado en documentación ni chat); puente Ecwid sano con **358 productos en caché** y Ecwid en estado ok. Prueba real de WhatsApp ese día: **Maki contestó bien** (confirmado por mí). Media: volumen **escribible**, salud HTTP 200, **0 archivos viejos** (no se copiaron en la migración). Arranque automático al iniciar sesión y respaldo diario **20:30** configurados; respaldo nuevo de sucursal creado el 19 dic con **prueba de restauración OK**. Seguimiento (followup) de Maki **activo y verificado en log** («despacho + seguimiento + envíos pendientes corriendo»): **un solo empujón suave a las 4 horas** si el cliente no contesta, solo dentro de la ventana de 24 h, sin insistir más. **Pendiente, no realizado:** capacitación con Valeria Mendiola Cortes (dueña y administradora) y Patricia Morales (encargada de sucursal; operadora en mi expediente EC1836) con fecha/hora/asistentes reales; rotación del token Ecwid expuesto en captura el 18 dic y re-pegado por el mismo procedimiento; copia externa semanal del respaldo. Detalle: `../estado-sucursal-2026-12-19.md`.
 
 
 **Para:** quien despliega, reinstala o mantiene el agente · **Versión del sistema:**
@@ -11,7 +11,7 @@ Vocero 2.14.1 · **Última actualización:** 13 de diciembre de 2026
 
 > **Estado vigente al 13 dic 2026:** el agente **ya contesta en WhatsApp real** en la
 > laptop HP temporal de demostración (`C:\vocero-pruebas`, Vocero 2.14.1 con
-> **v7 instalada**, Groq `qwen/qwen3.8-27b`, Nea y puente Ecwid desplegados),
+> **v7 instalada**, Groq `qwen/qwen3.8-27b`, Maki y puente Ecwid desplegados),
 > atendiendo el número +52 1 33 4942 9617 por el **túnel fijo
 > `vocero.makeupstoremx.com`, activo desde ~09:47 CST**: conector `cloudflared`
 > en contenedor Docker (no cerrar esa PowerShell; cada mañana se verifica con
@@ -19,7 +19,7 @@ Vocero 2.14.1 · **Última actualización:** 13 de diciembre de 2026
 > `https://host.docker.internal:443` con Host/SNI `localhost` y `noTLSVerify`,
 > `APP_BASE_URL=https://vocero.makeupstoremx.com` y `DOMAIN=localhost`
 > (certificado público de Cloudflare en el borde; `DOMAIN` con el dominio fijo
-> da 502 por ACME), webhook registrado en Meta y Nea en línea. **«Registro
+> da 502 por ACME), webhook registrado en Meta y Maki en línea. **«Registro
 > cerrado» (v7) verificado en vivo 09:53–09:58 CST**; cuentas de equipo solo
 > desde Ajustes → Equipo, con contraseña manual. La prueba 8 de roles quedó
 > cerrada con v6 en la laptop temporal y se repite en el equipo final. Zoe fue
@@ -44,7 +44,7 @@ La etapa histórica con Ollama y la 2.12.2 quedó supersedida; no se sigue.
 |---|---|---|
 | Docker Desktop | Corre los contenedores | Equipo donde corre el agente |
 | Vocero 2.14.1 | El CRM de WhatsApp con el agente | Contenedores Docker |
-| Nea | El agente de IA dentro de Vocero (fork con Ecwid obligatorio) | Contenedor Docker |
+| Maki | Mi agente de IA dentro de Vocero (componente técnico histórico: Nea; fork con Ecwid obligatorio) | Contenedor Docker |
 | Groq `qwen/qwen3.8-27b` | Proveedor de IA vigente («Otro compatible con OpenAI») | Servicio externo |
 | ecwid-bridge | Puente de solo lectura a Ecwid (productos, precios, stock, pedidos, guías) | Contenedor Docker, misma red |
 | cloudflared | El túnel para que Meta entregue los mensajes | Equipo del agente |
@@ -149,7 +149,7 @@ defecto: Ajustes y secretos son solo del Propietario, también por URL directa.
    claramente otro idioma; Ecwid obligatorio para producto, precio, stock, enlace,
    pedido y guía; no inventar datos; mayoreo desde 1 pieza en sucursal; pedido mínimo por WhatsApp de 500 MXN sin anticipo, con verificación humana de existencia antes de mandar datos de pago; sin apartados; Estafeta desde $279 hasta 15 kg, envíos lun–vie; garantía con video
    recibiendo/abriendo; reclamos pasan a una persona sin prometer reembolso.
-3. Encender el interruptor maestro del agente y verificar: agente encendido, Nea en
+3. Encender el interruptor maestro del agente y verificar: agente encendido, Maki en
    línea, despacho al agente activo.
 
 ---
@@ -164,7 +164,7 @@ tokens de Ecwid no se tocan.**
    `BRIDGE_API_KEY` (mínimo 16 caracteres; sin clave el puente no arranca) y `PORT`.
    Los valores se pegan directo en el archivo, nunca por chat ni captura.
 2. Levantar: `docker compose up -d --build ecwid-bridge`.
-3. Verificar salud y que Nea consulta **antes** del LLM: producto/precio/stock/enlace
+3. Verificar salud y que Maki consulta **antes** del LLM: producto/precio/stock/enlace
    solo de activos con existencia y enlace; guía solo del pedido enviado más
    reciente del teléfono de la conversación (nunca del modelo), con enlace de
    Estafeta; si el cliente da número de pedido, solo se entrega si el teléfono
@@ -208,7 +208,7 @@ Server Name/SNI `localhost`, Disable TLS verification activado. En `.env`:
 `APP_BASE_URL=https://vocero.makeupstoremx.com` y **`DOMAIN=localhost`**. El usuario final entra a `https://vocero.makeupstoremx.com` y el **certificado público TLS lo emite y gestiona Cloudflare en el borde**; el túnel va cifrado hasta `cloudflared`. `DOMAIN=localhost` es solo el nombre interno del origen (Caddy con certificado interno para `localhost`, salto interno con Host/SNI `localhost` y `noTLSVerify`), no el dominio ni el certificado que ve el usuario final (con
 el dominio fijo en `DOMAIN`, Caddy falla el certificado ACME detrás del túnel
 y el panel da 502; verificado el 13 dic). Panel:
-https://vocero.makeupstoremx.com/login. Webhook ya registrado en Meta, Nea en
+https://vocero.makeupstoremx.com/login. Webhook ya registrado en Meta, Maki en
 línea y respuesta de WhatsApp verificada. No cerrar esa PowerShell ni Docker.
 
 **Estado 13 dic 2026, 13:31 CST: migración a sucursal EN CURSO.** Yo inicié en la laptop temporal la preparación del paquete con instalación limpia v5 (SHA-256 `88ff824c6767473cec5dcb7eed2f670aa1b4f4c876bff2b901890af3e18bc1a0`); respaldo fresco verificado con `pg_restore`: **52 tablas**. Sin USB: el paquete cifrado se guarda en `Documentos\VoceroMigracion` y se transferirá por Drive o red local. Al corte de esta nota estaba comprimiendo/cifrando; la laptop sigue atendiendo. No se afirma instalación en sucursal, corte de túnel ni registro en Meta hasta tener evidencia.
@@ -237,7 +237,7 @@ en Meta otra vez y probar agendas, guía y reclamo.
 
 Antes de dar por bueno un cambio o el traslado, en este orden:
 
-1. Panel carga, agente encendido, Nea en línea, entregas de Meta al día.
+1. Panel carga, agente encendido, Maki en línea, entregas de Meta al día.
 2. «¿Qué agendas tiene?» → precio, existencia y enlace reales de Ecwid.
 3. «Me das mi guía» → solo el pedido enviado más reciente, guía y enlace Estafeta.
 4. «Mi pedido llegó abierto» → usa el pedido del contexto, pide fotos/video y pasa a
@@ -251,7 +251,7 @@ Seguridad 1–14: corrida inicial 9 pasan / 4 parciales; cupón de un solo uso,
 intentos de acceso y roles cerrados después con hallazgos (el checkout rechaza el
 segundo uso del cupón; la API manual de pedidos no lo bloquea, solo es un bypass
 privilegiado y el puente es de solo lectura). v7 verificada en vivo el 13 dic
-(`/register` cerrado, Nea en línea). Queda la corrida final del Laboratorio.
+(`/register` cerrado, Maki en línea). Queda la corrida final del Laboratorio.
 
 ---
 
@@ -261,7 +261,7 @@ privilegiado y el puente es de solo lectura). v7 verificada en vivo el 13 dic
 |---|---|
 | Contenedores no sanos en `docker ps` | Docker Desktop corriendo; `docker compose up -d --build` en la carpeta del proyecto |
 | El panel no carga en el dominio fijo | 1033 = conector `cloudflared` detenido; 502 = Docker/Vocero apagado, origen mal apuntado o `DOMAIN` cambiado (debe ser `localhost`) |
-| El agente no contesta | Interruptor encendido, Nea en línea, despacho activo; si Groq da 429, la IA se pausa y hay que reactivarla en la conversación |
+| El agente no contesta | Interruptor encendido, Maki en línea, despacho activo; si Groq da 429, la IA se pausa y hay que reactivarla en la conversación |
 | Contesta sin datos de Ecwid | Puente arriba y `.env` del puente limpio; la búsqueda Ecwid es obligatoria antes del LLM |
 | Meta no entrega mensajes | Primero la conexión app–número en Developers (API Setup), después webhook/override y URL del túnel vigente |
 | Meta deja de entregar tras traslado | Conector solo en el equipo final, origen `host.docker.internal:443` Host/SNI `localhost`, Registrar en Meta otra vez |
@@ -298,7 +298,7 @@ archivo), con el [diagrama de arranque y túnel fijo](../../diagramas/diagrama-a
    de Windows**; no cerrar esa PowerShell mientras atienda el número. Si no
    corre, relanzar el comando Docker de Cloudflare con `--token <TOKEN>`.
 5. Abrir https://vocero.makeupstoremx.com/login y verificar Bandeja, agente
-   encendido, Nea en línea, despacho activo y entregas de Meta al día.
+   encendido, Maki en línea, despacho activo y entregas de Meta al día.
 
 Fallas: **1033** = conector `cloudflared` detenido; **502** = Docker/Vocero
 apagado, origen mal apuntado o `DOMAIN` cambiado (debe ser `localhost`).
@@ -312,7 +312,7 @@ se citan por nombre y viven en las carpetas indicadas, fuera de
 `docs/manuales/`.
 
 - Instalación paso a paso: capturas numeradas **01–56** en la carpeta local
-  `manual-instalacion-capturas/` (01–36 instalación, 37–51 puente/Nea/errores,
+  `manual-instalacion-capturas/` (01–36 instalación, 37–51 puente/Maki/errores,
   52 agendas Ecwid `52-whatsapp-agendas-ecwid.jpg`, 53–56 errores/correcciones).
 - Agendas Ecwid correctas: citada como `01-agendas-ecwid-correctas-2118.jpg`;
   en la carpeta local es `52-whatsapp-agendas-ecwid.jpg`.

@@ -1,5 +1,8 @@
 # Correcciones que aplico tras mi revisión del 20 de diciembre de 2026
 
+> **Corrección mía del 21 de diciembre de 2026:** mi diagrama técnico vigente es `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg` (solo «Maki», PostgreSQL, flecha punteada a Estafeta con guía y enlace oficial, rastreo periódico pendiente de credenciales, leyenda de pasos 1 a 8); el JPG del 20 de diciembre es histórico. Unifiqué roles: Valeria Mendiola Cortes, dueña y administradora; Patricia Morales, encargada de sucursal (operadora en mi expediente EC1836). Cité la fuente oficial de tarifas Meta con fecha de consulta. El permiso Drive `anyone/reader` no lo cambié; sigue siendo mi decisión pendiente.
+
+
 Yo, Víctor Alfonso Martínez Reyna, dejo estas precisiones como parte vigente de mi expediente. Si un texto histórico contradice esta nota, tomo esta nota y `docs/estado-sucursal-2026-12-20.md` como estado vigente.
 
 ## Fecha, firma y modificaciones de 1.4
@@ -15,7 +18,7 @@ Ejecuté Seguridad 1–14 en copia: **9 pruebas pasaron y 4 quedaron parciales**
 
 ## Capacitación
 
-Reporté una sesión con Zoe (Jessica Zoe) el 13 de diciembre de 2026 con 15 láminas. No afirmo una capacitación documentada completa: me faltan duración, temas exactos, materiales entregados, asistencia y firmas de esa sesión. Mi capacitación vigente pendiente es con Valeria Mendiola Cortes como administradora y Patricia Morales como operadora, con fecha, hora, asistentes y evidencia reales.
+Reporté una sesión con Zoe (Jessica Zoe) el 13 de diciembre de 2026 con 15 láminas. No afirmo una capacitación documentada completa: me faltan duración, temas exactos, materiales entregados, asistencia y firmas de esa sesión. Mi capacitación vigente pendiente es con Valeria Mendiola Cortes como dueña y administradora y Patricia Morales como encargada de sucursal (operadora en mi expediente EC1836), con fecha, hora, asistentes y evidencia reales.
 
 ## Nombre de mi agente
 
@@ -30,6 +33,8 @@ Reporté una sesión con Zoe (Jessica Zoe) el 13 de diciembre de 2026 con 15 lá
 | Primer año de instalación y mensualidades | 3,450 USD |
 | Ejemplo Meta: 1,000 mensajes de utilidad | 156.50 MXN |
 | Ejemplo Meta: 1,000 mensajes de marketing | 729.80 MXN |
+
+Fuente de tarifas: Meta, *Pricing on the WhatsApp Business Platform* (tarjetas de tarifas en MXN para México, vigentes desde el 1 de octubre de 2026), https://developers.facebook.com/docs/whatsapp/pricing — consultada el 21 de diciembre de 2026; utilidad/autenticación/servicio 0.1565 MXN por mensaje entregado (primeros 1,000 de servicio al mes sin costo) y marketing 0.7298 MXN.
 | Groq | Según consumo de tokens |
 
 Los mensajes de Meta y el consumo de Groq se suman a la mensualidad. No convierto USD a MXN sin registrar el tipo de cambio y su fecha.
@@ -60,7 +65,7 @@ Retiro de mi expediente la afirmación genérica de automatizaciones de inventar
 
 ![Diagrama de arquitectura de atención de MakeUpStore](https://drive.google.com/uc?id=1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en)
 
-*Diagrama de arquitectura de atención de MakeUpStore.* Yo lo dejo referenciado en mi repositorio como `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-20.png` y en Drive con el ID `1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en`. En mi diagrama muestro PostgreSQL para conversaciones y estado, y Estafeta para envíos y rastreo con guía. **Maki** es el nombre comercial de mi agente; **Nea** es solo el nombre interno histórico del componente técnico. No uso ningún otro nombre para mi agente. El PNG binario queda pendiente de subir a GitHub porque mi vía de subida por conector solo admite texto UTF-8; mientras tanto, mi referencia vigente es la ruta anterior y el archivo de Drive indicado.
+*Diagrama de arquitectura de atención de MakeUpStore.* Yo lo dejo referenciado en mi repositorio como `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg` y en Drive con el ID `1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en`. En mi diagrama muestro PostgreSQL para conversaciones y estado, y Estafeta para envíos y rastreo con guía. **Maki** es el nombre comercial de mi agente; **Nea** es solo el nombre interno histórico del componente técnico. No uso ningún otro nombre para mi agente. Mi diagrama vigente está en el repositorio como SVG de texto en la ruta indicada; la versión PNG en Drive (ID `1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en`) se sustituye por la imagen del 21 de diciembre de 2026. El JPG `diagramas/diagrama-1.3-arquitectura-maki-2026-12-20.jpg` es histórico y no es mi diagrama vigente.
 
 ## Coherencia de mi solución en 2.2 y de mis manuales
 

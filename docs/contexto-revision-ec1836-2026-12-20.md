@@ -1,5 +1,8 @@
 # Contexto para revisión de mi expediente EC1836 — 20 de diciembre de 2026
 
+> **Corrección mía del 21 de diciembre de 2026:** mi diagrama técnico vigente es `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg` (solo «Maki», PostgreSQL, flecha punteada a Estafeta con guía y enlace oficial, rastreo periódico pendiente de credenciales, leyenda de pasos 1 a 8); el JPG del 20 de diciembre es histórico. Unifiqué roles: Valeria Mendiola Cortes, dueña y administradora; Patricia Morales, encargada de sucursal (operadora en mi expediente EC1836). Cité la fuente oficial de tarifas Meta con fecha de consulta. El permiso Drive `anyone/reader` no lo cambié; sigue siendo mi decisión pendiente.
+
+
 Soy Víctor Alfonso Martínez Reyna, consultor de IA. Mi proyecto EC1836 consiste en implementar una solución de inteligencia artificial para MakeUpStore México, MiPyME de Tehuacán, Puebla. La entrega de evidencias está programada para el 17 de enero de 2027 a las 23:59.
 
 ## Estado que debe revisarse
@@ -17,13 +20,13 @@ Soy Víctor Alfonso Martínez Reyna, consultor de IA. Mi proyecto EC1836 consist
 - Repositorio: https://github.com/alemakey/makeupstore-agente-whatsapp
 - Drive: https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2
 - Estado vigente: `docs/estado-sucursal-2026-12-20.md`
-- Diagrama técnico vigente: `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-20.png` (Drive ID `1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en`), pie «Diagrama de arquitectura de atención de MakeUpStore», con PostgreSQL y Estafeta; Maki es el nombre comercial de mi agente y Nea solo el nombre interno histórico del componente técnico. El PNG binario queda pendiente de subir a GitHub porque mi vía por conector solo admite texto UTF-8.
+- Diagrama técnico vigente: `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg` (Drive ID `1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en`), pie «Diagrama de arquitectura de atención de MakeUpStore», con PostgreSQL y Estafeta; Maki es el nombre comercial de mi agente y Nea solo el nombre interno histórico del componente técnico. El diagrama vigente está en el repositorio como SVG de texto; el JPG del 20 de diciembre es histórico.
 - Plantillas, límites y costos: `docs/plantillas-whatsapp-limites-2026-12-20.md`
 - Rastreo de pedidos: `rastreo-pedidos/`
 
 ## Presupuesto, privacidad y referencias vigentes
 
-Mi total del primer año es **3,450 USD** (instalación y mensualidades). Mis ejemplos de Meta son 1,000 mensajes de utilidad por **156.50 MXN** y 1,000 mensajes de marketing por **729.80 MXN**, sumados a la mensualidad junto con Groq según consumo. Mi aviso de privacidad está en preparación/verificación de URL pública; no afirmo que esté publicado. Cuando Maki pausa o escala, avisa que la clienta o el cliente espera atención humana; no se queda en silencio.
+Mi total del primer año es **3,450 USD** (instalación y mensualidades). Mis ejemplos de Meta son 1,000 mensajes de utilidad por **156.50 MXN** y 1,000 mensajes de marketing por **729.80 MXN**, Fuente de tarifas: Meta, *Pricing on the WhatsApp Business Platform* (tarjetas de tarifas en MXN para México, vigentes desde el 1 de octubre de 2026), https://developers.facebook.com/docs/whatsapp/pricing — consultada el 21 de diciembre de 2026; utilidad/autenticación/servicio 0.1565 MXN por mensaje entregado (primeros 1,000 de servicio al mes sin costo) y marketing 0.7298 MXN. sumados a la mensualidad junto con Groq según consumo. Mi aviso de privacidad está en preparación/verificación de URL pública; no afirmo que esté publicado. Cuando Maki pausa o escala, avisa que la clienta o el cliente espera atención humana; no se queda en silencio.
 
 Mis referencias completas son:
 
