@@ -38,7 +38,7 @@ Los mensajes de Meta y el consumo de Groq se suman a la mensualidad. No conviert
 
 Mi aviso de privacidad con el tratamiento por mi agente de IA está en preparación y verificación de URL pública; no afirmo que esté publicado hasta registrar la URL exacta y la fecha de publicación.
 
-MakeUpStore es mi negocio familiar. Fui Gerente General de julio de 2019 a mayo de 2025 y ahora actúo como consultor en este proyecto.
+MakeUpStore es mi negocio familiar. En este proyecto actúo como consultor.
 
 ## Referencias que consulto
 
@@ -48,11 +48,7 @@ MakeUpStore es mi negocio familiar. Fui Gerente General de julio de 2019 a mayo 
 - Organisation for Economic Co-operation and Development. *OECD AI Principles* (2019, actualizado en 2024). https://oecd.ai/en/ai-principles
 - UNESCO. *Recommendation on the Ethics of Artificial Intelligence* (2021). https://www.unesco.org/en/artificial-intelligence/recommendation-ethics
 
-## Ubicación de mi experiencia
-
-Mi perfil va al inicio de 1.1, separado de las experiencias digitales de MakeUpStore:
-
-> Soy Víctor Alfonso Martínez Reyna, consultor de inteligencia artificial. De 2014 a 2019 fui Director de Operaciones en unidades de verificación vehicular y trabajé con sistemas de gestión de calidad bajo el esquema de acreditación EMA e ISO/IEC 17020, además de ISO 9001 e ISO 14001. De julio de 2019 a mayo de 2025 fui Gerente General de MakeUpStore México, mi negocio familiar. Estudio Ingeniería en Telemática en la UnADM y completé 41 cursos y 12 formaciones de Alura/Oracle ONE. En este proyecto implemento mi agente Maki con Vocero, Meta WhatsApp Cloud API, Groq, Ecwid y PostgreSQL en Docker. No afirmo todavía una certificación EC1836: estoy en proceso de certificación.
+## Experiencias digitales de MakeUpStore
 
 En 1.1-E dejo solo las experiencias digitales de MakeUpStore: tienda en Ecwid, atención por WhatsApp, Facebook y Marketplace, y sin experiencia previa con un agente de IA antes de este proyecto. No registro una fecha de publicación del aviso de privacidad hasta verificar su URL pública.
 

@@ -10,6 +10,7 @@ Soy Víctor Alfonso Martínez Reyna, consultor de IA. Mi proyecto EC1836 consist
 - En ec-builder cerré el **Elemento 1 en 20/20**. El avance interno total quedó en **44/84**; ese porcentaje no equivale al instrumento oficial de evaluación.
 - Inserté el diagrama de arquitectura actualizado en 1.3-D, descargué el PDF completo del proyecto y subí el diagrama y el PDF como archivos nuevos a Drive, sin borrar ni sustituir la propuesta firmada.
 - Drive conserva los entregables oficiales y las firmas. Este repositorio contiene código, documentación técnica, diagramas, manuales y evidencia complementaria.
+- Mi expediente no incluye mi perfil laboral personal porque el estándar no lo pide. En 1.1-E registro solo las experiencias digitales de MakeUpStore; de mí solo consta que soy Víctor Alfonso Martínez Reyna, consultor del proyecto, y que MakeUpStore es mi negocio familiar cuando ese contexto hace falta.
 
 ## Fuentes emparejadas
 
