@@ -21,12 +21,12 @@ Equipo temporal actual (demostración/certificación, no producción final): lap
 |---|---|---|---|---|
 | 1 | E5829 P1 Diagnóstico de oportunidades | 🟡 | README contexto MakeUpStore; paquete Drive 1.1 enlazado | Resumen sesión día/hora/lugar/asistentes/acuerdos y experiencias previas deben verificarse en 1.1; no están completos en repo |
 | 2 | E5829 P2 Diagnóstico de madurez | 🟡 | Paquete Drive 1.2 enlazado desde README | Documento vive fuera del repo; falta copia/extracto verificable en repo |
-| 3 | E5829 P3 Propuesta | 🟡 | README; `docs/cierre-documental-ec1836-2026-12-12.md` presupuesto/calendarización y LFPDPPP/ciberseguridad; diagrama histórico Ollama; nota de desviaciones frente a 1.4 | Diagrama actualizado Groq/Nea/Ecwid; costo Groq por medir (ya no $0, sin cifra inventada); acuse de desviaciones de Valeria sin firmar |
+| 3 | E5829 P3 Propuesta | 🟡 | README y `docs/correcciones-auditoria-2026-12-20.md`: mi presupuesto total del primer año es 3,450 USD, con ejemplos Meta de 1,000 mensajes de utilidad por 156.50 MXN y 1,000 de marketing por 729.80 MXN; mi diagrama técnico vigente es `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-20.png` (Drive ID `1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en`), pie «Diagrama de arquitectura de atención de MakeUpStore», con PostgreSQL y Estafeta; referencias completas INEGI, ISO/IEC 42001, NIST, OECD y UNESCO en README y en mis correcciones | Subir el PNG binario a GitHub por una vía que lo permita; costo Groq por medir (ya no $0, sin cifra inventada); acuse de desviaciones de Valeria sin firmar |
 | 4 | E5829 P4 Propuesta autorizada | 🟡 | 1.4 firmada por Valeria y por mí 12 dic en Drive | Validar contra instrumento ECE/OC |
 | 5 | E5830 P1 Entorno de desarrollo | 🟡 | Estructura, `ecwid-bridge/package.json`, `nea-ecwid/requirements.txt`, `.env.example`, manual instalación, manual de arranque diario, historial GitHub | Consolidar instalación en la laptop temporal en un solo runbook vigente; evidencia separación credenciales sin mostrar secretos |
 | 6 | E5830 P2 Solución con IA | 🟡 | `ecwid-bridge/` desplegado solo lectura (25/25 + 16/16), fork `nea-ecwid/`, Nea responde, respuestas deterministas, Laboratorio preliminar 71 (Groq; no final C-01 a C-10), WhatsApp real 12–13 dic, v7 instalada | Operación medida con clientes y Laboratorio final pendientes (guía/contexto ya verificados) |
 | 7 | E5830 P3 Reporte de pruebas | 🟡 | `docs/informe-pruebas.md`; `ecwid-bridge/test-local.js`; `ecwid-bridge/test-http.js`; cierre documental con casos/resultados y contingencia | Seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55), contingencia probada (C-09 verificado), calidad IA medida; no citar conteos Nea no incluidos |
-| 8 | E5830 P4 Documentación técnica | 🟡 | README, DISENO puente, cierre documental endpoints/errores y parámetros/prompts reales | Diagrama actualizado; temperatura no fijada en código; verificar prompts panel vs repo tras cada cambio |
+| 8 | E5830 P4 Documentación técnica | 🟡 | README, DISENO puente, cierre documental endpoints/errores y parámetros/prompts reales; mi diagrama técnico vigente del 20 dic 2026 con Maki comercial y Nea solo interno histórico | Subir el PNG binario a GitHub por una vía que lo permita; temperatura no fijada en código; verificar prompts panel vs repo tras cada cambio |
 | 9 | E5831 Desempeño capacitación | 🟡 | Yo capacité a Zoe el 13 dic 2026; manuales (usuario, instalación, arranque diario), láminas y plantilla en `docs/plantillas-acta-capacitacion-ec1836.md` | Volcar datos reales de la sesión (horas, temas, casos, errores/soporte, validación) en 3.3 |
 | 10 | E5831 P1 Solución en producción | 🟡 | Sucursal desde 18 dic 2026 (`C:\Vocero`), túnel cortado a sucursal, Meta registrado, Ecwid ok 358 productos y WhatsApp verificado 19 dic; followup activo | Capacitación Valeria/Patricia, rotación token expuesto 18 dic, copia externa, prueba reinicio, monitoreo tokens/costo Groq |
 | 11 | E5831 P2 Documentación implementación | 🟡 | Índice evidencia, registro Meta, manual túnel fijo, manual de arranque diario, diagrama de arranque, cierre documental contingencia, nota de desviaciones y `estado-sucursal-2026-12-19.md` | Diagrama infraestructura actualizado a sucursal, roles/accesos sin credenciales, repetir matriz roles en sucursal |
@@ -36,7 +36,7 @@ Equipo temporal actual (demostración/certificación, no producción final): lap
 | 15 | E5832 P2 Retroalimentación | ❌ | Sin instrumento aplicado en repo | Participantes, fecha, instrumento y resultados |
 | 16 | E5832 P3 Plan optimización | 🟡 | Lecciones incidentes 11–12 dic y pendientes en README/cierre | Acciones esfuerzo/beneficio basadas en datos reales y estrategia actualización |
 | 17 | E5832 P4 Cierre | ❌ | Plantilla acta no sustituye cierre | Resumen, entregables, acuse actualizado, SLA, recomendaciones y firma |
-| 18 | Conocimientos LFPDPPP/ISO 42001/consentimiento | 🟡 | Análisis en cierre documental: clasificación, flujos Groq/Meta/Ecwid, minimización, ARCO/consentimiento/gobernanza | Verificar aviso privacidad vigente incluya IA/encargados, retención, contrato/consentimiento y responsable; evidencia documental firmada |
+| 18 | Conocimientos LFPDPPP/ISO 42001/consentimiento | 🟡 | Análisis en cierre documental: clasificación, flujos Groq/Meta/Ecwid, minimización, ARCO/consentimiento/gobernanza | Mi aviso de privacidad está en preparación/verificación de URL pública y no afirmo que esté publicado; falta verificar que incluya IA/encargados, retención, contrato/consentimiento y a la persona encargada, y registrar su URL exacta; evidencia documental firmada |
 
 ## Cierre documental aplicado 12 dic noche (actualizado 13 dic)
 
@@ -46,7 +46,7 @@ Ver `docs/plantillas-acta-capacitacion-ec1836.md`: acta y capacitación con Yo c
 
 ## Pendientes que no se cierran redactando
 
-- Firmas responsable en 3.4 y 4.4. 1.4 firmada 12 dic.
+- Firmas de Valeria Mendiola Cortes y mías en 3.4 y 4.4. 1.4 firmada 12 dic.
 - Guía Ecwid verificada 22:03; contexto reclamo 22:04.
 - Datos reales de la sesión de capacitación de Zoe (hecha el 13 dic 2026) y desempeño observable documentado.
 - Operación medida E5832 y retroalimentación.

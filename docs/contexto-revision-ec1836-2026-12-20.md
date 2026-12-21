@@ -17,9 +17,21 @@ Soy Víctor Alfonso Martínez Reyna, consultor de IA. Mi proyecto EC1836 consist
 - Repositorio: https://github.com/alemakey/makeupstore-agente-whatsapp
 - Drive: https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2
 - Estado vigente: `docs/estado-sucursal-2026-12-20.md`
-- Diagrama vigente: `diagramas/diagrama-1.3-arquitectura-maki-2026-12-20.jpg`
+- Diagrama técnico vigente: `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-20.png` (Drive ID `1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en`), pie «Diagrama de arquitectura de atención de MakeUpStore», con PostgreSQL y Estafeta; Maki es el nombre comercial de mi agente y Nea solo el nombre interno histórico del componente técnico. El PNG binario queda pendiente de subir a GitHub porque mi vía por conector solo admite texto UTF-8.
 - Plantillas, límites y costos: `docs/plantillas-whatsapp-limites-2026-12-20.md`
 - Rastreo de pedidos: `rastreo-pedidos/`
+
+## Presupuesto, privacidad y referencias vigentes
+
+Mi total del primer año es **3,450 USD** (instalación y mensualidades). Mis ejemplos de Meta son 1,000 mensajes de utilidad por **156.50 MXN** y 1,000 mensajes de marketing por **729.80 MXN**, sumados a la mensualidad junto con Groq según consumo. Mi aviso de privacidad está en preparación/verificación de URL pública; no afirmo que esté publicado. Cuando Maki pausa o escala, avisa que la clienta o el cliente espera atención humana; no se queda en silencio.
+
+Mis referencias completas son:
+
+- Instituto Nacional de Estadística y Geografía. *Estudio sobre la Demografía de los Negocios 2023*. https://www.inegi.org.mx/programas/dn/2023
+- International Organization for Standardization. *ISO/IEC 42001:2023, Artificial intelligence management systems*. https://www.iso.org/standard/81230.html
+- National Institute of Standards and Technology. *Artificial Intelligence Risk Management Framework 1.0* (2023). https://www.nist.gov/itl/ai-risk-management-framework
+- Organisation for Economic Co-operation and Development. *OECD AI Principles* (2019, actualizado en 2024). https://oecd.ai/en/ai-principles
+- UNESCO. *Recommendation on the Ethics of Artificial Intelligence* (2021). https://www.unesco.org/en/artificial-intelligence/recommendation-ethics
 
 ## Pendientes que no deben darse por completos
 

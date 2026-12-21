@@ -55,3 +55,13 @@ En 1.1-E dejo solo las experiencias digitales de MakeUpStore: tienda en Ecwid, a
 En 1.3 justifico mi elección así: elegí Ecwid porque ya contiene mi catálogo, precios, existencias y pedidos, y elegí Groq por su respuesta rápida para conversar en español de México; consulto Ecwid antes de responder datos comerciales para no inventar precios, existencias ni guías.
 
 Retiro de mi expediente la afirmación genérica de automatizaciones de inventario, rutas y facturación mientras no registre cliente, año y resultado verificables.
+
+## Diagrama técnico vigente
+
+![Diagrama de arquitectura de atención de MakeUpStore](https://drive.google.com/uc?id=1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en)
+
+*Diagrama de arquitectura de atención de MakeUpStore.* Yo lo dejo referenciado en mi repositorio como `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-20.png` y en Drive con el ID `1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en`. En mi diagrama muestro PostgreSQL para conversaciones y estado, y Estafeta para envíos y rastreo con guía. **Maki** es el nombre comercial de mi agente; **Nea** es solo el nombre interno histórico del componente técnico. No uso ningún otro nombre para mi agente. El PNG binario queda pendiente de subir a GitHub porque mi vía de subida por conector solo admite texto UTF-8; mientras tanto, mi referencia vigente es la ruta anterior y el archivo de Drive indicado.
+
+## Coherencia de mi solución en 2.2 y de mis manuales
+
+**Maki** es el nombre comercial de mi agente ante mis clientes; **Nea** es solo el nombre interno histórico del componente técnico. Maki no hace apartados. Mi seguimiento es un solo empujón suave a las 4 horas si la clienta o el cliente no contesta, solo dentro de la ventana de 24 horas, sin insistir más. Mis reglas de pedidos por WhatsApp del 20 de diciembre de 2026 son: pedido mínimo de **500 MXN**, **sin anticipo**; Maki elabora el pedido, una persona verifica la existencia y solo con el pedido confirmado Maki cierra y manda los datos de pago, nunca antes. A mi clientela local de Tehuacán y la región la derivo a la sucursal; a mi clientela no local la derivo a mi tienda en línea, makeupstoremx.com, o le pido foto de cada producto y cantidad para elaborar el pedido con confirmación humana de existencia. Mi rastreo de pedidos Ecwid/Estafeta está instalado para cambios nuevos y mi plantilla `aviso_pedido_makeupstore` sigue en revisión de Meta; no afirmo que la plantilla esté aprobada ni conectada. Cuando Maki pausa o escala a una persona, avisa a la clienta o al cliente que espera atención humana; no se queda en silencio.

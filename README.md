@@ -58,7 +58,7 @@
 
 - **Modelo IA (Groq qwen/qwen3.8-27b):** conversación general no cubierta por reglas, con instrucciones español de México/no inventar.
 - **Código determinista sin LLM:** producto/precio/stock/enlace y guía/rastreo salen de Ecwid en vivo vía puente (búsqueda obligatoria antes del LLM, respuesta autoritativa); envío, sucursal/horario, mayoreo, mínimo online, pago sin inventar datos, reclamos/daños sin prometer reembolso, humano y sí/no usan plantillas verificadas. Motivo: no inventar precios, stock, enlaces ni guías.
-- **Diagramas:** los 3 Archify son históricos etapa Ollama, pendientes de regenerar; no son arquitectura vigente.
+- **Diagramas:** los 3 Archify son históricos de la etapa Ollama y no son mi arquitectura vigente. Mi diagrama técnico vigente es `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-20.png` (Drive ID `1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en`), con PostgreSQL y Estafeta; lo muestro en mi sección de Arquitectura con el pie «Diagrama de arquitectura de atención de MakeUpStore».
 - **Token Ecwid:** expuesto en capturas 12 dic y 18 dic (no en repo). Rotación del expuesto el 18 dic pendiente al 19 dic; supersede la decisión anterior de dejarlo así.
 - **Evidencia:** índice en [`docs/evidencia-indice.md`](docs/evidencia-indice.md).
 - **Matriz EC1836:** [`docs/matriz-ec1836.md`](docs/matriz-ec1836.md). **Desviaciones frente a 1.4 (consolidada, acuse de Valeria sin firmar):** [`docs/desviaciones-frente-a-1-4-2026-12-13.md`](docs/desviaciones-frente-a-1-4-2026-12-13.md). **Manual de arranque diario:** [`docs/manuales/MANUAL-ARRANQUE-DIARIO-VOCERO.md`](docs/manuales/MANUAL-ARRANQUE-DIARIO-VOCERO.md) · **Diagrama de arranque y túnel fijo:** [`diagramas/diagrama-arranque-tunel-fijo.png`](diagramas/diagrama-arranque-tunel-fijo.png). **Cierre documental:** [`docs/cierre-documental-ec1836-2026-12-12.md`](docs/cierre-documental-ec1836-2026-12-12.md). **Plantillas acta/capacitación:** [`docs/plantillas-acta-capacitacion-ec1836.md`](docs/plantillas-acta-capacitacion-ec1836.md).
@@ -114,6 +114,10 @@ Caddy (80/443) → Vocero app (Next.js, :3000 interno)
                                 ▼
                          Ecwid — tienda 34042488 (productos, precios, stock, pedidos, cupones)
 ```
+
+![Diagrama de arquitectura de atención de MakeUpStore](https://drive.google.com/uc?id=1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en)
+
+*Diagrama de arquitectura de atención de MakeUpStore.* Yo lo dejo referenciado en mi repositorio como `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-20.png` y en Drive con el ID `1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en`. En mi diagrama muestro PostgreSQL para conversaciones y estado, y Estafeta para envíos y rastreo con guía. **Maki** es el nombre comercial de mi agente; **Nea** es solo el nombre interno histórico del componente técnico. No uso ningún otro nombre para mi agente. El PNG binario queda pendiente de subir a GitHub porque mi vía de subida por conector solo admite texto UTF-8; mientras tanto, mi referencia vigente es la ruta anterior y el archivo de Drive indicado.
 
 - **Fase actual (19 dic 2026):** sucursal `C:\Vocero`, Vocero 2.14.1, túnel cortado a sucursal el 18 dic, Ecwid ok con 358 productos y followup activo. La laptop temporal y la instalación vieja 2.12.2 son histórico/reversa.
 - **Pendiente de cierre:** capacitación Valeria/Patricia, rotación token expuesto 18 dic, copia externa y prueba de reinicio.
@@ -177,7 +181,13 @@ Caddy (80/443) → Vocero app (Next.js, :3000 interno)
 
 Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (propuesta) y 1.4 (propuesta autorizada) existen en el paquete oficial de la acreditación, no en este repositorio. **La propuesta 1.4 está firmada por Valeria Mendiola Cortes y por mí, Víctor Alfonso Martínez Reyna el 12 de diciembre de 2026.** PDF firmado verificable en Drive, cualquiera con el enlace lector (MD5 `e110b71164a0db01cdd40cc36a051a20`): https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk No está en GitHub porque la subida por conector solo admite archivos UTF-8, no PDF binarios. Se resumen aquí solo como contexto: la MiPyME es MakeUpStore México (mayoreo desde 1 pieza, Tehuacán, Puebla); la solución propuesta es un agente de WhatsApp a la medida para atender clientes y, consultar catálogo, precios, existencias y guía con el puente Ecwid desplegado. Al 12 dic el agente contestó WhatsApp real; agendas Ecwid correctas 21:18; guía solo último pedido 22:03; reclamo con contexto 22:04. Producción final: sucursal o VPS (migración pendiente); la laptop actual es temporal de demostración/certificación. Desviaciones frente a 1.4: [`docs/desviaciones-frente-a-1-4-2026-12-13.md`](docs/desviaciones-frente-a-1-4-2026-12-13.md).
 
-**Diagrama vigente de la propuesta (producto 1.3, 13 dic 2026):** túnel fijo, laptop temporal Vocero 2.14.1 v7, Ecwid solo lectura antes del LLM, Nea/Groq externo. Insertado en el 1.3 de Drive; PNG en Drive (el conector de GitHub solo sube texto UTF-8):
+**Mi diagrama técnico vigente (20 dic 2026):**
+
+![Diagrama de arquitectura de atención de MakeUpStore](https://drive.google.com/uc?id=1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en)
+
+*Diagrama de arquitectura de atención de MakeUpStore.* Yo lo dejo referenciado en mi repositorio como `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-20.png` y en Drive con el ID `1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en`. En mi diagrama muestro PostgreSQL para conversaciones y estado, y Estafeta para envíos y rastreo con guía. **Maki** es el nombre comercial de mi agente; **Nea** es solo el nombre interno histórico del componente técnico. No uso ningún otro nombre para mi agente. El PNG binario queda pendiente de subir a GitHub porque mi vía de subida por conector solo admite texto UTF-8; mientras tanto, mi referencia vigente es la ruta anterior y el archivo de Drive indicado.
+
+**Diagrama histórico de la propuesta (producto 1.3, 13 dic 2026):** túnel fijo, laptop temporal Vocero 2.14.1 v7, Ecwid solo lectura antes del LLM, Nea/Groq externo. Insertado en el 1.3 de Drive; PNG en Drive (el conector de GitHub solo sube texto UTF-8):
 
 ![Diagrama vigente 1.3 — arquitectura Vocero 2.14.1 v7](https://drive.google.com/uc?id=1YfT_3SuAKabNllX5KDAasfj7I9-WueJw)
 
@@ -199,7 +209,9 @@ Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (p
 
 ## 2.2 — Solución funcionando ⏳ PARCIAL
 
-**Alcance configurado del agente:** atender clientes por WhatsApp en español, con mensajes cortos; informar horario, dirección y formas de pago; escalar a una persona cuando el cliente lo pida, cuando sea una queja o una devolución, o cuando no tenga el dato. La consulta de productos, precios, existencias, pedidos y cupones en Ecwid depende del puente `ecwid-bridge`, que está **desplegado en la laptop temporal 12 dic** y consultado en vivo (agendas 21:18, guía 22:03). Producto/precio/stock/enlace y guía salen de Ecwid por código determinista antes del LLM; si Ecwid no devuelve dato, el agente no lo inventa y pasa a humano o pide el número de pedido.
+**Alcance configurado del agente:** atender clientes por WhatsApp en español, con mensajes cortos; informar horario, dirección y formas de pago; escalar a una persona cuando el cliente lo pida, cuando sea una queja o una devolución, o cuando no tenga el dato. La consulta de productos, precios, existencias, pedidos y cupones en Ecwid depende del puente `ecwid-bridge`, que está **desplegado en la laptop temporal 12 dic** y consultado en vivo (agendas 21:18, guía 22:03). Producto/precio/stock/enlace y guía salen de Ecwid por código determinista antes del LLM; si Ecwid no devuelve dato, Maki no lo inventa y pasa a una persona o pide el número de pedido. **Cuando Maki pausa o escala a una persona, avisa a la clienta o al cliente que espera atención humana; no se queda en silencio.**
+
+**Mis reglas vigentes de atención y pedidos (20 dic 2026):** **Maki** es el nombre comercial de mi agente ante mis clientes; **Nea** es solo el nombre interno histórico del componente técnico. Maki no hace apartados. Mi seguimiento es un solo empujón suave a las 4 horas si la clienta o el cliente no contesta, solo dentro de la ventana de 24 horas, sin insistir más. Mis reglas de pedidos por WhatsApp del 20 de diciembre de 2026 son: pedido mínimo de **500 MXN**, **sin anticipo**; Maki elabora el pedido, una persona verifica la existencia y solo con el pedido confirmado Maki cierra y manda los datos de pago, nunca antes. A mi clientela local de Tehuacán y la región la derivo a la sucursal; a mi clientela no local la derivo a mi tienda en línea, makeupstoremx.com, o le pido foto de cada producto y cantidad para elaborar el pedido con confirmación humana de existencia. Mi rastreo de pedidos Ecwid/Estafeta está instalado para cambios nuevos y mi plantilla `aviso_pedido_makeupstore` sigue en revisión de Meta; no afirmo que la plantilla esté aprobada ni conectada. Cuando Maki pausa o escala a una persona, avisa a la clienta o al cliente que espera atención humana; no se queda en silencio.
 
 **Backend (laptop temporal):** Vocero 2.14.1 en laptop HP `C:\vocero-pruebas` (app, Postgres, Caddy, fork Nea Ecwid, puente Ecwid). Sucursal 2.12.2 = instalación vieja no vigente (vigente: 2.14.1). Base PostgreSQL 16 (`vocero`).
 
@@ -209,7 +221,7 @@ Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (p
 
 **Base de datos y respaldos:** PostgreSQL local en contenedor Docker. **Verificado 12 dic:** respaldo automatizado diario 20:30 y restauración C-09 OK 22:21 (52 tablas). Pendiente copia externa semanal.
 
-**Seguridad aplicada y pendiente:** tokens fuera del código (variables de entorno en la PC); el puente Ecwid es de solo lectura (solo GET) y no publica puerto (solo red interna de Docker). **Endurecido y desplegado:** `BRIDGE_API_KEY` obligatoria (mínimo 16 caracteres, sin clave no arranca); el teléfono de la guía sale de la conversación, nunca del LLM, y `/v1/order` solo da estado/guía si coincide con el pedido. El panel usa contraseña propia y certificado local; la base de conocimiento del agente no incluye datos personales de clientes. Protección de datos personales: el aviso de privacidad con el tratamiento por mi agente de IA está en preparación y verificación de URL pública; no afirmo que esté publicado.
+**Seguridad aplicada y pendiente:** tokens fuera del código (variables de entorno en la PC); el puente Ecwid es de solo lectura (solo GET) y no publica puerto (solo red interna de Docker). **Endurecido y desplegado:** `BRIDGE_API_KEY` obligatoria (mínimo 16 caracteres, sin clave no arranca); el teléfono de la guía sale de la conversación, nunca del LLM, y `/v1/order` solo da estado/guía si coincide con el pedido. El panel usa contraseña propia y certificado local; la base de conocimiento del agente no incluye datos personales de clientes. Protección de datos personales: el aviso de privacidad con el tratamiento por mi agente de IA está en preparación/verificación de URL pública; no afirmo que esté publicado ni registro una URL que todavía no verifico.
 
 **Evidencia (capturas):**
 
@@ -251,7 +263,7 @@ Detalle completo en [`docs/informe-pruebas.md`](docs/informe-pruebas.md). Resume
 
 **Arquitectura vigente:** cliente WhatsApp → API de Meta → túnel Cloudflare → Caddy → Vocero app → Nea → Groq `qwen/qwen3.8-27b`; Vocero app → PostgreSQL. El flujo Nea → `ecwid-bridge` → API de Ecwid está **desplegado y verificado en vivo en la laptop temporal el 12 dic**. Ollama `gemma3:4b` corresponde a la etapa anterior.
 
-> Los diagramas Archify de `diagramas/` son **históricos de la etapa con Ollama**. Los vigentes (13 dic 2026) están insertados en 1.3/2.4/3.2/láminas/manuales y como PNG en Drive.
+> Los diagramas Archify de `diagramas/` son **históricos de la etapa con Ollama**. Mi diagrama técnico vigente del 20 de diciembre de 2026 es `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-20.png` (Drive ID `1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en`), con PostgreSQL, Estafeta, Maki como nombre comercial y Nea solo como nombre interno histórico; lo muestro en Arquitectura y en 1.3 con el pie «Diagrama de arquitectura de atención de MakeUpStore». El diagrama siguiente del 13 de diciembre es histórico.
 
 ![Diagrama vigente 2.4 — arquitectura del sistema Vocero 2.14.1 v7](https://drive.google.com/uc?id=1bHo32xiAHUKXQ34M-Gh1ZdDGJEIFkq5X)
 
@@ -334,13 +346,13 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 
 ## 3.4 — Acta final ⏳ PENDIENTE
 
-El acta final se elabora cuando la solución quede entregada y funcionando con el cliente real: descripción de los entregables transferidos con su estatus, acuse de entrega de credenciales de acceso y de la documentación al responsable de la tienda, compromisos de mantenimiento y niveles de servicio (vigencia, alcance y límites), y firma de conformidad de Valeria Mendiola Cortes y mía. **Al 10 dic 2026 el acta existe como formato en el paquete oficial, sin firmar; no se firma nada por adelantado.** Los entregables que el acta deberá listar son los de este repo (código del puente, manuales, runbooks, diagramas, capturas) más la instalación funcionando en la PC.
+El acta final se elabora cuando la solución quede entregada y funcionando con el cliente real: descripción de los entregables transferidos con su estatus, acuse de entrega de credenciales de acceso y de la documentación a Valeria Mendiola Cortes, compromisos de mantenimiento y niveles de servicio (vigencia, alcance y límites), y firma de conformidad de Valeria Mendiola Cortes y mía. **Al 10 dic 2026 el acta existe como formato en el paquete oficial, sin firmar; no se firma nada por adelantado.** Los entregables que el acta deberá listar son los de este repo (código del puente, manuales, runbooks, diagramas, capturas) más la instalación funcionando en la PC.
 
 ---
 
 ## 4.1 — Informe de rendimiento ⏳ PENDIENTE (requiere operación real)
 
-No existe todavía: requiere semanas de operación real con clientes. Cuando exista, debe contener disponibilidad (tiempo arriba del agente 10:00–20:00), latencia (tiempo de respuesta por mensaje; umbral: menos de 10 s), tasa de error (respuestas fallidas o con frase de respaldo), consumo de recursos (CPU/RAM de la PC), calidad de las respuestas del agente (ejemplos representativos, % de respuestas correctas), tiempos de procesamiento y costo por consulta (con Groq es consumo de API externa, ya no $0; cifra por medir en el periodo E5832, no se inventa), con periodo de medición, herramientas y responsable. **Umbrales definidos en la propuesta:** disponibilidad 99.5% (en horario), latencia < 10 s, errores < 2%. Sin datos reales no se llena nada.
+No existe todavía: requiere semanas de operación real con clientes. Cuando exista, debe contener disponibilidad (tiempo arriba del agente 10:00–20:00), latencia (tiempo de respuesta por mensaje; umbral: menos de 10 s), tasa de error (respuestas fallidas o con frase de respaldo), consumo de recursos (CPU/RAM de la PC), calidad de las respuestas del agente (ejemplos representativos, % de respuestas correctas), tiempos de procesamiento y costo por consulta (con Groq es consumo de API externa, ya no $0; cifra por medir en el periodo E5832, no se inventa), con periodo de medición, herramientas y mi nombre, Víctor Alfonso Martínez Reyna, como quien mide. **Umbrales definidos en la propuesta:** disponibilidad 99.5% (en horario), latencia < 10 s, errores < 2%. Sin datos reales no se llena nada.
 
 **Fecha de inicio de medición:** pendiente; arranca con el periodo de operación medida con clientes (las respuestas reales de prueba del 12 dic no son ese periodo). Plantilla de registro diario lista para usar desde ese día:
 
@@ -358,9 +370,32 @@ No existe todavía: se elabora con los datos de rendimiento y retroalimentación
 
 ## 4.4 — Informe de cierre ⏳ PENDIENTE (requiere operación real y acta)
 
-No existe todavía: resumen ejecutivo, entregables transferidos con su estatus, acuse de entrega de credenciales y documentación actualizados, compromisos de mantenimiento y niveles de servicio actualizados, recomendaciones de continuidad y firma de conformidad del responsable de la tienda. Se elabora al cierre del proyecto, después de semanas de operación real.
+No existe todavía: resumen ejecutivo, entregables transferidos con su estatus, acuse de entrega de credenciales y documentación actualizados, compromisos de mantenimiento y niveles de servicio actualizados, recomendaciones de continuidad y firma de conformidad de Valeria Mendiola Cortes. Se elabora al cierre del proyecto, después de semanas de operación real.
 
 ---
+
+## Presupuesto vigente de mi proyecto
+
+Yo dejo mi presupuesto así:
+
+| Concepto | Costo |
+|---|---:|
+| Instalación | 450 USD |
+| Mensualidad | 250 USD |
+| **Total del primer año (instalación y mensualidades)** | **3,450 USD** |
+| Ejemplo Meta: 1,000 mensajes de utilidad | 156.50 MXN |
+| Ejemplo Meta: 1,000 mensajes de marketing | 729.80 MXN |
+| Groq | Según consumo de tokens |
+
+Yo sumo los mensajes de Meta y el consumo de Groq a la mensualidad. No convierto USD a MXN sin registrar el tipo de cambio y su fecha.
+
+## Referencias que consulto
+
+- Instituto Nacional de Estadística y Geografía. *Estudio sobre la Demografía de los Negocios 2023*. https://www.inegi.org.mx/programas/dn/2023
+- International Organization for Standardization. *ISO/IEC 42001:2023, Artificial intelligence management systems*. https://www.iso.org/standard/81230.html
+- National Institute of Standards and Technology. *Artificial Intelligence Risk Management Framework 1.0* (2023). https://www.nist.gov/itl/ai-risk-management-framework
+- Organisation for Economic Co-operation and Development. *OECD AI Principles* (2019, actualizado en 2024). https://oecd.ai/en/ai-principles
+- UNESCO. *Recommendation on the Ethics of Artificial Intelligence* (2021). https://www.unesco.org/en/artificial-intelligence/recommendation-ethics
 
 ## 🚀 Despliegue desde cero (resumen)
 
@@ -386,7 +421,7 @@ Prender la PC → iniciar sesión → verificar Docker, Vocero, conector `cloudf
 ## 📄 Licencia y origen
 
 - Vocero CRM: MIT, https://github.com/kevinrivm/vocero-crm (Kevin Belier); su código no se copia aquí.
-- **Nea:** `nea-ecwid/` es fork modificado de Nea 2.0.2 (Kevin Belier, MIT; aviso original conservado en `nea-ecwid/LICENSE`). Modificaciones mía Alfonso Martínez Reyna (12 dic 2026): herramientas Ecwid obligatorias, respuestas deterministas MakeUpStore, correcciones provider/reasoning/OTPM y singular/plural.
+- **Nea:** `nea-ecwid/` es fork modificado de Nea 2.0.2 (Kevin Belier, MIT; aviso original conservado en `nea-ecwid/LICENSE`). Modificaciones mías, Víctor Alfonso Martínez Reyna (12 dic 2026): herramientas Ecwid obligatorias, respuestas deterministas MakeUpStore, correcciones provider/reasoning/OTPM y singular/plural.
 - Código propio de este repo (`ecwid-bridge/`, `arranque-un-clic/`): MIT, ver [LICENSE](LICENSE). Uso interno de MakeUpStore México.
 
 ## 👤 Autor

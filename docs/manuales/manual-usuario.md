@@ -1,9 +1,12 @@
 # Manual de Usuario — Agente de WhatsApp de MakeUpStore
 
+> **Actualización vigente mía del 20 de diciembre de 2026:** **Maki** es el nombre comercial de mi agente ante mis clientes; **Nea** es solo el nombre interno histórico del componente técnico. Maki no hace apartados. Mi seguimiento es un solo empujón suave a las 4 horas si la clienta o el cliente no contesta, solo dentro de la ventana de 24 horas, sin insistir más. Mis reglas de pedidos por WhatsApp del 20 de diciembre de 2026 son: pedido mínimo de **500 MXN**, **sin anticipo**; Maki elabora el pedido, una persona verifica la existencia y solo con el pedido confirmado Maki cierra y manda los datos de pago, nunca antes. A mi clientela local de Tehuacán y la región la derivo a la sucursal; a mi clientela no local la derivo a mi tienda en línea, makeupstoremx.com, o le pido foto de cada producto y cantidad para elaborar el pedido con confirmación humana de existencia. Mi rastreo de pedidos Ecwid/Estafeta está instalado para cambios nuevos y mi plantilla `aviso_pedido_makeupstore` sigue en revisión de Meta; no afirmo que la plantilla esté aprobada ni conectada. Cuando Maki pausa o escala a una persona, avisa a la clienta o al cliente que espera atención humana; no se queda en silencio.
+
+
 > **Actualización 19 de diciembre de 2026 — estado vigente en sucursal (supersede notas de migración pendiente/laptop temporal del 13 dic):** migración a la PC de sucursal realizada el **18 dic 2026** (instalación limpia en `C:\Vocero`, 52 tablas, túnel `vocero.makeupstoremx.com` cortado a sucursal, registro Meta del número del agente hecho). El **19 dic 2026** se pegó el **«Token secreto» correcto** de la aplicación Ecwid «Vocero MakeUpStore» por portapapeles local (valor no registrado en documentación ni chat); puente Ecwid sano con **358 productos en caché** y Ecwid en estado ok. Prueba real de WhatsApp ese día: **Nea contestó bien** (confirmado por mí). Media: volumen **escribible**, salud HTTP 200, **0 archivos viejos** (no se copiaron en la migración). Arranque automático al iniciar sesión y respaldo diario **20:30** configurados; respaldo nuevo de sucursal creado el 19 dic con **prueba de restauración OK**. Seguimiento (followup) de Nea **activo y verificado en log** («despacho + seguimiento + envíos pendientes corriendo»): **un solo empujón suave a las 4 horas** si el cliente no contesta, solo dentro de la ventana de 24 h, sin insistir más. **Pendiente, no realizado:** capacitación con Valeria Mendiola Cortes (administradora) y Patricia Morales (operadora) con fecha/hora/asistentes reales; rotación del token Ecwid expuesto en captura el 18 dic y re-pegado por el mismo procedimiento; copia externa semanal del respaldo. Detalle: `../estado-sucursal-2026-12-19.md`.
 
 
-**Para:** el personal de la sucursal · **Última actualización:** 13 de diciembre de 2026
+**Para:** el personal de la sucursal · **Última actualización:** 20 de diciembre de 2026
 
 > **Estado vigente al 13 dic 2026:** el agente **ya contesta en WhatsApp real** en la
 > laptop temporal de demostración (Vocero 2.14.1 con **v7 instalada**, Groq
@@ -29,7 +32,7 @@ con mensajes cortos.
 
 **Lo que hace solo:**
 
-- Contesta preguntas generales, saludo, cómo comprar, apartado, factura, pago y contacto.
+- Contesta preguntas generales, saludo, cómo comprar, factura, pago y contacto. **No hace apartados.**
 - Consulta Ecwid antes de responder de productos: nombre, precio, existencia y enlace
   reales, solo de productos activos con existencia. Si Ecwid no lo tiene, no inventa.
 - Dice mayoreo (desde 1 pieza), envío, horario, dirección de la sucursal y cómo pagar.
@@ -79,7 +82,7 @@ encendido y con internet.
 ## 3. Cómo se ve que todo está bien
 
 - El panel abre y se ve la bandeja de conversaciones.
-- El interruptor del agente está prendido y Nea aparece en línea.
+- El interruptor del agente está prendido y Maki aparece en línea.
 - El agente contesta en español y, de productos, da precio y enlace de la tienda.
 
 El panel se abre en **https://vocero.makeupstoremx.com** (dirección fija).
@@ -116,7 +119,7 @@ necesita ayuda de una persona.
   1. Revisa que el interruptor del agente esté prendido en el panel.
   2. Revisa que el equipo tenga internet (abre cualquier página en el navegador).
   3. Si todo eso está bien y sigue sin contestar, avisa a mí. Puede ser el túnel,
-     el número o Nea, y eso no se arregla desde la tienda.
+     el número o Maki, y eso no se arregla desde la tienda.
 
 ---
 
@@ -151,8 +154,9 @@ vuelven a llegar cuando todo ya está arriba.
 - **Horario:** lunes a sábado de 10:00 a 20:00; domingo cerrado salvo especiales.
 - **WhatsApp tienda en línea:** 238 384 7792. **WhatsApp sucursal:** 238 147 1590.
 - **Envíos:** a todo México por Estafeta, desde $279, hasta 15 kg. Salen de lunes a viernes.
-- **Compra mínima en línea:** $500 (solo tienda en línea; no se menciona para asustar
-  a quien pregunta, en sucursal se vende desde 1 pieza).
+- **Pedido mínimo por WhatsApp y compra mínima en línea:** 500 MXN, sin anticipo.
+  En sucursal se vende desde 1 pieza. Maki elabora el pedido, una persona verifica
+  la existencia y solo con el pedido confirmado Maki manda los datos de pago.
 - **Pagos:** depósito, transferencia u Oxxo. No hay descuentos generales; puede haber
   promos esporádicas de envío confirmadas por la tienda.
 - **Mayoreo:** desde 1 pieza.
