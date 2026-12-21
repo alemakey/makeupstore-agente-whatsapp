@@ -167,7 +167,7 @@ tokens de Ecwid no se tocan.**
    reciente del teléfono de la conversación (nunca del modelo), con enlace de
    Estafeta; si el cliente da número de pedido, solo se entrega si el teléfono
    coincide. Sin lista de pedidos y sin confirmar pedidos ajenos.
-4. Pruebas del puente: CI 24/24 locales + 16/16 HTTP, en verde.
+4. Pruebas del puente: CI 25/25 locales + 16/16 HTTP, en verde.
 
 ---
 

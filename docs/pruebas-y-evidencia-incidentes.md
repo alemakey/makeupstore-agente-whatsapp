@@ -3,7 +3,7 @@
 > **Actualización 19 de diciembre de 2026 — estado vigente en sucursal (supersede notas de migración pendiente/laptop temporal del 13 dic):** migración a la PC de sucursal realizada el **18 dic 2026** (instalación limpia en `C:\Vocero`, 52 tablas, túnel `vocero.makeupstoremx.com` cortado a sucursal, registro Meta del número del agente hecho). El **19 dic 2026** se pegó el **«Token secreto» correcto** de la aplicación Ecwid «Vocero MakeUpStore» por portapapeles local (valor no registrado en documentación ni chat); puente Ecwid sano con **358 productos en caché** y Ecwid en estado ok. Prueba real de WhatsApp ese día: **Nea contestó bien** (confirmado por mí). Media: volumen **escribible**, salud HTTP 200, **0 archivos viejos** (no se copiaron en la migración). Arranque automático al iniciar sesión y respaldo diario **20:30** configurados; respaldo nuevo de sucursal creado el 19 dic con **prueba de restauración OK**. Seguimiento (followup) de Nea **activo y verificado en log** («despacho + seguimiento + envíos pendientes corriendo»): **un solo empujón suave a las 4 horas** si el cliente no contesta, solo dentro de la ventana de 24 h, sin insistir más. **Pendiente, no realizado:** capacitación con Valeria Mendiola Cortes (administradora) y Patricia Morales (operadora) con fecha/hora/asistentes reales; rotación del token Ecwid expuesto en captura el 18 dic y re-pegado por el mismo procedimiento; copia externa semanal del respaldo. Detalle: `estado-sucursal-2026-12-19.md`.
 
 
-> **Nota auditoría (13 dic 2026):** el conteo histórico de pruebas del puente y el estado «no desplegado» de este documento son de su fecha y están supersedidos: el puente Ecwid quedó desplegado y el CI vigente corre **24/24 locales + 16/16 HTTP**; ver [informe de pruebas](informe-pruebas.md).
+> **Nota auditoría (13 dic 2026):** el conteo histórico de pruebas del puente y el estado «no desplegado» de este documento son de su fecha y están supersedidos: el puente Ecwid quedó desplegado y el CI vigente corre **25/25 locales + 16/16 HTTP**; ver [informe de pruebas](informe-pruebas.md).
 
 **Proyecto:** Agente de WhatsApp de MakeUpStore (Vocero 2.14.1 vigente + Nea 2.0.2; 2.12.2 etapa histórica)  
 **Actualización:** 11 de diciembre de 2026, noche  
@@ -22,7 +22,7 @@ Este documento registra la cadena verificada de problemas reales, qué evidencia
 | Login del panel por túnel | ⚠️ Limitación abierta | El panel confía en `APP_BASE_URL=https://localhost` |
 | Proveedores de IA probados | ⚠️ Cadena diagnóstica cerrada; Groq conectado | Ningún proveedor produjo una respuesta publicada |
 | Nea no publica la respuesta | ❌ **Abierto** | Recibe turnos, pero el Asistente de MakeUpStore no contesta |
-| Puente Ecwid | ✅ Desplegado (laptop temporal, 12–13 dic 2026) | Consulta Ecwid en vivo verificada (agendas/guía); CI vigente 24/24 locales + 16/16 HTTP |
+| Puente Ecwid | ✅ Desplegado (laptop temporal, 12–13 dic 2026) | Consulta Ecwid en vivo verificada (agendas/guía); CI vigente 25/25 locales + 16/16 HTTP |
 
 ---
 
@@ -166,7 +166,7 @@ Revisar los registros del contenedor `vocero-nea-1` para obtener el error exacto
 ## 6. Puente Ecwid: construido y desplegado (actualización 13 dic 2026)
 
 - `ecwid-bridge` está construido como servicio de solo lectura.
-- Sus pruebas vigentes pasan **24/24 locales + 16/16 HTTP** en CI (el conteo histórico de su fecha quedó supersedido).
+- Sus pruebas vigentes pasan **25/25 locales + 16/16 HTTP** en CI (el conteo histórico de su fecha quedó supersedido).
 - **No está desplegado** en la PC del negocio.
 - Por tanto, hoy el agente no consulta en vivo productos, precios, existencias, pedidos ni cupones de Ecwid.
 - No debe afirmarse que el agente ya consulta esos datos ni que nunca inventa precios o existencias.

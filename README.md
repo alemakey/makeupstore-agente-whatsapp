@@ -42,7 +42,7 @@
 | WhatsApp conectado (número existente 33 4942 9617) | ✅ Hecho |
 | **Suscripción manual exitosa y llegada de mensajes a la bandeja** | ✅ **Verificado el 11 dic 17:28** |
 | **Respuesta real del agente por WhatsApp** | ✅ Contestó 12 dic 18:13 y en español después; agendas Ecwid correctas 21:18; guía solo último pedido 22:03; reclamo con contexto 22:04 |
-| Puente Ecwid | ✅ Desplegado en solo lectura en la laptop temporal, catálogo cargó 18:52; pruebas en repo 24/24 + 16/16 (`ecwid-bridge/test-local.js` + `test-http.js`) |
+| Puente Ecwid | ✅ Desplegado en solo lectura en la laptop temporal, catálogo cargó 18:52; pruebas en repo 25/25 + 16/16 (`ecwid-bridge/test-local.js` + `test-http.js`) |
 | Laboratorio | Corrida preliminar Score 71 en instalación limpia 2.14.1 con Groq (12 dic); no es resultado final C-01 a C-10 |
 | Pruebas de seguridad 1–14 | 🟡 Copia 12 dic 22:55: 9 pasan, 4 parciales; prueba 8 cerrada en laptop temporal con v6 (13 dic 00:37–00:41); cupón: checkout rechaza 2.º uso, API manual no lo bloquea |
 | v7 (registro cerrado y subidas seguras) | ✅ Instalada por mí; «Registro cerrado» verificado en vivo 13 dic 09:53–09:58 CST |

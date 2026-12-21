@@ -1,6 +1,6 @@
 # Registro de cambios — auditoría EC1836, 11 dic 2026 (histórico, supersedido el 13 dic: puente desplegado, Nea responde, túnel fijo activo, entrega 17 ene 2027)
 
-> **Nota auditoría (13 dic 2026):** el 17/17 de pruebas del puente del 2 dic (distinto del 17/17 de archivos MD5 de Drive) y el estado «no desplegado» de este documento son históricos de su fecha y están supersedidos: el puente Ecwid quedó desplegado y el CI vigente corre **24/24 locales + 16/16 HTTP**; ver [informe de pruebas](informe-pruebas.md).
+> **Nota auditoría (13 dic 2026):** el 17/17 de pruebas del puente del 2 dic (distinto del 17/17 de archivos MD5 de Drive) y el estado «no desplegado» de este documento son históricos de su fecha y están supersedidos: el puente Ecwid quedó desplegado y el CI vigente corre **25/25 locales + 16/16 HTTP**; ver [informe de pruebas](informe-pruebas.md).
 
 **Alcance:** correcciones documentales locales, seguras y honestas.  
 **No se subió nada a GitHub.** La copia local estaba desincronizada del remoto público; estos cambios deben revisarse y reconciliarse mañana antes de cualquier subida. Tampoco se reescribió el historial Git.
@@ -11,7 +11,7 @@
 - La IA aparece en «Respondiendo».
 - Proveedor vigente: Groq `qwen/qwen3.8-27b`, conexión probada correcta y guardada como Activa.
 - **El Asistente de MakeUpStore todavía no contesta mensajes reales:** Nea v2.0.2 recibe los turnos y no publica la respuesta. Esto se observó con Ollama, Gemini, OpenRouter y Groq.
-- `ecwid-bridge` estaba construido y probado localmente al 11 dic (17/17 histórico de pruebas del puente del 2 dic; vigente 24/24 + 16/16), pero **no desplegado entonces**. Al 13 dic el puente está desplegado en solo lectura y Nea responde con datos Ecwid en vivo.
+- `ecwid-bridge` estaba construido y probado localmente al 11 dic (17/17 histórico de pruebas del puente del 2 dic; vigente 25/25 + 16/16), pero **no desplegado entonces**. Al 13 dic el puente está desplegado en solo lectura y Nea responde con datos Ecwid en vivo.
 - Laboratorio C-01 a C-10, seguridad 1–14 y respaldo/restauración C-09 siguen sin resultado final probado.
 
 ## Documento nuevo de pruebas y evidencia

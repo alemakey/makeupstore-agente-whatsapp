@@ -37,9 +37,9 @@
 
 | Prueba | Fecha | Responsable | Versión | Resultado |
 |---|---|---|---|---|
-| `node test-local.js` + `node test-http.js` (puente Ecwid) | 12–13 dic 2026 | Yo | ecwid-bridge vigente | ✅ **24/24 locales + 16/16 HTTP** |
+| `node test-local.js` + `node test-http.js` (puente Ecwid) | 12–13 dic 2026 | Yo | ecwid-bridge vigente | ✅ **25/25 locales + 16/16 HTTP** |
 
-El CI de este repo (`.github/workflows/ci.yml`) corre ambas suites (24/24 + 16/16) en cada push. El conteo histórico del 2 dic 2026 quedó supersedido.
+El CI de este repo (`.github/workflows/ci.yml`) corre ambas suites (25/25 + 16/16) en cada push. El conteo histórico del 2 dic 2026 quedó supersedido.
 
 ### 1.3 Conexión histórica de IA (Ollama local)
 

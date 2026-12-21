@@ -8,7 +8,7 @@
 # Puente Ecwid en vivo para el agente de MakeUpStore — Diseño
 
 **Fecha:** 2 dic 2026 · **Tienda Ecwid:** 34042488 · **Versión:** 1.0 (Fase 1, solo lectura)
-**Estado vigente (13 dic 2026):** puente **desplegado en solo lectura** en la laptop temporal, Nea responde y el agente consulta Ecwid en vivo (producto/precio/stock/enlace y guía por código determinista antes del LLM). Pruebas en repo: 24/24 locales + 16/16 HTTP. El estado al 11 dic (construido, no desplegado) es histórico.
+**Estado vigente (13 dic 2026):** puente **desplegado en solo lectura** en la laptop temporal, Nea responde y el agente consulta Ecwid en vivo (producto/precio/stock/enlace y guía por código determinista antes del LLM). Pruebas en repo: 25/25 locales + 16/16 HTTP. El estado al 11 dic (construido, no desplegado) es histórico.
 
 ## El problema
 
@@ -134,7 +134,7 @@ ahora con una herramienta real detrás.
 
 ## Pruebas antes de prender el agente con clientes
 
-> Estado vigente: puente desplegado en solo lectura; pruebas en repo 24/24 locales + 16/16 HTTP, agendas/guía/reclamo verificados en vivo el 12 dic. Repetir tras la migración a sucursal/VPS.
+> Estado vigente: puente desplegado en solo lectura; pruebas en repo 25/25 locales + 16/16 HTTP, agendas/guía/reclamo verificados en vivo el 12 dic. Repetir tras la migración a sucursal/VPS.
 
 1. `node test-local.js` → 17 pruebas locales OK (sin red, sin token).
 2. En la PC: `docker exec vocero-app-1 wget -qO- http://ecwid-bridge:8787/health` → `ok:true`.
