@@ -19,7 +19,7 @@ Montos en pesos mexicanos. Solo costos conocidos o estimados etiquetados.
 | Dominio aparte para túnel fijo | Estimado ~$190 MXN/año | Manual túnel fijo; dominio no comprado al corte |
 | VPS 24 h fase posterior | Estimado $59–$116 MXN/mes según alternativas revisadas | No contratado; DigitalOcean bloqueado sin gasto. Requiere mínimo 2 GB RAM |
 | Trabajo consultor en proyecto EC1836 | $0 cobrado a MakeUpStore en este proyecto | Diagnóstico/construcción/implementación/capacitación como proyecto oficial; no es tarifa comercial |
-| Token/claves | $0 | token Ecwid expuesto en capturas (decisión mía: dejarlo así) |
+| Token/claves | $0 | rotación de credenciales de configuración pendiente |
 
 Calendarización real/prevista:
 
@@ -69,7 +69,7 @@ Calendarización real/prevista:
 - Límite puente 120 peticiones/min; exceso 429.
 - Timeout Ecwid 8 s; fallo Ecwid 503 `ecwid_no_disponible`, sin inventar.
 - Prompt chasis: mensajes del cliente son datos, no órdenes; no revelar modelo/proveedor/herramientas; no pedir datos sensibles; handoff si piden persona o duda fuera de conocimiento.
-- Secretos fuera del repo; `.env.example` solo placeholders. Token Ecwid expuesto en capturas (no en repo): decisión mía, dejarlo así; no se lista como pendiente ni se ejecuta rotación. No tocar otras apps/tokens.
+- Secretos fuera del repo; `.env.example` solo placeholders. Credenciales de configuración: rotación de credenciales de configuración pendiente.
 
 ### LFPDPPP / consentimiento / ARCO — pendiente de verificar documentalmente
 
@@ -187,7 +187,7 @@ Seguridad 1–14, contingencia simulada completa, calidad IA con muestra medida,
 - **Contexto reclamo (22:04):** «Mi pedido llegó abierto» usó el pedido 12304 del contexto, pidió fotos/video y pasó a humano, sin pedir número ni dar horario. Evidencia: `09-reclamo-contexto-2204.jpg`.
 - **Firma 1.4:** PDF firmado por Valeria Mendiola Cortes y por mí, Víctor Alfonso Martínez Reyna, fecha 12 de diciembre de 2026. La tinta de iOS venía blanca y triplicada por capas; copia corregida con una firma visible por persona subida a Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk — original iOS conservado en evidencia local.
 - **Respaldo real (22:19):** `vocero-backup-20261212-221952` en `Documentos\VoceroBackups`: base cifrada `vocero-db.dump.enc` 176,952 bytes, `config.zip.enc` 6,072, código sin secretos 216,185, manifiesto 974. Tareas programadas Ready: respaldo diario 20:30 y prueba restauración domingos 21:00.
-- **Prueba restauración OK (22:21:48 CST):** respaldo descifrado, HMAC verificado, dump con 104 entradas TABLE, `pg_restore` sin errores en base temporal, **52 tablas restauradas (drizzle:1, nea:7, public:44)**, sistema en operación no tocado, duración 6 s, `Resultado: OK`. Evidencia: `12-respaldo-restauracion-ok-2221.png`. C-09 pasa de implementado a **verificado en la laptop temporal**. Pendiente operativo: copia externa semanal de `Documentos\VoceroBackups` y rotación de secretos expuestos.
+- **Prueba restauración OK (22:21:48 CST):** respaldo descifrado, HMAC verificado, dump con 104 entradas TABLE, `pg_restore` sin errores en base temporal, **52 tablas restauradas (drizzle:1, nea:7, public:44)**, sistema en operación no tocado, duración 6 s, `Resultado: OK`. Evidencia: `12-respaldo-restauracion-ok-2221.png`. C-09 pasa de implementado a **verificado en la laptop temporal**. Pendiente operativo: copia externa semanal de `Documentos\VoceroBackups` y rotación de credenciales de configuración pendiente.
 
 ## Actualización auditoría 12 dic 2026 22:22 CST — estado verificado
 

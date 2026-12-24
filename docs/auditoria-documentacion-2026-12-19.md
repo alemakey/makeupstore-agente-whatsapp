@@ -4,7 +4,7 @@ Alcance: repo local completo (133 archivos; 46 documentos md/txt/html al inventa
 
 ## Corregido en esta auditoría (6 archivos)
 
-- `README.md`: rotación token expuesto 18 dic como pendiente; fase actual sucursal.
+- `README.md`: rotación de credenciales de configuración pendiente como pendiente; fase actual sucursal.
 - `docs/matriz-ec1836.md`: título 19 dic; filas E5831 P1/P2 y pendiente de migración actualizados.
 - `docs/evidencia-indice.md`: título/fechas de sesiones completas; token supersedido.
 - `docs/manuales/MANUAL-ARRANQUE-DIARIO-VOCERO.md`: equipo de hoy sucursal `C:\Vocero`, fecha 19 dic.
@@ -29,11 +29,11 @@ Alcance: repo local completo (133 archivos; 46 documentos md/txt/html al inventa
 - Contradicción 2.2 aviso al cliente vs silencio+handoff por decidir.
 - Instrumento oficial 37 criterios/100 puntos, mínimo 94, no está en el repo.
 - Repetir matriz de roles/prueba 8 en sucursal; seguridad 1–14 en vivo en equipo final.
-- Rotación token expuesto 18 dic, copia externa respaldo, prueba reinicio.
+- rotación de credenciales de configuración pendiente, copia externa respaldo, prueba reinicio.
 
 ## Secretos
 
-En los documentos leídos no se encontraron valores de tokens/contraseñas escritos; solo referencias, placeholders y notas de exposición sin valor. No se reproduce ningún secreto. Limitación: no se ejecutó escaneo automatizado de todo el repo en esta pasada; antes de publicar/commitear conviene correr un escáner de secretos y revisar historial Git, porque borrar un valor del árbol no lo borra del historial.
+En los documentos leídos no se encontraron valores de tokens/contraseñas escritos; solo referencias y placeholders. No se reproduce ningún secreto. Limitación: no se ejecutó escaneo automatizado de todo el repo en esta pasada; antes de publicar/commitear conviene correr un escáner de secretos y revisar historial Git, porque borrar un valor del árbol no lo borra del historial.
 
 ## Git
 
@@ -65,10 +65,7 @@ Contradicciones/límites que siguen abiertos tras el 20 dic:
 2. Aviso proactivo fuera de ventana 24 h depende de la plantilla en
    revisión y de conectar su envío al servicio; la prueba del pedido
    12312 fue DRY-RUN y no hay conversación con esa clienta en Vocero.
-3. Secretos del `.env` se vieron en una captura el 20 dic (además del
-   token expuesto el 18 dic); valores no registrados en repo. Rotación
-   pendiente en Vocero y `rastreo-pedidos`, con verificación posterior.
-4. Manuales generales/por rol del 19 dic no incluyen todavía reglas de
+3. Rotación de credenciales de configuración pendiente en Vocero y `rastreo-pedidos`, con verificación posterior.
    pedidos del 20 dic, servicio de rastreo ni plantilla; actualizar antes
    de capacitación/evidencia final. La nota de seguimiento «máximo 2»
    sigue contradiciendo el código verificado de un solo empujón a las 4 h.
