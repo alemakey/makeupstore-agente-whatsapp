@@ -74,7 +74,7 @@ class Settings(BaseSettings):
     crm_bot_api_key: str = ""
 
     # Perfil del negocio (capa de persona; ver app/profile.py)
-    agent_name: str = "Nea"  # se usa si el CRM no define nombre
+    agent_name: str = "Maki"  # se usa si el CRM no define nombre
     # IANA. Respaldo: la zona de cada negocio la manda el CRM con sus citas
     # (`zona_del_negocio`); esta solo cuenta si el CRM no la dice.
     agent_timezone: str = "America/Mexico_City"

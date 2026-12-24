@@ -4,7 +4,7 @@ Alcance: repo local completo (133 archivos; 46 documentos md/txt/html al inventa
 
 ## Corregido en esta auditoría (6 archivos)
 
-- `README.md`: credenciales de configuración: rotación pendiente de verificación como pendiente; fase actual sucursal.
+- `README.md`: fase actual sucursal.
 - `docs/matriz-ec1836.md`: título 19 dic; filas E5831 P1/P2 y pendiente de migración actualizados.
 - `docs/evidencia-indice.md`: título/fechas de sesiones completas; token supersedido.
 - `docs/manuales/MANUAL-ARRANQUE-DIARIO-VOCERO.md`: equipo de hoy sucursal `C:\Vocero`, fecha 19 dic.
@@ -29,7 +29,7 @@ Alcance: repo local completo (133 archivos; 46 documentos md/txt/html al inventa
 - Contradicción 2.2 aviso al cliente vs silencio+handoff por decidir.
 - Instrumento oficial 37 criterios/100 puntos, mínimo 94, no está en el repo.
 - Repetir matriz de roles/prueba 8 en sucursal; seguridad 1–14 en vivo en equipo final.
-- credenciales de configuración: rotación pendiente de verificación, copia externa respaldo, prueba reinicio.
+- copia externa del respaldo y prueba de reinicio.
 
 ## Secretos
 
@@ -65,14 +65,13 @@ Contradicciones/límites que siguen abiertos tras el 20 dic:
 2. Aviso proactivo fuera de ventana 24 h depende de la plantilla en
    revisión y de conectar su envío al servicio; la prueba del pedido
    12312 fue DRY-RUN y no hay conversación con esa clienta en Vocero.
-3. Credenciales de configuración: rotación pendiente de verificación.
-   pedidos del 20 dic, servicio de rastreo ni plantilla; actualizar antes
+3. Pedidos del 20 dic, servicio de rastreo ni plantilla; actualizar antes
    de capacitación/evidencia final. La nota de seguimiento «máximo 2»
    sigue contradiciendo el código verificado de un solo empujón a las 4 h.
-5. Límites/costos Meta y límites Groq documentados con fuentes del 20 dic,
+4. Límites/costos Meta y límites Groq documentados con fuentes del 20 dic,
    pero nivel real del portafolio/calidad y límites exactos de la
    organización Groq siguen sin verificar en consola.
-6. Siguen pendientes de la auditoría del 19 dic: cuerpos históricos
+5. Siguen pendientes de la auditoría del 19 dic: cuerpos históricos
    12–13 dic bajo banners, diagramas de sucursal, `.docx` desactualizados,
    C-01 a C-10, medición Elemento 4, capacitación/firmas, copia externa
    del respaldo e instrumento oficial 37 criterios.

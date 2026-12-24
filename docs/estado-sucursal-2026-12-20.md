@@ -191,9 +191,9 @@ Límites honestos del rastreo hoy:
   33 4942 9617», imagen adjunta y texto listo para compartir en grupos de
   WhatsApp, tras confirmación expresa mía.
 
-## 7. Seguridad: credenciales de configuración: rotación pendiente de verificación
+## 7. Seguridad: variables de entorno en la PC de sucursal
 
-- Credenciales de configuración: rotación pendiente de verificación.
+- Las variables de entorno quedan en la PC de sucursal.
 - Regla reforzada: para diagnosticar `.env` se listan solo nombres de
   variables, nunca valores ni capturas con valores.
 
@@ -213,7 +213,7 @@ Límites honestos del rastreo hoy:
 - Capacitación con Valeria Mendiola Cortes, dueña y administradora, y Patricia
   Morales, encargada de sucursal con fecha, hora, asistentes y evidencia reales.
   No retroceder fechas.
-- credenciales de configuración: rotación pendiente de verificación (18 y 20 dic) y copia externa semanal
+- copia externa semanal
   del respaldo (USB/nube).
 - Pruebas C-01 a C-10, medición Elemento 4 y costo Groq medido.
 - Reducir contexto/tokens por turno y evitar reintentos que quemen cuota

@@ -10,7 +10,7 @@ que la implementación sea «conforme a la propuesta autorizada» sin estas
 desviaciones: cada fila dice qué se autorizó, qué hay hoy y qué queda pendiente.
 
 Entrega de evidencias EC1836: **17 de enero de 2027, 23:59**. Sesiones
-extraordinarias de apoyo: 18 de diciembre de 2026, 8 y 15 de enero de 2027.
+de apoyo los viernes 25 de diciembre de 2026 y 1, 8, 15, 22 y 29 de enero de 2027, 12:00 CDMX.
 
 | # | Tema | Autorizado en 1.4 | Real al 13 dic 2026 | Estado / pendiente |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ extraordinarias de apoyo: 18 de diciembre de 2026, 8 y 15 de enero de 2027.
   números de tienda ni de sucursal.
 - La evidencia en Drive tiene acceso de lectura para cualquiera con el enlace; pendiente de
   restringirlo a la coordinación y al evaluador.
-- La producción final es la sucursal o un VPS; la laptop es temporal de
+- La producción final es la sucursal o un VPS; la laptop fue temporal de
   demostración/certificación y no se afirma operación 24 h desde ella.
 
 ## Acuse de la responsable de la MiPyME

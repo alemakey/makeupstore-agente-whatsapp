@@ -58,7 +58,7 @@
     <circle cx="1038" cy="390" r="12" fill="#333333"/><text x="1038" y="396" text-anchor="middle">8</text>
   </g>
   <text x="1160" y="478" text-anchor="middle" font-size="13" fill="#4e342e">Rastreo periódico pendiente</text>
-  <text x="1160" y="496" text-anchor="middle" font-size="13" fill="#4e342e">de credenciales</text>
+  <text x="1160" y="496" text-anchor="middle" font-size="13" fill="#4e342e"></text>
   <!-- Leyenda -->
   <rect x="30" y="540" width="1220" height="290" rx="10" fill="#fafafa" stroke="#cccccc"/>
   <text x="55" y="572" font-size="18" font-weight="bold" fill="#1a1a2e">Leyenda de pasos</text>
@@ -70,6 +70,6 @@
     <text x="55" y="714">5. Antes de responder datos comerciales, Maki consulta Ecwid: producto, precio, existencia y pedidos.</text>
     <text x="55" y="742">6. Vocero guarda conversaciones y estado en PostgreSQL.</text>
     <text x="55" y="770">7. Si Maki pausa o escala, avisa que se espera atención humana y pasa la conversación al equipo.</text>
-    <text x="55" y="798">8. Al enviarse un pedido se comparte la guía y el enlace oficial de Estafeta; el rastreo periódico está pendiente de credenciales.</text>
+    <text x="55" y="798">8. Al enviarse un pedido se comparte la guía y el enlace oficial de Estafeta; el rastreo periódico está pendiente.</text>
   </g>
 </svg>

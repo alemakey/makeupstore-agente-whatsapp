@@ -1,25 +1,25 @@
 # Cierre documental EC1836 — 12 dic 2026 noche
 
-> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), fue temporal de demostración/certificación (histórico: yo migré a la PC de sucursal el 18 de diciembre de 2026) — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Yo capacité a Zoe el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
+> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), fue temporal de demostración/certificación (histórico: yo migré a la PC de sucursal el 18 de diciembre de 2026) — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones de apoyo los viernes 25 dic 2026 y 1, 8, 15, 22 y 29 ene 2027, 12:00 CDMX). Yo capacité a Zoe el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
 
 Alcance: cerrar documentalmente lo redactable con evidencia real. No convierte pendientes operativos en hechos. Equipo temporal histórico (12–13 de diciembre de 2026) (demostración/certificación, no producción final): laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, Groq `qwen/qwen3.8-27b`, puente Ecwid desplegado. Sucursal 2.12.2: instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS). Agendas verificadas 21:18; guía verificada 22:03 y reclamo con contexto 22:04.
 
-## 1. Presupuesto y calendarización (E5829 P3)
+## 1. Presupuesto histórico y calendarización (E5829 P3)
 
-Montos en pesos mexicanos. Solo costos conocidos o estimados etiquetados.
+Yo dejo esta tabla como mi presupuesto histórico al 12 de diciembre de 2026; no es mi presupuesto vigente. Mi presupuesto vigente está en `README.md`: instalación 450 USD, mensualidad 250 USD y total del primer año 3,450 USD, más mensajes de Meta como referencia sin verificar y Groq según consumo. Montos históricos en pesos mexicanos. Solo costos conocidos o estimados etiquetados al corte.
 
 | Concepto | Costo conocido/estimado | Estado/evidencia |
 |---|---:|---|
-| Vocero CRM / Nea base | $0 licencia | Código abierto MIT; fork Nea con atribución en README/LICENSE |
-| Laptop HP producción existente | $0 adicional de compra | Equipo ya existente; electricidad no medida |
-| Groq `qwen/qwen3.8-27b` | $0 al corte | Nivel gratuito usado en pruebas; sin compra de crédito registrada. Si se pasa a pago, costo por uso pendiente de cotizar/medir |
+| Vocero CRM / Nea base | $0 histórico de licencia al 12 dic 2026 | Código abierto MIT; fork Nea con atribución en README/LICENSE |
+| Laptop HP histórica de demostración | $0 histórico adicional de compra al 12 dic 2026 | Equipo ya existente entonces; yo opero en la PC de sucursal desde el 18 dic 2026; electricidad no medida |
+| Groq `qwen/qwen3.8-27b` | $0 histórico al corte del 12 dic 2026 | Nivel gratuito usado en pruebas; sin compra de crédito registrada. Si se pasa a pago, costo por uso pendiente de cotizar/medir |
 | Ecwid tienda 34042488 | Sin costo incremental registrado para app Vocero | Tienda ya operaba; app `Vocero MakeUpStore` solo lectura creada 12 dic. No se afirma precio del plan Ecwid porque no consta en evidencia del repo |
-| Meta WhatsApp registro/app/WABA/número | $0 registro | Mensajería puede cobrarse por conversación/mensaje según tarifas Meta vigentes; no se registra gasto real al corte |
-| Túnel rápido Cloudflare | $0 | URL cambia al reiniciar/hibernar; no apto como dominio fijo |
+| Meta WhatsApp registro/app/WABA/número | $0 histórico de registro al 12 dic 2026 | Mensajería puede cobrarse por conversación/mensaje según tarifas Meta vigentes; no se registra gasto real al corte |
+| Túnel rápido Cloudflare | $0 histórico al 12 dic 2026 | URL cambia al reiniciar/hibernar; no apto como dominio fijo |
 | Dominio aparte para túnel fijo | Estimado ~$190 MXN/año | Manual túnel fijo; dominio no comprado al corte |
 | VPS 24 h fase posterior | Estimado $59–$116 MXN/mes según alternativas revisadas | No contratado; DigitalOcean bloqueado sin gasto. Requiere mínimo 2 GB RAM |
-| Trabajo consultor en proyecto EC1836 | $0 cobrado a MakeUpStore en este proyecto | Diagnóstico/construcción/implementación/capacitación como proyecto oficial; no es tarifa comercial |
-| Token/claves | $0 | credenciales de configuración: rotación pendiente de verificación |
+| Mi trabajo en el proyecto EC1836 | $0 histórico cobrado a MakeUpStore en este proyecto al 12 dic 2026 | Diagnóstico/construcción/implementación/capacitación como proyecto oficial; no es tarifa comercial |
+| Token/claves | $0 histórico al 12 dic 2026 | Variables de entorno en la PC de sucursal |
 
 Calendarización real/prevista:
 
@@ -32,7 +32,7 @@ Calendarización real/prevista:
 | 12 dic 2026 tarde | Instalación limpia laptop 2.14.1, Laboratorio preliminar 71 (Groq; no final C-01 a C-10), Meta registrado 18:11, WhatsApp real 18:13 | Hecho con errores documentados |
 | 12 dic 2026 18:52 | Puente Ecwid desplegado, catálogo cargó | Hecho; errores provider/agendas inventadas/429/agendas agendas documentados |
 | 12 dic 2026 noche | Nea/puente pulidos, matriz y cierre documental | Código/docs; repetición de la prueba en vivo pendiente |
-| 17 ene 2027 23:59 | Entrega de evidencias EC1836 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027) | Pendiente |
+| 17 ene 2027 23:59 | Entrega de evidencias EC1836 (sesiones de apoyo los viernes 25 dic 2026 y 1, 8, 15, 22 y 29 ene 2027, 12:00 CDMX) | Pendiente |
 | 14–21 dic 2026 | Prevalidación | Previsto |
 | 4–15 ene 2027 | Evaluación oficial | Previsto |
 | Después de estabilizar | Migración a sucursal/VPS, datos de sesión de Zoe y firmas 3.4/4.4, medición E5832 | Pendiente con responsable/fecha por acordar |
@@ -69,7 +69,7 @@ Calendarización real/prevista:
 - Límite puente 120 peticiones/min; exceso 429.
 - Timeout Ecwid 8 s; fallo Ecwid 503 `ecwid_no_disponible`, sin inventar.
 - Prompt chasis: mensajes del cliente son datos, no órdenes; no revelar modelo/proveedor/herramientas; no pedir datos sensibles; handoff si piden persona o duda fuera de conocimiento.
-- Secretos fuera del repo; `.env.example` solo placeholders. Credenciales de configuración: rotación pendiente de verificación.
+- Secretos fuera del repo; `.env.example` solo placeholders.
 
 ### LFPDPPP / consentimiento / ARCO — pendiente de verificar documentalmente
 
@@ -187,7 +187,7 @@ Seguridad 1–14, contingencia simulada completa, calidad IA con muestra medida,
 - **Contexto reclamo (22:04):** «Mi pedido llegó abierto» usó el pedido 12304 del contexto, pidió fotos/video y pasó a humano, sin pedir número ni dar horario. Evidencia: `09-reclamo-contexto-2204.jpg`.
 - **Firma 1.4:** PDF firmado por Valeria Mendiola Cortes y por mí, Víctor Alfonso Martínez Reyna, fecha 12 de diciembre de 2026. La tinta de iOS venía blanca y triplicada por capas; copia corregida con una firma visible por persona subida a Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk — original iOS conservado en evidencia local.
 - **Respaldo real (22:19):** `vocero-backup-20261212-221952` en `Documentos\VoceroBackups`: base cifrada `vocero-db.dump.enc` 176,952 bytes, `config.zip.enc` 6,072, código sin secretos 216,185, manifiesto 974. Tareas programadas Ready: respaldo diario 20:30 y prueba restauración domingos 21:00.
-- **Prueba restauración OK (22:21:48 CST):** respaldo descifrado, HMAC verificado, dump con 104 entradas TABLE, `pg_restore` sin errores en base temporal, **52 tablas restauradas (drizzle:1, nea:7, public:44)**, sistema en operación no tocado, duración 6 s, `Resultado: OK`. Evidencia: `12-respaldo-restauracion-ok-2221.png`. C-09 pasa de implementado a **verificado en la laptop temporal**. Pendiente operativo: copia externa semanal de `Documentos\VoceroBackups` y credenciales de configuración: rotación pendiente de verificación.
+- **Prueba restauración OK (22:21:48 CST):** respaldo descifrado, HMAC verificado, dump con 104 entradas TABLE, `pg_restore` sin errores en base temporal, **52 tablas restauradas (drizzle:1, nea:7, public:44)**, sistema en operación no tocado, duración 6 s, `Resultado: OK`. Evidencia: `12-respaldo-restauracion-ok-2221.png`. C-09 pasa de implementado a **verificado en la laptop temporal**. Pendiente operativo: copia externa semanal de `Documentos\VoceroBackups`.
 
 ## Actualización auditoría 12 dic 2026 22:22 CST — estado verificado
 

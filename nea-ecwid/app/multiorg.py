@@ -94,7 +94,7 @@ class RegistroDeOrganizaciones:
         base_url: str,
         secreto_despliegue: str,
         *,
-        nombre_por_defecto: str = "Nea",
+        nombre_por_defecto: str = "Maki",
         brief_path: str | None = None,
     ) -> None:
         self._base_url = base_url

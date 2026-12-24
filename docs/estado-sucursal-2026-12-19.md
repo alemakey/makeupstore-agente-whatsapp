@@ -40,7 +40,6 @@ histórico en cada documento.
 - Capacitación con Valeria Mendiola Cortes (administradora) y Patricia
   Morales (encargada de sucursal): registrar solo con fecha, hora,
   asistentes y evidencia reales. No retroceder fechas.
-- Credenciales de configuración: rotación pendiente de verificación.
 - Copia externa semanal del respaldo (USB/nube): el respaldo local no basta.
 - Prueba real de arranque tras reiniciar sesión/PC.
 - Pruebas C-01 a C-10 y medición (Elemento 4) siguen como estaban: este

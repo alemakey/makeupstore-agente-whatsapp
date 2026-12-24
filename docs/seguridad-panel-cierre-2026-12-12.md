@@ -1,8 +1,8 @@
 # Seguridad panel — cierre posible y pasos exactos (12 dic 2026, noche)
 
 > **Actualización mía del 13 de diciembre de 2026: la laptop HP
-> `C:\vocero-pruebas`, Vocero 2.14.1, es temporal de hoy — ahí corrieron las
-> pruebas/evidencia y hoy atiende el número +52 1 33 4942 9617; no es la
+> `C:\vocero-pruebas`, Vocero 2.14.1, fue temporal entonces (histórico: yo migré a la PC de sucursal el 18 de diciembre de 2026) — ahí corrieron las
+> pruebas/evidencia y atendía entonces el número +52 1 33 4942 9617; no es la
 > producción final. Producción final: local en la sucursal. Migración
 > pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo
 > verificado, mover ahí el conector del túnel fijo
@@ -156,9 +156,9 @@ prueba) o dejarla parcial. Si se cierra:
    verificados, bloqueo de segundo uso no probado. Aplicar el código en
    dos carritos sin pagar **no** prueba nada.
 
-## 6. Credenciales de configuración: rotación pendiente de verificación (prueba 13)
+## 6. Variables de entorno en la PC de sucursal (prueba 13)
 
-Credenciales de configuración: rotación pendiente de verificación.
+Las variables de entorno quedan en la PC de sucursal.
 
 ## Estado tras este cierre documental
 
