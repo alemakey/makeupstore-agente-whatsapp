@@ -90,7 +90,7 @@ Se marcó el arranque como histórico porque revisa Ollama y suponía túnel con
 
 - Se retiraron los correos personales encontrados en los archivos de texto vigentes/históricos revisados.
 - **No se reescribió el historial Git.**
-- El historial anterior y el remoto público pueden seguir conteniendo esos correos. Debo decidir si acepta esa exposición o autoriza una reescritura/limpieza del historial, con el impacto que eso tenga en el repo público.
+- El historial anterior y el remoto público pueden seguir conteniendo esos correos. Debo decidir si acepta esa presencia o autoriza una reescritura/limpieza del historial, con el impacto que eso tenga en el repo público.
 
 ## Pendientes marcados, sin inventar
 
@@ -107,8 +107,8 @@ Se marcó el arranque como histórico porque revisa Ollama y suponía túnel con
 
 ## Decisiones que necesita mí
 
-1. Historial Git/remoto con correos personales: aceptar exposición o autorizar limpieza/reescritura.
+1. Historial Git/remoto con correos personales: aceptar esa presencia o autorizar limpieza/reescritura.
 2. Firma y fecha exacta de 1.4: localizar evidencia o volver a firmar.
 3. Capacitación y acta: fecha, asistentes/responsable y firma.
-4. Parámetros del modelo: dónde verificarlos o si se documentan como no expuestos/no verificados.
+4. Parámetros del modelo: dónde verificarlos o si se documentan como no publicados/no verificados.
 5. Reconciliación local/remoto antes de subir estos cambios a GitHub.

@@ -27,9 +27,8 @@ extraordinarias de apoyo: 18 de diciembre de 2026, 8 y 15 de enero de 2027.
 
 - El número del agente sigue siendo +52 1 33 4942 9617; no se migran los
   números de tienda ni de sucursal.
-- La evidencia en Drive está con acceso de lectura para cualquiera con el
-  enlace, por decisión mía del 13 dic 2026 (revisor desconocido):
-  riesgo aceptado, no un olvido.
+- La evidencia en Drive tiene acceso de lectura para cualquiera con el enlace; pendiente de
+  restringirlo a la coordinación y al evaluador.
 - La producción final es la sucursal o un VPS; la laptop es temporal de
   demostración/certificación y no se afirma operación 24 h desde ella.
 

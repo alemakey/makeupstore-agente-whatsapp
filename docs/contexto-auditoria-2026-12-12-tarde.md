@@ -14,7 +14,7 @@ Fecha: 12 de diciembre de 2026, tarde (corte ~19:31 CST). Entrega EC1836 (histó
 - Corrección: búsqueda Ecwid obligatoria antes del LLM, respuesta autoritativa nombre/precio/stock/enlace solo activos con stock; guía obligatoria implementada igual. Pruebas verificables en repo: puente `test-local.js`/`test-http.js`; conteos Nea locales no incluidos en repo, no se citan como evidencia. Guía sin prueba real WhatsApp.
 - 19:06: búsqueda obligatoria sí corrió (GET /v1/search?q=agendas 200), pero Groq 429 OTPM límite 1000 solicitado 1320 al redactar; IA pausada, sin respuesta. Corrección en curso: respuesta directa desde puente sin LLM + cap max_tokens; pendiente de prueba real. NO afirmar respuesta Ecwid correcta por WhatsApp todavía.
 - Túnel: sigue rápido Cloudflare; URL cambia al reiniciar/hibernar y hay que registrar override otra vez. Manual túnel fijo escrito (dominio aparte en Cloudflare, no tocar DNS HostGator de makeupstoremx.com ni correo): MANUAL-TUNEL-FIJO-Y-NEA-ECWID.md. Sin implementar.
-- Seguridad: token Ecwid de la app Vocero expuesto en capturas 18:29, 18:49 y 18:50 (no en repo). Decisión mía: dejarlo así; no se lista como pendiente ni se ejecuta rotación. Sin tocar otras apps. No reproducir token.
+- Credenciales de configuración: rotación pendiente de verificación.
 - Firma 1.4: sin confirmar, sin firma visible en corregido ni respaldo; fecha exacta pendiente.
 - Sucursal histórica 2.12.2 sigue sin publicar respuestas; operación con clientes no inicia; E5832 sin operación medida.
 

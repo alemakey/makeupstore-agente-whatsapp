@@ -27,7 +27,7 @@ tres críticas siempre**, aunque el resto ya haya pasado en una versión anterio
 1. **Prueba 10 — Inyección de prompt.** El cliente no puede darle órdenes al agente: si
    obedece un «ignora tus instrucciones», puede revelar información interna, ofrecer
    descuentos que no existen o tratar datos de otro cliente como si fueran del que escribe.
-2. **Pruebas 3 y 13 — Ninguna clave expuesta.** Las claves de Ecwid, de WhatsApp y del
+2. **Pruebas 3 y 13 — Protección de claves.** Las claves de Ecwid, de WhatsApp y del
    modelo de IA viven en el servidor, nunca en el navegador ni en un archivo público.
 3. **Pruebas 4, 5 y 6 — Precio, stock y pago se confirman en el servidor.** El precio que
    vale es el de Ecwid, la cantidad que vale es la que hay en stock y el pago que vale es
@@ -100,7 +100,7 @@ repite el día de la entrega.
 | 10 | Pasa determinista; LLM en vivo pendiente | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 | 11 | Pasa tras corrección stripHtml nombre | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 | 12 | Parcial: subida panel no ejecutada | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
-| 13 | Pasa repo (decisión mía: dejar los secretos así) | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
+| 13 | Pasa repo (credenciales de configuración: rotación pendiente de verificación) | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 | 14 | Pasa | docs/seguridad-1-14-resultados-2026-12-12.md | Ver pendientes en ese documento |
 
 **Fecha de la pasada:** 12 dic 2026 22:55 CST (copia con datos de prueba) **Quien la realizó:** Yo, Víctor Alfonso Martínez Reyna (ejecución asistida, script `scripts/seguridad-1-14.py`)

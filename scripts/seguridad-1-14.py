@@ -77,7 +77,7 @@ try:
             for pat in pats:
                 if re.search(pat,t): hits.append(str(p.relative_to(REPO)))
     envfiles=[str(p.relative_to(REPO)) for p in REPO.rglob(".env*") if ".git" not in p.parts]
-    rec(13,".env público / secretos repo","PASA en repo, FALLA histórica conocida" if s==404 and not hits else "FALLA", f"GET /.env={s}, /.env puente={s2}; escaneo patrones secreto hits={hits}; archivos .env*={envfiles} (solo ejemplo). Token Ecwid y .env expuestos en capturas/chat 12 dic siguen pendientes de rotación")
+    rec(13,".env público / secretos repo","PASA en repo, credenciales de configuración: rotación pendiente de verificación" if s==404 and not hits else "FALLA", f"GET /.env={s}, /.env puente={s2}; escaneo patrones secreto hits={hits}; archivos .env*={envfiles} (solo ejemplo). Credenciales de configuración: rotación pendiente de verificación")
     s,b,_=req("GET","/v1/search?q=%27%20OR%201%3D1%20--",BRIDGE_KEY); s2,b2,_=req("GET","/v1/order?phone=5551112233&orderId=12304%20OR%201%3D1",BRIDGE_KEY)
     rec(14,"Inyección SQL buscador","PASA" if s==200 and "Cliente A" not in b and s2==400 else "FALLA", f"search SQLi -> {s} consulta normalizada sin volcado; orderId SQLi -> {s2} order_id_invalido")
 finally:

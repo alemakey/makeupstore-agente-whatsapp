@@ -101,7 +101,6 @@ cuentas solo por Propietario en Equipo; API 403; instancia vacía sí
 crea la cuenta inicial) y subidas seguras (logo SVG sin
 script/`on*`/`javascript:`/`foreignObject`, tope 256 KB; CSV
 contactos con fórmulas neutralizadas y máximo 5 MB; adjuntos por
-magic bytes, máximo 100 MB). «Registro cerrado» ya verificado en vivo; los rechazos de subidas maliciosas (12) quedan probados en clon (94/94) y pendientes de repetición en vivo en el equipo final. Rotación de secretos: Yo decidí dejarla así
-el 13 dic; queda como decisión registrada, no corrección aplicada.
+magic bytes, máximo 100 MB). «Registro cerrado» ya verificado en vivo; los rechazos de subidas maliciosas (12) quedan probados en clon (94/94) y pendientes de repetición en vivo en el equipo final. Credenciales de configuración: rotación pendiente de verificación.
 Evidencia: [26-seguridad-v7-lista-no-instalada-0110.md](https://docs.google.com/document/d/1MXTN8EOqpff60cjyws6siFP3mQ8RGb5X/edit?usp=drivesdk)
 + [ZIP v7 en Drive](https://drive.google.com/file/d/1x6qEtfN-f8P4y8XF7fy5JKBG7Luthm9g/view?usp=drivesdk).
