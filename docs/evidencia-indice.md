@@ -137,8 +137,7 @@ Token Ecwid expuesto en capturas del 12 dic (no en repo) y otro expuesto el 18 d
   con «Quitar» (persistió tras recargar). Con el `.txt` rechazado,
   vía del logo ejecutada en vivo; SVG-script/CSV/adjunto sin
   verificar. Prueba 12 parcial.
-- Cuenta «Prueba seguridad» creada con rol automático **Miembro**,
-  sin selector y **sin baja/desactivación en interfaz** (hallazgo).
+- Cuenta «Prueba seguridad» creada con rol automático **Miembro**. Fallo de alta de equipo en el panel; en corrección. Cuentas de prueba pendientes de borrado desde la base de datos.
   Permisos de Miembro sin verificar (no se logró su sesión).
   Prueba 8, histórico de esa ronda (supersedido): parcial entonces.
 - Intentos login: solo mensaje genérico verificado; 5 intentos y

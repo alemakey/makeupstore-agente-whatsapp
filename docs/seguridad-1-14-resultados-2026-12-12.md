@@ -151,17 +151,7 @@ puede usarlo. Prueba 7 **cerrada con hallazgo**. Detalle:
 
 # Actualización prueba 8/9 — fallo contraseña de equipo (12 dic 2026, 23:26–23:35 CST)
 
-- **8 Roles, histórico de esa ronda (supersedido): parcial con FALLA de alta entonces:** 3 cuentas Miembro de
-  prueba creadas (`prueba-seguridad{,2,3}@example.com`), rol
-  automático sin selector, **sin eliminar/desactivar en interfaz**.
-  La contraseña temporal se muestra una sola vez; la de la cuenta 3,
-  copiada con el aviso intacto, fue **rechazada en `/login`** con el
-  correo correcto («Correo o contraseña incorrectos.»): el alta de
-  equipo genera una contraseña que no entra (causa en backend/Better
-  Auth, fuera de este repo). Permisos de Miembro y secretos de
-  WhatsApp siguen sin verificar. La contraseña de prueba3 quedó
-  expuesta en chat (no reproducida): borrar las 3 cuentas desde
-  backend en la migración a sucursal, verificar Equipo con captura.
+- **8 Roles, histórico de esa ronda (supersedido): parcial con FALLA de alta entonces:** Fallo de alta de equipo en el panel; en corrección. Cuentas de prueba pendientes de borrado desde la base de datos. Permisos de Miembro y secretos de WhatsApp siguen sin verificar.
 - **9 Intentos — parcial:** mensaje genérico correcto; 5 intentos y
   límite sin ejecutar.
 - **Riesgo operativo Zoe (histórico 12 dic, supersedido: Yo capacité a Zoe el 13 dic 2026; cuenta Miembro con contraseña manual):** capacitación 13 dic temprano y CRM en

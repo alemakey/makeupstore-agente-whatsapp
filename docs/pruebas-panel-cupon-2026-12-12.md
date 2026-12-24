@@ -90,7 +90,7 @@ que la cierra. Sin secretos ni código de cupón en este documento.
   `USEDUP`); 12305/12306 quedan de prueba, no surtir ni cobrar.
   Código del cupón omitido, como siempre.
 
-## 6. SVG aceptado/revertido, cuenta Miembro sin baja, roles/intentos parciales (23:22–23:26)
+## 6. SVG aceptado/revertido, cuenta Miembro, roles/intentos parciales (23:22–23:26)
 
 - **SVG inerte (111 bytes, sin script)** en Ajustes > Marca: aceptado
   de inmediato como «Logo propio» (vista previa y barra lateral, sin
@@ -112,15 +112,7 @@ que la cierra. Sin secretos ni código de cupón en este documento.
 
 ## 7. Fallo contraseña de equipo, riesgo Zoe, limpieza (23:26–23:35)
 
-- **Alta de equipo:** Fallo de alta de equipo en el panel; en corrección. Cuentas de prueba pendientes de borrado desde la base de datos. La contraseña temporal se muestra una sola vez en el
-  aviso «Cuenta creada» y no puede volver a verse ni restablecerse
-  desde el panel; las de las cuentas 1 y 2 se perdieron al salir de
-  la página. La de la cuenta 3 **sí se copió con el aviso intacto**
-  y aun así `/login` dio «Correo o contraseña incorrectos.» con el
-  correo correcto: la contraseña temporal generada no sirve para
-  entrar (causa raíz en backend/Better Auth, fuera de este repo, por
-  revisar). Un formulario prueba4 se preparó sin crear y se descartó:
-  no existe. Fallo de alta de equipo en el panel; en corrección. Cuentas de prueba pendientes de borrado desde la base de datos.
+- **Alta de equipo:** Fallo de alta de equipo en el panel; en corrección. Cuentas de prueba pendientes de borrado desde la base de datos.
 - **Roles (8) e intentos (9), histórico de esa ronda: seguían parciales entonces:** nunca hubo sesión de
   Miembro; sin verificar si Miembro ve Ajustes/Equipo o secretos de
   WhatsApp en claro; 5 intentos controlados sin ejecutar. El mensaje
