@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="460" viewBox="0 0 1280 460">
+<rect width="1280" height="460" fill="#ffffff"/>
+<text x="640" y="40" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="bold">Mi infraestructura vigente — MakeUpStore</text>
+<text x="640" y="68" text-anchor="middle" font-family="sans-serif" font-size="15">Yo opero Maki en mi PC de sucursal · pruebas puente 25 · HTTP 16</text>
+<rect x="40" y="180" width="180" height="64" rx="10" fill="#eef6ff" stroke="#2563eb"/>
+<text x="130" y="218" text-anchor="middle" font-family="sans-serif" font-size="15">Cliente WhatsApp</text>
+<rect x="240" y="180" width="180" height="64" rx="10" fill="#eef6ff" stroke="#2563eb"/>
+<text x="330" y="218" text-anchor="middle" font-family="sans-serif" font-size="15">Meta WhatsApp</text>
+<rect x="440" y="180" width="180" height="64" rx="10" fill="#eef6ff" stroke="#2563eb"/>
+<text x="530" y="218" text-anchor="middle" font-family="sans-serif" font-size="15">Mi túnel fijo</text>
+<rect x="640" y="80" width="180" height="64" rx="10" fill="#eef6ff" stroke="#2563eb"/>
+<text x="730" y="118" text-anchor="middle" font-family="sans-serif" font-size="15">Mi PC de sucursal</text>
+<rect x="640" y="180" width="180" height="64" rx="10" fill="#eef6ff" stroke="#2563eb"/>
+<text x="730" y="218" text-anchor="middle" font-family="sans-serif" font-size="15">Vocero 2.14.1</text>
+<rect x="840" y="180" width="180" height="64" rx="10" fill="#eef6ff" stroke="#2563eb"/>
+<text x="930" y="218" text-anchor="middle" font-family="sans-serif" font-size="15">Maki</text>
+<rect x="640" y="300" width="180" height="64" rx="10" fill="#eef6ff" stroke="#2563eb"/>
+<text x="730" y="338" text-anchor="middle" font-family="sans-serif" font-size="15">PostgreSQL</text>
+<rect x="1040" y="80" width="180" height="64" rx="10" fill="#eef6ff" stroke="#2563eb"/>
+<text x="1130" y="118" text-anchor="middle" font-family="sans-serif" font-size="15">Groq</text>
+<rect x="1040" y="180" width="180" height="64" rx="10" fill="#eef6ff" stroke="#2563eb"/>
+<text x="1130" y="218" text-anchor="middle" font-family="sans-serif" font-size="15">Ecwid</text>
+<rect x="1040" y="300" width="180" height="64" rx="10" fill="#eef6ff" stroke="#2563eb"/>
+<text x="1130" y="338" text-anchor="middle" font-family="sans-serif" font-size="15">Estafeta (rastreo pendiente)</text>
+<line x1="220" y1="212" x2="240" y2="212" stroke="#111827" stroke-width="2"/>
+<line x1="420" y1="212" x2="440" y2="212" stroke="#111827" stroke-width="2"/>
+<line x1="620" y1="212" x2="640" y2="212" stroke="#111827" stroke-width="2"/>
+<line x1="820" y1="212" x2="840" y2="212" stroke="#111827" stroke-width="2"/>
+<line x1="730" y1="244" x2="730" y2="300" stroke="#111827" stroke-width="2"/>
+<line x1="1020" y1="195" x2="1040" y2="112" stroke="#111827" stroke-width="2"/>
+<line x1="1020" y1="212" x2="1040" y2="212" stroke="#111827" stroke-width="2"/>
+<line x1="1020" y1="230" x2="1040" y2="332" stroke="#111827" stroke-width="2" stroke-dasharray="7,5"/>
+<text x="640" y="425" text-anchor="middle" font-family="sans-serif" font-size="14">Yo dejo el rastreo periódico de Estafeta pendiente de credenciales.</text></svg>
