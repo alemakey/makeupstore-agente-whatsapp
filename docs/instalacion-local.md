@@ -132,7 +132,7 @@ maestro ENCENDIDO**.
    con la URL del túnel + el token de verificación de Vocero, y se suscribe el campo
    `messages`. El panel se usa en https://vocero.makeupstoremx.com.
 5. **Túnel fijo (hecho el 13 dic 2026):** `vocero.makeupstoremx.com` en la zona
-   Cloudflare de Valeria (tienda Ecwid y correo intactos), webhook registrado en
+   Cloudflare de Valeria (tienda Ecwid y correo sin cambios), webhook registrado en
    Meta y respuesta verificada. Al trasladar a sucursal/VPS se mueve el conector
    (nunca dos a la vez) y se registra en Meta otra vez.
 6. Probar por separado: (a) que el mensaje llegue a la bandeja y (b) que el agente publique una respuesta. Al 11 dic 2026 (a) está verificado y (b) sigue pendiente por Nea. Los datos reales del catálogo además requieren desplegar el puente Ecwid.

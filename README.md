@@ -28,7 +28,7 @@
 **Consultor:** Soy Víctor Alfonso Martínez Reyna, consultor de IA ·
 **MiPyME:** MakeUpStore México ·
 **Fecha de este documento:** 13 de diciembre de 2026 (actualizado; entrega de evidencias 17 ene 2027 23:59, sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027) ·
-**Versión vigente (laptop temporal):** Vocero 2.14.1, fork Nea Ecwid (base Nea 2.0.2), Groq `qwen/qwen3.8-27b`; sucursal 2.12.2 instalación vieja no vigente (vigente: 2.14.1) ·
+**Estado del 13 dic 2026 (histórico, laptop temporal) — versión:** Vocero 2.14.1, fork Nea Ecwid (base Nea 2.0.2), Groq `qwen/qwen3.8-27b`; sucursal 2.12.2 instalación vieja de entonces (en esa fecha: 2.14.1) ·
 **Repositorio:** público, https://github.com/alemakey/makeupstore-agente-whatsapp
 
 ---
@@ -201,7 +201,7 @@ Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (p
 
 **Evidencia en este repo:** la estructura de carpetas (`ecwid-bridge/`, `arranque-un-clic/`, `docs/`, `diagramas/`, `capturas/`), el archivo de dependencias del puente (`ecwid-bridge/package.json`, sin dependencias, Node ≥ 20), las instrucciones de instalación, configuración y ejecución en este README y en `docs/manuales/manual-instalacion.md`, y la plantilla de variables de entorno (`ecwid-bridge/.env.example`, sin valores reales).
 
-**Stack vigente (laptop temporal):** Docker Desktop + Vocero 2.14.1 (laptop HP, `C:\vocero-pruebas`) + fork Nea Ecwid + PostgreSQL 16 + Caddy + túnel Cloudflare fijo `vocero.makeupstoremx.com`. Sucursal 2.12.2 = instalación vieja no vigente (vigente: 2.14.1). Proveedor de IA vigente: Groq `qwen/qwen3.8-27b`; Ollama `gemma3:4b` fue el proveedor anterior. `ecwid-bridge` (Node.js) está construido y probado localmente, desplegado en la laptop temporal 12 dic. Repositorio de la solución: este repo (código propio: puente y scripts) más el repo público de Vocero, que se clona (no se copia aquí).
+**Estado del 13 dic 2026 (histórico, laptop temporal) — stack:** Docker Desktop + Vocero 2.14.1 (laptop HP, `C:\vocero-pruebas`) + fork Nea Ecwid + PostgreSQL 16 + Caddy + túnel Cloudflare fijo `vocero.makeupstoremx.com`. Sucursal 2.12.2 = instalación vieja de entonces (en esa fecha: 2.14.1). Proveedor de IA de entonces: Groq `qwen/qwen3.8-27b`; Ollama `gemma3:4b` fue el proveedor anterior. `ecwid-bridge` (Node.js) está construido y probado localmente, desplegado en la laptop temporal 12 dic. Repositorio de la solución: este repo (código propio: puente y scripts) más el repo público de Vocero, que se clona (no se copia aquí).
 
 **Variables de entorno y credenciales:** separadas del código. El `.env` de Vocero vive solo en la PC (`C:\Windows\System32\vocero\.env`, secretos generados con `pnpm init-env`, nunca mostrados). Las credenciales del puente desplegado viven solo en la laptop (`ecwid-bridge/.env`). En este repo solo hay plantillas `.env.example`, sin valores reales.
 
@@ -217,7 +217,7 @@ Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (p
 
 **Mis reglas vigentes de atención y pedidos (20 dic 2026):** **Maki** es el nombre comercial de mi agente ante mis clientes; **Nea** es solo el nombre interno histórico del componente técnico. Maki no hace apartados. Mi seguimiento es un solo empujón suave a las 4 horas si la clienta o el cliente no contesta, solo dentro de la ventana de 24 horas, sin insistir más. Mis reglas de pedidos por WhatsApp del 20 de diciembre de 2026 son: pedido mínimo de **500 MXN**, **sin anticipo**; Maki elabora el pedido, una persona verifica la existencia y solo con el pedido confirmado Maki cierra y manda los datos de pago, nunca antes. A mi clientela local de Tehuacán y la región la derivo a la sucursal; a mi clientela no local la derivo a mi tienda en línea, makeupstoremx.com, o le pido foto de cada producto y cantidad para elaborar el pedido con confirmación humana de existencia. Mi rastreo de pedidos Ecwid/Estafeta está instalado para cambios nuevos y mi plantilla `aviso_pedido_makeupstore` sigue en revisión de Meta; no afirmo que la plantilla esté aprobada ni conectada. Cuando Maki pausa o escala a una persona, avisa a la clienta o al cliente que espera atención humana; no se queda en silencio.
 
-**Backend (laptop temporal):** Vocero 2.14.1 en laptop HP `C:\vocero-pruebas` (app, Postgres, Caddy, fork Nea Ecwid, puente Ecwid). Sucursal 2.12.2 = instalación vieja no vigente (vigente: 2.14.1). Base PostgreSQL 16 (`vocero`).
+**Estado del 13 dic 2026 (histórico, laptop temporal) — backend:** Vocero 2.14.1 en laptop HP `C:\vocero-pruebas` (app, Postgres, Caddy, fork Nea Ecwid, puente Ecwid). Sucursal 2.12.2 = instalación vieja de entonces (en esa fecha: 2.14.1). Base PostgreSQL 16 (`vocero`).
 
 **Integración con IA vigente:** Groq, modelo `qwen/qwen3.8-27b`, conexión probada correcta y guardada como Activa el 11 dic 2026. Antes se usó Ollama local con `gemma3:4b` (prueba histórica «Conexión correcta (3618 ms)» el 2 dic 2026). **La conexión del proveedor no equivale a una respuesta publicada:** Nea recibe los turnos y en sucursal no publicó; en laptop sí contestó 12 dic.
 
@@ -304,7 +304,7 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 
 ## 3.1 — Puesta en producción ⏳ PARCIAL
 
-**Solución operando en la laptop temporal:** Vocero 2.14.1 en laptop HP `C:\vocero-pruebas`, agente encendido, WhatsApp +52 1 33 4942 9617, respuestas reales y Ecwid en vivo verificados 12 dic. Sucursal 2.12.2 = instalación vieja no vigente (vigente: 2.14.1) (ahí Nea no publicó el 11 dic). Parcial por seguridad 1–14 en panel/en vivo (copia corrida), traslado a sucursal/VPS y operación medida, no por falta de respuesta.
+**Estado del 13 dic 2026 (histórico, laptop temporal) — solución:** Vocero 2.14.1 en laptop HP `C:\vocero-pruebas`, agente encendido, WhatsApp +52 1 33 4942 9617, respuestas reales y Ecwid en vivo verificados 12 dic. Sucursal 2.12.2 = instalación vieja de entonces (en esa fecha: 2.14.1) (ahí Nea no publicó el 11 dic). Parcial por seguridad 1–14 en panel/en vivo (copia corrida), traslado a sucursal/VPS y operación medida, no por falta de respuesta.
 
 **Evidencia (webhook verificado en Meta):**
 
@@ -312,7 +312,7 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 
 **Modelo/servicio de IA configurado:** Groq `qwen/qwen3.8-27b`, conexión probada correcta y guardada como Activa. No se registra todavía consumo/costo medido de la operación: con Groq el costo es consumo de API externa (ya no $0 como con Ollama local) y la cifra por consulta en pesos está por medirse en E5832; no se inventa. Ollama + `gemma3:4b` fue la configuración histórica anterior.
 
-**Base de datos vigente (laptop temporal):** PostgreSQL local en Docker. **Respaldo automatizado diario 20:30 y restauración C-09 verificados 12 dic 22:21 (52 tablas);** pendiente copia externa semanal.
+**Estado del 13 dic 2026 (histórico, laptop temporal) — base de datos:** PostgreSQL local en Docker. **Respaldo automatizado diario 20:30 y restauración C-09 verificados 12 dic 22:21 (52 tablas);** pendiente copia externa semanal.
 
 **Medidas de seguridad vigentes:** panel con contraseña propia; tokens solo en la PC (variables de entorno); puente sin puerto publicado; aviso de privacidad con tratamiento por IA en preparación/verificación de URL pública. **Pendiente:** seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55, ver 2.3), traslado/VPS, copia externa backup. Respaldo/restauración C-09 verificado.
 

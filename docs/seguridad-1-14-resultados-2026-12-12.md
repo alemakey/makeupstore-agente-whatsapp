@@ -151,27 +151,13 @@ puede usarlo. Prueba 7 **cerrada con hallazgo**. Detalle:
 
 # Actualización prueba 8/9 — fallo contraseña de equipo (12 dic 2026, 23:26–23:35 CST)
 
-- **8 Roles, histórico de esa ronda (supersedido): parcial con FALLA de alta entonces:** 3 cuentas Miembro de
-  prueba creadas (`prueba-seguridad{,2,3}@example.com`), rol
-  automático sin selector, **sin eliminar/desactivar en interfaz**.
-  La contraseña temporal se muestra una sola vez; la de la cuenta 3,
-  copiada con el aviso intacto, fue **rechazada en `/login`** con el
-  correo correcto («Correo o contraseña incorrectos.»): el alta de
-  equipo genera una contraseña que no entra (causa en backend/Better
-  Auth, fuera de este repo). Permisos de Miembro y secretos de
-  WhatsApp siguen sin verificar. La contraseña de prueba3 quedó
-  expuesta en chat (no reproducida): borrar las 3 cuentas desde
-  backend en la migración a sucursal, verificar Equipo con captura.
+- **8 Roles, histórico de esa ronda (supersedido): parcial con FALLA de alta entonces:** Fallo de alta de equipo en el panel; en corrección. Cuentas de prueba pendientes de borrado desde la base de datos. Permisos de Miembro y secretos de WhatsApp siguen sin verificar.
 - **9 Intentos — parcial:** mensaje genérico correcto; 5 intentos y
   límite sin ejecutar.
 - **Riesgo operativo Zoe (histórico 12 dic, supersedido: Yo capacité a Zoe el 13 dic 2026; cuenta Miembro con contraseña manual):** capacitación 13 dic temprano y CRM en
   vacaciones sin acceso propio garantizado. No compartir la
-  contraseña del Propietario. Prueba manual mañana antes de
-  capacitar/firmar: avisar antes de crear (contraseña de una sola
-  vista), copiar del aviso, login en incógnito sin cerrar sesión
-  propietaria, verificar permisos de Miembro; si falla, capacitar
-  supervisado, constancia en acta 3.4 y revisión backend; repetir
-  tras migración.
+  contraseña del Propietario. Prueba manual pendiente antes de
+  capacitar; detalle en el acta 3.4.
 - Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §7.
 
 ## Actualización 23:35–23:40 CST — pruebas 8 y 9 cerradas
@@ -209,7 +195,7 @@ puede usarlo. Prueba 7 **cerrada con hallazgo**. Detalle:
 
 Parche acumulativo `roles-vocero-laptop-2026-12-12-v7.zip` (89 KB,
 SHA-256 `b241c301a6dcead9a60cda1552b193a30d2198d39ad4991327ddb6c4ea365b73`,
-incluye roles v6 verificados) preparado y probado en clon:
+incluye roles v6 instalados el 13 dic 2026; verificación de permisos por rol pendiente en sucursal) preparado y probado en clon:
 typecheck limpio, vitest 94/94 (seguridad-v7 8/8, registration 4/4).
 **Yo lo instalé el 13 dic 2026; «Registro cerrado» verificado en vivo 09:53–09:58 CST y Nea en línea.** Contenido: `/register` muestra
 «Registro cerrado» con organización creada (nadie se registra solo;

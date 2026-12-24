@@ -53,7 +53,7 @@ Prueba guía WhatsApp: «¿Cuál es la guía de mi pedido?» desde un número co
 
 ## 2. Estado verificado (13 dic 2026, 09:47 CST)
 Túnel fijo **activo**: `vocero.makeupstoremx.com` (Cloudflare, zona de Valeria;
-tienda Ecwid y correo intactos). Conector corriendo en la laptop temporal como
+tienda Ecwid y correo sin cambios). Conector corriendo en la laptop temporal como
 contenedor Docker `cloudflare/cloudflared` (comando copiado de Cloudflare
 Zero Trust → Networks → Tunnels → `vocero` → Overview, opción Docker; el token
 nunca va en chat ni capturas). No cerrar esa PowerShell ni Docker Desktop.

@@ -195,7 +195,7 @@ este manual). **No se migran los números 2383847792 (tienda) ni 2381471590
 
 **Activo desde el 13 dic 2026 (laptop temporal):** túnel fijo
 `vocero.makeupstoremx.com` (Cloudflare, zona activa; tienda Ecwid y correo
-intactos). Conector como contenedor Docker en la laptop, con el comando que da
+sin cambios). Conector como contenedor Docker en la laptop, con el comando que da
 Cloudflare (el token nunca va en chat):
 
 ```powershell

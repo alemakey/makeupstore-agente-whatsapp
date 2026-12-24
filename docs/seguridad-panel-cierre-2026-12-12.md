@@ -61,7 +61,7 @@ cuenta creada; login normal sigue.
 
 **Estado oficial único (13 dic 2026): prueba 8 CERRADA EN LA LAPTOP TEMPORAL** con v6 el 13 dic 2026 00:37–00:41 CST (responsable: yo; Miembro sin Ajustes, URL directa redirige a Bandeja, restablecer + cambio forzado y quitar acceso verificados; v7 instalada y «Registro cerrado» verificado 09:53–09:58 CST). Pendiente: repetir matriz completa Supervisor/Mantenimiento/Consulta y en el equipo final (sucursal/VPS). Lo que sigue es la matriz histórica de esa noche (12 dic, antes del parche), conservada como guion de repetición:
 
-Estado histórico entonces: 1 propietario, alta sin selector de rol, sin baja/desactivación visibles; sin verificar si un miembro no propietario veía Ajustes > WhatsApp.
+Estado histórico entonces: 1 propietario, alta sin selector de rol, sin opción de eliminar/desactivar visible; sin verificar si un miembro no propietario veía Ajustes > WhatsApp.
 
 Cierre seguro, en copia o con cuenta de prueba desechable en sucursal
 (nunca con cuentas reales):
