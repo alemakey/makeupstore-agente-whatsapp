@@ -26,9 +26,9 @@
 > «inactivo» es histórica y está supersedida.
 
 
-> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Yo capacité a Zoe el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
+> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), fue temporal de demostración/certificación (histórico: yo migré a la PC de sucursal el 18 de diciembre de 2026) — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Yo capacité a Zoe el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
 
-Equipo temporal actual (demostración/certificación, no producción final): laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, número +52 1 33 4942 9617 registrado ahí. Sucursal `C:\Windows\System32\vocero` 2.12.2: instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS, migración pendiente).
+Equipo temporal histórico (12–13 de diciembre de 2026) (demostración/certificación, no producción final): laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, número +52 1 33 4942 9617 registrado ahí. Sucursal `C:\Windows\System32\vocero` 2.12.2: instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS, migración pendiente).
 
 | Fecha/hora CST | Evidencia | Dónde |
 |---|---|---|
@@ -39,7 +39,7 @@ Equipo temporal actual (demostración/certificación, no producción final): lap
 | 20 dic ~15:03–15:15 | Rastreo Ecwid/Estafeta instalado: línea base 12 pedidos, DRY-RUN pedido 12312 pagado detectado, notify=true activado; sin conversación con la clienta en Vocero | rastreo-pedidos/; docs/estado-sucursal-2026-12-20.md |
 | 20 dic tarde | Maki configurada; Elemento 1 cerrado 20/20, avance interno 44/84; diagrama 1.3-D, PDF completo y Drive actualizados sin sustituir firmado | docs/contexto-revision-ec1836-2026-12-20.md |
 | 20 dic ~15:16–15:18 | Plantilla aviso_pedido_makeupstore (utilidad, es-MX) creada en Vocero, en revisión Meta | docs/estado-sucursal-2026-12-20.md |
-| 20 dic | Plantillas, ventana 24 h, límites Meta, costos México y tokens Groq documentados con fuentes | docs/plantillas-whatsapp-limites-2026-12-20.md |---|
+| 20 dic | Plantillas, ventana 24 h, límites Meta, costos México y tokens Groq documentados; mis tarifas Meta quedan como referencia sin verificar | docs/plantillas-whatsapp-limites-2026-12-20.md |
 | 18 dic noche | Migración a sucursal: instalación limpia C:\\Vocero, 52 tablas, túnel cortado, registro Meta, agente/Nea/despacho verificados; Ecwid 403 diferido | docs/estado-sucursal-2026-12-19.md |
 | 19 dic | Credenciales en variables de entorno en la PC de sucursal; puente sano, Ecwid ok, 358 productos en caché | docs/estado-sucursal-2026-12-19.md |
 | 19 dic | Prueba real WhatsApp: Nea contestó bien; media escribible HTTP 200, 0 archivos viejos | docs/estado-sucursal-2026-12-19.md |
@@ -103,7 +103,7 @@ Credenciales de configuración: rotación pendiente de verificación.
 
 ## Actualización auditoría 12 dic 2026 22:22 CST — estado verificado
 
-- Equipo temporal actual (demostración/certificación, no producción final): laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS).
+- Equipo temporal histórico (12–13 de diciembre de 2026) (demostración/certificación, no producción final): laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS).
 - Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
 - Firma 1.4: Valeria Mendiola Cortes y yo, Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), sistema en operación no tocado. Tareas diario 20:30 y prueba domingos 21:00 Ready.
@@ -193,7 +193,7 @@ Credenciales de configuración: rotación pendiente de verificación.
 
 ## Hashes SHA-256 que registré el 21 de diciembre de 2026
 
-Yo registré estos hashes de mis archivos corregidos de Drive y de mi diagrama vigente para que la verificación sea comprobable archivo por archivo, en lugar de afirmar solo un conteo.
+Yo registré estos hashes de mis archivos corregidos de Drive y de mi diagrama vigente para que la verificación sea comprobable archivo por archivo, en lugar de afirmar solo un conteo. Yo recalculé el 23 de diciembre de 2026 los hashes de seguridad 1–14, de mi manual de arranque diario y de mis archivos 05, 06, 16 y 22 contra mis archivos vigentes de Drive y de este repositorio.
 
 | Archivo | SHA-256 |
 |---|---|
@@ -201,23 +201,23 @@ Yo registré estos hashes de mis archivos corregidos de Drive y de mi diagrama v
 | `01-2.3-Reporte-de-pruebas-tecnicas.docx` | `2cc9658d6179f93301626d37aefa77679fde6cfc93cfb48720efa258577158de` |
 | `02-2.2-Checklist-verificacion-de-la-solucion.docx` | `47e1627ed70f8453cc055590a9d9ba4624cb3895ab885769b1c9a7dd62aad155` |
 | `03-2.1-Entorno-de-desarrollo-configurado.docx` | `b898b1dc794ec356bb3e455cd2f1718ed72362f3c5c1eb82c3b001294e465a39` |
-| `docs/seguridad-1-14-resultados-2026-12-12.md` | `c8643e627731fdd163652eb69929aaf13031be306679cd1f63e8dad022dd2957` |
-| `05-Nota-de-desviaciones-frente-a-1.4.docx` | [PENDIENTE: recalcular hash] |
-| `06-1.4-Propuesta-autorizada.docx` | [PENDIENTE: recalcular hash] |
+| `docs/seguridad-1-14-resultados-2026-12-12.md` | `05ca35b8b25008cc19eb8115a99bcec734c8a4d3c7ff359f3994f2e316274110` |
+| `05-Nota-de-desviaciones-frente-a-1.4.docx` | `c28aaf18fe6a5f8e411185a3352906f619753b98e19ba57202e83ff396144161` |
+| `06-1.4-Propuesta-autorizada.docx` | `670a61ecf3c8fc1d02ffbf1b7cc9541b6c01d5143f37e8cd19f5beb6c0f3d5f4` |
 | `07-1.3-Documento-de-propuesta.docx` | `69936d175e00e6a2e7844606dec3b4527a48559b4b6c3368f2d087dcd9e1ca5b` |
 | `08-1.2-Diagnostico-de-madurez-digital-y-herramientas-de-IA.docx` | `983d80ee093132c8f19a182712e0a7e8fa065bffc1f282f0c964c12b92ca2cfa` |
 | `09-1.1-Diagnostico-de-oportunidades-de-IA.docx` | `3d9508575b903962afdbe2f8f4e2b8634b9d3d16231e2e126d005a6438c057b8` |
 | `10-Manual-de-instalaci-n-y-mantenimiento-Vocero.docx` | `888cdd0f838d77cecfebb1b518406f6154dd90446892e6bf86a36a0da795c833` |
 | `11-3.2-Documentacion-tecnica-de-implementacion.docx` | `0a4e93ca73ee0c6726cbee7bb49d7578060cbcaadc5a94718a8c4d132c08cb6e` |
 | `12-3.1-Checklist-despliegue-en-produccion.docx` | `e37e95e13ea706ce14460d91387911df7e40c1f876de3ebb104ab71c642398a8` |
-| `13-MANUAL-ARRANQUE-DIARIO-VOCERO.md` | `d05b87ccb6aaa98259ee077c44c0ba442259e795f3a685eb371af19346df196e` |
+| `13-MANUAL-ARRANQUE-DIARIO-VOCERO.md` | `ea8df231c9a1839cdf0d28de76a037f49f83a84a7c287f5c3087f1a31ef7f03c` |
 | `14-MANUAL-ARRANQUE-DIARIO-VOCERO.docx` | `e8956e5bd3427267952128fc6d2164017c8d31c6ceec8c032895f101acdebc25` |
 | `15-Manual-de-usuario-Vocero.docx` | `5821701318ecacf5429fc85e41b69be37322a3f22849a8ac760a298eb76b11f3` |
-| `16-3.4-Acta-final.docx` | [PENDIENTE: recalcular hash] |
+| `16-3.4-Acta-final.docx` | `366fe3f53976525c4f5eb161cd7c1a3ea407ce115ca40be44d713f962820c05f` |
 | `17-3.3-Laminas-capacitacion.pptx` | `51b62277b9bb691e51e3fe2aefe1b8aad08cdf7f551eabc34028da8d25c5fa6b` |
 | `18-3.3-Reporte-de-capacitacion.docx` | `44634eab8a0f335274bb21ffcb3bbc837905ccf485dee82754a569c2fac811f3` |
 | `19-4.4-Reporte-de-cierre-del-proyecto.docx` | `34821c43b433c2725e90e18954611762bd69ae3e3d1e4e881d7ea1c53c456b21` |
 | `20-4.3-Plan-de-optimizacion.docx` | `f5dedd19a92dd80eddda3c25896b991b6ec721f9da42c49b5046d0ebc20c811d` |
 | `21-4.2-Reporte-de-retroalimentacion.docx` | `1e77376784ef7d542f2eedca4f6ea36a87fd6d2b55eb60c35c431f3c9735ae09` |
-| `22-4.1-Reporte-de-rendimiento-tecnico.xlsx` | [PENDIENTE: recalcular hash] |
+| `22-4.1-Reporte-de-rendimiento-tecnico.xlsx` | `9c4ec574a52aa4c35111ced958015da992e5326e573a8a61cf0990de22796c7c` |
 | `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg` | `ec95d5ac0758b9cbb6067ffcb1df3527bf259939648a3eb51b09ee1a2e942a1f` |

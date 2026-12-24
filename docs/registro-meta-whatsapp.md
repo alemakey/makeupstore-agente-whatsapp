@@ -86,7 +86,10 @@ Es lo que permite dar de alta a OTROS negocios como clientes más adelante. Pide
 
 La verificación es lo que tarda (10 min a 14 días hábiles). Si se empieza mañana 27 nov, en el peor caso cae ~17 dic; no afecta el demo del 3 dic ni la evaluación de enero.
 
-## Costos (México, desde el 1 oct 2026, antes de impuestos; Meta factura en MXN)
+## Costos (México, referencia sin verificar; antes de impuestos; Meta factura en MXN)
+
+Referencia sin verificar: yo no comprobé mis cifras contra la tabla oficial de Meta. Yo tomo las tarifas de abajo solo como referencia sin verificar, no como tarifas vigentes comprobadas.
+
 - Registro, app, WABA y número: gratis.
 - Plantillas de marketing: **MX$0.7298** por mensaje entregado.
 - Plantillas utility y autenticación: **MX$0.1565** por mensaje entregado.

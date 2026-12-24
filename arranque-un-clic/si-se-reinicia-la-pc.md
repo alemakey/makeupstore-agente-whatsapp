@@ -9,7 +9,7 @@
 
 **Sí, casi todo.** Así está armado:
 
-- **El túnel fijo** (`https://vocero.makeupstoremx.com`, activo desde el 13 dic 2026) debe estar corriendo: su conector `cloudflared` corre en contenedor Docker en la laptop temporal (no cerrar esa PowerShell ni Docker Desktop). La dirección es fija: reiniciar no la cambia.
+- **El túnel fijo** (`https://vocero.makeupstoremx.com`, activo desde el 13 dic 2026) debe estar corriendo: su conector `cloudflared` corre en contenedor Docker en la PC de sucursal desde mi migración del 18 dic 2026 (histórico: antes corría en la laptop temporal; no cerrar Docker Desktop). La dirección es fija: reiniciar no la cambia.
 - **Docker Desktop** debe estar corriendo. Ollama fue el proveedor anterior; el vigente es Groq.
 - **Vocero** (los 4 contenedores) lo levanta solo el acceso directo **Abrir MakeUpStore**, que está en la carpeta Inicio.
 

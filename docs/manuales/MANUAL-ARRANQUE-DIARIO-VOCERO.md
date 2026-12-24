@@ -39,7 +39,7 @@
 
 ### 2. Conector del túnel fijo (ya activo el 13 dic)
 
-El conector ya quedó corriendo en la laptop como contenedor Docker con el
+Histórico (13 dic 2026): el conector quedó corriendo primero en la laptop temporal como contenedor Docker; yo lo corté a la PC de sucursal el 18 dic 2026 con el
 comando que da Cloudflare (**Zero Trust → Networks → Tunnels → `vocero` →
 Overview**, opción Docker):
 
@@ -52,13 +52,10 @@ Ruta publicada verificada: `vocero.makeupstoremx.com` →
 `https://host.docker.internal:443`, con HTTP Host Header `localhost`,
 Origin Server Name/SNI `localhost` y **Disable TLS verification** activado.
 Ojo: dentro del contenedor, `localhost` sería el propio contenedor; por eso
-el origen es `host.docker.internal`, que apunta a la laptop donde escucha
+el origen es `host.docker.internal`, que apunta al equipo donde escucha
 Caddy/Vocero en el 443.
 
-**Importante:** este conector queda en la laptop de hoy. Cuando Vocero se
-traslade a sucursal o VPS, no dejes dos conectores del mismo túnel corriendo
-a la vez: se detiene el de la laptop y se instala en el equipo final, porque
-si no el tráfico se reparte entre ambos.
+**Importante:** yo ya trasladé Vocero y el conector a la PC de sucursal el 18 dic 2026. No dejes dos conectores del mismo túnel corriendo a la vez, porque si no el tráfico se reparte entre ambos.
 
 ### 3. Apuntar Vocero al dominio fijo
 
@@ -131,7 +128,7 @@ Hazlo en este orden:
 
 ### 1. Windows e internet
 
-1. Enciende la laptop e inicia sesión en Windows.
+1. Enciende la PC de sucursal e inicia sesión en Windows.
 2. Verifica que tenga internet.
 
 Sin iniciar sesión, Docker Desktop no arranca.
@@ -175,7 +172,7 @@ En Cloudflare el túnel `vocero` debe verse activo/Healthy con 1 réplica.
 4. Si una conversación quedó con la IA en pausa, reactívala en esa
    conversación.
 
-Ya quedó. Puedes cerrar Chrome, pero **deja la laptop encendida, con
+Ya quedó. Puedes cerrar Chrome, pero **deja la PC de sucursal encendida, con
 internet y Docker Desktop corriendo** mientras Vocero atienda el número.
 
 ### Lo que NO se hace cada mañana
@@ -185,7 +182,7 @@ internet y Docker Desktop corriendo** mientras Vocero atienda el número.
 - No pulsar **Registrar en Meta** todos los días; solo si cambió el webhook
   o Meta deja de entregar.
 - No usar `docker compose up -d --build` salvo parche/cambio de código.
-- No cerrar Docker Desktop ni apagar/suspender la laptop mientras atiende.
+- No cerrar Docker Desktop ni apagar/suspender la PC de sucursal mientras atiende.
 
 ---
 

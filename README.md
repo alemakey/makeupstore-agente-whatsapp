@@ -10,7 +10,7 @@
 > **Actualización 19 de diciembre de 2026 — estado vigente en sucursal (supersede notas de migración pendiente/laptop temporal del 13 dic):** migración a la PC de sucursal realizada el **18 dic 2026** (instalación limpia en `C:\Vocero`, 52 tablas, túnel `vocero.makeupstoremx.com` cortado a sucursal, registro Meta del número del agente hecho). Las credenciales quedan en variables de entorno en la PC de sucursal; puente Ecwid sano con **358 productos en caché** y Ecwid en estado ok. Prueba real de WhatsApp ese día: **Nea contestó bien** (confirmado por mí). Media: volumen **escribible**, salud HTTP 200, **0 archivos viejos** (no se copiaron en la migración). Arranque automático al iniciar sesión y respaldo diario **20:30** configurados; respaldo nuevo de sucursal creado el 19 dic con **prueba de restauración OK**. Seguimiento (followup) de Nea **activo y verificado en log** («despacho + seguimiento + envíos pendientes corriendo»): **un solo empujón suave a las 4 horas** si el cliente no contesta, solo dentro de la ventana de 24 h, sin insistir más. **Pendiente, no realizado:** capacitación con Valeria Mendiola Cortes (dueña y administradora) y Patricia Morales (encargada de sucursal) con fecha/hora/asistentes reales; credenciales de configuración: rotación pendiente de verificación; copia externa semanal del respaldo. Detalle: `docs/estado-sucursal-2026-12-19.md`.
 
 
-> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, **activo en la laptop desde el 13 dic 2026 09:47 CST** (Cloudflare, zona activa, tienda/correo intactos; origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Yo capacité a Zoe el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
+> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), fue temporal de demostración/certificación (histórico: yo migré a la PC de sucursal el 18 de diciembre de 2026) — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, **activo en la laptop desde el 13 dic 2026 09:47 CST** (Cloudflare, zona activa, tienda/correo intactos; origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Yo capacité a Zoe el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
 
 [![CI](https://github.com/alemakey/makeupstore-agente-whatsapp/actions/workflows/ci.yml/badge.svg)](https://github.com/alemakey/makeupstore-agente-whatsapp/actions/workflows/ci.yml)
 ![Vocero 2.14.1](https://img.shields.io/badge/Vocero-2.14.1-0070f3?style=for-the-badge)
@@ -21,7 +21,7 @@
 ![Ecwid](https://img.shields.io/badge/Ecwid-API-ff5a5f?style=for-the-badge)
 ![EC1836 CONOCER](https://img.shields.io/badge/EC1836-CONOCER-8B0000?style=for-the-badge)
 
-> Agente WhatsApp MakeUpStore. **Equipo temporal actual (demostración/certificación, 12–13 dic 2026): laptop HP EliteBook 850 G5, C:\vocero-pruebas, Vocero 2.14.1, número +52 1 33 4942 9617 registrado ahí, Groq qwen/qwen3.8-27b, puente Ecwid desplegado.** Contestó WhatsApp real 12 dic 18:13 en inglés sin Ecwid y después en español verificado 18:21/18:39. Sucursal C:\Windows\System32\vocero 2.12.2 = instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS, migración pendiente). Agendas Ecwid correctas verificadas 21:18; guía solo último pedido enviado verificada 22:03 y reclamo con contexto 22:04.
+> Agente WhatsApp MakeUpStore. **Equipo temporal histórico (12–13 de diciembre de 2026) (demostración/certificación, 12–13 dic 2026): laptop HP EliteBook 850 G5, C:\vocero-pruebas, Vocero 2.14.1, número +52 1 33 4942 9617 registrado ahí, Groq qwen/qwen3.8-27b, puente Ecwid desplegado.** Contestó WhatsApp real 12 dic 18:13 en inglés sin Ecwid y después en español verificado 18:21/18:39. Sucursal C:\Windows\System32\vocero 2.12.2 = instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS, migración pendiente). Agendas Ecwid correctas verificadas 21:18; guía solo último pedido enviado verificada 22:03 y reclamo con contexto 22:04.
 >
 > Proyecto para la certificación **EC1836** «Creación de soluciones tecnológicas con Inteligencia Artificial en la modernización digital de la MiPyME» (CONOCER).
 
@@ -37,7 +37,7 @@
 
 | Parte | Estado |
 |---|---|
-| Equipo temporal actual (demostración/certificación, no producción final): laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, número registrado ahí | ✅ Hecho 12 dic |
+| Equipo temporal histórico (12–13 de diciembre de 2026) (demostración/certificación, no producción final): laptop HP `C:\vocero-pruebas`, Vocero 2.14.1, número registrado ahí | ✅ Hecho 12 dic |
 | Proveedor de IA vigente: Groq `qwen/qwen3.8-27b`, conexión probada correcta y guardada como Activa | ✅ Conectado; **no prueba que el agente conteste** |
 | Proveedor anterior: Ollama local `gemma3:4b` | Histórico; ya no es el proveedor vigente |
 | Agente configurado (Asistente de MakeUpStore, instrucciones, saludo, base de conocimiento) | ✅ Hecho |
@@ -101,7 +101,7 @@ Entregables oficiales en Google Drive (pública, cualquiera con el enlace puede 
 Cliente por WhatsApp (+52 1 33 4942 9617)
         │  API oficial de WhatsApp (Meta)
         ▼
-Túnel Cloudflare fijo vocero.makeupstoremx.com (activo 13 dic ~09:47 CST en laptop temporal; producción final sucursal/VPS)
+Túnel Cloudflare fijo vocero.makeupstoremx.com (activo 13 dic ~09:47 CST; histórico: primero en laptop temporal; yo lo corté a la PC de sucursal el 18 dic 2026)
         ▼
 Caddy (80/443) → Vocero app (Next.js, :3000 interno)
         │                 │
@@ -183,7 +183,7 @@ Caddy (80/443) → Vocero app (Next.js, :3000 interno)
 
 ## Elemento 1 — Diagnóstico y propuesta (contexto, fuera de este repo)
 
-Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (propuesta) y 1.4 (propuesta autorizada) existen en el paquete oficial de la acreditación, no en este repositorio. **La propuesta 1.4 está firmada por Valeria Mendiola Cortes y por mí, Víctor Alfonso Martínez Reyna el 12 de diciembre de 2026.** PDF firmado verificable en Drive, cualquiera con el enlace lector (MD5 `e110b71164a0db01cdd40cc36a051a20`): https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk No está en GitHub porque la subida por conector solo admite archivos UTF-8, no PDF binarios. Se resumen aquí solo como contexto: la MiPyME es MakeUpStore México (mayoreo desde 1 pieza, Tehuacán, Puebla); la solución propuesta es un agente de WhatsApp a la medida para atender clientes y, consultar catálogo, precios, existencias y guía con el puente Ecwid desplegado. Al 12 dic el agente contestó WhatsApp real; agendas Ecwid correctas 21:18; guía solo último pedido 22:03; reclamo con contexto 22:04. Producción final: sucursal o VPS (migración pendiente); la laptop actual es temporal de demostración/certificación. Desviaciones frente a 1.4: [`docs/desviaciones-frente-a-1-4-2026-12-13.md`](docs/desviaciones-frente-a-1-4-2026-12-13.md).
+Los productos 1.1 (diagnóstico de oportunidades), 1.2 (madurez digital), 1.3 (propuesta) y 1.4 (propuesta autorizada) existen en el paquete oficial de la acreditación, no en este repositorio. **La propuesta 1.4 está firmada por Valeria Mendiola Cortes y por mí, Víctor Alfonso Martínez Reyna el 12 de diciembre de 2026.** PDF firmado verificable en Drive, cualquiera con el enlace lector (MD5 `e110b71164a0db01cdd40cc36a051a20`): https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk No está en GitHub porque la subida por conector solo admite archivos UTF-8, no PDF binarios. Se resumen aquí solo como contexto: la MiPyME es MakeUpStore México (mayoreo desde 1 pieza, Tehuacán, Puebla); la solución propuesta es un agente de WhatsApp a la medida para atender clientes y, consultar catálogo, precios, existencias y guía con el puente Ecwid desplegado. Al 12 dic el agente contestó WhatsApp real; agendas Ecwid correctas 21:18; guía solo último pedido 22:03; reclamo con contexto 22:04. Producción final: sucursal o VPS (migración pendiente); la laptop actual fue temporal de demostración/certificación (histórico: yo migré a la PC de sucursal el 18 de diciembre de 2026). Desviaciones frente a 1.4: [`docs/desviaciones-frente-a-1-4-2026-12-13.md`](docs/desviaciones-frente-a-1-4-2026-12-13.md).
 
 **Mi diagrama técnico vigente (20 dic 2026):**
 
@@ -271,7 +271,7 @@ Detalle completo en [`docs/informe-pruebas.md`](docs/informe-pruebas.md). Resume
 
 ![Diagrama vigente 2.4 — arquitectura del sistema Vocero 2.14.1 v7](https://drive.google.com/uc?id=1bHo32xiAHUKXQ34M-Gh1ZdDGJEIFkq5X)
 
-**Endpoints diseñados del puente Ecwid** (base interna prevista `http://ecwid-bridge:8787`, todos GET, JSON; detalle en `ecwid-bridge/DISENO.md`). **El puente está desplegado en la laptop temporal (12 dic) y estos endpoints operan en la red interna:**
+**Endpoints diseñados del puente Ecwid** (base interna prevista `http://ecwid-bridge:8787`, todos GET, JSON; detalle en `ecwid-bridge/DISENO.md`). **El puente quedó desplegado primero en la laptop temporal (12 dic, histórico) y yo lo opero en la PC de sucursal desde el 18 dic 2026; estos endpoints operan en la red interna:**
 
 | Endpoint | Uso | Respuesta / error |
 |---|---|---|
@@ -322,7 +322,7 @@ Diseño ante fallo de Ecwid: HTTP 503 `{"ok":false,"error":"ecwid_no_disponible"
 
 ## 3.2 — Documentación de implementación ⏳ Parcial
 
-![Diagrama vigente 3.2 — infraestructura Vocero 2.14.1 v7, laptop temporal y migración posterior](https://drive.google.com/uc?id=14qEKK7wWIMYXpeCa2E-f-4DP0uqKvGlk)
+![Diagrama histórico 3.2 — infraestructura Vocero 2.14.1 v7 en la laptop temporal, antes de mi migración a sucursal](https://drive.google.com/uc?id=14qEKK7wWIMYXpeCa2E-f-4DP0uqKvGlk)
 
 - **Diagrama vigente de infraestructura (13 dic 2026):** arriba, insertado en el 3.2 de Drive; Groq como servicio externo, migración a sucursal/VPS posterior.
 - **Pasos ejecutados y resultados:** `docs/instalacion-local.md` (sección Progreso), `docs/ESTADO-2026-12-10.md` y `docs/informe-pruebas.md`.
@@ -452,7 +452,7 @@ Yo, **Víctor Alfonso Martínez Reyna**, desarrollé este proyecto — Consultor
 
 ## Actualización auditoría 12 dic 2026 22:22 CST — estado verificado entonces (histórico; vigente: estado general 13 dic arriba)
 
-- Equipo temporal actual (demostración/certificación, no producción final): laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS).
+- Equipo temporal histórico (12–13 de diciembre de 2026) (demostración/certificación, no producción final): laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS).
 - Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
 - Firma 1.4: Valeria Mendiola Cortes y yo, Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), sistema en operación no tocado. Tareas diario 20:30 y prueba domingos 21:00 Ready.

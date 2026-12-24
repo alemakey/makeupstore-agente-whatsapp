@@ -16,6 +16,6 @@ Carpeta: `~/workspace/goals/vocero-crm-trial-deployment/files/arranque-un-clic/`
 
 ## Estado
 
-- **Túnel fijo: activo desde el 13 dic 2026 ~09:47 CST** en la laptop temporal (`vocero.makeupstoremx.com`, conector `cloudflared` en contenedor Docker, webhook registrado en Meta). El runbook `tunel-con-nombre.md` es histórico (proponía dominio nuevo); no se sigue. Pendiente: migración a sucursal/VPS moviendo el conector (nunca dos a la vez).
+- **Túnel fijo: activo desde el 13 dic 2026 ~09:47 CST** (histórico: primero en la laptop temporal; yo lo corté a la PC de sucursal el 18 dic 2026) (`vocero.makeupstoremx.com`, conector `cloudflared` en contenedor Docker, webhook registrado en Meta). El runbook `tunel-con-nombre.md` es histórico (proponía dominio nuevo); no se sigue. Yo ya hice esa migración a sucursal el 18 dic 2026; nunca dejo dos conectores a la vez.
 - **Esta carpeta es histórica:** el arranque vigente es el manual de arranque diario (`docs/manuales/MANUAL-ARRANQUE-DIARIO-VOCERO.md`); el script de un clic revisa Ollama y no es el procedimiento actual.
 - **Túnel rápido:** histórico, supersedido por el túnel fijo; la dirección vigente es `https://vocero.makeupstoremx.com` y no cambia al reiniciar.

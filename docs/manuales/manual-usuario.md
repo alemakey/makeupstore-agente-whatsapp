@@ -86,7 +86,7 @@ encendido y con internet.
 - El agente contesta en español y, de productos, da precio y enlace de la tienda.
 
 El panel se abre en **https://vocero.makeupstoremx.com** (dirección fija).
-Mientras la laptop temporal atienda el número: **no cierres Docker, Vocero ni la
+Mientras la PC de sucursal atienda el número: **no cierres Docker, Vocero ni la
 ventana del túnel (`cloudflared`)**. Si algo deja de contestar, avisa a mí; no
 toques archivos `.env`, tokens ni Cloudflare.
 
@@ -185,9 +185,9 @@ Resumen; el procedimiento completo está en el [manual de arranque diario](MANUA
 (documento acompañante en esta misma carpeta; no va incrustado en este
 archivo), con el [diagrama de arranque y túnel fijo](../../diagramas/diagrama-arranque-tunel-fijo.png):
 
-1. Enciende la laptop, inicia sesión en Windows y verifica internet.
+1. Enciende la PC de sucursal, inicia sesión en Windows y verifica internet.
 2. Abre **Docker Desktop** y espera a que el motor esté corriendo.
-3. En PowerShell: `cd C:\vocero-pruebas` y `docker compose up -d`.
+3. En PowerShell: `cd C:\Vocero` y `docker compose up -d`.
 4. Verifica el conector del túnel fijo con `docker ps` (contenedor
    `cloudflare/cloudflared`; **no es un servicio de Windows**). No cierres esa
    PowerShell ni Docker Desktop mientras atienda el número.

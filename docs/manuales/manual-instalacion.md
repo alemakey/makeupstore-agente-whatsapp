@@ -49,9 +49,7 @@ La etapa histórica con Ollama y la 2.12.2 quedó supersedida; no se sigue.
 | ecwid-bridge | Puente de solo lectura a Ecwid (productos, precios, stock, pedidos, guías) | Contenedor Docker, misma red |
 | cloudflared | El túnel para que Meta entregue los mensajes | Equipo del agente |
 
-**Hoy:** laptop temporal de demostración, solo unidad `C:`, carpeta
-`C:\vocero-pruebas`. **Después:** sucursal en `C:\vocero` (la 2.12.2 vieja no se
-toca, queda de reversa) o VPS si es posible.
+**Histórico (12–13 dic 2026):** laptop temporal de demostración, solo unidad `C:`, carpeta `C:\vocero-pruebas`. **Vigente:** yo opero en la PC de sucursal en `C:\Vocero` desde mi migración del 18 dic 2026, cerrada técnicamente el 19 dic 2026.
 
 ---
 
@@ -61,7 +59,7 @@ Verificar **antes** del primer comando: Git, Node.js y pnpm instalados
 (`git --version`, `node --version`, `pnpm --version`), Docker Desktop corriendo,
 internet, disco con espacio libre y la carpeta destino decidida. En equipos donde
 Guardo todo en `D:`, fijar repo, pnpm, caché, store y Docker en `D:` antes de
-instalar; la laptop temporal solo tiene `C:`.
+instalar; la laptop temporal histórica solo tenía `C:`.
 
 También: acceso a Meta del negocio (app y WABA de MakeUpStore) y la app Ecwid
 **Vocero MakeUpStore** de solo lectura. Las demás apps y tokens de Ecwid no se tocan.
@@ -193,9 +191,9 @@ este manual). **No se migran los números 2383847792 (tienda) ni 2381471590
 
 ## 10. El túnel
 
-**Activo desde el 13 dic 2026 (laptop temporal):** túnel fijo
+**Activo desde el 13 dic 2026 (histórico: primero en la laptop temporal; yo lo corté a la PC de sucursal el 18 dic 2026):** túnel fijo
 `vocero.makeupstoremx.com` (Cloudflare, zona activa; tienda Ecwid y correo
-sin cambios). Conector como contenedor Docker en la laptop, con el comando que da
+sin cambios). Conector como contenedor Docker en el equipo vigente, con el comando que da
 Cloudflare (el token nunca va en chat):
 
 ```powershell
@@ -213,9 +211,7 @@ línea y respuesta de WhatsApp verificada. No cerrar esa PowerShell ni Docker.
 
 **Estado 13 dic 2026, 13:31 CST: migración a sucursal EN CURSO.** Yo inicié en la laptop temporal la preparación del paquete con instalación limpia v5 (SHA-256 `88ff824c6767473cec5dcb7eed2f670aa1b4f4c876bff2b901890af3e18bc1a0`); respaldo fresco verificado con `pg_restore`: **52 tablas**. Sin USB: el paquete cifrado se guarda en `Documentos\VoceroMigracion` y se transferirá por Drive o red local. Al corte de esta nota estaba comprimiendo/cifrando; la laptop sigue atendiendo. No se afirma instalación en sucursal, corte de túnel ni registro en Meta hasta tener evidencia.
 
-**Después (sucursal o VPS):** detener el conector de la laptop e instalarlo en
-el equipo final (nunca dos a la vez), reverificar tienda y correo, registrar
-en Meta otra vez y probar agendas, guía y reclamo.
+**Hecho (sucursal, 18 dic 2026):** yo detuve el conector de la laptop, lo instalé en la PC de sucursal (nunca dos a la vez) y registré en Meta otra vez.
 
 ---
 
@@ -274,8 +270,8 @@ privilegiado y el puente es de solo lectura). v7 verificada en vivo el 13 dic
 - No tocar las demás apps ni tokens de Ecwid; solo la app Vocero MakeUpStore.
 - No modificar stock ni activar productos desde el puente (es de solo lectura).
 - No migrar ni registrar los números 2383847792 ni 2381471590 en la API.
-- No correr dos conectores del mismo túnel a la vez (laptop y equipo final).
-- No cerrar Docker, Vocero ni `cloudflared` mientras la laptop atienda el número.
+- No correr dos conectores del mismo túnel a la vez.
+- No cerrar Docker, Vocero ni `cloudflared` mientras la PC de sucursal atienda el número.
 - No subir archivos `.env` con valores reales a ningún repositorio.
 
 ---
@@ -291,7 +287,7 @@ archivo), con el [diagrama de arranque y túnel fijo](../../diagramas/diagrama-a
 
 1. Iniciar sesión en Windows y verificar internet.
 2. Abrir **Docker Desktop** y esperar a que el motor esté corriendo.
-3. En PowerShell: `cd C:\vocero-pruebas` (equipo final: su carpeta) y
+3. En PowerShell: `cd C:\Vocero` y
    `docker compose up -d`.
 4. Verificar el contenedor del conector con `docker ps` (filtro
    `ancestor=cloudflare/cloudflared`). Es un contenedor Docker, **no un servicio

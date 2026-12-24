@@ -1,6 +1,6 @@
 # Láminas de capacitación 3.3 — 13 de diciembre de 2026
 
-Láminas de capacitación para Zoe (15 láminas), preparadas para la sesión de hoy en la laptop de demostración, con capturas reales del 12 dic (agendas Ecwid, guía solo último pedido, reclamo con contexto, agente encendido y restauración de respaldo probada) y texto de viñetas restaurado. Yo capacité a Zoe hoy, 13 dic 2026, por mí (como lo reporté); faltan los datos reales de la sesión en el reporte 3.3 y las firmas de 3.4/4.4.
+Láminas de capacitación para Zoe (15 láminas), preparadas para la sesión histórica del 13 dic 2026 en la laptop de demostración, con capturas reales del 12 dic (agendas Ecwid, guía solo último pedido, reclamo con contexto, agente encendido y restauración de respaldo probada) y texto de viñetas restaurado. Yo capacité a Zoe hoy, 13 dic 2026, por mí (como lo reporté); faltan los datos reales de la sesión en el reporte 3.3 y las firmas de 3.4/4.4.
 
 - PPTX (Drive, mismo enlace del entregable 3.3): https://docs.google.com/presentation/d/1fim4Htht7uF2X-hTRqr8kYBiP9QP1p8z/edit?usp=drivesdk
 - PDF (Drive, carpeta 03): https://drive.google.com/file/d/1vbQ5FSy6zSNuQFMT6ZLS3rQb5RfoVmXt/view?usp=drivesdk

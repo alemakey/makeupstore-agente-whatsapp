@@ -6,7 +6,7 @@
 > **Actualización 19 de diciembre de 2026 — estado vigente en sucursal:** migración hecha el 18 dic; el 19 dic token secreto Ecwid correcto (valor no registrado), 358 productos, WhatsApp contestó bien, media escribible con 0 archivos viejos, arranque automático + respaldo 20:30, respaldo/restauración OK y followup activo (un empujón a las 4 h, ventana 24 h). Capacitación y rotación del token siguen pendientes. Las notas de migración pendiente/laptop temporal de abajo son histórico fechado. Detalle: `estado-sucursal-2026-12-19.md`.
 
 
-> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Yo capacité a Zoe el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
+> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), fue temporal de demostración/certificación (histórico: yo migré a la PC de sucursal el 18 de diciembre de 2026) — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Yo capacité a Zoe el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
 
 
 ## 1. Actualizar Nea Ecwid
@@ -51,20 +51,19 @@ Prueba WhatsApp agendas 2027: debe dar flores $45 quedan 10 y broche $45 quedan 
 
 Prueba guía WhatsApp: «¿Cuál es la guía de mi pedido?» desde un número con pedido reciente. Logs: GET /v1/order en ecwid-bridge. Desde número sin pedido debe decir que no encontró pedidos de ese WhatsApp, sin inventar.
 
-## 2. Estado verificado (13 dic 2026, 09:47 CST)
-Túnel fijo **activo**: `vocero.makeupstoremx.com` (Cloudflare, zona de Valeria;
-tienda Ecwid y correo sin cambios). Conector corriendo en la laptop temporal como
+## 2. Estado verificado histórico (13 dic 2026, 09:47 CST)
+Túnel fijo **activo desde entonces**: `vocero.makeupstoremx.com` (Cloudflare, zona de Valeria;
+tienda Ecwid y correo sin cambios). Histórico: el conector corría primero en la laptop temporal como
 contenedor Docker `cloudflare/cloudflared` (comando copiado de Cloudflare
 Zero Trust → Networks → Tunnels → `vocero` → Overview, opción Docker; el token
 nunca va en chat ni capturas). No cerrar esa PowerShell ni Docker Desktop.
-Al trasladar a sucursal/VPS: detener el conector de la laptop e instalarlo en
-el equipo final; nunca dos conectores del mismo túnel a la vez.
+Yo ya trasladé el conector a la PC de sucursal el 18 dic 2026; nunca dejo dos conectores del mismo túnel a la vez.
 
 ## 3. Ruta publicada en Cloudflare
 `vocero.makeupstoremx.com` → `https://host.docker.internal:443`, HTTP Host
 Header `localhost`, Origin Server Name/SNI `localhost`, **Disable TLS
 verification** activado. Dentro del contenedor `localhost` sería el propio
-contenedor (error 1033/502); `host.docker.internal` apunta a la laptop, donde
+contenedor (error 1033/502); `host.docker.internal` apunta al equipo vigente, donde
 Caddy escucha en el 443 como `localhost`.
 
 ## 4. Vocero (.env)

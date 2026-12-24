@@ -52,7 +52,7 @@ Ollama ya arranca solo al iniciar sesión en Windows (queda su icono en la bande
 
 ## Paso 6 — El túnel (servicio automático)
 
-El túnel fijo `vocero.makeupstoremx.com` está activo desde el 13 dic 2026 ~09:47 CST en la laptop temporal; la dirección no cambia al reiniciar y no hay override que actualizar. La guía `tunel-con-nombre.md` es histórica.
+El túnel fijo `vocero.makeupstoremx.com` está activo desde el 13 dic 2026 ~09:47 CST (histórico: primero en la laptop temporal; yo lo corté a la PC de sucursal el 18 dic 2026); la dirección no cambia al reiniciar y no hay override que actualizar. La guía `tunel-con-nombre.md` es histórica.
 
 ## Cómo se usa cada mañana (para el personal)
 

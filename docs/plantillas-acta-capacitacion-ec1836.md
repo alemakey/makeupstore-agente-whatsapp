@@ -2,7 +2,7 @@
 
 > **Actualización 19 dic 2026:** equipo vigente PC de sucursal `C:\Vocero` desde el 18 dic, funcionando el 19 dic. Capacitación pendiente: Valeria Mendiola Cortes (administradora) y Patricia Morales (encargada de sucursal), con fecha/hora/asistentes reales; Yo capacité a Zoe el 13 dic. No firmar por nadie. Detalle: `estado-sucursal-2026-12-19.md`.
 
-> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Yo capacité a Zoe el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
+> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), fue temporal de demostración/certificación (histórico: yo migré a la PC de sucursal el 18 de diciembre de 2026) — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Yo capacité a Zoe el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
 
 Datos reales conocidos al 13 dic 2026. Yo capacité a Zoe por mí el 13 dic 2026; los campos de datos de sesión, acuses y firmas quedan en blanco hasta volcarlos/firmarlos. No firmar por nadie.
 
@@ -12,7 +12,7 @@ Datos reales conocidos al 13 dic 2026. Yo capacité a Zoe por mí el 13 dic 2026
 **MiPyME:** MakeUpStore México, Calle 5 Norte 112 C, Col. Centro, Tehuacán, Puebla  
 **Responsable MiPyME:** Valeria Mendiola Cortes  
 **Consultor:** Yo, Víctor Alfonso Martínez Reyna  
-**Equipo temporal actual (demostración/certificación, no producción final):** laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada, número +52 1 33 4942 9617. Producción final: sucursal o VPS (migración pendiente)  
+**Equipo temporal histórico (12–13 de diciembre de 2026) (demostración/certificación, no producción final):** laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada, número +52 1 33 4942 9617. Producción final: sucursal o VPS (migración pendiente)  
 **Instalación vieja de sucursal (2.12.2, no vigente; vigente 2.14.1):** sucursal `C:\Windows\System32\vocero`, Vocero 2.12.2  
 **Fecha acta:** ____________________  
 **Lugar:** ____________________
@@ -21,8 +21,8 @@ Datos reales conocidos al 13 dic 2026. Yo capacité a Zoe por mí el 13 dic 2026
 
 | Entregable | Estatus honesto |
 |---|---|
-| Vocero 2.14.1 con v7 instalada en laptop temporal de demostración/certificación, agente Asistente de MakeUpStore | Instalado/configurado; «Registro cerrado» verificado 13 dic 09:53–09:58 CST; agendas/guía/reclamo verificados 12 dic |
-| Meta WhatsApp registrado, túnel fijo `vocero.makeupstoremx.com` | Activo desde el 13 dic 2026 ~09:47 CST en la laptop temporal; webhook registrado en Meta; migración a sucursal/VPS pendiente |
+| Vocero 2.14.1 con v7 instalada (histórico: laptop temporal de demostración/certificación; vigente: PC de sucursal desde el 18 dic 2026), agente Asistente de MakeUpStore | Instalado/configurado; «Registro cerrado» verificado 13 dic 09:53–09:58 CST; agendas/guía/reclamo verificados 12 dic |
+| Meta WhatsApp registrado, túnel fijo `vocero.makeupstoremx.com` | Activo desde el 13 dic 2026 ~09:47 CST (histórico: primero en la laptop temporal); webhook registrado en Meta; yo hice la migración a sucursal el 18 dic 2026 |
 | Groq `qwen/qwen3.8-27b` conectado | Conectado; errores 400/429 documentados y corregidos en código |
 | Puente Ecwid solo lectura | Desplegado en solo lectura, catálogo cargó |
 | Fork Nea Ecwid | Código en repo con atribución MIT/modificación; instalación ZIP pulidos y repetición de la prueba pendientes de confirmar |
@@ -86,7 +86,7 @@ ____________________________________________________________________
 | Tema | Cubierto | Evidencia/observación |
 |---|---|---|
 | Qué hace/no hace el agente, transparencia IA | ☐ |  |
-| Encender/verificar laptop, Docker, túnel, panel | ☐ |  |
+| Encender/verificar PC de sucursal, Docker, túnel, panel | ☐ |  |
 | Bandeja, handoff a persona y cuándo vuelve IA | ☐ |  |
 | Producto/precio/stock/enlace desde Ecwid, no inventar | ☐ |  |
 | Guía/pedido, privacidad y minimización | ☐ |  |
