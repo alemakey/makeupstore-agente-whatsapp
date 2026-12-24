@@ -1,6 +1,6 @@
 # Correcciones que aplico tras mi revisión del 20 de diciembre de 2026
 
-> **Corrección mía del 21 de diciembre de 2026:** mi diagrama técnico vigente es `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg` (solo «Maki», PostgreSQL, flecha punteada a Estafeta con guía y enlace oficial, rastreo periódico pendiente de credenciales, leyenda de pasos 1 a 8); el JPG del 20 de diciembre es histórico. Unifiqué roles: Valeria Mendiola Cortes, dueña y administradora; Patricia Morales, encargada de sucursal (operadora en mi expediente EC1836). Cité la fuente oficial de tarifas Meta con fecha de consulta. El permiso Drive `anyone/reader` no lo cambié; sigue siendo mi decisión pendiente.
+> **Corrección mía del 21 de diciembre de 2026:** mi diagrama técnico vigente es `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg` (solo «Maki», PostgreSQL, flecha punteada a Estafeta con guía y enlace oficial, rastreo periódico pendiente de credenciales, leyenda de pasos 1 a 8); el JPG del 20 de diciembre es histórico. Unifiqué roles: Valeria Mendiola Cortes, dueña y administradora; Patricia Morales, encargada de sucursal. Yo dejo mis tarifas Meta como referencia sin verificar. El permiso Drive `anyone/reader` no lo cambié; sigue siendo mi decisión pendiente.
 
 
 Yo, Víctor Alfonso Martínez Reyna, dejo estas precisiones como parte vigente de mi expediente. Si un texto histórico contradice esta nota, tomo esta nota y `docs/estado-sucursal-2026-12-20.md` como estado vigente.
@@ -34,8 +34,9 @@ Reporté una sesión con Zoe (Jessica Zoe) el 13 de diciembre de 2026 con 15 lá
 | Ejemplo Meta: 1,000 mensajes de utilidad | 156.50 MXN |
 | Ejemplo Meta: 1,000 mensajes de marketing | 729.80 MXN |
 
-Fuente de tarifas: Meta, *Pricing on the WhatsApp Business Platform* (tarjetas de tarifas en MXN para México, vigentes desde el 1 de octubre de 2026), https://developers.facebook.com/docs/whatsapp/pricing — consultada el 21 de diciembre de 2026; utilidad/autenticación/servicio 0.1565 MXN por mensaje entregado (primeros 1,000 de servicio al mes sin costo) y marketing 0.7298 MXN.
 | Groq | Según consumo de tokens |
+
+Yo tomo mis cifras de Meta solo como referencia sin verificar: no leí la tabla oficial completa ni comprobé que 0.1565 MXN y 0.7298 MXN coincidan con la tarifa oficial vigente. Mi fuente consultada el 21 de diciembre de 2026 es Meta, *Pricing on the WhatsApp Business Platform*, https://developers.facebook.com/docs/whatsapp/pricing. Yo no afirmo vigencia ni exactitud hasta verificar la tabla completa.
 
 Los mensajes de Meta y el consumo de Groq se suman a la mensualidad. No convierto USD a MXN sin registrar el tipo de cambio y su fecha.
 

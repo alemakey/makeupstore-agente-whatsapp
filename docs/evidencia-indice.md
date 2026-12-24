@@ -108,7 +108,7 @@ Token Ecwid expuesto en capturas del 12 dic (no en repo) y otro expuesto el 18 d
 
 ## Verificación auditoría 12 dic 22:33 CST
 
-- Permisos Drive verificados: carpeta EC1836, 17 entregables y PDF 1.4 firmado tienen permiso `anyone` / `reader` (cualquiera con el enlace puede ver). **Decisión mía (13 dic 2026): Drive sin restringir**, porque no se sabe quién revisará la entrega; se mantiene así hasta que él decida otra cosa. Riesgo aceptado por el propietario, no un olvido.
+- Permisos Drive verificados: carpeta EC1836, 17 entregables y PDF 1.4 firmado tienen permiso `anyone` / `reader` (cualquiera con el enlace puede ver). **Decisión mía (13 dic 2026): Drive sin restringir**, porque no se sabe quién revisará la entrega; yo lo mantengo así hasta que yo decida otra cosa. Yo acepto el riesgo; no es un olvido mío.
 - PDF 1.4 firmado en Drive (no en GitHub: conector solo UTF-8, sin binarios): https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Capturas 08/09/12 en Drive, cualquiera con enlace lector, MD5 = local: https://drive.google.com/file/d/1gosOH9nhzGIXbImWCaPPGRywEr52F8ZZ/view?usp=drivesdk · https://drive.google.com/file/d/1P1wQ7X5erYbtr3DQFU6E15KnFiwFo_Iu/view?usp=drivesdk · https://drive.google.com/file/d/1pIr9i109yjCtgHxxNs-O7_rEj_m2Htsj/view?usp=drivesdk
 - Laboratorio Score 71 = corrida preliminar con Groq en instalación limpia 2.14.1; no es resultado final C-01 a C-10.
@@ -205,7 +205,7 @@ Yo registré estos hashes de mis archivos corregidos de Drive y de mi diagrama v
 | `01-2.3-Reporte-de-pruebas-tecnicas.docx` | `2cc9658d6179f93301626d37aefa77679fde6cfc93cfb48720efa258577158de` |
 | `02-2.2-Checklist-verificacion-de-la-solucion.docx` | `47e1627ed70f8453cc055590a9d9ba4624cb3895ab885769b1c9a7dd62aad155` |
 | `03-2.1-Entorno-de-desarrollo-configurado.docx` | `b898b1dc794ec356bb3e455cd2f1718ed72362f3c5c1eb82c3b001294e465a39` |
-| `04-13-seguridad-1-14-resultados-2255.md` | `99b5b12b4b018c173e8e75b3d5f5b9b7c73fbdb121abb516eeb9807e35d2cda7` |
+| `docs/seguridad-1-14-resultados-2026-12-12.md` | `c8643e627731fdd163652eb69929aaf13031be306679cd1f63e8dad022dd2957` |
 | `05-Nota-de-desviaciones-frente-a-1.4.docx` | `72fdce88df493b7b6c9bf157e8cc97a409808fcd508c2ede09c3cb26f0642a09` |
 | `06-1.4-Propuesta-autorizada.docx` | `122ed1eb42dcd155497b3ee8b4c02446edde301e0962eea9adb4ce8c556c2c8a` |
 | `07-1.3-Documento-de-propuesta.docx` | `69936d175e00e6a2e7844606dec3b4527a48559b4b6c3368f2d087dcd9e1ca5b` |
@@ -214,7 +214,7 @@ Yo registré estos hashes de mis archivos corregidos de Drive y de mi diagrama v
 | `10-Manual-de-instalaci-n-y-mantenimiento-Vocero.docx` | `888cdd0f838d77cecfebb1b518406f6154dd90446892e6bf86a36a0da795c833` |
 | `11-3.2-Documentacion-tecnica-de-implementacion.docx` | `0a4e93ca73ee0c6726cbee7bb49d7578060cbcaadc5a94718a8c4d132c08cb6e` |
 | `12-3.1-Checklist-despliegue-en-produccion.docx` | `e37e95e13ea706ce14460d91387911df7e40c1f876de3ebb104ab71c642398a8` |
-| `13-MANUAL-ARRANQUE-DIARIO-VOCERO.md` | `32b30d188c6bf80a74e629a78e896fe6dc72ff53b87f529862739fe416d06f61` |
+| `13-MANUAL-ARRANQUE-DIARIO-VOCERO.md` | `d05b87ccb6aaa98259ee077c44c0ba442259e795f3a685eb371af19346df196e` |
 | `14-MANUAL-ARRANQUE-DIARIO-VOCERO.docx` | `e8956e5bd3427267952128fc6d2164017c8d31c6ceec8c032895f101acdebc25` |
 | `15-Manual-de-usuario-Vocero.docx` | `5821701318ecacf5429fc85e41b69be37322a3f22849a8ac760a298eb76b11f3` |
 | `16-3.4-Acta-final.docx` | `875ef6aeedf641eecbb8ef485ebefb683e8fbe06e4b97e21196a0b28bad42e8d` |

@@ -30,29 +30,29 @@ Sin secretos: ningún valor de token, llave o contraseña se registra aquí.
 - Para evidencia EC1836 registrar esta secuencia real (fallo → causa →
   corrección → prueba), no una narrativa limpia.
 
-## 2. Reglas de pedidos por WhatsApp de Nea (configuradas y verificadas)
+## 2. Reglas de pedidos por WhatsApp de Maki (configuradas y verificadas)
 
 Definidas por mí el 20 dic 2026 y guardadas en Vocero, Agente de IA →
 Comportamiento (Instrucciones y Reglas de escalado), con «Guardado ✓» y
 verificación tras recargar la página (~14:46–14:47 CST):
 
 - **Pedido mínimo por WhatsApp: $500 MXN. Sin anticipo.**
-- **Flujo obligatorio:** 1) el cliente manda su pedido; Nea lo elabora
-  (productos y cantidades) sin confirmar existencia todavía; 2) Nea pasa
+- **Flujo obligatorio:** 1) el cliente manda su pedido; Maki lo elabora
+  (productos y cantidades) sin confirmar existencia todavía; 2) Maki pasa
   el pedido elaborado a una persona del equipo para verificar existencia;
   3) solo cuando la persona confirma la existencia y el pedido queda
-  confirmado, Nea cierra la venta y manda los datos de pago. **Nunca
+  confirmado, Maki cierra la venta y manda los datos de pago. **Nunca
   datos de pago antes de la confirmación humana.**
 - **Cliente local (Tehuacán o la región):** derivar a sucursal, Calle 5
   Norte 112 C, Col. Centro, Tehuacán, Puebla.
 - **Cliente foráneo:** darle el enlace de la tienda en línea
   (makeupstoremx.com) para que pida ahí; si no quiere pedir ahí, pedirle
-  **foto de cada producto y la cantidad**, Nea arma el pedido y espera la
+  **foto de cada producto y la cantidad**, Maki arma el pedido y espera la
   confirmación humana de existencia antes de cerrar o mandar datos de
   pago.
 - No inventar existencia ni precios: consultar Ecwid antes de afirmar
   disponibilidad, precio o cualquier dato de producto/pedido.
-- Regla de escalado equivalente: todo pedido elaborado por Nea pasa a una
+- Regla de escalado equivalente: todo pedido elaborado por Maki pasa a una
   persona para verificar existencia; no cerrar ni mandar datos de pago
   hasta su confirmación, incluido el caso foráneo foto/cantidad.
 
@@ -152,8 +152,8 @@ Límites honestos del rastreo hoy:
   → 100,000 → ilimitado usuarias únicas fuera de ventana/24 h móviles;
   throughput 80 msg/s; límite por pareja ~1/6 s; límite marketing por
   usuaria y calidad/pausa de plantillas.
-- Costos México documentados desde 1 oct 2026: marketing $0.7298 MXN,
-  utilidad/autenticación $0.1565 MXN, servicio $0.1565 MXN tras 1,000 (Meta, *Pricing on the WhatsApp Business Platform*, https://developers.facebook.com/docs/whatsapp/pricing, consultada el 21 de diciembre de 2026)
+- Yo tomo mis costos México solo como referencia sin verificar: marketing $0.7298 MXN,
+  utilidad/autenticación $0.1565 MXN, servicio $0.1565 MXN tras 1,000. Yo no leí la tabla oficial completa ni comprobé esas cifras; mi fuente consultada el 21 de diciembre de 2026 es Meta, https://developers.facebook.com/docs/whatsapp/pricing.
   gratis/mes/número, con ejemplos. IVA/CFDI no verificado.
 - Groq `qwen/qwen3.8-27b`: contexto 131,072, salida máx. 16,384; tabla
   pública base 10 RPM, 100 RPD, 8K TPM, 200K TPD, con advertencia de
@@ -218,8 +218,8 @@ Límites honestos del rastreo hoy:
 - Confirmación clara de la prueba «qué pedí / qué artículos pedí» tras el
   parche de artículos del 19 dic (Nea debe listar artículos, no repetir
   solo la guía).
-- Capacitación con Valeria Mendiola Cortes (administradora) y Patricia
-  Morales (operadora) con fecha, hora, asistentes y evidencia reales.
+- Capacitación con Valeria Mendiola Cortes, dueña y administradora, y Patricia
+  Morales, encargada de sucursal con fecha, hora, asistentes y evidencia reales.
   No retroceder fechas.
 - Rotación de secretos expuestos (18 y 20 dic) y copia externa semanal
   del respaldo (USB/nube).
@@ -253,7 +253,7 @@ Límites honestos del rastreo hoy:
 ## 10. Elemento 1, diagrama, PDF y Drive emparejados
 
 - Corregí el Elemento 1 en ec-builder en primera persona, con redacción profesional, acentos correctos y sin notas internas.
-- Registré como colaboradores a Valeria Mendiola Cortes, dueña y administradora; Patricia Morales, encargada de sucursal (operadora en mi expediente EC1836); y Alexis Mendiola Cortes, encargado de bodega y envíos.
+- Registré como colaboradores a Valeria Mendiola Cortes, dueña y administradora; Patricia Morales, encargada de sucursal; y Alexis Mendiola Cortes, encargado de bodega y envíos.
 - Cerré 1.1-B con la sesión del 23 de noviembre de 2026 a las 11:00 en la sucursal; 1.2-C con disposición alta al cambio; 1.3-D con el diagrama de arquitectura actualizado; y 1.3-G con costos de instalación y operación, tarifas de Meta para México y Groq según consumo de tokens.
 - El Elemento 1 quedó **20/20** y el avance interno total en **44/84**.
 - Inserté el diagrama Archify en 1.3-D, descargué el PDF completo del proyecto y subí el diagrama y el PDF como archivos nuevos a la carpeta de Drive «EC1836 - Entrega puntos 1 al 3 - MakeUpStore», sin borrar ni sustituir la propuesta firmada.
