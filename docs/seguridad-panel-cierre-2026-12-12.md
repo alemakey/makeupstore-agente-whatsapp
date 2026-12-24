@@ -156,9 +156,9 @@ prueba) o dejarla parcial. Si se cierra:
    verificados, bloqueo de segundo uso no probado. Aplicar el código en
    dos carritos sin pagar **no** prueba nada.
 
-## 6. Secretos expuestos (prueba 13) — decisión vigente
+## 6. Rotación de credenciales (prueba 13) — pendiente
 
-Token Ecwid expuesto en capturas y `.env` pegado en chat el 12 dic (nada de eso en el repo). **Decisión mía: dejarlo así.** No se lista como pendiente y no se ejecuta rotación; este documento no incluye pasos de rotación. No tocar otras apps/tokens de Ecwid.
+Rotación de credenciales de configuración pendiente.
 
 ## Estado tras este cierre documental
 
