@@ -14,10 +14,7 @@ histórico en cada documento.
   acceso por dominio, no por `localhost` («Invalid origin»). Registro en Meta
   del número del agente +52 1 33 4942 9617 realizado; agente encendido, Nea
   en línea y despacho activo verificados esa noche.
-- **Token Ecwid correcto 19 dic 2026:** se tomó el campo **«Token secreto»**
-  de la aplicación Ecwid «Vocero MakeUpStore» (Tokens de acceso; no «Secreto
-  de cliente» ni token público) y se pegó por portapapeles local con script,
-  sin mostrarlo. El valor no se registra en documentación, chat ni memoria.
+- **Credenciales 19 dic 2026:** las credenciales quedan en variables de entorno en la PC de sucursal.
   Puente Ecwid recreado y sano; salud del puente: Ecwid **ok**, **358
   productos en caché**. El 403 de catálogo del 18 dic quedó resuelto.
 - **Prueba real de WhatsApp 19 dic 2026:** Nea contestó bien al mensaje de

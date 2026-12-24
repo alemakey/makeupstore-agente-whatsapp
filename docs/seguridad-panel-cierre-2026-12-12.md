@@ -120,7 +120,7 @@ simulado: `/register` 403, límite 429 detectado al 3er intento, remoto
 rechazado). Solo copia local y cuenta de prueba:
 
 ```powershell
-$env:VOCERO_TEST_EMAIL = "prueba-seguridad@ejemplo.local"
+# Definir VOCERO_TEST_EMAIL en el entorno local antes de correr (valor no registrado)
 python scripts\prueba-panel-segura.py --base https://localhost --intentos-login 5
 ```
 
