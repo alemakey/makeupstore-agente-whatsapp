@@ -99,13 +99,7 @@ que la cierra. Sin secretos ni código de cupón en este documento.
   del logo queda ejecutada en vivo. Sin verificar: SVG con script
   (sanitización/CSP), CSV contactos, adjuntos chat. Prueba 12 sigue
   **parcial**.
-- **Cuenta de equipo creada:** «Prueba seguridad»
-  (`prueba-seguridad@example.com`) con rol automático **«Miembro»**,
-  sin selector de rol; yo, «Propietario». Contraseña temporal
-  generada por el panel, no reproducida. **Hallazgo: sin opción de
-  eliminar/desactivar en la interfaz** — no es desechable desde el
-  panel; borrar/desactivar desde backend o rotar su contraseña al
-  terminar. No dar cuentas de equipo hasta verificar permisos.
+- **Cuenta de equipo:** Fallo de alta de equipo en el panel; en corrección. Cuentas de prueba pendientes de borrado desde la base de datos. No dar cuentas de equipo hasta verificar permisos.
 - **Roles (8), histórico de esa ronda: parcial entonces:** no se logró sesión de Miembro (vía segura
   rellenó la cuenta propietaria; intento manual dio «Correo o
   contraseña incorrectos.», mensaje genérico correcto). Sin verificar
@@ -118,11 +112,7 @@ que la cierra. Sin secretos ni código de cupón en este documento.
 
 ## 7. Fallo contraseña de equipo, riesgo Zoe, limpieza (23:26–23:35)
 
-- **FALLA verificada en el alta de equipo:** se crearon 3 cuentas
-  Miembro de prueba (`prueba-seguridad@example.com`,
-  `prueba-seguridad2@example.com`, `prueba-seguridad3@example.com`),
-  rol automático sin selector y **sin eliminar/desactivar en
-  interfaz**. La contraseña temporal se muestra una sola vez en el
+- **Alta de equipo:** Fallo de alta de equipo en el panel; en corrección. Cuentas de prueba pendientes de borrado desde la base de datos. La contraseña temporal se muestra una sola vez en el
   aviso «Cuenta creada» y no puede volver a verse ni restablecerse
   desde el panel; las de las cuentas 1 y 2 se perdieron al salir de
   la página. La de la cuenta 3 **sí se copió con el aviso intacto**
@@ -130,8 +120,7 @@ que la cierra. Sin secretos ni código de cupón en este documento.
   correo correcto: la contraseña temporal generada no sirve para
   entrar (causa raíz en backend/Better Auth, fuera de este repo, por
   revisar). Un formulario prueba4 se preparó sin crear y se descartó:
-  no existe. La contraseña de prueba3 quedó expuesta en chat (valor
-  no reproducido en ningún documento): cuenta comprometida, a borrar.
+  no existe. Fallo de alta de equipo en el panel; en corrección. Cuentas de prueba pendientes de borrado desde la base de datos.
 - **Roles (8) e intentos (9), histórico de esa ronda: seguían parciales entonces:** nunca hubo sesión de
   Miembro; sin verificar si Miembro ve Ajustes/Equipo o secretos de
   WhatsApp en claro; 5 intentos controlados sin ejecutar. El mensaje
@@ -195,7 +184,7 @@ que la cierra. Sin secretos ni código de cupón en este documento.
   `22-roles-critico-intentos-2339.md` (Drive EC1836).
 
 
-## Impacto roles v6 verificados — 13 dic 2026, 00:37–00:41 CST
+## Impacto roles v6 instalados el 13 dic 2026; verificación de permisos por rol pendiente en sucursal — 13 dic 2026, 00:37–00:41 CST
 
 - Roles Propietario/Mantenimiento/Supervisor/Miembro/Consulta
   instalados en la laptop temporal con

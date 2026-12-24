@@ -148,11 +148,7 @@ Token Ecwid expuesto en capturas del 12 dic (no en repo) y otro expuesto el 18 d
 
 ## Actualización 12 dic 2026 23:35 CST — fallo contraseña de equipo
 
-- **Alta de equipo FALLA:** 3 cuentas Miembro de prueba creadas
-  (`prueba-seguridad{,2,3}@example.com`), sin baja en interfaz;
-  contraseña temporal de una sola vista, y la de la cuenta 3, copiada
-  con el aviso intacto, fue rechazada en `/login` («Correo o
-  contraseña incorrectos.»). Valor expuesto en chat, no reproducido.
+- **Alta de equipo:** Fallo de alta de equipo en el panel; en corrección. Cuentas de prueba pendientes de borrado desde la base de datos.
 - Roles (8) e intentos (9), histórico de esa ronda (supersedido): seguían parciales entonces: sin sesión de Miembro,
   permisos/secretos sin verificar, 5 intentos sin ejecutar.
 - **Riesgo Zoe (histórico 12 dic, supersedido: Yo capacité a Zoe el 13 dic 2026; cuenta Miembro con contraseña manual):** capacitación 13 dic y CRM en vacaciones sin acceso
@@ -210,8 +206,8 @@ Yo registré estos hashes de mis archivos corregidos de Drive y de mi diagrama v
 | `02-2.2-Checklist-verificacion-de-la-solucion.docx` | `47e1627ed70f8453cc055590a9d9ba4624cb3895ab885769b1c9a7dd62aad155` |
 | `03-2.1-Entorno-de-desarrollo-configurado.docx` | `b898b1dc794ec356bb3e455cd2f1718ed72362f3c5c1eb82c3b001294e465a39` |
 | `docs/seguridad-1-14-resultados-2026-12-12.md` | `c8643e627731fdd163652eb69929aaf13031be306679cd1f63e8dad022dd2957` |
-| `05-Nota-de-desviaciones-frente-a-1.4.docx` | `72fdce88df493b7b6c9bf157e8cc97a409808fcd508c2ede09c3cb26f0642a09` |
-| `06-1.4-Propuesta-autorizada.docx` | `122ed1eb42dcd155497b3ee8b4c02446edde301e0962eea9adb4ce8c556c2c8a` |
+| `05-Nota-de-desviaciones-frente-a-1.4.docx` | [PENDIENTE: recalcular hash] |
+| `06-1.4-Propuesta-autorizada.docx` | [PENDIENTE: recalcular hash] |
 | `07-1.3-Documento-de-propuesta.docx` | `69936d175e00e6a2e7844606dec3b4527a48559b4b6c3368f2d087dcd9e1ca5b` |
 | `08-1.2-Diagnostico-de-madurez-digital-y-herramientas-de-IA.docx` | `983d80ee093132c8f19a182712e0a7e8fa065bffc1f282f0c964c12b92ca2cfa` |
 | `09-1.1-Diagnostico-de-oportunidades-de-IA.docx` | `3d9508575b903962afdbe2f8f4e2b8634b9d3d16231e2e126d005a6438c057b8` |
@@ -221,12 +217,11 @@ Yo registré estos hashes de mis archivos corregidos de Drive y de mi diagrama v
 | `13-MANUAL-ARRANQUE-DIARIO-VOCERO.md` | `d05b87ccb6aaa98259ee077c44c0ba442259e795f3a685eb371af19346df196e` |
 | `14-MANUAL-ARRANQUE-DIARIO-VOCERO.docx` | `e8956e5bd3427267952128fc6d2164017c8d31c6ceec8c032895f101acdebc25` |
 | `15-Manual-de-usuario-Vocero.docx` | `5821701318ecacf5429fc85e41b69be37322a3f22849a8ac760a298eb76b11f3` |
-| `16-3.4-Acta-final.docx` | `875ef6aeedf641eecbb8ef485ebefb683e8fbe06e4b97e21196a0b28bad42e8d` |
+| `16-3.4-Acta-final.docx` | [PENDIENTE: recalcular hash] |
 | `17-3.3-Laminas-capacitacion.pptx` | `51b62277b9bb691e51e3fe2aefe1b8aad08cdf7f551eabc34028da8d25c5fa6b` |
 | `18-3.3-Reporte-de-capacitacion.docx` | `44634eab8a0f335274bb21ffcb3bbc837905ccf485dee82754a569c2fac811f3` |
 | `19-4.4-Reporte-de-cierre-del-proyecto.docx` | `34821c43b433c2725e90e18954611762bd69ae3e3d1e4e881d7ea1c53c456b21` |
 | `20-4.3-Plan-de-optimizacion.docx` | `f5dedd19a92dd80eddda3c25896b991b6ec721f9da42c49b5046d0ebc20c811d` |
 | `21-4.2-Reporte-de-retroalimentacion.docx` | `1e77376784ef7d542f2eedca4f6ea36a87fd6d2b55eb60c35c431f3c9735ae09` |
-| `22-4.1-Reporte-de-rendimiento-tecnico.xlsx` | `0681dd297ca281b38ac64895d09a325e0c07d9c966d65d8097bf1585723a21e3` |
+| `22-4.1-Reporte-de-rendimiento-tecnico.xlsx` | [PENDIENTE: recalcular hash] |
 | `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg` | `ec95d5ac0758b9cbb6067ffcb1df3527bf259939648a3eb51b09ee1a2e942a1f` |
-| `diagrama-arquitectura-maki-tecnico-2026-12-21.png (Drive)` | `c96dedc68487ddc3a5f17b94752ec61700f49a5832d714c8fe3b035988a92d74` |

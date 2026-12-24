@@ -209,7 +209,7 @@ puede usarlo. Prueba 7 **cerrada con hallazgo**. Detalle:
 
 Parche acumulativo `roles-vocero-laptop-2026-12-12-v7.zip` (89 KB,
 SHA-256 `b241c301a6dcead9a60cda1552b193a30d2198d39ad4991327ddb6c4ea365b73`,
-incluye roles v6 verificados) preparado y probado en clon:
+incluye roles v6 instalados el 13 dic 2026; verificación de permisos por rol pendiente en sucursal) preparado y probado en clon:
 typecheck limpio, vitest 94/94 (seguridad-v7 8/8, registration 4/4).
 **Yo lo instalé el 13 dic 2026; «Registro cerrado» verificado en vivo 09:53–09:58 CST y Nea en línea.** Contenido: `/register` muestra
 «Registro cerrado» con organización creada (nadie se registra solo;
