@@ -152,9 +152,8 @@ Límites honestos del rastreo hoy:
   → 100,000 → ilimitado usuarias únicas fuera de ventana/24 h móviles;
   throughput 80 msg/s; límite por pareja ~1/6 s; límite marketing por
   usuaria y calidad/pausa de plantillas.
-- Yo tomo mis costos México solo como referencia sin verificar: marketing $0.7298 MXN,
-  utilidad/autenticación $0.1565 MXN, servicio $0.1565 MXN tras 1,000. Yo no leí la tabla oficial completa ni comprobé esas cifras; mi fuente consultada el 21 de diciembre de 2026 es Meta, https://developers.facebook.com/docs/whatsapp/pricing.
-  gratis/mes/número, con ejemplos. IVA/CFDI no verificado.
+- Yo tomo mis costos México solo como referencia sin verificar: marketing $0.7298 MXN por mensaje,
+  utilidad/autenticación $0.1565 MXN por mensaje y servicio $0.1565 MXN por mensaje tras los primeros 1,000 mensajes gratis/mes/número, con ejemplos. Yo no leí la tabla oficial completa ni comprobé esas cifras contra la tabla oficial de Meta; IVA/CFDI no verificado.
 - Groq `qwen/qwen3.8-27b`: contexto 131,072, salida máx. 16,384; tabla
   pública base 10 RPM, 100 RPD, 8K TPM, 200K TPD, con advertencia de
   verificar límites exactos de la organización en consola. Observación
