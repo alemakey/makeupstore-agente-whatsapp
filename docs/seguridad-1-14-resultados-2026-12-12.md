@@ -156,12 +156,8 @@ puede usarlo. Prueba 7 **cerrada con hallazgo**. Detalle:
   límite sin ejecutar.
 - **Riesgo operativo Zoe (histórico 12 dic, supersedido: Yo capacité a Zoe el 13 dic 2026; cuenta Miembro con contraseña manual):** capacitación 13 dic temprano y CRM en
   vacaciones sin acceso propio garantizado. No compartir la
-  contraseña del Propietario. Prueba manual mañana antes de
-  capacitar/firmar: avisar antes de crear (contraseña de una sola
-  vista), copiar del aviso, login en incógnito sin cerrar sesión
-  propietaria, verificar permisos de Miembro; si falla, capacitar
-  supervisado, constancia en acta 3.4 y revisión backend; repetir
-  tras migración.
+  contraseña del Propietario. Prueba manual pendiente antes de
+  capacitar; detalle en el acta 3.4.
 - Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §7.
 
 ## Actualización 23:35–23:40 CST — pruebas 8 y 9 cerradas

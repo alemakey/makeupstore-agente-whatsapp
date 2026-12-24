@@ -147,14 +147,11 @@ Token Ecwid expuesto en capturas del 12 dic (no en repo) y otro expuesto el 18 d
 
 ## Actualización 12 dic 2026 23:35 CST — fallo contraseña de equipo
 
-- **Alta de equipo:** Fallo de alta de equipo en el panel; en corrección. Cuentas de prueba pendientes de borrado desde la base de datos.
 - Roles (8) e intentos (9), histórico de esa ronda (supersedido): seguían parciales entonces: sin sesión de Miembro,
   permisos/secretos sin verificar, 5 intentos sin ejecutar.
 - **Riesgo Zoe (histórico 12 dic, supersedido: Yo capacité a Zoe el 13 dic 2026; cuenta Miembro con contraseña manual):** capacitación 13 dic y CRM en vacaciones sin acceso
   propio garantizado; no compartir contraseña del Propietario.
-  Prueba manual mañana antes de capacitar/firmar: avisar antes de
-  crear, copiar del aviso, login en incógnito, verificar permisos;
-  si falla, capacitar supervisado y constancia en acta.
+  Prueba manual pendiente antes de capacitar; detalle en el acta 3.4.
 - **Limpieza:** borrar las 3 cuentas de prueba desde backend en la
   migración a sucursal y verificar Equipo con captura.
 - Detalle: `docs/pruebas-panel-cupon-2026-12-12.md` §7; evidencia
