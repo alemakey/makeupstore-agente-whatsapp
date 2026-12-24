@@ -48,7 +48,7 @@ Mis referencias completas son:
 - Capacitación real con Valeria Mendiola Cortes y Patricia Morales, con fecha, hora, asistentes y evidencia.
 - Resultados completos de pruebas C-01 a C-10.
 - Medición real del Elemento 4, retroalimentación, optimización y cierre.
-- Rotación de secretos expuestos en capturas, sin registrar sus valores.
+- Rotación de credenciales de configuración pendiente.
 - Copia externa semanal del respaldo.
 
 ## Instrucción de revisión

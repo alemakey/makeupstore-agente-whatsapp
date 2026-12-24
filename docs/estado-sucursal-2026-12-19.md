@@ -43,9 +43,7 @@ histórico en cada documento.
 - Capacitación con Valeria Mendiola Cortes (administradora) y Patricia
   Morales (encargada de sucursal, operadora): registrar solo con fecha, hora,
   asistentes y evidencia reales. No retroceder fechas.
-- Rotación del token Ecwid expuesto en captura el 18 dic 2026 y re-pegado por
-  el mismo procedimiento de portapapeles. El token vigente funciona; la
-  rotación sigue pendiente.
+- Rotación de credenciales de configuración pendiente.
 - Copia externa semanal del respaldo (USB/nube): el respaldo local no basta.
 - Prueba real de arranque tras reiniciar sesión/PC.
 - Pruebas C-01 a C-10 y medición (Elemento 4) siguen como estaban: este

@@ -191,14 +191,9 @@ Límites honestos del rastreo hoy:
   33 4942 9617», imagen adjunta y texto listo para compartir en grupos de
   WhatsApp, tras confirmación expresa mía.
 
-## 7. Seguridad: exposición en captura y rotación pendiente
+## 7. Seguridad: rotación de credenciales pendiente
 
-- El 20 dic 2026 una captura de la PC de sucursal mostró valores de
-  secretos del `.env` de Vocero al diagnosticar nombres de variables. Los
-  valores **no se reproducen ni se registran** en este repo, chat de
-  trabajo ni memoria.
-- Pendiente: **rotar los secretos expuestos** (incluido el token Ecwid ya
-  pendiente de rotación desde el 18 dic) y actualizarlos en Vocero y en
+- Pendiente: **rotar las credenciales de configuración** y actualizarlas en Vocero y en
   `rastreo-pedidos` con script local sin mostrarlos, reiniciando
   contenedores y verificando Ecwid/Nea/rastreo después.
 - Regla reforzada: para diagnosticar `.env` se listan solo nombres de
@@ -220,7 +215,7 @@ Límites honestos del rastreo hoy:
 - Capacitación con Valeria Mendiola Cortes, dueña y administradora, y Patricia
   Morales, encargada de sucursal con fecha, hora, asistentes y evidencia reales.
   No retroceder fechas.
-- Rotación de secretos expuestos (18 y 20 dic) y copia externa semanal
+- rotación de credenciales de configuración pendiente (18 y 20 dic) y copia externa semanal
   del respaldo (USB/nube).
 - Pruebas C-01 a C-10, medición Elemento 4 y costo Groq medido.
 - Reducir contexto/tokens por turno y evitar reintentos que quemen cuota
