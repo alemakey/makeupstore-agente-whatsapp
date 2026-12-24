@@ -1,5 +1,9 @@
 # Matriz de cumplimiento EC1836 — actualizada 19 dic 2026
 
+
+
+> **Corrección mía del 23 de diciembre de 2026:** yo opero en la PC de sucursal desde mi migración del 18 de diciembre de 2026, cerrada técnicamente el 19 de diciembre de 2026; la laptop temporal quedó histórica. Yo tuve la sesión el 23 de noviembre de 2026 y el visto bueno y la firma fueron el 12 de diciembre de 2026. Yo dejo pendiente de firma el acuse de Valeria Mendiola Cortes de mis desviaciones frente a 1.4, pendiente de verificación el acceso por roles en sucursal y vacío/por medir mi 4.1. Mi diagrama técnico vigente en Drive es `diagrama-arquitectura-maki-tecnico-2026-12-21.svg`; el PNG del 20 de diciembre quedó histórico. No consta una sesión extraordinaria el 18 de diciembre de 2026; yo la dejo reprogramada en las sesiones de apoyo de los viernes.
+
 > **Actualización 20 de diciembre de 2026:** Maki es la identidad pública vigente; rastreo Ecwid instalado con avisos para cambios nuevos; plantilla Meta en revisión; Elemento 1 cerrado en ec-builder en 20/20 y avance interno total 44/84. Las notas de laptop temporal y migración pendiente son histórico fechado. Detalle: `estado-sucursal-2026-12-20.md` y `contexto-revision-ec1836-2026-12-20.md`.
 
 > **Actualización 19 de diciembre de 2026 — estado vigente en sucursal:** migración hecha el 18 dic; el 19 dic token secreto Ecwid correcto (valor no registrado), 358 productos, WhatsApp contestó bien, media escribible con 0 archivos viejos, arranque automático + respaldo 20:30, respaldo/restauración OK y followup activo (un empujón a las 4 h, ventana 24 h). Capacitación y rotación del token siguen pendientes. Las notas de migración pendiente/laptop temporal de abajo son histórico fechado. Detalle: `estado-sucursal-2026-12-19.md`.
