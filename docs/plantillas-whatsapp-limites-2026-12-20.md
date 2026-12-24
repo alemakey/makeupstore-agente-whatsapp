@@ -172,7 +172,7 @@ Para subir automáticamente después de 2,000, las fuentes recientes que citan a
 
 Desde el 1 de julio de 2025, Meta cobra **por mensaje entregado**, no por conversación de 24 horas. La tarifa depende de la categoría y del país del número destinatario. Mensajes no entregados no se cobran. Los mensajes que la clienta envía a la empresa son gratuitos.
 
-Tarifas de lista reportadas para números de México, vigentes desde el 1 de octubre de 2026:
+Tarifas de lista reportadas para números de México (referencia sin verificar: yo no comprobé mis cifras contra la tabla oficial de Meta):
 
 | Tipo | Costo por mensaje entregado |
 |---|---:|
@@ -253,7 +253,7 @@ Nota: esas páginas devolvieron HTTP 403 al lector automatizado en la consulta d
 
 ### Contraste reciente de reglas y tarifas Meta
 
-- ChatStack MX, “WhatsApp Business API Pricing in Mexico (2026), Explained”, tarifas México vigentes desde el 1 de octubre de 2026 y fuentes Meta revisadas el 10 de noviembre de 2026: https://chatstackmx.com/guides/whatsapp-business-api-pricing-mexico-explained/
+- ChatStack MX, “WhatsApp Business API Pricing in Mexico (2026), Explained”, tarifas México de referencia sin verificar y fuentes Meta revisadas el 10 de noviembre de 2026: https://chatstackmx.com/guides/whatsapp-business-api-pricing-mexico-explained/
 - Rapid Sender, “WhatsApp API Messaging Limits: 250 to Unlimited (2026)”, fuente Meta revisada el 17 de diciembre de 2026: https://rapid-sender.com/guides/whatsapp-api-messaging-limits
 - Elevatre/ARC, “WhatsApp template categories: marketing vs utility”, actualizado el 13 de diciembre de 2026: https://arc.elevatre.ai/en/articles/whatsapp-template-marketing-vs-utility/
 - Wabee, “WhatsApp 24-hour rule and customer service window (2026)”, actualizado el 12 de diciembre de 2026: https://wabee.chat/blog/whatsapp-24-hour-window
