@@ -1,13 +1,13 @@
 # 🤖 Agente de WhatsApp de MakeUpStore — Vocero + Groq
 
-> **Corrección mía del 21 de diciembre de 2026:** mi diagrama técnico vigente es `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg` (solo «Maki», PostgreSQL, flecha punteada a Estafeta con guía y enlace oficial, rastreo periódico pendiente de credenciales, leyenda de pasos 1 a 8); el JPG del 20 de diciembre es histórico. Unifiqué roles: Valeria Mendiola Cortes, dueña y administradora; Patricia Morales, encargada de sucursal (operadora en mi expediente EC1836). Cité la fuente oficial de tarifas Meta con fecha de consulta. El permiso Drive `anyone/reader` no lo cambié; sigue siendo mi decisión pendiente.
+> **Corrección mía del 21 de diciembre de 2026:** mi diagrama técnico vigente es `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg` (solo «Maki», PostgreSQL, flecha punteada a Estafeta con guía y enlace oficial, rastreo periódico pendiente de credenciales, leyenda de pasos 1 a 8); el JPG del 20 de diciembre es histórico. Unifiqué roles: Valeria Mendiola Cortes, dueña y administradora; Patricia Morales, encargada de sucursal. Yo dejo mis tarifas Meta como referencia sin verificar. El permiso Drive `anyone/reader` no lo cambié; sigue siendo mi decisión pendiente.
 
 
 > **Actualización 20 de diciembre de 2026:** yo, Víctor Alfonso Martínez Reyna, dejé el agente presentándose como **Maki, asistente virtual de MakeUpStore**; ya no se presenta como Nea ante las clientas y los clientes. Configuré y verifiqué sus reglas de pedidos por WhatsApp, el servicio de rastreo de pedidos Ecwid, la plantilla de utilidad `aviso_pedido_makeupstore` en revisión de Meta y la documentación de plantillas, límites y costos. En ec-builder cerré el **Elemento 1 en 20/20**, con avance total interno de **44/84**; inserté el diagrama de arquitectura actualizado en 1.3-D, descargué el PDF completo del proyecto y subí el diagrama y el PDF como archivos nuevos a Drive, sin sustituir la propuesta firmada. Detalle y pendientes honestos: [`docs/estado-sucursal-2026-12-20.md`](docs/estado-sucursal-2026-12-20.md) y [`docs/contexto-revision-ec1836-2026-12-20.md`](docs/contexto-revision-ec1836-2026-12-20.md).
 
 > **Cómo leer el historial:** las secciones fechadas el 13 de diciembre describen la etapa histórica en laptop temporal y no son el estado vigente. El estado vigente al 20 de diciembre es sucursal, Maki, rastreo instalado y Elemento 1 cerrado en 20/20; prevalecen `docs/estado-sucursal-2026-12-20.md` y `docs/contexto-revision-ec1836-2026-12-20.md` ante cualquier contradicción con el cuerpo histórico.
 
-> **Actualización 19 de diciembre de 2026 — estado vigente en sucursal (supersede notas de migración pendiente/laptop temporal del 13 dic):** migración a la PC de sucursal realizada el **18 dic 2026** (instalación limpia en `C:\Vocero`, 52 tablas, túnel `vocero.makeupstoremx.com` cortado a sucursal, registro Meta del número del agente hecho). El **19 dic 2026** se pegó el **«Token secreto» correcto** de la aplicación Ecwid «Vocero MakeUpStore» por portapapeles local (valor no registrado en documentación ni chat); puente Ecwid sano con **358 productos en caché** y Ecwid en estado ok. Prueba real de WhatsApp ese día: **Nea contestó bien** (confirmado por mí). Media: volumen **escribible**, salud HTTP 200, **0 archivos viejos** (no se copiaron en la migración). Arranque automático al iniciar sesión y respaldo diario **20:30** configurados; respaldo nuevo de sucursal creado el 19 dic con **prueba de restauración OK**. Seguimiento (followup) de Nea **activo y verificado en log** («despacho + seguimiento + envíos pendientes corriendo»): **un solo empujón suave a las 4 horas** si el cliente no contesta, solo dentro de la ventana de 24 h, sin insistir más. **Pendiente, no realizado:** capacitación con Valeria Mendiola Cortes (dueña y administradora) y Patricia Morales (encargada de sucursal; operadora en mi expediente EC1836) con fecha/hora/asistentes reales; rotación del token Ecwid expuesto en captura el 18 dic y re-pegado por el mismo procedimiento; copia externa semanal del respaldo. Detalle: `docs/estado-sucursal-2026-12-19.md`.
+> **Actualización 19 de diciembre de 2026 — estado vigente en sucursal (supersede notas de migración pendiente/laptop temporal del 13 dic):** migración a la PC de sucursal realizada el **18 dic 2026** (instalación limpia en `C:\Vocero`, 52 tablas, túnel `vocero.makeupstoremx.com` cortado a sucursal, registro Meta del número del agente hecho). El **19 dic 2026** se pegó el **«Token secreto» correcto** de la aplicación Ecwid «Vocero MakeUpStore» por portapapeles local (valor no registrado en documentación ni chat); puente Ecwid sano con **358 productos en caché** y Ecwid en estado ok. Prueba real de WhatsApp ese día: **Nea contestó bien** (confirmado por mí). Media: volumen **escribible**, salud HTTP 200, **0 archivos viejos** (no se copiaron en la migración). Arranque automático al iniciar sesión y respaldo diario **20:30** configurados; respaldo nuevo de sucursal creado el 19 dic con **prueba de restauración OK**. Seguimiento (followup) de Nea **activo y verificado en log** («despacho + seguimiento + envíos pendientes corriendo»): **un solo empujón suave a las 4 horas** si el cliente no contesta, solo dentro de la ventana de 24 h, sin insistir más. **Pendiente, no realizado:** capacitación con Valeria Mendiola Cortes (dueña y administradora) y Patricia Morales (encargada de sucursal) con fecha/hora/asistentes reales; rotación del token Ecwid expuesto en captura el 18 dic y re-pegado por el mismo procedimiento; copia externa semanal del respaldo. Detalle: `docs/estado-sucursal-2026-12-19.md`.
 
 
 > **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), es temporal de demostración/certificación — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, **activo en la laptop desde el 13 dic 2026 09:47 CST** (Cloudflare, zona activa, tienda/correo intactos; origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones extraordinarias 18 dic 2026, 8 y 15 ene 2027). Yo capacité a Zoe el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
@@ -61,7 +61,7 @@
 
 - **Modelo IA (Groq qwen/qwen3.8-27b):** conversación general no cubierta por reglas, con instrucciones español de México/no inventar.
 - **Código determinista sin LLM:** producto/precio/stock/enlace y guía/rastreo salen de Ecwid en vivo vía puente (búsqueda obligatoria antes del LLM, respuesta autoritativa); envío, sucursal/horario, mayoreo, mínimo online, pago sin inventar datos, reclamos/daños sin prometer reembolso, humano y sí/no usan plantillas verificadas. Motivo: no inventar precios, stock, enlaces ni guías.
-- **Diagramas:** los 3 Archify son históricos de la etapa Ollama y no son mi arquitectura vigente. Mi diagrama técnico vigente es `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg` (Drive ID `1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en`), con PostgreSQL y Estafeta; lo muestro en mi sección de Arquitectura con el pie «Diagrama de arquitectura de atención de MakeUpStore».
+- **Diagramas:** los 3 Archify son históricos de la etapa Ollama y no son mi arquitectura vigente. Mi diagrama técnico vigente es `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg` y mi diagrama de infraestructura vigente es `diagramas/diagrama-infraestructura-vigente-2026-12-23.svg`, con mi PC de sucursal, Vocero, Maki, PostgreSQL, mi túnel fijo, Meta, Groq, Ecwid y Estafeta. Yo dejo los diagramas Archify como históricos y no los uso como vigentes.
 - **Token Ecwid:** expuesto en capturas 12 dic y 18 dic (no en repo). Rotación del expuesto el 18 dic pendiente al 19 dic; supersede la decisión anterior de dejarlo así.
 - **Evidencia:** índice en [`docs/evidencia-indice.md`](docs/evidencia-indice.md).
 - **Matriz EC1836:** [`docs/matriz-ec1836.md`](docs/matriz-ec1836.md). **Desviaciones frente a 1.4 (consolidada, acuse de Valeria sin firmar):** [`docs/desviaciones-frente-a-1-4-2026-12-13.md`](docs/desviaciones-frente-a-1-4-2026-12-13.md). **Manual de arranque diario:** [`docs/manuales/MANUAL-ARRANQUE-DIARIO-VOCERO.md`](docs/manuales/MANUAL-ARRANQUE-DIARIO-VOCERO.md) · **Diagrama de arranque y túnel fijo:** [`diagramas/diagrama-arranque-tunel-fijo.png`](diagramas/diagrama-arranque-tunel-fijo.png). **Cierre documental:** [`docs/cierre-documental-ec1836-2026-12-12.md`](docs/cierre-documental-ec1836-2026-12-12.md). **Plantillas acta/capacitación:** [`docs/plantillas-acta-capacitacion-ec1836.md`](docs/plantillas-acta-capacitacion-ec1836.md).
@@ -148,9 +148,10 @@ Caddy (80/443) → Vocero app (Next.js, :3000 interno)
 │   ├── tunel-con-nombre.md       (runbook del túnel con nombre)
 │   └── si-se-reinicia-la-pc.md   (nota para el personal)
 ├── diagramas/                    (diagramas vigentes 13 dic 2026 (01–06, insertados en 1.3/2.4/3.2/láminas/manuales y en Drive; PNG binarios no suben por el conector de texto) + Archify históricos etapa Ollama)
-│   ├── diagrama-1-3-mejorado.html/.png/.svg
-│   ├── diagrama-arquitectura-sistema.html/.png/.svg
-│   └── diagrama-infraestructura-produccion.html/.png/.svg
+│   ├── diagrama-infraestructura-vigente-2026-12-23.svg (mi infraestructura vigente)
+│   ├── diagrama-1-3-mejorado.html/.png/.svg (histórico)
+│   ├── diagrama-arquitectura-sistema.html/.png/.svg (histórico)
+│   └── diagrama-infraestructura-produccion.html/.png/.svg (histórico)
 ├── capturas/                     (capturas de evidencia: panel, agente, webhook)
 │   ├── README.md                 (lista de capturas y su estado)
 │   ├── captura-1-panel-numero-conectado.jpg
@@ -266,7 +267,7 @@ Detalle completo en [`docs/informe-pruebas.md`](docs/informe-pruebas.md). Resume
 
 **Arquitectura vigente:** cliente WhatsApp → API de Meta → túnel Cloudflare → Caddy → Vocero app → Nea → Groq `qwen/qwen3.8-27b`; Vocero app → PostgreSQL. El flujo Nea → `ecwid-bridge` → API de Ecwid está **desplegado y verificado en vivo en la laptop temporal el 12 dic**. Ollama `gemma3:4b` corresponde a la etapa anterior.
 
-> Los diagramas Archify de `diagramas/` son **históricos de la etapa con Ollama**. Mi diagrama técnico vigente del 20 de diciembre de 2026 es `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg` (Drive ID `1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en`), con PostgreSQL, Estafeta, Maki como nombre comercial y Nea solo como nombre interno histórico; lo muestro en Arquitectura y en 1.3 con el pie «Diagrama de arquitectura de atención de MakeUpStore». El diagrama siguiente del 13 de diciembre es histórico.
+> Los diagramas Archify de `diagramas/` son **históricos de la etapa con Ollama**. Mi diagrama técnico vigente del 21 de diciembre de 2026 es `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg` (Drive ID `1DJro9cTNBlJu3LytgmdRGWiHIyEVs5en`), con PostgreSQL, Estafeta, Maki como nombre comercial y Nea solo como nombre interno histórico; lo muestro en Arquitectura y en 1.3 con el pie «Diagrama de arquitectura de atención de MakeUpStore». El diagrama siguiente del 13 de diciembre es histórico.
 
 ![Diagrama vigente 2.4 — arquitectura del sistema Vocero 2.14.1 v7](https://drive.google.com/uc?id=1bHo32xiAHUKXQ34M-Gh1ZdDGJEIFkq5X)
 
@@ -386,11 +387,11 @@ Yo dejo mi presupuesto así:
 | Instalación | 450 USD |
 | Mensualidad | 250 USD |
 | **Total del primer año (instalación y mensualidades)** | **3,450 USD** |
-| Ejemplo Meta: 1,000 mensajes de utilidad | 156.50 MXN |
-| Ejemplo Meta: 1,000 mensajes de marketing | 729.80 MXN |
-
-Fuente de tarifas: Meta, *Pricing on the WhatsApp Business Platform* (tarjetas de tarifas en MXN para México, vigentes desde el 1 de octubre de 2026), https://developers.facebook.com/docs/whatsapp/pricing — consultada el 21 de diciembre de 2026; utilidad/autenticación/servicio 0.1565 MXN por mensaje entregado (primeros 1,000 de servicio al mes sin costo) y marketing 0.7298 MXN.
+| Ejemplo Meta: 1,000 mensajes de utilidad | 156.50 MXN por 1,000 mensajes |
+| Ejemplo Meta: 1,000 mensajes de marketing | 729.80 MXN por 1,000 mensajes |
 | Groq | Según consumo de tokens |
+
+Referencia sin verificar: yo no comprobé mis cifras contra la tabla oficial de Meta. Yo tomo utilidad/autenticación/servicio a 0.1565 MXN por mensaje y marketing a 0.7298 MXN por mensaje solo como referencia sin verificar.
 
 Yo sumo los mensajes de Meta y el consumo de Groq a la mensualidad. No convierto USD a MXN sin registrar el tipo de cambio y su fecha.
 
@@ -459,7 +460,7 @@ Yo, **Víctor Alfonso Martínez Reyna**, desarrollé este proyecto — Consultor
 
 ## Evidencia verificable en Drive (12 dic 2026 noche)
 
-Cualquiera con el enlace puede verla (`anyone`/`reader`, MD5 Drive = MD5 local verificado). **Decisión mía (13 dic 2026): Drive sin restringir**, porque no se sabe quién revisará la entrega; se mantiene así hasta que él decida otra cosa. Riesgo aceptado por el propietario, no un olvido:
+Yo mantengo por ahora el permiso Drive `anyone/reader` sin cambiarlo; mi decisión sobre restringirlo sigue pendiente y yo no la doy por cerrada:
 
 - Guía solo último pedido 22:03, captura 08: https://drive.google.com/file/d/1gosOH9nhzGIXbImWCaPPGRywEr52F8ZZ/view?usp=drivesdk
 - Reclamo con contexto 22:04, captura 09: https://drive.google.com/file/d/1P1wQ7X5erYbtr3DQFU6E15KnFiwFo_Iu/view?usp=drivesdk
