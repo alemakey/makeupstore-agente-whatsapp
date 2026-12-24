@@ -93,4 +93,4 @@ casos = [
 for nombre, ok in casos:
     print(("ok - " if ok else "FALLO: ") + nombre)
     assert ok, nombre
-print(f"\nOK — {len(casos)} pruebas Nea pasaron.")
+print(f"\nOK — {len(casos)} pruebas Maki pasaron.")

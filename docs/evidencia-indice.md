@@ -9,7 +9,7 @@
 > **Actualización 19 de diciembre de 2026 — estado vigente en sucursal (supersede notas de migración pendiente/laptop temporal del 13 dic):** migración a la PC de sucursal realizada el **18 dic 2026** (instalación limpia en `C:\Vocero`, 52 tablas, túnel `vocero.makeupstoremx.com` cortado a sucursal, registro Meta del número del agente hecho). Las credenciales quedan en variables de entorno en la PC de sucursal; puente Ecwid sano con **358 productos en caché** y Ecwid en estado ok. Prueba real de WhatsApp ese día: **Nea contestó bien** (confirmado por mí). Media: volumen **escribible**, salud HTTP 200, **0 archivos viejos** (no se copiaron en la migración). Arranque automático al iniciar sesión y respaldo diario **20:30** configurados; respaldo nuevo de sucursal creado el 19 dic con **prueba de restauración OK**. Seguimiento (followup) de Nea **activo y verificado en log** («despacho + seguimiento + envíos pendientes corriendo»): **un solo empujón suave a las 4 horas** si el cliente no contesta, solo dentro de la ventana de 24 h, sin insistir más. **Pendiente, no realizado:** capacitación con Valeria Mendiola Cortes (dueña y administradora) y Patricia Morales (encargada de sucursal) con fecha/hora/asistentes reales; copia externa semanal del respaldo. Detalle: `estado-sucursal-2026-12-19.md`.
 
 
-> **Estado 13 dic 2026, 13:31 CST: migración a sucursal EN CURSO.** Yo inicié en la laptop temporal la preparación del paquete con instalación limpia v5 (SHA-256 `88ff824c6767473cec5dcb7eed2f670aa1b4f4c876bff2b901890af3e18bc1a0`); respaldo fresco verificado con `pg_restore`: **52 tablas**. Sin USB: el paquete cifrado se guarda en `Documentos\VoceroMigracion` y se transferirá por Drive o red local. Al corte de esta nota estaba comprimiendo/cifrando; la laptop sigue atendiendo. No se afirma instalación en sucursal, corte de túnel ni registro en Meta hasta tener evidencia.
+> **Estado 13 dic 2026, 13:31 CST: migración a sucursal EN CURSO.** Yo inicié en la laptop temporal la preparación del paquete con instalación limpia v5 (SHA-256 `88ff824c6767473cec5dcb7eed2f670aa1b4f4c876bff2b901890af3e18bc1a0`); respaldo fresco verificado con `pg_restore`: **52 tablas**. Sin USB: el paquete cifrado se guarda en `Documentos\VoceroMigracion` y se transferirá por Drive o red local. Al corte de esta nota estaba comprimiendo/cifrando; la laptop seguía atendiendo entonces. No se afirma instalación en sucursal, corte de túnel ni registro en Meta hasta tener evidencia.
 
 > **Estado oficial único — 13 dic 2026, 10:15 CST (corrección auditoría):**
 > **Prueba 8 (roles): CERRADA EN LA LAPTOP TEMPORAL** con v6 el 13 dic 2026
@@ -20,15 +20,15 @@
 > de rondas anteriores son **históricas, con fecha, y están supersedidas**.
 > Pendiente honesto: repetir la matriz completa
 > Supervisor/Mantenimiento/Consulta y la prueba 8 en el equipo final
-> (sucursal/VPS) tras la migración. **Túnel fijo: ACTIVO** en la laptop
+> (sucursal/VPS) tras la migración. **Túnel fijo: ACTIVO entonces** en la laptop
 > desde el 13 dic 2026 09:47 CST en `vocero.makeupstoremx.com`, webhook
 > registrado en Meta y respuesta WhatsApp verificada; cualquier mención
 > «inactivo» es histórica y está supersedida.
 
 
-> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), fue temporal de demostración/certificación (histórico: yo migré a la PC de sucursal el 18 de diciembre de 2026) — ahí corrieron las pruebas/evidencia y atiende el número +52 1 33 4942 9617; no es la producción final. Producción final: sucursal o VPS. Migración pendiente: instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones de apoyo los viernes 25 dic 2026 y 1, 8, 15, 22 y 29 ene 2027, 12:00 CDMX). Yo capacité a Zoe el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
+> **Actualización mía del 13 de diciembre de 2026: la laptop HP `C:\vocero-pruebas`, Vocero 2.14.1 con v7 instalada («Registro cerrado» verificado 09:53–09:58 CST), fue temporal de demostración/certificación (histórico: yo migré a la PC de sucursal el 18 de diciembre de 2026) — ahí corrieron las pruebas/evidencia y atendía entonces el número +52 1 33 4942 9617; no era la producción final. Producción final planeada entonces: sucursal o VPS. Migración entonces pendiente (histórico; yo migré el 18 de diciembre de 2026): instalación limpia en la PC de sucursal o en VPS, restaurar el respaldo verificado, mover ahí el conector del túnel fijo `vocero.makeupstoremx.com`, activo entonces en la laptop desde el 13 dic 2026 ~09:47 CST, conector cloudflared en contenedor Docker (origen `https://host.docker.internal:443`, Host/SNI `localhost`, noTLSVerify; `APP_BASE_URL` al dominio fijo y `DOMAIN=localhost`; webhook registrado en Meta y respuesta verificada), detener el conector de la laptop (nunca dos a la vez), registrar en Meta otra vez y probar agendas, guía y reclamo. La instalación vieja de sucursal 2.12.2 no es la versión vigente (vigente: 2.14.1) ni la producción final. Entrega de evidencias: 17 ene 2027 23:59 (sesiones de apoyo los viernes 25 dic 2026 y 1, 8, 15, 22 y 29 ene 2027, 12:00 CDMX). Yo capacité a Zoe el 13 dic 2026; faltan datos de sesión y firmas 3.4/4.4. Desviaciones frente a 1.4: `docs/desviaciones-frente-a-1-4-2026-12-13.md`.**
 
-Equipo temporal histórico (12–13 de diciembre de 2026) (demostración/certificación, no producción final): laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, número +52 1 33 4942 9617 registrado ahí. Sucursal `C:\Windows\System32\vocero` 2.12.2: instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS, migración pendiente).
+Equipo temporal histórico (12–13 de diciembre de 2026) (demostración/certificación, no era producción final): laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, número +52 1 33 4942 9617 registrado entonces ahí. Sucursal `C:\Windows\System32\vocero` 2.12.2: instalación vieja no vigente (vigente: 2.14.1; producción final planeada entonces sucursal/VPS, migración entonces pendiente (histórico; yo migré el 18 de diciembre de 2026)).
 
 | Fecha/hora CST | Evidencia | Dónde |
 |---|---|---|
@@ -58,7 +58,7 @@ Equipo temporal histórico (12–13 de diciembre de 2026) (demostración/certifi
 | 13 dic 00:37–00:41 | Prueba 8 cerrada en laptop temporal con v6 | `docs/seguridad-1-14-resultados-2026-12-12.md` |
 | 13 dic ~09:47 | Túnel fijo `vocero.makeupstoremx.com` activo en laptop temporal (conector Docker, `DOMAIN=localhost`, certificado Cloudflare en el borde); webhook registrado en Meta, respuesta WhatsApp verificada | `docs/manual-tunel-fijo-y-nea-ecwid.md`; `docs/manuales/MANUAL-ARRANQUE-DIARIO-VOCERO.md`; `diagramas/diagrama-arranque-tunel-fijo.png` |
 | 13 dic 09:53–09:58 | v7 instalada por mí; «Registro cerrado» verificado en vivo | `docs/roles-implementados-2026-12-12.md` |
-| 13 dic | Yo capacité a Zoe (faltan datos de sesión y firmas 3.4/4.4) | `docs/laminas-capacitacion-2026-12-13.md`; manuales en `docs/manuales/` (vigentes: `manual-usuario.md`, `manual-instalacion.md`, `MANUAL-ARRANQUE-DIARIO-VOCERO.md` y los binarios regenerados el 23 dic 2026 `manual-usuario-vocero-makeupstore.docx`/`.pdf` y `manual-capacitacion-vocero-makeupstore.docx`/`.pdf`; históricos: `manual-usuario.docx` y `manual-instalacion.docx` del 13 dic 2026 y los `manual-rol-*-vocero-makeupstore.docx`/`.pdf` del 19 dic 2026, previos a Maki) |
+| 13 dic | Yo capacité a Zoe (faltan datos de sesión y firmas 3.4/4.4) | `docs/laminas-capacitacion-2026-12-13.md`; manuales en `docs/manuales/` (vigentes: `manual-usuario.md`, `manual-instalacion.md`, `MANUAL-ARRANQUE-DIARIO-VOCERO.md` y los binarios que yo regeneré el 23 dic 2026 desde mis `.md` corregidos con Maki: `manual-usuario-vocero-makeupstore.docx`/`.pdf`, `manual-capacitacion-vocero-makeupstore.docx`/`.pdf` y los cinco `manual-rol-*-vocero-makeupstore.docx`/`.pdf`; históricos: `manual-usuario.docx` y `manual-instalacion.docx` del 13 dic 2026) |
 
 Drive paquete EC1836: https://drive.google.com/drive/folders/12y4tsg0k-wBCA_QkhngryyCLclySSsM2 (17 archivos, IDs conservados).
 Yo dejo los diagramas Archify como históricos; mi infraestructura vigente está en `diagramas/diagrama-infraestructura-vigente-2026-12-23.svg`.
@@ -103,11 +103,11 @@ Las variables de entorno quedan en la PC de sucursal.
 
 ## Actualización auditoría 12 dic 2026 22:22 CST — estado verificado
 
-- Equipo temporal histórico (12–13 de diciembre de 2026) (demostración/certificación, no producción final): laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS).
+- Equipo temporal histórico (12–13 de diciembre de 2026) (demostración/certificación, no era producción final): laptop HP EliteBook 850 G5, `C:\vocero-pruebas`, Vocero 2.14.1, agente +52 1 33 4942 9617. Sucursal 2.12.2 instalación vieja no vigente (vigente: 2.14.1; producción final sucursal/VPS).
 - Ecwid en vivo: agendas 2027 $45 stock 10/7 con enlaces (21:18). Guía: solo pedido enviado más reciente 12304, guía ficticia 9999999999999999999999 y enlace Estafeta (22:03). Contexto reclamo: «llegó abierto» usó pedido 12304, pidió fotos/video y pasó a humano (22:04).
 - Firma 1.4: Valeria Mendiola Cortes y yo, Víctor Alfonso Martínez Reyna, 12 dic 2026, una firma visible por persona. Drive: https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
 - Respaldo/restauración C-09 verificado: respaldo cifrado 22:19, restauración temporal OK 22:21, 52 tablas (drizzle:1, nea:7, public:44), sistema en operación no tocado. Tareas diario 20:30 y prueba domingos 21:00 Ready.
-- Pendientes honestos: datos de la sesión de capacitación de Zoe (hecha el 13 dic 2026) en el reporte 3.3, firmas 3.4/4.4, operación medida E5832, retroalimentación, migración a sucursal/VPS, seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55), copia externa backup, instrumento 37 ítems ECE/OC.
+- Pendientes honestos: datos de la sesión de capacitación de Zoe (hecha el 13 dic 2026) en el reporte 3.3, firmas 3.4/4.4, operación medida E5832, retroalimentación, migración entonces pendiente a sucursal/VPS (histórico; yo migré el 18 de diciembre de 2026), seguridad 1–14 en panel/en vivo (copia corrida 12 dic 22:55), copia externa backup, instrumento 37 ítems ECE/OC.
 
 
 ## Verificación auditoría 12 dic 22:33 CST
@@ -193,7 +193,7 @@ Las variables de entorno quedan en la PC de sucursal.
 
 ## Hashes SHA-256 que registré el 21 de diciembre de 2026
 
-Yo registré estos hashes de mis archivos corregidos de Drive y de mi diagrama vigente para que la verificación sea comprobable archivo por archivo, en lugar de afirmar solo un conteo. Yo recalculé el 23 de diciembre de 2026 los hashes de seguridad 1–14, de mi manual de arranque diario y de mis archivos 05, 06, 16 y 22 contra mis archivos vigentes de Drive y de este repositorio.
+Yo registré estos hashes de mis archivos corregidos de Drive y de mi diagrama vigente para que la verificación sea comprobable archivo por archivo, en lugar de afirmar solo un conteo. Yo recalculé el 23 de diciembre de 2026, al final de mi corrección, los hashes de mis archivos de este repositorio (seguridad 1–14, mi manual de arranque diario, mi diagrama técnico vigente y mis manuales regenerados usuario/capacitación y por rol en `.docx`/`.pdf`) contra los archivos finales que dejo en esta rama; los hashes de mis archivos 05, 06, 16 y 22 son los que yo verifiqué contra Drive ese mismo día y los demás hashes de Drive son los que yo registré el 21 de diciembre de 2026.
 
 | Archivo | SHA-256 |
 |---|---|
@@ -201,7 +201,7 @@ Yo registré estos hashes de mis archivos corregidos de Drive y de mi diagrama v
 | `01-2.3-Reporte-de-pruebas-tecnicas.docx` | `2cc9658d6179f93301626d37aefa77679fde6cfc93cfb48720efa258577158de` |
 | `02-2.2-Checklist-verificacion-de-la-solucion.docx` | `47e1627ed70f8453cc055590a9d9ba4624cb3895ab885769b1c9a7dd62aad155` |
 | `03-2.1-Entorno-de-desarrollo-configurado.docx` | `b898b1dc794ec356bb3e455cd2f1718ed72362f3c5c1eb82c3b001294e465a39` |
-| `docs/seguridad-1-14-resultados-2026-12-12.md` | `05ca35b8b25008cc19eb8115a99bcec734c8a4d3c7ff359f3994f2e316274110` |
+| `docs/seguridad-1-14-resultados-2026-12-12.md` | `c4bb7946cca7e9467c12a635da9f525f335879d17fed9e39e695ef3d8625a09c` |
 | `05-Nota-de-desviaciones-frente-a-1.4.docx` | `c28aaf18fe6a5f8e411185a3352906f619753b98e19ba57202e83ff396144161` |
 | `06-1.4-Propuesta-autorizada.docx` | `670a61ecf3c8fc1d02ffbf1b7cc9541b6c01d5143f37e8cd19f5beb6c0f3d5f4` |
 | `07-1.3-Documento-de-propuesta.docx` | `69936d175e00e6a2e7844606dec3b4527a48559b4b6c3368f2d087dcd9e1ca5b` |
@@ -210,7 +210,7 @@ Yo registré estos hashes de mis archivos corregidos de Drive y de mi diagrama v
 | `10-Manual-de-instalaci-n-y-mantenimiento-Vocero.docx` | `888cdd0f838d77cecfebb1b518406f6154dd90446892e6bf86a36a0da795c833` |
 | `11-3.2-Documentacion-tecnica-de-implementacion.docx` | `0a4e93ca73ee0c6726cbee7bb49d7578060cbcaadc5a94718a8c4d132c08cb6e` |
 | `12-3.1-Checklist-despliegue-en-produccion.docx` | `e37e95e13ea706ce14460d91387911df7e40c1f876de3ebb104ab71c642398a8` |
-| `13-MANUAL-ARRANQUE-DIARIO-VOCERO.md` | `ea8df231c9a1839cdf0d28de76a037f49f83a84a7c287f5c3087f1a31ef7f03c` |
+| `13-MANUAL-ARRANQUE-DIARIO-VOCERO.md` | `369bea2b2deccb4fe680df7e59a47589694da02ccf21248a4a86a15bbc174ccd` |
 | `14-MANUAL-ARRANQUE-DIARIO-VOCERO.docx` | `e8956e5bd3427267952128fc6d2164017c8d31c6ceec8c032895f101acdebc25` |
 | `15-Manual-de-usuario-Vocero.docx` | `5821701318ecacf5429fc85e41b69be37322a3f22849a8ac760a298eb76b11f3` |
 | `16-3.4-Acta-final.docx` | `366fe3f53976525c4f5eb161cd7c1a3ea407ce115ca40be44d713f962820c05f` |
@@ -220,4 +220,18 @@ Yo registré estos hashes de mis archivos corregidos de Drive y de mi diagrama v
 | `20-4.3-Plan-de-optimizacion.docx` | `f5dedd19a92dd80eddda3c25896b991b6ec721f9da42c49b5046d0ebc20c811d` |
 | `21-4.2-Reporte-de-retroalimentacion.docx` | `1e77376784ef7d542f2eedca4f6ea36a87fd6d2b55eb60c35c431f3c9735ae09` |
 | `22-4.1-Reporte-de-rendimiento-tecnico.xlsx` | `9c4ec574a52aa4c35111ced958015da992e5326e573a8a61cf0990de22796c7c` |
-| `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg` | `ec95d5ac0758b9cbb6067ffcb1df3527bf259939648a3eb51b09ee1a2e942a1f` |
+| `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg` | `4fc2aee7b272af5431567e1faba661370871ef4c4bf8a0b0000a87eddee90674` |
+| `docs/manuales/manual-capacitacion-vocero-makeupstore.docx` | `f3685b89e8a50a1e001a9f7e1f9531876f451d19c62d65a81890cf00f2e43f40` |
+| `docs/manuales/manual-capacitacion-vocero-makeupstore.pdf` | `a9ac4f0c6c480949df0da8e376e114a1311b42dcfcd423bc8064d6c5c2076fd0` |
+| `docs/manuales/manual-rol-consulta-vocero-makeupstore.docx` | `59490e9ea0f612e8ce73f865b596b4a41189a0a56b8744c4d274552efa88d63b` |
+| `docs/manuales/manual-rol-consulta-vocero-makeupstore.pdf` | `8dd1ffc5f303f47c3c45ec12bf31aab8403fd6e99c11aacb7f151226e34a940c` |
+| `docs/manuales/manual-rol-mantenimiento-vocero-makeupstore.docx` | `7e1e23e723e84cf0ec1a656b7d9b8785bf239a3191a92c06cc13684a46dff6fd` |
+| `docs/manuales/manual-rol-mantenimiento-vocero-makeupstore.pdf` | `486d909fa074b74d9b5c64347bf46a19e76c16d05c4646c4aedea1a77630a994` |
+| `docs/manuales/manual-rol-miembro-vocero-makeupstore.docx` | `bd24c1015452dc196c207cd7d8226c91fe8b25f653d4887a56fdc8f564beb659` |
+| `docs/manuales/manual-rol-miembro-vocero-makeupstore.pdf` | `2b8ed14b256ad6b0a0ac50ddc3c78760989e84d46a3a8d9e65a65fb4fab18748` |
+| `docs/manuales/manual-rol-propietario-vocero-makeupstore.docx` | `dcefa255908cafbe2afac55bf37a95814e01d5870e1c455e4d50c2ca3fd9acfe` |
+| `docs/manuales/manual-rol-propietario-vocero-makeupstore.pdf` | `a4b2b1ec4a982671f18d4c9af9931fbe21d46220bbd58545940859a25b7489b4` |
+| `docs/manuales/manual-rol-supervisor-vocero-makeupstore.docx` | `593f7a3b3aea72913f1735324127702af5f61016a4db22d4f6ebf8fb2cb4bf19` |
+| `docs/manuales/manual-rol-supervisor-vocero-makeupstore.pdf` | `294b3e7be0e8999787ed9ad14f6c2241b08537006da665f0ad78c4383c1254c1` |
+| `docs/manuales/manual-usuario-vocero-makeupstore.docx` | `2cdb22e36c6b907f87749e79ae3f5f4ef6fc1f087febfabe3e6046c6665ebebf` |
+| `docs/manuales/manual-usuario-vocero-makeupstore.pdf` | `69cc9b5232ade12e76c56c7143e54af2b0150929ce205a1bfc7a7c476a038228` |

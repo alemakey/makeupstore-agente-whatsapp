@@ -170,26 +170,26 @@ Para subir automáticamente después de 2,000, las fuentes recientes que citan a
 
 ## 5. Costos Meta para México
 
-Desde el 1 de julio de 2025, Meta cobra **por mensaje entregado**, no por conversación de 24 horas. La tarifa depende de la categoría y del país del número destinatario. Mensajes no entregados no se cobran. Los mensajes que la clienta envía a la empresa son gratuitos.
+Referencia sin verificar: yo no comprobé mis cifras contra la tabla oficial de Meta ni leí esa tabla completa. Yo dejo la tabla y los ejemplos de abajo solo como referencia sin verificar, no como tarifas vigentes comprobadas, y no afirmo exactitud hasta verificar la tabla oficial completa.
 
 Tarifas de lista reportadas para números de México (referencia sin verificar: yo no comprobé mis cifras contra la tabla oficial de Meta):
 
 | Tipo | Costo por mensaje entregado |
 |---|---:|
-| Plantilla de marketing | $0.7298 MXN (US$0.0397) |
-| Plantilla de utilidad | $0.1565 MXN (US$0.0085) |
-| Plantilla de autenticación | $0.1565 MXN (US$0.0085) |
-| Servicio, después de 1,000 mensajes gratis al mes por número | $0.1565 MXN (US$0.0085) |
+| Plantilla de marketing (referencia sin verificar) | $0.7298 MXN (US$0.0397) |
+| Plantilla de utilidad (referencia sin verificar) | $0.1565 MXN (US$0.0085) |
+| Plantilla de autenticación (referencia sin verificar) | $0.1565 MXN (US$0.0085) |
+| Servicio, después de 1,000 mensajes gratis al mes por número (referencia sin verificar) | $0.1565 MXN (US$0.0085) |
 
 Reglas de costo relevantes:
 
 - Cada número de empresa incluye **1,000 mensajes de servicio gratis por mes**; desde el 1,001 se cobra la tarifa de servicio. No se acumulan al mes siguiente.
 - Desde el 1 de octubre de 2026, una plantilla de utilidad enviada dentro de la ventana también se cobra como utilidad; no consume los 1,000 mensajes de servicio gratis.
 - Por eso, dentro de ventana conviene responder con mensaje libre de servicio cuando sea suficiente. Fuera de ventana, la plantilla de utilidad es la vía para avisos transaccionales.
-- Marketing cuesta aproximadamente 4.66 veces la utilidad en México con estas tarifas: $0.7298 / $0.1565 ≈ 4.66.
-- Ejemplos sin impuestos ni cargos de proveedor: 1,000 plantillas de utilidad entregadas = $156.50 MXN; 1,000 de marketing = $729.80 MXN; 5,000 respuestas de servicio en un mes por un número = 4,000 cobrables × $0.1565 = $626.00 MXN.
+- Con mis cifras de referencia sin verificar, marketing costaría aproximadamente 4.66 veces la utilidad en México: $0.7298 / $0.1565 ≈ 4.66.
+- Ejemplos con mis cifras de referencia sin verificar, sin impuestos ni cargos de proveedor: 1,000 plantillas de utilidad entregadas = $156.50 MXN; 1,000 de marketing = $729.80 MXN; 5,000 respuestas de servicio en un mes por un número = 4,000 cobrables × $0.1565 = $626.00 MXN.
 - Existen descuentos por volumen para utilidad/autenticación en volúmenes mensuales muy altos, irrelevantes para el volumen inicial de MakeUpStore. Marketing y servicio no tendrían descuento por volumen según las fuentes consultadas.
-- Las tarifas pueden cambiar trimestralmente. No se verificó en esta consulta si el cargo final incluye IVA o si Meta emite CFDI para este caso; debe confirmarse en facturación/contabilidad antes de registrarlo como costo final.
+- Mis cifras de referencia sin verificar pueden cambiar. Yo no verifiqué en esta consulta si el cargo final incluye IVA o si Meta emite CFDI para este caso; debe confirmarse en facturación/contabilidad antes de registrarlo como costo final.
 
 ## 6. Límites relevantes de Groq para Nea
 

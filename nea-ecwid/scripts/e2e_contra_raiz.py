@@ -93,7 +93,7 @@ _NO_HEREDAR = re.compile(
 # base de conocimiento. Sin esto Nea no tendría de qué hablar.
 PERFIL = {
     "enabled": True,
-    "name": "Nea",
+    "name": "Maki",
     "tone": "Cálida, clara y breve; tutea con respeto.",
     "instructions": (
         "Atiendes el WhatsApp de Estudio Aurora, consultoría de marketing "

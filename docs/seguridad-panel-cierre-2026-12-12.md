@@ -6,7 +6,7 @@
 > producción final. Producción final: local en la sucursal. Migración
 > pendiente: instalación limpia en la PC de sucursal, restaurar el respaldo
 > verificado, mover ahí el conector del túnel fijo
-> `vocero.makeupstoremx.com`, **activo en la laptop desde el 13 dic 2026
+> `vocero.makeupstoremx.com`, **activo entonces en la laptop desde el 13 dic 2026
 > 09:47 CST** (webhook registrado en Meta y respuesta verificada),
 > detener el conector de la laptop (nunca dos a la vez), registrar en
 > Meta otra vez y probar agendas, guía y reclamo. La instalación actual de sucursal 2.12.2 todavía no es la
@@ -59,7 +59,7 @@ cuenta creada; login normal sigue.
 
 ## 2. Roles (prueba 8) — estado oficial único: CERRADA EN LA LAPTOP TEMPORAL
 
-**Estado oficial único (13 dic 2026): prueba 8 CERRADA EN LA LAPTOP TEMPORAL** con v6 el 13 dic 2026 00:37–00:41 CST (responsable: yo; Miembro sin Ajustes, URL directa redirige a Bandeja, restablecer + cambio forzado y quitar acceso verificados; v7 instalada y «Registro cerrado» verificado 09:53–09:58 CST). Pendiente: repetir matriz completa Supervisor/Mantenimiento/Consulta y en el equipo final (sucursal/VPS). Lo que sigue es la matriz histórica de esa noche (12 dic, antes del parche), conservada como guion de repetición:
+**Estado oficial único (13 dic 2026): prueba 8 CERRADA EN LA LAPTOP TEMPORAL** con v6 el 13 dic 2026 00:37–00:41 CST (responsable: yo; Miembro sin Ajustes, URL directa redirige a Bandeja, restablecer + cambio forzado y quitar acceso verificados; v7 instalada y «Registro cerrado» verificado 09:53–09:58 CST). Pendiente: repetir matriz completa Supervisor/Mantenimiento/Consulta en la PC de sucursal. Lo que sigue es la matriz histórica de esa noche (12 dic, antes del parche), conservada como guion de repetición:
 
 Estado histórico entonces: 1 propietario, alta sin selector de rol, sin opción de eliminar/desactivar visible; sin verificar si un miembro no propietario veía Ajustes > WhatsApp.
 

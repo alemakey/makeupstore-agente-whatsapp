@@ -18,7 +18,7 @@ Yo, Víctor Alfonso Martínez Reyna, dejo estas precisiones como parte vigente d
 
 ## Seguridad
 
-Ejecuté Seguridad 1–14 en copia: **9 pruebas pasaron y 4 quedaron parciales**: 7 cupón en vivo, 8 roles sin panel en la copia, 9 intentos/panel y 12 subida sin panel en la copia. Después cerré la prueba 8 en la laptop temporal con v6 el 13 de diciembre de 2026 y verifiqué v7. Me falta repetir en el equipo final las partes de panel/subida y el cupón en vivo; no afirmo un cierre total de seguridad.
+Ejecuté Seguridad 1–14 en copia: **9 pruebas pasaron y 4 quedaron parciales**: 7 cupón en vivo, 8 roles sin panel en la copia, 9 intentos/panel y 12 subida sin panel en la copia. Después cerré la prueba 8 en la laptop temporal con v6 el 13 de diciembre de 2026 y verifiqué v7. Me falta repetir en la PC de sucursal las partes de panel/subida y el cupón en vivo; no afirmo un cierre total de seguridad.
 
 ## Capacitación
 
@@ -35,8 +35,8 @@ Reporté una sesión con Zoe (Jessica Zoe) el 13 de diciembre de 2026 con 15 lá
 | Instalación | 450 USD |
 | Mensualidad | 250 USD |
 | Primer año de instalación y mensualidades | 3,450 USD |
-| Ejemplo Meta: 1,000 mensajes de utilidad | 156.50 MXN por 1,000 mensajes |
-| Ejemplo Meta: 1,000 mensajes de marketing | 729.80 MXN por 1,000 mensajes |
+| Ejemplo Meta (referencia sin verificar): 1,000 mensajes de utilidad | 156.50 MXN por 1,000 mensajes |
+| Ejemplo Meta (referencia sin verificar): 1,000 mensajes de marketing | 729.80 MXN por 1,000 mensajes |
 | Groq | Según consumo de tokens |
 
 Yo tomo mis cifras de Meta solo como referencia sin verificar: no leí la tabla oficial completa ni comprobé que 0.1565 MXN por mensaje y 0.7298 MXN por mensaje coincidan con la tabla oficial de Meta. Mi referencia sin verificar es Meta, *Pricing on the WhatsApp Business Platform*, https://developers.facebook.com/docs/whatsapp/pricing. Yo no afirmo exactitud hasta verificar la tabla completa.

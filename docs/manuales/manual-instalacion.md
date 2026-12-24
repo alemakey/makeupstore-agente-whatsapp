@@ -209,7 +209,7 @@ y el panel da 502; verificado el 13 dic). Panel:
 https://vocero.makeupstoremx.com/login. Webhook ya registrado en Meta, Maki en
 línea y respuesta de WhatsApp verificada. No cerrar esa PowerShell ni Docker.
 
-**Estado 13 dic 2026, 13:31 CST: migración a sucursal EN CURSO.** Yo inicié en la laptop temporal la preparación del paquete con instalación limpia v5 (SHA-256 `88ff824c6767473cec5dcb7eed2f670aa1b4f4c876bff2b901890af3e18bc1a0`); respaldo fresco verificado con `pg_restore`: **52 tablas**. Sin USB: el paquete cifrado se guarda en `Documentos\VoceroMigracion` y se transferirá por Drive o red local. Al corte de esta nota estaba comprimiendo/cifrando; la laptop sigue atendiendo. No se afirma instalación en sucursal, corte de túnel ni registro en Meta hasta tener evidencia.
+**Estado 13 dic 2026, 13:31 CST: migración a sucursal EN CURSO.** Yo inicié en la laptop temporal la preparación del paquete con instalación limpia v5 (SHA-256 `88ff824c6767473cec5dcb7eed2f670aa1b4f4c876bff2b901890af3e18bc1a0`); respaldo fresco verificado con `pg_restore`: **52 tablas**. Sin USB: el paquete cifrado se guarda en `Documentos\VoceroMigracion` y se transferirá por Drive o red local. Al corte de esta nota estaba comprimiendo/cifrando; la laptop seguía atendiendo entonces. No se afirma instalación en sucursal, corte de túnel ni registro en Meta hasta tener evidencia.
 
 **Hecho (sucursal, 18 dic 2026):** yo detuve el conector de la laptop, lo instalé en la PC de sucursal (nunca dos a la vez) y registré en Meta otra vez.
 

@@ -162,7 +162,7 @@ Límites honestos del rastreo hoy:
   contrastarla. Consecuencia: contexto corto y pedidos sin LLM cuando se
   pueda; pagar solo si sigue tronando por volumen real.
 - Nota honesta del documento: Meta devolvió 403 al lector automatizado;
-  reglas/tarifas contrastadas con fuentes recientes que citan las páginas
+  reglas contrastadas con fuentes recientes que citan las páginas; mis tarifas quedan como referencia sin verificar
   oficiales. Falta verificar nivel real del portafolio/calidad en
   WhatsApp Manager y límites exactos en Groq antes de afirmarlos como
   estado de la cuenta.
@@ -246,7 +246,7 @@ Límites honestos del rastreo hoy:
 
 - Corregí el Elemento 1 en ec-builder en primera persona, con redacción profesional, acentos correctos y sin notas internas.
 - Registré como colaboradores a Valeria Mendiola Cortes, dueña y administradora; Patricia Morales, encargada de sucursal; y Alexis Mendiola Cortes, encargado de bodega y envíos.
-- Cerré 1.1-B con la sesión del 23 de noviembre de 2026 a las 11:00 en la sucursal; 1.2-C con disposición alta al cambio; 1.3-D con el diagrama de arquitectura actualizado; y 1.3-G con costos de instalación y operación, tarifas de Meta para México y Groq según consumo de tokens.
+- Cerré 1.1-B con la sesión del 23 de noviembre de 2026 a las 11:00 en la sucursal; 1.2-C con disposición alta al cambio; 1.3-D con el diagrama de arquitectura actualizado; y 1.3-G con costos de instalación y operación, mis tarifas de Meta para México como referencia sin verificar y Groq según consumo de tokens.
 - El Elemento 1 quedó **20/20** y el avance interno total en **44/84**.
 - Inserté el diagrama Archify en 1.3-D, descargué el PDF completo del proyecto y subí el diagrama y el PDF como archivos nuevos a la carpeta de Drive «EC1836 - Entrega puntos 1 al 3 - MakeUpStore», sin borrar ni sustituir la propuesta firmada.
 - El diagrama del 20 de diciembre en `diagramas/diagrama-1.3-arquitectura-maki-2026-12-20.jpg` quedó histórico el 21 de diciembre de 2026; mi diagrama vigente es `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg`, solo «Maki», con PostgreSQL, flecha punteada a Estafeta y leyenda de pasos 1 a 8.

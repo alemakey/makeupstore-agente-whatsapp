@@ -81,7 +81,7 @@ empaquetado para la laptop temporal. **Histórico 23:53:** no aplicado entonces;
   **Miembro sin Ajustes — acceso directo redirige a Bandeja**;
   **restablecer y quitar acceso confirmados**; Yo restablecí
   y cambió la contraseña (00:39 CST).
-- Prueba 8 (roles): **estado oficial único: CERRADA EN LA LAPTOP TEMPORAL** (v6, 13 dic 2026 00:37–00:41 CST, responsable yo); repetir matriz completa Supervisor/Mantenimiento/Consulta y en el equipo final (sucursal/VPS).
+- Prueba 8 (roles): **estado oficial único: CERRADA EN LA LAPTOP TEMPORAL** (v6, 13 dic 2026 00:37–00:41 CST, responsable yo); repetir matriz completa Supervisor/Mantenimiento/Consulta en la PC de sucursal.
 - Evidencia roles v6: [25-roles-v6-verificados-0039.md](https://docs.google.com/document/d/11su2qjfPfkeUuzkizzs693Gfx73MtvcG/edit?usp=drivesdk) +
   [ZIP v6 en Drive](https://drive.google.com/file/d/1CHj6Tc7dBNqZiSyP4fCYzTbEJxqBLA2Q/view?usp=drivesdk); ver también
   [informe de pruebas](informe-pruebas.md) e

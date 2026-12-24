@@ -52,7 +52,7 @@ class Crm(BaseHTTPRequestHandler):
                 "conversation": {"id": conv, "aiEnabled": True, "windowOpen": True, "handoffAt": None},
                 "lead": {"id": "ld_"+conv, "stageName": "Nuevo"}, "booking": {"next": None},
                 "llm": {"path": "/api/brains/llm", "model": "security-fixture"},
-                "agent": {"name": "Nea", "businessName": "Prueba"}})
+                "agent": {"name": "Maki", "businessName": "Prueba"}})
         else:
             self.respond(404, {})
 
