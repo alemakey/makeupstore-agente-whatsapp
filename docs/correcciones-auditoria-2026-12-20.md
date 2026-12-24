@@ -18,7 +18,7 @@ Ejecuté Seguridad 1–14 en copia: **9 pruebas pasaron y 4 quedaron parciales**
 
 ## Capacitación
 
-Reporté una sesión con Zoe (Jessica Zoe) el 13 de diciembre de 2026 con 15 láminas. No afirmo una capacitación documentada completa: me faltan duración, temas exactos, materiales entregados, asistencia y firmas de esa sesión. Mi capacitación vigente pendiente es con Valeria Mendiola Cortes como dueña y administradora y Patricia Morales como encargada de sucursal (operadora en mi expediente EC1836), con fecha, hora, asistentes y evidencia reales.
+Reporté una sesión con Zoe (Jessica Zoe) el 13 de diciembre de 2026 con 15 láminas. No afirmo una capacitación documentada completa: me faltan duración, temas exactos, materiales entregados, asistencia y firmas de esa sesión. Mi capacitación vigente pendiente es con Valeria Mendiola Cortes como dueña y administradora y Patricia Morales como encargada de sucursal, con fecha, hora, asistentes y evidencia reales.
 
 ## Nombre de mi agente
 
@@ -31,12 +31,11 @@ Reporté una sesión con Zoe (Jessica Zoe) el 13 de diciembre de 2026 con 15 lá
 | Instalación | 450 USD |
 | Mensualidad | 250 USD |
 | Primer año de instalación y mensualidades | 3,450 USD |
-| Ejemplo Meta: 1,000 mensajes de utilidad | 156.50 MXN |
-| Ejemplo Meta: 1,000 mensajes de marketing | 729.80 MXN |
-
+| Ejemplo Meta: 1,000 mensajes de utilidad | 156.50 MXN por 1,000 mensajes |
+| Ejemplo Meta: 1,000 mensajes de marketing | 729.80 MXN por 1,000 mensajes |
 | Groq | Según consumo de tokens |
 
-Yo tomo mis cifras de Meta solo como referencia sin verificar: no leí la tabla oficial completa ni comprobé que 0.1565 MXN y 0.7298 MXN coincidan con la tarifa oficial vigente. Mi fuente consultada el 21 de diciembre de 2026 es Meta, *Pricing on the WhatsApp Business Platform*, https://developers.facebook.com/docs/whatsapp/pricing. Yo no afirmo vigencia ni exactitud hasta verificar la tabla completa.
+Yo tomo mis cifras de Meta solo como referencia sin verificar: no leí la tabla oficial completa ni comprobé que 0.1565 MXN por mensaje y 0.7298 MXN por mensaje coincidan con la tabla oficial de Meta. Mi referencia sin verificar es Meta, *Pricing on the WhatsApp Business Platform*, https://developers.facebook.com/docs/whatsapp/pricing. Yo no afirmo exactitud hasta verificar la tabla completa.
 
 Los mensajes de Meta y el consumo de Groq se suman a la mensualidad. No convierto USD a MXN sin registrar el tipo de cambio y su fecha.
 
