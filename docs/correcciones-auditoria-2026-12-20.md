@@ -1,5 +1,9 @@
 # Correcciones que aplico tras mi revisión del 20 de diciembre de 2026
 
+
+
+> **Corrección mía del 23 de diciembre de 2026:** yo opero en la PC de sucursal desde mi migración del 18 de diciembre de 2026, cerrada técnicamente el 19 de diciembre de 2026; la laptop temporal quedó histórica. Yo tuve la sesión el 23 de noviembre de 2026 y el visto bueno y la firma fueron el 12 de diciembre de 2026. Yo dejo pendiente de firma el acuse de Valeria Mendiola Cortes de mis desviaciones frente a 1.4, pendiente de verificación el acceso por roles en sucursal y vacío/por medir mi 4.1. Mi diagrama técnico vigente en Drive es `diagrama-arquitectura-maki-tecnico-2026-12-21.svg`; el PNG del 20 de diciembre quedó histórico. No consta una sesión extraordinaria el 18 de diciembre de 2026; yo la dejo reprogramada en las sesiones de apoyo de los viernes.
+
 > **Corrección mía del 21 de diciembre de 2026:** mi diagrama técnico vigente es `diagramas/diagrama-arquitectura-maki-tecnico-2026-12-21.svg` (solo «Maki», PostgreSQL, flecha punteada a Estafeta con guía y enlace oficial, rastreo periódico pendiente de credenciales, leyenda de pasos 1 a 8); el JPG del 20 de diciembre es histórico. Unifiqué roles: Valeria Mendiola Cortes, dueña y administradora; Patricia Morales, encargada de sucursal. Yo dejo mis tarifas Meta como referencia sin verificar. El 23 de diciembre de 2026 yo decidí que mi carpeta de Drive EC1836 se quede como cualquiera con el enlace puede ver (`anyone/reader`, solo lectura); yo acepto ese acceso para que quien revise mi entrega pueda abrirla.
 
 
@@ -8,7 +12,7 @@ Yo, Víctor Alfonso Martínez Reyna, dejo estas precisiones como parte vigente d
 ## Fecha, firma y modificaciones de 1.4
 
 - Mi entrega de evidencias es el **17 de enero de 2027 a las 23:59**.
-- Sostuve la sesión y recibí el visto bueno el **23 de noviembre de 2026**.
+- Yo tuve la sesión el **23 de noviembre de 2026**; el visto bueno y la firma fueron el **12 de diciembre de 2026**.
 - Valeria Mendiola Cortes y yo firmamos la propuesta el **12 de diciembre de 2026**.
 - Valeria no me solicitó modificaciones al documento original; por eso no hubo modificaciones que incorporar. Si corrijo el texto firmado, lo dejo pendiente de nueva firma y no lo presento como firmado.
 
