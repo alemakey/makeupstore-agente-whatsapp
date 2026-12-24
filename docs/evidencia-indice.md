@@ -112,9 +112,9 @@ Token Ecwid expuesto en capturas del 12 dic (no en repo) y otro expuesto el 18 d
 
 ## Verificación auditoría 12 dic 22:33 CST
 
-- El 23 de diciembre de 2026 yo decidí que mi carpeta de Drive EC1836 se quede como cualquiera con el enlace puede ver (`anyone/reader`, solo lectura); yo acepto ese acceso para que quien revise mi entrega pueda abrirla.
+- El 23 de diciembre de 2026 yo decidí que mi carpeta de Drive EC1836 se quede como cualquiera con el enlace puede ver (`anyone/reader`, solo lectura); yo acepto ese acceso para que quien revise mi entrega pueda abrirla. Ese mismo día yo saqué mi carpeta interna `99_Interno_no_entregable` de mi carpeta EC1836 compartida y la dejé privada en mi Drive, sin permiso `anyoneWithLink`; yo verifiqué que la carpeta y sus 25 archivos quedaron solo con mi acceso de propietario.
 - PDF 1.4 firmado en Drive (no en GitHub: conector solo UTF-8, sin binarios): https://drive.google.com/file/d/1oz12dM7YHUw7_ygSE7QEMCxzWD_t7D13/view?usp=drivesdk
-- Capturas 08/09/12 en Drive, cualquiera con enlace lector, MD5 = local: https://drive.google.com/file/d/1gosOH9nhzGIXbImWCaPPGRywEr52F8ZZ/view?usp=drivesdk · https://drive.google.com/file/d/1P1wQ7X5erYbtr3DQFU6E15KnFiwFo_Iu/view?usp=drivesdk · https://drive.google.com/file/d/1pIr9i109yjCtgHxxNs-O7_rEj_m2Htsj/view?usp=drivesdk
+- Capturas 08/09/12 en mi carpeta interna privada de Drive, sin acceso por enlace, MD5 = local: https://drive.google.com/file/d/1gosOH9nhzGIXbImWCaPPGRywEr52F8ZZ/view?usp=drivesdk · https://drive.google.com/file/d/1P1wQ7X5erYbtr3DQFU6E15KnFiwFo_Iu/view?usp=drivesdk · https://drive.google.com/file/d/1pIr9i109yjCtgHxxNs-O7_rEj_m2Htsj/view?usp=drivesdk
 - Laboratorio Score 71 = corrida preliminar con Groq en instalación limpia 2.14.1; no es resultado final C-01 a C-10.
 - Yo marco los diagramas Archify como históricos en su propio nombre con el prefijo `historico-archify-`; mi diagrama de infraestructura vigente es `diagramas/diagrama-infraestructura-vigente-2026-12-23.svg`.
 
